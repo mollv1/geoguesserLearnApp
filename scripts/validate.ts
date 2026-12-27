@@ -30,7 +30,7 @@ export function validateContent(countries: Country[], clues: Clue[], ids: string
   // Jede mögliche Frage muss genau eine richtige Auswahl haben.
   for (const country of countries) for (const clue of clues.filter((c) => c.countries.includes(country.code) && c.confidence !== "unverified"))
     for (const level of [1, 3] as const) {
-      const q = buildQuestion({ type: "image-to-country", clue, country: country.code, level, countries, clues, random: Math.random });
+      const q = buildQuestion({ clue, country: country.code, level, countries, clues, random: Math.random });
       if (!q) continue;
       const right = q.options.filter((o) => clue.countries.includes(o) || clue.alsoIn.includes(o));
       if (right.length !== 1 || !right.includes(q.answer)) errors.push(`${clue.id}/${country.code}: ${right.length} richtige Antworten`);

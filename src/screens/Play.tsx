@@ -6,8 +6,9 @@ import { isCorrect, type ClueRef, type Question } from "../engine/questions";
 import { points, SPEED_WINDOW_MS } from "../engine/score";
 import { planSession, requeue, scoreKey, type SessionConfig, type Step } from "../engine/session";
 import { listNames, t } from "../i18n";
-import { CHOICE, OFF, PICKED, WorldMap, type Paint } from "../map/WorldMap";
+import { CHOICE, OFF, PICKED, PIN, showing, WorldMap, type Paint } from "../map/WorldMap";
 import { ClueMedia, Examples, Explanation, moreExamples, PhotoCredit, pickPhoto } from "../ui/ClueMedia";
+import { NameButtons } from "../ui/NameButtons";
 import { feedback } from "../ui/feedback";
 import { useApp } from "../ui/state";
 import { Result } from "./Result";
@@ -28,7 +29,7 @@ export function Play({ config }: { config: SessionConfig }) {
 
   const step = steps[at];
   const answer = (q: Question, given: string, ms: number): boolean => {
-    const clue = clueRef(q.clueId), ok = isCorrect(q, given, clue), now = new Date();
+    const clue = clueRef(q.clueId), ok = isCorrect(given, clue), now = new Date();
     const next = applyAnswer(progress, q, given, ok, ms < 3500, CLUES, now);
     const s = score + points(ok, q.level, config.mode === "quiz" ? ms : SPEED_WINDOW_MS);
     if (config.mode === "quiz" && s > best) next.highscores = { ...next.highscores, [key]: { score: s, date: now.toISOString() } };
@@ -102,24 +103,23 @@ function Ask({ q, answer, next }: { q: Question; answer: (q: Question, given: st
       if (ref.countries.includes(c.code)) return [c.code, { fill: "#2f9a50", ring: c.code === q.country ? "#14532a" : undefined }];
       if (c.code === given) return [c.code, { fill: ok ? "#2f9a50" : "#d5493a", ring: ok ? "#14532a" : "#7c1f16" }];
     }
-    return [c.code, c.code === mark ? PICKED : given ? { fill: "#a9b2b3" } : !q.options.length || q.options.includes(c.code) ? CHOICE : OFF];
+    return [c.code, c.code === mark ? PICKED : given ? { fill: "#a9b2b3" } : !q.options.length ? CHOICE : q.options.includes(c.code) ? PIN : OFF];
   })), [given, mark, ok, q, ref]);
 
-  const title = q.type === "map" ? t.play.map : t.play.imageToCountry;
-  const state = (o: string) => (!given ? "" : o === q.answer ? " is-right" : o === given ? " is-wrong" : " is-off");
+  // Alles, was zur Wahl steht, muss im Bild sein.
+  const focus = given ? (ok ? q.country : showing([q.country, given])) : showing(q.options);
   return (
     <>
-          <div className={q.type === "map" ? `stage stage-small${given ? " is-gone" : ""}` : "stage"}><ClueMedia clue={ref} alt={t.play.image} photo={photo} marked={!!given} /></div>
-          <h1 className={`question${q.type === "map" && given ? " is-gone" : ""}`}>{title}</h1>
-          {q.type === "map" && !given && q.options.length > 0 && <p className="choices"><i style={{ background: CHOICE.fill }} />{t.play.choices(q.options.length)}</p>}
-          {q.type === "map" ? (
-            <div className="answer-map">
-              <WorldMap paint={paint} focus={given ? q.country : "all"} onPick={given ? undefined : (c) => { if (!q.options.length || q.options.includes(c)) setMark(c); }} label={t.play.map} />
-              {!given && <button type="button" className="btn btn-main" disabled={!mark} onClick={() => mark && give(mark)}>{mark ? t.play.confirm : t.play.pickFirst}</button>}
-            </div>
-          ) : (
-            <div className="answers">{q.options.map((o) => <button key={o} type="button" className={`answer${state(o)}`} disabled={!!given} onClick={() => give(o)}>{country(o).name}</button>)}</div>
-          )}
+      {!given && <>
+        <div className="stage stage-small"><ClueMedia clue={ref} alt={t.play.image} photo={photo} /></div>
+        <h1 className="question">{t.play.map}</h1>
+        {q.options.length > 0 && <p className="choices"><i style={{ background: CHOICE.fill }} />{t.play.choices(q.options.length)}</p>}
+      </>}
+      <div className="answer-map">
+        <WorldMap paint={paint} focus={focus} onPick={given ? undefined : (c) => { if (!q.options.length || q.options.includes(c)) setMark(c); }} label={t.play.map} />
+        {!given && <NameButtons items={COUNTRIES.filter((c) => !q.options.length || q.options.includes(c.code))} pick={setMark} />}
+        {!given && <button type="button" className="btn btn-main" disabled={!mark} onClick={() => mark && give(mark)}>{mark ? t.regions.confirm(country(mark).name) : t.play.pickFirst}</button>}
+      </div>
       {given && <Feedback q={q} given={given} ok={ok} photo={photo} next={next} />}
     </>
   );
@@ -139,9 +139,10 @@ function Feedback({ q, given, ok, photo, next }: { q: Question; given: string; o
   const also = others(ref.countries, q.country);
   const group = wrongCountry ? lookalikesOf(q.country, wrongCountry) : undefined;
   return (
-    <section className={`panel feedback ${ok ? "is-ok" : "is-bad"}${q.type === "map" ? " is-docked" : ""}`} aria-live="assertive">
+    <section className={`panel feedback ${ok ? "is-ok" : "is-bad"} is-docked`} aria-live="assertive">
       <h2>{ok ? `✓ ${t.play.right}` : `✗ ${t.play.itWas(country(q.country).name)}`}</h2>
       {<p><b>{ref.title}</b></p>}
+      {(ok || !wrongId) && <ClueMedia clue={ref} alt={ref.title} photo={photo} marked />}
       <Explanation text={clue?.explanation} photo={photo} />
       {!ok && wrongId && wrongCountry && (
         <div className="compare">

@@ -67,7 +67,7 @@ if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 for (const h of countries) {
   const own = clues.filter((c) => c.country === h.code);
   if (!own.length) throw new Error(`${h.code}: keine Merkmale`);
-  for (const c of own) if (!regionQuestion("region", c, h.regions, 1, Math.random)) console.warn(`${c.id}: nur als Kartenfrage möglich`);
+  for (const c of own) if (!regionQuestion(c, h.regions, 1, Math.random).options.length) console.warn(`${c.id}: nur mit der ganzen Karte möglich`);
 }
 const sources = JSON.parse(readFileSync(`${OUT}/sources.json`, "utf8")) as string[];
 writeFileSync(`${OUT}/sources.json`, JSON.stringify([...new Set([...sources, ...clues.flatMap((c) => c.sources)])].sort()));

@@ -9,9 +9,8 @@ export type Region = { code: string; name: string; center: [number, number]; /**
 export type RegionTopic = "clues" | "places";
 /** Die Lage einer Region wird wie ein Merkmal gelernt, das nur in dieser Region gilt. */
 export const placeClue = (country: string, r: Region): RegionClue => ({ id: `region:${country}:place:${r.code.slice(3)}`, country, category: "place", title: r.name, text: r.sign ?? r.name, regions: [r.code], alsoIn: [], explanation: "", sources: [], confidence: "high" });
-export type RegionQuestionType = "tap" | "region";
-/** Die Antwort ist immer eine Region. tap: auf der Karte, region: aus einer Liste. */
-export type RegionQuestion = { type: RegionQuestionType; clueId: string; region: string; /** Regionen zur Wahl. Bei tap leer, wenn die ganze Karte zur Wahl steht. */ options: string[]; level: Level; /** Lage: was auf dem Schild steht. */ show?: { text: string; name?: string }; /** Bild zur Frage. region ist dann der Ort der Aufnahme. */ photo?: string };
+/** Die Antwort ist immer ein Gebiet auf der Karte, nie ein Name aus einer Liste. */
+export type RegionQuestion = { clueId: string; region: string; /** Regionen zur Wahl. Leer, wenn die ganze Karte zur Wahl steht. */ options: string[]; level: Level; /** Lage: was auf dem Schild steht. */ show?: { text: string; name?: string }; /** Bild zur Frage. region ist dann der Ort der Aufnahme. */ photo?: string };
 export type RegionStep = { kind: "intro"; clueId: string } | { kind: "question"; question: RegionQuestion };
 export type RegionMode = "learn" | "quiz";
 
@@ -42,26 +41,24 @@ function signText(r: Region, level: Level, random: Random): { text: string; name
 /** So viele Regionen stehen auf der Karte zur Wahl: leicht 4, mittel bis 8, schwer bis 16, Profi alle. */
 export const mapChoices = (level: Level, total: number) => Math.min(total, Math.max(4, [0, 4, Math.min(8, Math.ceil(total / 2)), Math.min(16, Math.ceil(total * 0.75)), total][level]));
 
-/** Genau eine richtige Antwort und lauter sichere falsche. Aus der Liste sind es vier, auf der Karte je nach Stufe mehr. Null, wenn es zu wenige sichere falsche gibt. */
-export function regionQuestion(type: RegionQuestionType, clue: RegionClue, regions: Region[], level: Level, random: Random): RegionQuestion | null {
+/** Genau eine richtige Antwort und lauter sichere falsche. Gibt es davon zu wenige, steht die ganze Karte zur Wahl. */
+export function regionQuestion(clue: RegionClue, regions: Region[], level: Level, random: Random): RegionQuestion {
   const shot = clue.photos?.[Math.floor(random() * clue.photos.length)];
   const region = shot?.region ?? clue.regions[Math.floor(random() * clue.regions.length)];
   const home = regions.find((r) => r.code === region)!;
-  const base = { type, clueId: clue.id, region, level, ...(shot && { photo: shot.src }), ...(clue.category === "place" && type === "tap" && { show: signText(home, level, random) }) };
-  if (type === "tap" && level === 4) return { ...base, options: [] };
+  const base = { clueId: clue.id, region, level, ...(shot && { photo: shot.src }), ...(clue.category === "place" && { show: signText(home, level, random) }) };
+  if (level === 4) return { ...base, options: [] };
   const safe = shuffle(regions.filter((r) => !holdsIn(clue, r.code)), random);
   // Ab Stufe 3 stehen Regionen aus der Nähe zur Wahl.
-  const count = type === "tap" ? mapChoices(level, regions.length) - 1 : 3;
+  const count = mapChoices(level, regions.length) - 1;
   const wrong = level >= 3 ? shuffle(safe.sort((a, b) => distance(home, a) - distance(home, b)).slice(0, Math.max(6, Math.ceil(count * 1.3))), random) : safe;
-  if (wrong.length < 3) return type === "tap" ? { ...base, options: [] } : null;
+  if (wrong.length < 3) return { ...base, options: [] };
   return { ...base, options: shuffle([region, ...wrong.slice(0, count).map((r) => r.code)], random) };
 }
 
 export function regionQuestionFor(clue: RegionClue, regions: Region[], p: Progress, now: Date, random: Random, mode: RegionMode): RegionQuestion {
   const level = p.settings.level || Math.max(autoLevel(p.cards[cardKey(clue.country, clue.id)], now), mode === "quiz" ? 2 : 1) as Level;
-  const tapAt = [0, 0.5, 0.6, 0.75, 0.85][level];
-  const first: RegionQuestionType = p.settings.mapQuestions && random() < tapAt ? "tap" : "region";
-  return regionQuestion(first, clue, regions, level, random) ?? regionQuestion("tap", clue, regions, level, random)!;
+  return regionQuestion(clue, regions, level, random);
 }
 
 /** Lernen: Fälliges, dann bis zu vier neue Merkmale mit Einführung. Quiz: gemischt aus allem. */

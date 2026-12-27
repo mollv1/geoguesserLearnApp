@@ -13415,5 +13415,50 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=734946717894384"
+ },
+ {
+  "file": "ml-2904253683165630.webp",
+  "clue": "chevron:red-white",
+  "country": "CZ",
+  "author": "bejotel",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2904253683165630"
+ },
+ {
+  "file": "ml-221419246100289.webp",
+  "clue": "chevron:red-white",
+  "country": "LV",
+  "author": "richlv",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=221419246100289"
+ },
+ {
+  "file": "ml-299870191633746.webp",
+  "clue": "chevron:red-white",
+  "country": "LV",
+  "author": "richlv",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=299870191633746"
+ },
+ {
+  "file": "ml-4133987629996809.webp",
+  "clue": "road-line:yellow-edge",
+  "country": "ZA",
+  "author": "patrick_dalais",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=4133987629996809"
+ },
+ {
+  "file": "ml-643263567070327.webp",
+  "clue": "road-line:yellow-edge",
+  "country": "ZA",
+  "author": "patrick_dalais",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=643263567070327"
  }
 ]

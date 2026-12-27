@@ -3,8 +3,9 @@ import { country, regionClue, placeClues, regionClues, regionCountry } from "../
 import { applyRegionAnswer, isRegionCorrect, planRegions, regionMastery, regionQuestionFor, regionScoreKey, type RegionMode, type RegionQuestion, type RegionStep, type RegionTopic } from "../engine/regions";
 import { points, SPEED_WINDOW_MS } from "../engine/score";
 import { t } from "../i18n";
-import { CHOICE, OFF, PICKED, WorldMap, withRegions, type Paint } from "../map/WorldMap";
+import { CHOICE, OFF, PICKED, PIN, WorldMap, showing, type Paint } from "../map/WorldMap";
 import { Examples, PhotoCredit } from "../ui/ClueMedia";
+import { NameButtons } from "../ui/NameButtons";
 import { feedback } from "../ui/feedback";
 import { useApp } from "../ui/state";
 import { bandColor, cluePaint, PlaceFacts, regionImage, RegionMedia, regionName, RegionText, useRegionLayer, Where } from "./Regions";
@@ -76,7 +77,7 @@ function Intro({ code, clueId, layer, next }: { code: string; clueId: string; la
   const clue = regionClue(clueId), paint = useMemo(() => cluePaint(code, clue), [code, clue]);
   return (
     <>
-      <div className="region-stage">{layer && <WorldMap layer={layer} paint={paint} focus={withRegions(clue.regions)} label={clue.title} />}</div>
+      <div className="region-stage">{layer && <WorldMap layer={layer} paint={paint} focus={showing(clue.regions)} label={clue.title} />}</div>
       <section className="panel intro">
         <p className="tag">{t.play.intro}: {t.regions.categories[clue.category]}</p>
         <h2>{clue.title}</h2>
@@ -104,14 +105,13 @@ function Ask({ code, q, layer, answer, next }: { code: string; q: RegionQuestion
   useEffect(() => { if (given) button.current?.focus({ preventScroll: true }); }, [given]);
   const paint = useMemo(() => {
     if (given) return cluePaint(code, clue, { [given]: ok ? "#14532a" : "#7c1f16" });
-    if (place && q.type === "region") return new Map<string, Paint>(regions.map((r) => [r.code, r.code === q.region ? PICKED : { fill: "#a9b2b3" }]));
-    return new Map<string, Paint>(regions.map((r) => [r.code, r.code === mark ? PICKED : !q.options.length || q.options.includes(r.code) ? CHOICE : OFF]));
-  }, [given, mark, ok, code, clue, place, q, regions]);
+    return new Map<string, Paint>(regions.map((r) => [r.code, r.code === mark ? PICKED : !q.options.length ? CHOICE : q.options.includes(r.code) ? PIN : OFF]));
+  }, [given, mark, ok, code, clue, q, regions]);
   const photo = clue.photos?.find((p) => p.src === q.photo) ?? (given ? clue.photos?.[0] : undefined);
   // Die Antwort oder alle Gebiete zur Wahl müssen im Bild sein.
-  const inView = given ? [q.region, given] : q.type === "tap" ? q.options : place ? [q.region] : [];
-  const map = layer && <WorldMap layer={layer} paint={paint} focus={withRegions(inView)} onPick={given || q.type !== "tap" ? undefined : (r) => { if (!q.options.length || q.options.includes(r)) setMark(r); }} label={q.type === "tap" ? t.regions.tap : t.regions.mapLabel(country(code).name)} />;
-  const typical = q.type !== "tap" || !given || clue.regions.includes(given);
+  const inView = given ? [q.region, given] : q.options;
+  const map = layer && <WorldMap layer={layer} paint={paint} focus={showing(inView)} onPick={given ? undefined : (r) => { if (!q.options.length || q.options.includes(r)) setMark(r); }} label={t.regions.tap} />;
+  const typical = !given || clue.regions.includes(given);
 
   if (given) return (
     <>
@@ -130,25 +130,17 @@ function Ask({ code, q, layer, answer, next }: { code: string; q: RegionQuestion
       </section>
     </>
   );
-  if (place && q.type === "region") return (
-    <>
-      <div className="region-stage">{map}</div>
-      <h1 className="question">{t.regions.marked}</h1>
-      <div className="answers">{q.options.map((o) => <button key={o} type="button" className="answer" onClick={() => give(o)}>{(q.level >= 3 && regions.find((r) => r.code === o)!.sign) || name(o)}</button>)}</div>
-    </>
-  );
   return (
     <>
-      {q.show ? <div className="stage stage-small stage-sign"><div className={`media media-text${q.show.text.length > 14 ? " is-long" : ""}`}><span lang="und">{q.show.text}</span>{q.show.name && <small>{q.show.name}</small>}</div></div> : <div className={q.type === "tap" ? "stage stage-small" : "stage"}><RegionMedia clue={clue} src={q.photo} alt={t.play.image} /></div>}
+      {q.show ? <div className="stage stage-small stage-sign"><div className={`media media-text${q.show.text.length > 14 ? " is-long" : ""}`}><span lang="und">{q.show.text}</span>{q.show.name && <small>{q.show.name}</small>}</div></div> : <div className="stage stage-small"><RegionMedia clue={clue} src={q.photo} alt={t.play.image} /></div>}
       {!place && <p className="tag region-tag">{t.regions.categories[clue.category]}{clue.category === "phone" || clue.category === "postal" || clue.category === "script" ? "" : `: ${clue.title}`}</p>}
-      <h1 className="question">{place ? t.regions.where : q.type === "tap" ? t.regions.tap : t.regions.which}</h1>
-      {q.type === "tap" && q.options.length > 0 && <p className="choices"><i style={{ background: CHOICE.fill }} />{t.play.choices(q.options.length)}</p>}
-      {q.type === "tap" ? (
-        <div className="answer-map">
-          {map}
-          <button type="button" className="btn btn-main" disabled={!mark} onClick={() => mark && give(mark)}>{mark ? t.regions.confirm(name(mark)) : t.regions.pickFirst}</button>
-        </div>
-      ) : <div className="answers">{q.options.map((o) => <button key={o} type="button" className="answer" onClick={() => give(o)}>{name(o)}</button>)}</div>}
+      <h1 className="question">{place ? t.regions.where : t.regions.tap}</h1>
+      {q.options.length > 0 && <p className="choices"><i style={{ background: CHOICE.fill }} />{t.play.choices(q.options.length)}</p>}
+      <div className="answer-map">
+        {map}
+        <NameButtons items={regions.filter((r) => !q.options.length || q.options.includes(r.code))} pick={setMark} />
+        <button type="button" className="btn btn-main" disabled={!mark} onClick={() => mark && give(mark)}>{mark ? t.regions.confirm(name(mark)) : t.regions.pickFirst}</button>
+      </div>
     </>
   );
 }

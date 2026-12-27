@@ -41,8 +41,9 @@
 - Nicht spielbar: Antarktis, Südgeorgien, BIOT, US-Aussengebiete, Akrotiri und Dekelia (`EXCLUDED` in `content/countries.ts`).
 
 - Vale: Man muss immer ein Land oder eine Region wählen. Seit 0.11.0 gibt es darum keine Fragen «Was gehört zu …?» mit Merkmalen als Antwort mehr (Fragetyp 2 im Master-Prompt).
-- Vale: Die Schwierigkeit grenzt die Regionen ein. Auf der Karte stehen je nach Stufe 4, bis 8, bis 16 oder alle Regionen zur Wahl (`mapChoices`), bei Ländern auf Stufe 3 noch 12. Die Stufe wählt man direkt beim Land.
-- Vale: Man soll wissen, wo eine Region liegt, wenn ihr Name irgendwo steht. Seit 0.11.0 hat jedes Land im Tab «Regionen» neben «Merkmale» auch «Lage auf der Karte»: Name lesen und Gebiet antippen, oder das markierte Gebiet benennen. Ab Stufe 3 steht der Name nur noch so da wie auf Schildern (Japanisch, Koreanisch, Russisch, Thai) oder als Kürzel (USA, Kanada, Australien, Brasilien, Frankreich, Türkei). Neue Regionen kommen in Vierergruppen von Nachbarn. Eigene IDs `region:CC:place:XX` und eigener Rekord, damit der bisherige Stand gleich bleibt.
+- Vale: Geantwortet wird nur auf der Karte, bei Regionen und Ländern, nie über eine Liste mit Namen. Seit 0.12.0 gibt es darum nur noch einen Fragetyp, die Einstellung «Kartenfragen» entfällt. Für die Vorlesefunktion liegen die Namen unsichtbar als Tasten auf der Seite (`src/ui/NameButtons.tsx`).
+- Vale: Die Schwierigkeit grenzt die Regionen ein. Auf der Karte stehen je nach Stufe 4, bis 8, bis 16 oder alle Regionen zur Wahl (`mapChoices`), bei Ländern 4, 8, 12 oder alle. Die Stufe wählt man direkt beim Land.
+- Vale: Man soll wissen, wo eine Region liegt, wenn ihr Name irgendwo steht. Seit 0.11.0 hat jedes Land im Tab «Regionen» neben «Merkmale» auch «Lage auf der Karte»: Name lesen und Gebiet antippen. Ab Stufe 3 steht der Name nur noch so da wie auf Schildern (Japanisch, Koreanisch, Russisch, Thai) oder als Kürzel (USA, Kanada, Australien, Brasilien, Frankreich, Türkei). Neue Regionen kommen in Vierergruppen von Nachbarn. Eigene IDs `region:CC:place:XX` und eigener Rekord, damit der bisherige Stand gleich bleibt.
 
 ## Unsicher oder offen
 
@@ -68,6 +69,7 @@
 - 19 Gebiete haben nur Grunddaten. Liste am Ende der Ausgabe von `npm run content`.
 
 - **Zeichnungen für Regionen** (0.10.0) sind nach den Beschreibungen der Quellen gemacht, nicht nach einem Foto. Nummern und Namen auf gezeichneten Mastschildern sind Beispiele, die genaue Form kann abweichen.
+- **Fotosuche für 0.12.0:** rund 1140 Bilder aus 47 Gegenden angesehen, 33 für Regionen (davon 14 Schilder von US-Autobahnen) und 5 für Länder aufgenommen. Ohne brauchbares Foto blieben unter anderem Lavendel, Termitenhügel, Baumwolle, Kühltürme, Hórreos, Haselsträucher und Toraja-Häuser.
 
 ## Phasen
 
@@ -82,7 +84,7 @@ Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfs
 
 ## Nächste Schritte
 
-1. Vale testet Version 0.11.0.
+1. Vale testet Version 0.12.0.
 2. Fotos statt Zeichnungen für die restlichen Regionen, vor allem Mastköpfe in Japan, Indien und Brasilien. Wikimedia hat am 27.12.2026 alle Anfragen gedrosselt (HTTP 429), dort später nochmals suchen.
 3. Weitere Länder für die Regionen und mehr Merkmale, wo es erst Vorwahlen gibt (Südkorea, Neuseeland).
 4. Rest von Phase 2 und Phase 3 nach dem Master-Prompt.
