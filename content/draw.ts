@@ -11,11 +11,11 @@ export type PlateSpec = {
   left?: string | [string, string]; right?: string; top?: string; bottom?: string;
   dot?: string; short?: boolean; emblem?: string[]; blocks?: number;
 };
-/** Zeichnet ein Kennzeichen so, wie es verpixelt aussieht: Farben und Streifen, keine echten Zeichen. */
+/** Zeichnet ein Kennzeichen unscharf wie in Street View: Farben und Streifen, keine echten Zeichen. */
 function plate(p: PlateSpec, x: number, y: number, w: number): string {
   const h = p.short ? w * 0.5 : w * 0.215, fg = p.fg ?? INK;
   const id = `c${Math.round(x)}-${Math.round(y)}`;
-  let b = `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/></clipPath><g clip-path="url(#${id})">`;
+  let b = `<filter id="b${id}" x="-5%" y="-15%" width="110%" height="130%"><feGaussianBlur stdDeviation="${w * 0.011}"/></filter><g filter="url(#b${id})"><clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/></clipPath><g clip-path="url(#${id})">`;
   b += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${p.bg}"/>`;
   const s = p.short ? w * 0.12 : w * 0.085;
   if (Array.isArray(p.left)) b += `<rect x="${x}" y="${y}" width="${s}" height="${h / 2}" fill="${p.left[0]}"/><rect x="${x}" y="${y + h / 2}" width="${s}" height="${h / 2}" fill="${p.left[1]}"/>`;
@@ -32,7 +32,7 @@ function plate(p: PlateSpec, x: number, y: number, w: number): string {
   if (em[0]) b += `<rect x="${from}" y="${cy + ch * 0.15}" width="${w * 0.06}" height="${ch * 0.7}" rx="2" fill="${em[0]}"/>`;
   if (em[1]) b += `<rect x="${to - w * 0.06}" y="${cy + ch * 0.15}" width="${w * 0.06}" height="${ch * 0.7}" rx="2" fill="${em[1]}"/>`;
   for (let i = 0; i < n; i++) b += `<rect x="${a + i * step + step * 0.14}" y="${cy}" width="${step * 0.72}" height="${ch}" rx="3" fill="${fg}" opacity="${i % 2 ? 0.72 : 0.86}"/>`;
-  return b + `</g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="none" stroke="${p.border ?? "#2b3236"}" stroke-width="2.5"/>`;
+  return b + `</g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="none" stroke="${p.border ?? "#2b3236"}" stroke-width="2.5"/></g>`;
 }
 export function drawPlate(front: PlateSpec, rear?: PlateSpec): string {
   const label = (t: string, y: number) => `<text x="200" y="${y}" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#5b666b">${t}</text>`;

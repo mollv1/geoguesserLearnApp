@@ -1,9 +1,10 @@
 import { useRef, useState } from "react";
-import { COVERAGE_SOURCE, VERSION } from "../data";
+import { COVERAGE_SOURCE, PHOTOS, VERSION } from "../data";
 import { emptyProgress, ImportError, parseProgress, type Settings as S } from "../engine/progress";
 import type { Level } from "../engine/questions";
 import { t } from "../i18n";
 import { exportProgress } from "../storage/storage";
+import { PhotoCredit } from "../ui/ClueMedia";
 import { Page } from "../ui/Page";
 import { useApp } from "../ui/state";
 import srcs from "../generated/sources.json";
@@ -68,7 +69,7 @@ export function Credits() {
     <Page title={t.settings.credits}>
       <section className="prose"><p>{c.drawings}</p>
         <ul><li><a href="https://github.com/lipis/flag-icons" target="_blank" rel="noreferrer">{c.flags}</a></li><li><a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">{c.map}</a></li><li><a href="https://github.com/mledoze/countries" target="_blank" rel="noreferrer">{c.data}</a></li><li>{c.fonts}</li></ul>
-        <p>{c.disclaimer}</p><h2>{c.sources}</h2>
+        <p>{c.disclaimer}</p><h2>{c.photos}</h2><p>{c.photosNote}</p>{PHOTOS.map((m) => <PhotoCredit key={m.src} photo={m} />)}<h2>{c.sources}</h2>
         <ul className="sources">{[COVERAGE_SOURCE, ...srcs].map((s) => <li key={s}><a href={s} target="_blank" rel="noreferrer">{decodeURIComponent(s.replace("https://", ""))}</a></li>)}</ul>
       </section>
     </Page>

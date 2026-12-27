@@ -2,10 +2,10 @@
  * Erzeugt aus content/ die Dateien, die die App lädt:
  * - src/generated/index.json: alle Merkmale ohne Erklärtexte (für die Fragenauswahl)
  * - src/generated/countries/XX.json: die vollständigen Merkmale eines Landes (bei Bedarf geladen)
- * - public/media/*.svg: Bilder mit neutralen Dateinamen, die die Lösung nicht verraten
+ * - public/media: Bilder mit neutralen Dateinamen, die die Lösung nicht verraten
  */
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { CHECKED_AT, COVERAGE_SOURCE, CURRENCIES, CURRENCY_ALSO, ROWS } from "../content/countries";
 import type { Clue, Country, Media } from "../content/types";
@@ -26,6 +26,15 @@ const saveSvg = (key: string, content: string): string => {
 };
 const own = (key: string, content: string): Media => ({ src: saveSvg(key, content), kind: "svg", author: "MetaMap", license: "Eigene Zeichnung", source: "https://github.com/mollv1/geoguesserlearnapp" });
 
+type Photo = { file: string; clue: string; country: string; author: string; license: string; licenseUrl?: string; source: string };
+const PHOTOS: Photo[] = JSON.parse(readFileSync("content/photos.json", "utf8"));
+/** Fotos aus content/photos, auch mit neutralem Namen. */
+const photosOf = (clue: string): Media[] => PHOTOS.filter((p) => p.clue === clue).map(({ file, clue: _c, ...p }) => {
+  const name = `m${createHash("sha256").update(`metamap:foto:${file}`).digest("hex").slice(0, 10)}.webp`;
+  copyFileSync(`content/photos/${file}`, `${MEDIA}/${name}`);
+  return { src: `media/${name}`, kind: "photo", ...p };
+});
+
 const byIso3 = new Map(world.map((x) => [x.cca3, x.cca2]));
 const known = new Set(ROWS.map((r) => r[0]));
 const countries: Country[] = ROWS.map(([code, name, continent, coverage]) => {
@@ -35,7 +44,8 @@ const countries: Country[] = ROWS.map(([code, name, continent, coverage]) => {
 });
 
 const base = { scope: "country" as const, checkedAt: CHECKED_AT };
-const clues: Clue[] = VISUAL.map(({ svg, ...v }) => ({ ...base, ...v, media: svg ? [own(v.id, svg)] : [] }));
+const clues: Clue[] = VISUAL.map(({ svg, ...v }) => ({ ...base, ...v, media: [...(svg ? [own(v.id, svg)] : []), ...photosOf(v.id)] }));
+for (const p of PHOTOS) if (!clues.some((c) => c.id === p.clue)) throw new Error(`Foto ${p.file}: Merkmal ${p.clue} fehlt`);
 
 const group = (value: (r: (typeof ROWS)[number]) => string) => {
   const m = new Map<string, string[]>();

@@ -35,6 +35,12 @@ export function isSafeDistractor(clue: ClueRef, country: string, knownIn: Map<st
   return COMPLETE_CATEGORIES.includes(clue.category) || !!knownIn.get(clue.category)?.has(country);
 }
 
+export const photosFrom = (clue: Pick<Clue, "media">, country?: string) => clue.media.filter((m) => m.kind === "photo" && (!country || m.country === country));
+
+/** Auswahlbilder: entweder überall Fotos oder überall Zeichnungen, sonst verriete die Bildart die Lösung. */
+export const tilesAsPhotos = (options: Pick<Clue, "media">[], answer: Pick<Clue, "media">, country: string) =>
+  photosFrom(answer, country).length > 0 && options.every((o) => photosFrom(o).length > 0);
+
 const cache = new WeakMap<ClueRef[], Map<string, Set<string>>>();
 /** Kategorie → Länder, für die mindestens ein Merkmal dieser Kategorie erfasst ist. */
 export function categoryIndex(clues: ClueRef[]): Map<string, Set<string>> {
@@ -47,7 +53,7 @@ export function categoryIndex(clues: ClueRef[]): Map<string, Set<string>> {
   return m;
 }
 
-type BuildInput = { type: QuestionType; clue: ClueRef; country: string; level: Level; countries: Country[]; clues: ClueRef[]; confusedWith?: string[]; random: Random };
+type BuildInput = { type: QuestionType; clue: ClueRef; country: string; level: Level; countries: Country[]; clues: ClueRef[]; confusedWith?: string[]; /** Land, das als Antwort zur Wahl stehen soll, sofern es sicher falsch ist. */ include?: string; random: Random };
 
 export function buildQuestion(q: BuildInput): Question | null {
   const base = { type: q.type, clueId: q.clue.id, country: q.country, level: q.level };
@@ -65,7 +71,7 @@ export function buildQuestion(q: BuildInput): Question | null {
       q.level === 1 ? main(a) - main(b) || Math.min(1, closeness(a)) - Math.min(1, closeness(b))
         : q.level === 2 ? Math.min(1, closeness(b)) - Math.min(1, closeness(a)) || main(a) - main(b)
           : closeness(b) - closeness(a) || main(a) - main(b));
-    const wrong = ranked.slice(0, wanted).map((c) => c.code);
+    const wrong = [...ranked.filter((c) => c.code === q.include), ...ranked.filter((c) => c.code !== q.include)].slice(0, wanted).map((c) => c.code);
     if (wrong.length < 2) return null;
     return { ...base, options: shuffle([q.country, ...wrong], q.random), answer: q.country };
   }

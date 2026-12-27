@@ -173,7 +173,7 @@ const crossing: VisualClue[] = [
 /* ================= Warnschilder ================= */
 const warning: VisualClue[] = [
   c("warning-sign", "diamond", "US CA MX AU NZ JP IE", "Gelbe Raute", "Gelbe Raute mit schwarzem Rand. In Europa nur in Irland.", { svg: drawWarning("diamond"), memo: "Irland schaut über den Atlantik.", also: "AR TW LK BR CL CO PE UY EC BO PY GT CR PA DO PR GU MP AS VI TH MY ID KH LA VN PH CX CC CW BM NG PN KR", d: 1, u: 3, conf: "high", src: [...wp("Traffic_warning_sign"), ...pk("ireland", "new-zealand")] }),
-  c("warning-sign", "yellow", "PL SE FI IS GR KR VN NG MK", "Rotes Dreieck, gelb gefüllt", "Dreieck mit rotem Rand und gelbem Grund statt weissem.", { svg: drawWarning("triangle-yellow"), also: "SI HR BA RS ME XK AX CY ID TH FR ES NO IT PT DE AT CH BE NL GB DK CZ SK HU RO BG LV LT EE LU KZ MN", u: 3, conf: "high", src: [...wp("Traffic_warning_sign"), ...pk("poland", "south-korea", "north-macedonia")] }),
+  c("warning-sign", "yellow", "PL SE FI IS GR KR VN NG", "Rotes Dreieck, gelb gefüllt", "Dreieck mit rotem Rand und gelbem Grund statt weissem.", { svg: drawWarning("triangle-yellow"), also: "MK SI HR BA RS ME XK AX CY ID TH FR ES NO IT PT DE AT CH BE NL GB DK CZ SK HU RO BG LV LT EE LU KZ MN", u: 3, conf: "high", src: [...wp("Traffic_warning_sign"), ...pk("poland", "south-korea")] }),
   c("warning-sign", "white", "DE FR IT ES GB CH ZA", "Rotes Dreieck, weiss gefüllt", "Das übliche europäische Warnschild. Auch das südliche Afrika verwendet es.", { svg: drawWarning("triangle-white"), also: "AR TW LK AT PT BE NL LU DK NO CZ SK HU RO BG SI HR BA RS ME XK AL AD MC SM LI MT CY GI IM JE LV LT EE UA RU BY TR GE KZ KG MN IL PS JO LB AE QA OM EG IQ TN SN GH KE UG RW TZ BW NA SZ LS MG ML ST RE MQ PM IN BD NP BT PK SG HK MO MY PH KH LA GL FO SJ AF IS SE CN MK VU FK KR VN NG GR PL FI", u: 1, conf: "high", src: [...wp("Traffic_warning_sign"), ...pk("south-africa")] }),
 ];
 
@@ -193,7 +193,7 @@ const stops: VisualClue[] = [
   c("stop-sign", "kr", "KR", "정지 und STOP", "Koreanische Schrift, dazu «STOP».", { svg: drawStop(["정지", "STOP"]), conf: "high", src: ws }),
   c("stop-sign", "mn", "MN", "ЗОГС", "Mongolisch in kyrillischer Schrift.", { svg: drawStop(["ЗОГС"]), conf: "high", src: ws }),
   c("stop-sign", "hand", "IL PS", "Weisse Hand ohne Text", "Statt eines Worts eine erhobene Hand.", { svg: drawStop([], { hand: true }), d: 1, u: 3, memo: "Eine Hand braucht keine Sprache.", conf: "high", src: [...ws, ...pk("israel-west-bank")] }),
-  c("stop-sign", "ar", "AE QA OM JO EG TN IQ", "قف", "Arabisch für «halt». Oft steht zusätzlich «STOP» auf dem Schild.", { svg: drawStop(["قف"]), also: "LB PS IL", conf: "high", src: ws }),
+  c("stop-sign", "ar", "AE QA OM JO EG TN", "قف", "Arabisch für «halt». Oft steht zusätzlich «STOP» auf dem Schild.", { svg: drawStop(["قف"]), also: "LB PS IL IQ", conf: "high", src: ws }),
   c("stop-sign", "stop", "US GB DE FR IT ES PT CH AT PL SE", "STOP", "In Europa steht praktisch überall «STOP», egal in welcher Sprache. Auch Spanien und Portugal schreiben nicht «PARE».", { svg: drawStop(["STOP"]), also: "CA AD AX BY BE BA BG HR CY CZ DK EE FO FI GI GR HU IS IE IM JE XK LV LI LT LU MT MC ME NL MK NO RO RU SM RS SK SI SJ UA AU NZ ZA KE UG GH SN RE MQ PM IN ID PH SG LK LB BW NA LS SZ RW TZ KZ KG GE BM GU MP AS VI CW CX CC GL NG LA HK KR JP AE QA OM JO EG TN IQ MO PN FK VU MG ML ST PK VN BT KH BD NP", u: 1, d: 3, conf: "high", src: ws }),
 ];
 

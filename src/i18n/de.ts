@@ -20,7 +20,7 @@ export const de = {
     imageToCountry: "Welches Land ist das?", countryToImage: (c: string) => `Was gehört zu ${c}?`, map: "Tippe das Land auf der Karte an", intro: "Neu", introNext: "Verstanden", next: "Weiter",
     right: "Richtig", wrong: "Falsch", itWas: (c: string) => `Falsch, richtig ist ${c}`, confirm: "Antwort bestätigen", pickFirst: "Zuerst ein Land antippen", alsoIn: "Gilt auch für", memo: "Eselsbrücke",
     stop: "Runde beenden", progress: (a: number, b: number) => `Frage ${a} von ${b}`, toRecord: (n: number) => `Noch ${n} Punkte bis zum Rekord`, overRecord: "Neuer Rekord",
-    image: "Bild zur Frage", option: (n: number) => `Bild ${n}`,
+    image: "Bild zur Frage", photo: "Foto", option: (n: number) => `Bild ${n}`,
   },
   result: {
     title: "Runde fertig", correct: (a: number, b: number) => `${a} von ${b} richtig`, record: "Neuer Rekord!", again: "Nochmals", toMap: "Zur Karte", points: "Punkte",
@@ -44,6 +44,6 @@ export const de = {
     country: "Der Wert eines Landes ist der Durchschnitt aller Merkmale. Merkmale, die du im Spiel oft siehst, zählen bis zu dreimal so viel. 100 % gibt es nur, wenn jede Kategorie mindestens 85 % hat.",
     confusion: "Verwechselst du zwei Länder, zählt der Fehler bei beiden.", fade: "Übst du ein Land lange nicht, sinkt die Erinnerung und das Land verblasst auf der Karte.",
   },
-  credits: { drawings: "Alle Zeichnungen von Pollern, Schildern, Kennzeichen, Linien, Masten und Taxis sind eigene Arbeiten für MetaMap.", flags: "Flaggen: flag-icons von Panayiotis Lipiridis, MIT-Lizenz.", map: "Karte: Natural Earth, gemeinfrei.", data: "Länderdaten: mledoze/countries, Open Database License.", fonts: "Schrift: Overpass, SIL Open Font License.", sources: "Quellen der Merkmale", disclaimer: "MetaMap ist ein privates Lernprojekt und steht in keiner Verbindung zu GeoGuessr oder Google." },
+  credits: { drawings: "Alle Zeichnungen von Pollern, Schildern, Kennzeichen, Linien, Masten und Taxis sind eigene Arbeiten für MetaMap.", flags: "Flaggen: flag-icons von Panayiotis Lipiridis, MIT-Lizenz.", map: "Karte: Natural Earth, gemeinfrei.", data: "Länderdaten: mledoze/countries, Open Database License.", fonts: "Schrift: Overpass, SIL Open Font License.", photos: "Fotos", photosNote: "Fotos sind verkleinert und teilweise zugeschnitten. Es gilt jeweils die genannte Lizenz.", sources: "Quellen der Merkmale", disclaimer: "MetaMap ist ein privates Lernprojekt und steht in keiner Verbindung zu GeoGuessr oder Google." },
 };
 export type Texts = typeof de;

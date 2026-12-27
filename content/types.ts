@@ -12,6 +12,9 @@ export type Media = {
   author: string;
   license: string;
   source: string;
+  /** Nur Fotos: Aufnahmeland. Ein Foto wird nur für dieses Land gezeigt. */
+  country?: string;
+  licenseUrl?: string;
 };
 
 export type Clue = {
