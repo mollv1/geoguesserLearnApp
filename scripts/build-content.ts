@@ -7,7 +7,7 @@
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { CHECKED_AT, COVERAGE_SOURCE, CURRENCIES, CURRENCY_ALSO, ROWS } from "../content/countries";
+import { CHECKED_AT, COVERAGE_SOURCE, ROWS } from "../content/countries";
 import type { Clue, Country, Media } from "../content/types";
 import { VISUAL } from "../content/visual";
 
@@ -64,12 +64,7 @@ for (const [code, codes] of phones) {
   const also = [...phones].filter(([other]) => other !== code && (other.startsWith(`${code} `) || code.startsWith(`${other} `))).flatMap(([, c]) => c);
   clues.push({ ...base, id: `phone-code:${code.replace(/\s/g, "-")}`, category: "phone-code", countries: codes, alsoIn: also, title: code, text: code, explanation: `${code} ist die Vorwahl von ${names(codes)}.`, difficulty: 3, usefulness: 3, media: [], sources: ["https://en.wikipedia.org/wiki/List_of_telephone_country_codes", DATA], confidence: "high" });
 }
-for (const [cur, codes] of group((r) => r[6])) {
-  const [name, sign] = CURRENCIES[cur] ?? [];
-  if (!name || !sign) throw new Error(`Währung ${cur} ohne Namen`);
-  clues.push({ ...base, id: `currency:${cur}`, category: "currency", countries: codes, alsoIn: (CURRENCY_ALSO[cur] ?? []).filter((c) => !codes.includes(c)), title: name, text: sign, explanation: codes.length > 6 ? `${name}: gilt in vielen Ländern und hilft vor allem beim Ausschliessen.` : `${name} (${cur}): Währung in ${names(codes)}.`, difficulty: codes.length > 6 ? 4 : 3, usefulness: codes.length > 6 ? 1 : 2, media: [], sources: ["https://en.wikipedia.org/wiki/List_of_circulating_currencies", DATA], confidence: "high" });
-}
-for (const [side, codes] of group((r) => r[7])) {
+for (const [side, codes] of group((r) => r[6])) {
   const left = side === "L";
   clues.push({ ...base, id: `side:${left ? "left" : "right"}`, category: "side", countries: codes, alsoIn: [], title: left ? "Linksverkehr" : "Rechtsverkehr", text: left ? "Linksverkehr" : "Rechtsverkehr", explanation: left ? "Hier fährt man links. Prüfe es an geparkten Autos, Schildern und der Fahrspur der Kamera." : "Hier fährt man rechts.", difficulty: 2, usefulness: left ? 3 : 1, media: [], sources: ["https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic"], confidence: "high" });
 }
@@ -93,7 +88,7 @@ writeFileSync(`${OUT}/sources.json`, JSON.stringify([...new Set(clues.flatMap((c
 const CATS = [...new Set(clues.map((c) => c.category))];
 const rows = countries.map((c) => {
   const own = clues.filter((k) => k.countries.includes(c.code));
-  const visual = own.filter((k) => !["tld", "phone-code", "currency", "side", "flag"].includes(k.category));
+  const visual = own.filter((k) => !["tld", "phone-code", "side", "flag"].includes(k.category));
   return `| ${c.name} | ${c.coverage === "full" ? "voll" : "teilweise"} | ${own.length} | ${visual.length} | ${own.reduce((n, k) => n + k.media.length, 0)} | ${visual.map((k) => k.title.replace(/\|/g, "/")).join("; ") || "–"} |`;
 });
 writeFileSync("COVERAGE.md", `# COVERAGE
@@ -101,11 +96,11 @@ writeFileSync("COVERAGE.md", `# COVERAGE
 Automatisch erzeugt mit \`npm run content\`. Stand der Prüfung: ${CHECKED_AT}. Abdeckung laut [Wikipedia](${COVERAGE_SOURCE}).
 
 - ${countries.length} Länder und Gebiete, ${clues.length} Merkmale in ${CATS.length} Kategorien
-- «Grund» umfasst Flagge, Vorwahl, Internet-Endung, Währung und Fahrseite. Die Spalte «Strasse» zählt alles andere.
+- «Grund» umfasst Flagge, Vorwahl, Internet-Endung und Fahrseite. Die Spalte «Strasse» zählt alles andere.
 - Regionale Merkmale folgen ab Phase 2.
 
 | Land | Street View | Merkmale | Strasse | Bilder | Strassenmerkmale |
 |---|---|---|---|---|---|
 ${rows.join("\n")}
 `);
-console.log(`${countries.length} Länder, ${clues.length} Merkmale, ohne Strassenmerkmal: ${countries.filter((c) => !clues.some((k) => k.countries.includes(c.code) && !["tld", "phone-code", "currency", "side", "flag"].includes(k.category))).map((c) => c.name).join(", ")}`);
+console.log(`${countries.length} Länder, ${clues.length} Merkmale, ohne Strassenmerkmal: ${countries.filter((c) => !clues.some((k) => k.countries.includes(c.code) && !["tld", "phone-code", "side", "flag"].includes(k.category))).map((c) => c.name).join(", ")}`);
