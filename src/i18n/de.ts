@@ -4,7 +4,7 @@ export const de = {
   continents: { all: "Welt", europe: "Europa", asia: "Asien", africa: "Afrika", "north-america": "Nordamerika", "south-america": "Südamerika", oceania: "Ozeanien" },
   categories: {
     bollard: "Poller", plate: "Kennzeichen", chevron: "Kurvenpfeile", "crossing-sign": "Fussgängerschild", "warning-sign": "Warnschild", "stop-sign": "Stoppschild",
-    "road-line": "Strassenlinien", pole: "Strommasten", car: "Kamera-Auto", taxi: "Taxis", script: "Schrift", "street-word": "Wort für Strasse",
+    "road-line": "Strassenlinien", pole: "Strommasten", car: "Car Meta", taxi: "Taxis", script: "Schrift", "street-word": "Wort für Strasse",
     tld: "Internet-Endung", "phone-code": "Vorwahl", currency: "Währung", side: "Fahrseite", flag: "Flagge",
   },
   home: {

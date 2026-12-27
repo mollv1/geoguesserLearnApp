@@ -1,4 +1,4 @@
-import { C, drawBollard, drawChevron, drawCrossing, drawPlate, drawPole, drawRoad, drawStop, drawTaxi, drawWarning } from "./draw";
+import { C, drawBollard, drawCar, drawChevron, drawCrossing, drawPlate, drawPole, drawRoad, drawStop, drawTaxi, drawWarning } from "./draw";
 import type { Category, Clue } from "./types";
 
 const { INK, SIGN_RED: RED, SIGN_BLUE: BLUE, SIGN_YELLOW: YELLOW, WHITE } = C;
@@ -252,24 +252,118 @@ const taxis: VisualClue[] = [
   c("taxi", "bt", "BT", "Gelbes Dach", "Taxis in Bhutan haben ein gelbes Dach und ein gelbes Schild.", { svg: drawTaxi({ body: "#f3f4f2", roof: "#f6c619" }), also: "IN BD", src: pk("bhutan") }),
 ];
 
-/* ================= Aufnahmefahrzeug und Kamera ================= */
-const car = (id: string, countries: string, title: string, expl: string, o: Omit<Opt, "src"> & { src: string[] }) => c("car", id, countries, title, expl, { ...o, text: o.text ?? title });
+/* ================= Aufnahmefahrzeug und Kamera (Car Meta) ================= */
+/** Weitere Community-Quellen zum Aufnahmefahrzeug. Texte und Zeichnungen sind eigene. */
+const GM = "https://geometas.com/metas/categories/google_car/";
+const GC = "https://www.geocoach.me/maps/fb60b46c-8ffe-4b61-af80-8f3938f5553b/geocoach-world-google-cars-c0f60637";
+const GS = "https://geosolver.app/learn/geo-game-car-meta";
+const GEN = ["https://geomastr.com/camera-generations/", "https://geohints.com/meta/cameraGens"];
+const WT = "https://dingyiyi0226.github.io/geoguessr-note/docs/car-meta/white-truck/";
+const SILVER = "#b4babd", BLACK = "#23282b", PICKUP = "#f2f3f1";
+/** Länder mit sichtbarem Dachträger: Ohne eindeutiges Detail sind sie nicht zu unterscheiden. */
+const RACK = "GH RE SN NG UG CW DO MN KG GT LA BD FO TN VI KE AE";
+/** Länder mit weissem Pick-up als Aufnahmefahrzeug. */
+const TRUCK = "QA AE OM SN PA CR KE NA KZ RW EC IS NG MN VI";
+/** Länder mit Kamerageneration 4, in denen ein blauer Schimmer möglich ist. */
+const GEN4 = "AR AU AT BD BE BA BR BG CA CL CO HR CY CZ EE FO FI GE GR HK HU IS ID IE IL JP KZ LV LI LT LU MY MT MX MC NL NZ PE PH PL PT RO RU SM RS SG SK ZA ES SE CH TW TH TR US VN AL XK ME MK UY AD GI IM JE PR";
+const GEN2 = "AD AU BE BR CA CZ DK FI FR GR HK HU IE IT JP LU MX MC NL NZ NO PL PT RO RU SM SG SI ZA KR ES SE CH TW GB US AX";
+const BAD = "AT BD BG KH HR CY CZ DK EC EE FI FR GR IN IT LV LT NG PL PT RO ES LK SE GB US VN BT ID PK";
+
+const car = (id: string, countries: string, title: string, expl: string, spec: Parameters<typeof drawCar>[0], o: Omit<Opt, "svg">) => c("car", id, countries, title, expl, { ...o, svg: drawCar(spec) });
 const cars: VisualClue[] = [
-  car("lowcam", "CH LI JP", "Kamera auffallend tief", "Die Kamera ist tiefer montiert als sonst. Die Strasse wirkt breiter, der verpixelte Fleck des Autos ist grösser.", { also: "LK CY RS TW", d: 3, u: 3, src: pk("switzerland", "liechtenstein") }),
-  car("snorkel", "KE MN", "Schnorchel am Auto", "Ein Schnorchel ragt vorne am Aufnahmefahrzeug hoch.", { u: 3, d: 1, src: pk("kenya") }),
-  car("tape", "GH", "Dachträger mit schwarzem Klebeband vorne rechts", "Sichtbarer Dachträger, am rechten Ende der vorderen Stange klebt schwarzes Band.", { also: "RE", u: 3, src: pk("ghana") }),
-  car("tape-back", "RE", "Dachträger mit schwarzem Klebeband hinten rechts", "Wie in Ghana, aber das Band klebt hinten rechts. Dazu sind Seitenspiegel zu sehen.", { also: "GH", d: 3, src: pk("reunion") }),
-  car("police", "NG", "Polizeiauto fährt hinterher", "Fast überall folgt dem Aufnahmefahrzeug ein Polizeiauto.", { also: "TN KE EG", u: 3, d: 1, src: pk("nigeria") }),
-  car("follow", "TN", "Begleitfahrzeug vor oder hinter der Kamera", "Schwarzes Aufnahmefahrzeug mit dünner Antenne, begleitet von einem zweiten Auto.", { also: "NG KE EG", u: 3, src: pk("tunisia") }),
-  car("bars", "KG", "Silbernes Auto mit vier Stangen", "Silbernes Auto mit vier sichtbaren Stangen des Dachträgers.", { also: "MN LA GT", u: 3, src: pk("kyrgyzstan") }),
-  car("red", "UA", "Rotes Auto", "Ein grosser Teil der Ukraine wurde mit einem roten Auto aufgenommen.", { also: "RU SK BG LV LT SE", src: pk("ukraine", "bulgaria") }),
-  car("tricolore", "LK", "Blau-weiss-rote Flecken am Auto", "Die Front schimmert blau, weiss und rot durch die Verpixelung.", { u: 3, src: pk("sri-lanka") }),
-  car("pickup-silver", "CX", "Silberner Pick-up mit sichtbarer Ladefläche", "Die Ladefläche des silbernen Pick-ups ist zu sehen.", { also: "NG SN", u: 3, src: pk("christmas-island") }),
-  car("black-rack", "CW FO", "Schwarzes Auto mit Dachträger", "Schwarzes Auto mit gut sichtbarem Dachträger. Die Landschaft trennt Karibik und Nordatlantik sofort.", { also: "AE GH KE SN", src: pk("curacao", "faroe-islands") }),
-  car("do-stripes", "DO", "Zwei Stangen mit dicken schwarzen Streifen", "Zwei Metallstangen mit schwarzen Streifen, vorne ist die weisse Motorhaube zu sehen.", { also: "MN", src: pk("dominican-republic") }),
-  car("wrong-antenna", "NA", "Weisser Pick-up, Antenne nach links geneigt", "Weisser Pick-up mit kurzer Antenne vorne, die immer leicht nach links kippt.", { also: "OM QA AE GH CR PA", d: 3, u: 3, src: pk("namibia") }),
-  car("gi-antenna", "GI", "Lange Antenne mit silberner Spitze", "Diese Antenne gibt es sonst nur in Teilen Spaniens.", { also: "ES", d: 3, src: pk("gibraltar") }),
-  car("costa-truck", "CR", "Grosser weisser Pick-up, gut sichtbar", "Der Pick-up ist oft ganz oder teilweise zu sehen. In Panama ist er meist vollständig verpixelt.", { also: "PA EC OM QA AE NA", d: 3, src: pk("costa-rica", "panama") }),
+  // Eindeutige oder fast eindeutige Fahrzeuge
+  car("snorkel", "KE", "Schnorchel vorne rechts", "Ein schwarzer Schnorchel ragt vorne rechts am Pick-up hoch. In Kenia ist er fast überall zu sehen, in der Mongolei nur bei einem Teil der Aufnahmen.",
+    { body: PICKUP, snorkel: {} }, { also: "MN CC", u: 3, d: 1, memo: "Kenia taucht auf: mit Schnorchel.", src: [...pk("kenya"), GM, GC, GS] }),
+  car("tent", "MN", "Zelt und Campinggepäck auf dem Dach", "Vor dir liegen Zelt und Gepäck auf dem Dachträger. Das gibt es nur in der Mongolei. Ostmongolei und Hauptstadt haben andere Fahrzeuge.",
+    { body: PICKUP, extra: "tent" }, { u: 3, d: 1, memo: "Nomaden reisen mit Zelt.", src: [GM, GC, GS] }),
+  car("tape", "GH", "Schwarzes Klebeband vorne rechts am Dachträger", "Dachträger gut sichtbar. Am rechten Ende der vorderen Stange klebt schwarzes Band.",
+    { body: BLACK, bars: { tape: "front-right" } }, { also: "RE", u: 3, d: 1, memo: "Ghana klebt vorne.", src: [...pk("ghana"), GM, GC, GS] }),
+  car("tape-back", "RE", "Schwarzes Klebeband hinten rechts am Dachträger", "Wie in Ghana, aber das Band klebt an der hinteren Stange. Dazu sind Seitenspiegel zu sehen.",
+    { body: SILVER, bars: { tape: "back-right" }, mirrors: { fill: "#4a5256" } }, { also: "GH", u: 2, d: 3, src: [...pk("reunion"), GM, GC, GS] }),
+  car("police", "NG", "Polizeiauto fährt hinterher", "Fast überall folgt dem Aufnahmefahrzeug ein Begleitfahrzeug der Polizei.",
+    { body: PICKUP, part: "trunk", bars: {}, follow: "police" }, { also: "TN KE EG", u: 3, d: 1, src: [...pk("nigeria"), GS] }),
+  car("follow", "TN", "Begleitauto in Sichtweite", "Ein zweites Auto begleitet das Aufnahmefahrzeug. Im Norden Tunesiens ist es ein hellgrüner Toyota, im Süden ein dunkelgrüner Mazda.",
+    { body: BLACK, part: "trunk", follow: "car", antenna: { x: 67, len: 90, w: 4 } }, { also: "NG KE EG", u: 3, src: [...pk("tunisia"), GM, "https://geometas.com/metas/regions/middle_east/"] }),
+  car("red", "UA", "Rotes Auto", "Der grösste Teil der Ukraine wurde mit einem roten Auto aufgenommen, oft mit langer Antenne. In anderen Ländern ist ein rotes Auto selten.",
+    { body: "#b5232a", part: "trunk", antenna: { x: 58, len: 116, w: 5 } }, { also: "RU SK BG LV LT SE BE IT AU VI NG IS CR", u: 3, d: 1, src: [...pk("ukraine", "bulgaria"), GM, GC] }),
+  car("tricolore", "LK", "Blau, weiss und rot vorne am Auto", "Durch die Verpixelung schimmert die Front blau, weiss und rot, fast wie die französische Flagge.",
+    { body: SILVER, extra: "tricolore" }, { also: "IS", u: 3, src: [...pk("sri-lanka"), GM, GC, GS] }),
+  car("mg-ox", "MG", "Ein Ochse zieht die Kamera", "In Madagaskar gibt es Aufnahmen vom Ochsenkarren, vom Boot und zu Fuss.",
+    { extra: "ox" }, { u: 1, d: 1, src: [GM] }),
+  car("vn-moto", "VN", "Motorrad mit Helm im Bild", "Schaust du nach unten, siehst du einen Helm oder ein unscharfes Motorrad statt eines Autos.",
+    { extra: "helmet" }, { also: "ID IN KH TH LA PH BD LK NP PK TW MY", u: 2, src: [GM] }),
+  car("za-camo", "ZA", "Auto mit Tarnmuster", "Im Krüger-Nationalpark fuhr ein Auto mit Tarnmuster. Im Rest von Südafrika kommt es nicht vor.",
+    { body: "#8b8a5e", extra: "camouflage" }, { u: 1, d: 3, src: [GS] }),
+
+  // Dachträger
+  car("bars", "KG", "Vier Stangen und eckige Spiegel", "Silbernes Auto mit vier sichtbaren Stangen des Dachträgers und eckigen Seitenspiegeln.",
+    { body: SILVER, bars: { four: true }, mirrors: { fill: "#e6e9ea" } }, { also: "MN LA GT BD", u: 3, src: [...pk("kyrgyzstan"), GM, GC] }),
+  car("red-mirrors", "MN BD", "Dachträger und rote Seitenspiegel", "Stangen des Dachträgers und dazu rote Spiegel. Beide Länder sind an der Landschaft sofort zu trennen: Steppe oder dichtes, flaches Grün.",
+    { body: PICKUP, bars: { fill: "#5a6367" }, mirrors: { fill: "#b5232a" } }, { also: "KG LA GT", u: 2, src: [GM, GC, GS] }),
+  car("gt-rack", "GT", "Graues Auto, Dachträger, schwarze runde Spiegel", "Graues Auto mit Dachträger. Die Spiegel sind schwarz und haben runde Ecken. In Laos sind sie silbern.",
+    { body: "#8c9396", bars: {}, mirrors: { fill: "#1f2427", round: true } }, { also: RACK, u: 3, d: 3, src: [GM, GC, GS] }),
+  car("la-rack", "LA", "Silbernes Auto, Dachträger, silberne runde Spiegel", "Silbernes Auto mit Dachträger und silbernen, runden Spiegeln. In Vientiane fuhr ein anderes Auto.",
+    { body: SILVER, bars: {}, mirrors: { fill: "#c3c9cb", round: true } }, { also: RACK, u: 3, d: 3, src: [GM, GC, GS] }),
+  car("sn-rack", "SN", "Dachträger ohne Klebeband und ohne Spiegel", "Zwei Metallstangen, aber kein schwarzes Band wie in Ghana. In und um Dakar fuhr auch ein Pick-up.",
+    { body: SILVER, bars: {} }, { also: RACK, u: 2, d: 3, src: [GM, GC, GS] }),
+  car("do-stripes", "DO", "Zwei Stangen mit dicken schwarzen Streifen", "Zwei Metallstangen mit schwarzen Streifen, vorne ist die weisse Motorhaube zu sehen.",
+    { body: PICKUP, bars: { stripes: true } }, { also: "MN", u: 3, src: [...pk("dominican-republic"), GC] }),
+  car("black-rack", "CW", "Schwarze Motorhaube, zwei weisse Kleber", "Schwarzes Auto mit Dachträger. Vorne links und hinten rechts klebt etwas Weisses an den Stangen.",
+    { body: BLACK, bars: { stickers: true } }, { also: "FO AE GH KE SN", u: 3, src: [...pk("curacao"), GM, GC] }),
+  car("fo-rack", "FO", "Dunkles Auto mit grauem Dachträger", "Graue Stangen und Seitenspiegel, dazu Wiesen ohne Bäume und viel Nebel. Neuere Aufnahmen stammen von einem Pick-up.",
+    { body: BLACK, bars: { fill: "#8f979b" }, mirrors: { fill: "#5b666b" } }, { also: RACK, u: 2, d: 3, src: [...pk("faroe-islands"), GM] }),
+  car("ug-mirrors", "UG", "Weisser Kasten mit eckigen Spiegeln", "Weisser, kantiger Geländewagen. Man sieht zwei eckige Spiegel und keinen Dachträger. Häufig rund um Kampala.",
+    { body: PICKUP, mirrors: { fill: "#f2f3f1" } }, { also: "RW KG MN KE", u: 3, src: [GM, GC, GS] }),
+
+  // Pick-ups
+  car("white-truck", "QA AE", "Weisser Pick-up unter dir", "Unter der Kamera ist ein weisser Pick-up zu sehen. In den Emiraten gibt es ihn nur bei neueren Aufnahmen aus Dubai und Schardscha.",
+    { body: PICKUP, part: "tray" }, { also: TRUCK, u: 3, src: [GM, GC, WT] }),
+  car("wrong-antenna", "NA", "Pick-up, kurze Antenne kippt nach links", "Die kurze Antenne neigt sich leicht nach links. In Oman kippt sie nach rechts.",
+    { body: PICKUP, antenna: { x: 30, len: 62, lean: -24 } }, { also: "QA AE GH CR PA KE SN KZ", d: 3, u: 3, src: [...pk("namibia"), WT] }),
+  car("om-antenna", "OM", "Pick-up, kurze Antenne kippt nach rechts", "Die kurze Antenne neigt sich leicht nach rechts. In Namibia kippt sie nach links.",
+    { body: PICKUP, antenna: { x: 30, len: 62, lean: 24 } }, { also: "QA AE GH CR PA KE SN KZ", d: 3, u: 3, src: [WT] }),
+  car("costa-truck", "CR", "Weisse Ladefläche mit schwarzem Band", "Der weisse Pick-up ist oft gut sichtbar, hinten klebt schwarzes Band. In Panama ist er meist vollständig verpixelt.",
+    { body: PICKUP, part: "tray", extra: "tray-tape" }, { also: "PA EC OM QA AE NA SN KE", d: 3, src: [...pk("costa-rica", "panama"), GC] }),
+  car("pickup-silver", "CX", "Silberne Ladefläche", "Hinter der Kamera siehst du die silberne Ladefläche eines Pick-ups.",
+    { body: SILVER, part: "tray" }, { also: "NG SN CC TR PY", u: 3, src: [...pk("christmas-island"), GM, GC] }),
+  car("cc-snorkel", "CC", "Graue Ladefläche und Schnorchel mit Kappe", "Fast wie auf der Weihnachtsinsel, aber vorne rechts steht ein Schnorchel mit runder Kappe.",
+    { body: SILVER, snorkel: { cap: true } }, { also: "CX KE MN", d: 3, src: [GC] }),
+  car("as-truck", "AS", "Dunkle Ladefläche", "Schwarzer oder dunkelblauer Pick-up, die Ladefläche ist gut zu sehen.",
+    { body: "#222a35", part: "tray" }, { also: "NA EC SN FO TR PY CX BM VI", u: 2, src: [GM, GC] }),
+  car("vi-truck", "VI", "Rote Ladefläche", "Auf der südlichen Insel St. Croix fuhr ein roter Pick-up, im Norden ein weisser.",
+    { body: "#b5232a", part: "tray" }, { also: "UA NG IS AS CR", u: 2, src: [GM, GC] }),
+
+  // Heck und Front
+  car("white-trunk", "BO PE CL BW ZA LS SZ", "Weisses Heck mit rotem Bremslicht", "Beim Blick nach hinten siehst du ein weisses Heck mit schmalem rotem Bremslicht. Häufig in Südamerika und im südlichen Afrika.",
+    { body: PICKUP, part: "trunk", extra: "brakelight" }, { also: `${TRUCK} ID PH KR TH MX HU FR SE GB FI AR UY CO BR TR JP TW MY IN KH MG US CA AU NZ IT ES PT PL RO BG`, u: 2, src: [GC] }),
+  car("black-trunk", "AR UY JO", "Schwarzes Auto", "Ein schwarzes Auto, oft wie ein dunkler Schatten sichtbar. In den Emiraten ist das Auto weiss, in Jordanien schwarz.",
+    { body: BLACK, part: "trunk", extra: "brakelight" }, { also: "PE KR ID MY PH TN BM CW FO SN PY CO RU UA NA EC RW TR JP CL BR AS GH TW TH", u: 3, src: [GM, GC] }),
+  car("bm-front", "BM", "Schwarze Front mit etwas Gelb in den Spiegeln", "Schwarze Front, in den Spiegeln sind gelbe Teile zu erkennen. Dazu pastellfarbene Häuser mit weissen Dächern.",
+    { body: BLACK, mirrors: { fill: "#e3b52a" } }, { also: "CW AR UY FO JO", d: 3, src: [GC, GM] }),
+  car("blue", "DE GB NO DK FR IT SI HR", "Blauer Schimmer unter dir", "Neuere Aufnahmen in Europa stammen oft von einem blauen Auto. Am Rand des verpixelten Flecks schimmert es blau.",
+    { body: "#4d7fb5", part: "trunk" }, { also: GEN4, u: 2, d: 1, src: [GM, GS, "https://geotips.net/europe/"] }),
+
+  // Antennen
+  car("stubby", "CO EC BR MX", "Kurze, dicke Antenne", "Eine kurze, dicke Stummelantenne am Heck. Typisch für Lateinamerika.",
+    { antenna: { x: 50, len: 46, w: 13 } }, { also: "US NZ KH ID CA AU PR PE BO AR UY CL CR PA GT DO TH PH MY VN ZA", u: 3, src: [GM, GC, GS] }),
+  car("tape-antenna", "CZ SK HU RO BG", "Antenne mit Klebeband", "Um die dünne Antenne ist Klebeband gewickelt. Häufig in Ostmitteleuropa, oft bei Winteraufnahmen.",
+    { antenna: { x: 57, len: 112, w: 5, tape: true } }, { also: "RU UA LT LV EE PL HR SI AL ME MK RS FI SE TR GR AT DE FR", u: 2, src: [GS, "https://geotips.net/europe/"] }),
+  car("gi-antenna", "GI", "Lange Antenne mit silberner Spitze", "Diese Antenne gibt es sonst nur in Teilen Spaniens.",
+    { antenna: { x: 58, len: 128, w: 5, tip: "#e9edef" } }, { also: "ES", d: 3, src: pk("gibraltar") }),
+  car("gu-antenna", "GU", "Antenne rechts, kleine Stange links", "Antenne auf der rechten Seite, dazu ragt hinten links eine kleine Stange heraus. Diese Stange fehlt auf den Nördlichen Marianen.",
+    { antenna: { x: 64, len: 78 }, extra: "side-bar" }, { also: "MP", d: 3, src: [GM, GC] }),
+  car("mp-antenna", "MP", "Lange Antenne vorne rechts", "Lange Antenne rechts und ein breiter verpixelter Fleck. Auf Guam ist die Antenne kürzer und links steht eine kleine Stange.",
+    { antenna: { x: 64, len: 132 } }, { also: "GU UA RU AL RO HU BG CZ SK SE FI DK FR EE LV LT PL ES GI TR GR TN VI QA SN TH KH", d: 3, src: [GM, GC] }),
+
+  // Kamera
+  car("lowcam", "CH LI JP LK", "Kamera auffallend tief", "Die Kamera ist tiefer montiert als sonst. Die Strasse wirkt breiter, der verpixelte Fleck des Autos ist grösser.",
+    { extra: "low" }, { also: "CY RS TW", d: 2, u: 3, memo: "Schweiz und Japan fahren tiefergelegt.", src: [...pk("switzerland", "liechtenstein"), ...GEN, GM] }),
+  car("rift", "AL ME", "Risse im Himmel", "Schau nach oben: Im Himmel passen die Bildteile nicht zusammen, es sieht aus wie Risse. Häufig in Albanien und Montenegro.",
+    { extra: "rift" }, { also: "SN XK MK RS BA TW TR", u: 3, src: ["https://geometas.com/metas/regions/eastern_europe/", "https://geotips.net/europe/"] }),
+  car("badcam", "NP LB ST", "Unscharfe, blasse Kamera", "Das Bild ist verwaschen und unscharf. Diese einfache Kamera gibt es in mehreren Ländern, in Nepal, im Libanon und auf São Tomé aber fast nur sie.",
+    { extra: "blurry" }, { also: BAD, u: 2, d: 3, src: GEN }),
+  car("gen2", "IM JE MO", "Alte Kamera: heller Schein und runder Fleck", "Generation 2: Ein heller Schein um die Sonne und unten ein runder, unscharfer Fleck. Auf der Isle of Man, Jersey und in Macau gibt es vom Auto aus nur diese Generation.",
+    { extra: "gen2" }, { also: GEN2, u: 2, d: 3, src: GEN }),
 ];
 
 /* ================= Schrift und Sonderzeichen ================= */
