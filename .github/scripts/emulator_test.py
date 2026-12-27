@@ -1,12 +1,14 @@
 """Installiert MetaMap, spielt eine Frage, aktualisiert und prüft den Spielstand im Flugmodus."""
 import os
 import re
+import struct
 import subprocess
 import sys
 import time
 
 APP = "io.github.mollv1.metamap"
 OLD, NEW = sys.argv[1:3]
+CHOICE = (0x6F, 0x9F, 0xD0)  # Farbe der Gebiete, die zur Wahl stehen (src/map/WorldMap.tsx)
 os.makedirs("shots", exist_ok=True)
 
 
@@ -69,6 +71,18 @@ def tap(pattern: str) -> None:
     time.sleep(1)
 
 
+def blue_spot(raw: bytes, top: int) -> tuple[int, int] | None:
+    """Mitte einer blauen Fläche (steht zur Wahl) unterhalb von top. raw: RGBA-Bild von screencap."""
+    width, height = struct.unpack("<II", raw[:8])
+    start = len(raw) - width * height * 4  # Der Kopf ist je nach Android-Version 12 oder 16 Byte lang.
+    is_blue = lambda x, y: all(abs(a - b) < 6 for a, b in zip(raw[start + (y * width + x) * 4:start + (y * width + x) * 4 + 3], CHOICE))
+    for y in range(top, height - 8, 4):
+        for x in range(8, width - 8, 4):
+            if all(is_blue(x + dx, y + dy) for dx, dy in ((0, 0), (-5, 0), (5, 0), (0, -5), (0, 5))):
+                return x, y
+    return None
+
+
 def start() -> None:
     adb("shell", "am", "start", "-W", "-n", f"{APP}/.MainActivity")
 
@@ -83,14 +97,14 @@ shot("2-einfuehrung")
 for _ in range(4):
     if any(n[0] == "Verstanden" for n in nodes()):
         tap("^Verstanden$")
-question = find(r"^Welches Land ist das\?$|^Was gehört zu")
+choices = find(r"^Zur Wahl: \d+ blaue Gebiete")
+time.sleep(2)
 shot("3-frage")
-seen = nodes()
-if question[0].startswith("Welches"):
-    target = next(n for n in seen if n[2] > question[2] + 40)
-else:
-    target = next(n for n in seen if n[2] > question[2] + 80)
-adb("shell", "input", "tap", str(target[1]), str(target[2]))
+spot = blue_spot(adb("exec-out", "screencap", binary=True), choices[2] + 40)
+if not spot:
+    fail("Auf der Karte steht kein blaues Gebiet zur Wahl")
+adb("shell", "input", "tap", str(spot[0]), str(spot[1]))
+tap(" bestätigen$")
 find("^Weiter$")
 shot("4-antwort")
 adb("shell", "input", "keyevent", "BACK")
