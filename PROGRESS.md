@@ -28,6 +28,7 @@
 - Vale (27.12.2026): Nur Merkmale, die Profis brauchen. Was die Schrift schon verrät (Stoppschild in Japan), fällt weg. Liste der stillgelegten IDs in `content/selection.ts`, sie bleiben reserviert.
 - Vale: Kennzeichen und Taxis gibt es nur mit Foto. Das Car Meta war in 0.6.0 bis 0.8.0 in Worten mit Link, seit 0.9.0 wieder gezeichnet, dafür ohne Link (Vales Wunsch).
 - Vale: Fotos müssen zeigen, was der Text sagt. In 0.9.0 sind alle Strassenbilder einzeln angesehen: 354 unpassende entfernt, 39 neue dazu, jedes hat in `content/photos.json` unter `shows` eine eigene Beschreibung. Neue Strassenbilder brauchen dieses Feld, sonst bricht der Bau ab.
+- Vale: Überall mehr Beispielbilder, aber nur gute, sonst Illustrationen. 0.10.0: 95 neue Fotos für Regionen und 5 für Länder, 16 schwache Fotos entfernt, 108 eigene Zeichnungen in `content/draw-region.ts`. Die App zeigt unter «Weitere Beispiele» bis zu 8 weitere Fotos pro Merkmal.
 - Vale: Kein eigener Google-Schlüssel, das ist zu aufwendig. Stattdessen offizielle Maps-Links ohne Schlüssel (`content/places.json` enthält die Orte). Google zeigt dort den Ortsnamen.
 - Regionen: `content/regions.ts` (Merkmale), `content/regions/*.json` (Flächen aus Natural Earth, erzeugt mit `scripts/region-shapes.py`). `alsoIn` zählt auf der Karte als richtig und steht nie in der Auswahl.
 - Merkmale der Profis für Regionen: `content/regions-pro.ts`, Fotos in `content/region-photos/` mit Liste `content/region-photos.json`. Die Region jedes Fotos ist aus den Koordinaten berechnet. Eine Frage mit Foto fragt immer nach der Region, aus der es stammt.
@@ -59,6 +60,8 @@
 - Seiten zu Rumänien, Mongolei, Belgien, Vietnam, Georgien, Kosovo, Bosnien, Ruanda, Paraguay und Libanon fehlten in der Community-Quelle. Diese Länder haben darum weniger Strassenmerkmale.
 - 19 Gebiete haben nur Grunddaten. Liste am Ende der Ausgabe von `npm run content`.
 
+- **Zeichnungen für Regionen** (0.10.0) sind nach den Beschreibungen der Quellen gemacht, nicht nach einem Foto. Nummern und Namen auf gezeichneten Mastschildern sind Beispiele, die genaue Form kann abweichen.
+
 ## Phasen
 
 Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfskript, Karte, 10 Länder, Fragetypen 1 bis 3, Beherrschung und Highscore, Speicherung, signiertes APK.
@@ -72,7 +75,7 @@ Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfs
 
 ## Nächste Schritte
 
-1. Vale testet Version 0.9.0.
-2. Fotos für die restlichen Regionen, vor allem Mastköpfe in Japan, Indien und Brasilien.
+1. Vale testet Version 0.10.0.
+2. Fotos statt Zeichnungen für die restlichen Regionen, vor allem Mastköpfe in Japan, Indien und Brasilien. Wikimedia hat am 27.12.2026 alle Anfragen gedrosselt (HTTP 429), dort später nochmals suchen.
 3. Weitere Länder für die Regionen und mehr Merkmale, wo es erst Vorwahlen gibt (Südkorea, Neuseeland).
 4. Rest von Phase 2 und Phase 3 nach dem Master-Prompt.

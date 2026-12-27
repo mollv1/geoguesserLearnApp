@@ -7,7 +7,7 @@ import { points, SPEED_WINDOW_MS } from "../engine/score";
 import { planSession, requeue, scoreKey, type SessionConfig, type Step } from "../engine/session";
 import { listNames, t } from "../i18n";
 import { WorldMap, type Paint } from "../map/WorldMap";
-import { ClueMedia, Explanation, imageOf, PhotoCredit, pickPhoto } from "../ui/ClueMedia";
+import { ClueMedia, Examples, Explanation, imageOf, moreExamples, PhotoCredit, pickPhoto } from "../ui/ClueMedia";
 import { Zoom } from "../ui/Zoom";
 import { feedback } from "../ui/feedback";
 import { useApp } from "../ui/state";
@@ -63,6 +63,10 @@ const useClue = (id: string | undefined) => {
 };
 const others = (codes: string[], not: string) => { const n = codes.filter((c) => c !== not).map((c) => country(c).name); return n.length > 8 ? [...n.slice(0, 7), `${n.length - 7} weiteren`] : n; };
 
+function MoreExamples({ clue, code, shown }: { clue: ClueRef; code: string; shown?: Media }) {
+  return <Examples title={t.play.examples} alt={clue.title} items={moreExamples(clue, code, shown)} place={(m) => (m.country && m.country !== code ? country(m.country).name : undefined)} />;
+}
+
 function Intro({ clueId, code, next }: { clueId: string; code: string; next: () => void }) {
   const clue = useClue(clueId), ref = clueRef(clueId), also = others(ref.countries, code);
   const [seed] = useState(Math.random), photo = pickPhoto(ref, code, seed), drawing = photo && ref.media.some((m) => m.kind === "svg");
@@ -78,6 +82,7 @@ function Intro({ clueId, code, next }: { clueId: string; code: string; next: () 
         {also.length > 0 && <p className="muted">{t.play.alsoIn} {listNames(also)}.</p>}
         {ref.category === "car" && <p className="muted">{t.play.carVaries}</p>}
         {photo && <PhotoCredit photo={photo} />}
+        <MoreExamples clue={ref} code={code} shown={photo} />
         <button type="button" className="btn btn-main" onClick={next}>{t.play.introNext}</button>
       </section>
     </>
@@ -164,6 +169,7 @@ function Feedback({ q, given, ok, photo, next }: { q: Question; given: string; o
       {also.length > 0 && <p className="muted">{t.play.alsoIn} {listNames(also)}.</p>}
       {ref.category === "car" && <p className="muted">{t.play.carVaries}</p>}
       {photo && <PhotoCredit photo={photo} />}
+      <MoreExamples clue={ref} code={q.country} shown={photo} />
       <button ref={button} type="button" className="btn btn-main" onClick={next}>{t.play.next}</button>
     </section>
   );

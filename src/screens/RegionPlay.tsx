@@ -4,10 +4,10 @@ import { applyRegionAnswer, isRegionCorrect, planRegions, regionMastery, regionQ
 import { points, SPEED_WINDOW_MS } from "../engine/score";
 import { t } from "../i18n";
 import { WorldMap, type Paint } from "../map/WorldMap";
-import { PhotoCredit } from "../ui/ClueMedia";
+import { Examples, PhotoCredit } from "../ui/ClueMedia";
 import { feedback } from "../ui/feedback";
 import { useApp } from "../ui/state";
-import { bandColor, cluePaint, RegionMedia, RegionText, useRegionLayer, Where } from "./Regions";
+import { bandColor, cluePaint, regionImage, RegionMedia, regionName, RegionText, useRegionLayer, Where } from "./Regions";
 
 type Layer = ReturnType<typeof useRegionLayer>;
 const MAX_STEPS = 24;
@@ -80,11 +80,13 @@ function Intro({ code, clueId, layer, next }: { code: string; clueId: string; la
       <section className="panel intro">
         <p className="tag">{t.play.intro}: {t.regions.categories[clue.category]}</p>
         <h2>{clue.title}</h2>
-        {(clue.photos || clue.category === "script") && <RegionMedia clue={clue} alt={clue.title} small />}
+        {(regionImage(clue) || clue.category === "script") && <RegionMedia clue={clue} alt={clue.title} small />}
+        {clue.photos?.[0].shows && <p className="shows"><b>{t.play.shows}:</b> {clue.photos[0].shows}.</p>}
         <p>{clue.explanation}</p>
         <Where clue={clue} />
         {clue.mnemonic && <p className="memo"><b>{t.play.memo}:</b> {clue.mnemonic}</p>}
         {clue.photos && <PhotoCredit photo={clue.photos[0]} />}
+        <Examples title={t.play.examples} alt={clue.title} items={clue.photos?.slice(1) ?? []} place={(p) => regionName(code, p.region)} />
         <button type="button" className="btn btn-main" onClick={next}>{t.play.introNext}</button>
       </section>
     </>
@@ -117,20 +119,24 @@ function Ask({ code, q, layer, answer, next }: { code: string; q: RegionQuestion
         <h2>{ok ? `✓ ${t.play.right}` : `✗ ${t.play.wrong}`}{!ok && q.type !== "clue" ? `, ${name(given)}` : ""}</h2>
         {!typical && ok && <p>{t.regions.alsoRight}</p>}
         <p><b>{clue.title}</b></p>
-        {photo ? <RegionMedia clue={clue} src={photo.src} alt={clue.title} /> : clue.category === "script" && <RegionText clue={clue} small />}
+        {photo || clue.drawing ? <RegionMedia clue={clue} src={photo?.src} alt={clue.title} /> : clue.category === "script" && <RegionText clue={clue} small />}
+        {photo?.shows && <p className="shows"><b>{t.play.shows}:</b> {photo.shows}.</p>}
         <p>{clue.explanation}</p>
         <Where clue={clue} />
         {!ok && q.type === "clue" && <><p><b>{regionClue(given).title}</b></p><Where clue={regionClue(given)} /></>}
         {clue.mnemonic && <p className="memo"><b>{t.play.memo}:</b> {clue.mnemonic}</p>}
         {photo && <PhotoCredit photo={photo} />}
+        <Examples title={t.play.examples} alt={clue.title} items={clue.photos?.filter((p) => p !== photo) ?? []} place={(p) => regionName(code, p.region)} />
         <button ref={button} type="button" className="btn btn-main" onClick={next}>{t.play.next}</button>
       </section>
     </>
   );
+  // Bilder nur, wenn jede Antwort eines hat, sonst verriete die Bildart die Lösung.
+  const pictures = q.type === "clue" && q.options.every((o) => regionImage(regionClue(o)));
   if (q.type === "clue") return (
     <div className="stage stage-grid">
       <h1 className="question">{t.regions.clue(name(q.region))}</h1>
-      <div className="tiles">{q.options.map((o) => <button key={o} type="button" className={`tile${state(o)}`} onClick={() => give(o)}><RegionText clue={regionClue(o)} small /></button>)}</div>
+      <div className="tiles">{q.options.map((o) => <button key={o} type="button" className={`tile${state(o)}`} onClick={() => give(o)}>{pictures ? <span className="tile-picture"><img src={regionImage(regionClue(o))} alt="" draggable={false} /><b>{regionClue(o).text}</b></span> : <RegionText clue={regionClue(o)} small />}</button>)}</div>
     </div>
   );
   return (

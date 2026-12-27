@@ -1,6 +1,7 @@
 /** Prüft die Merkmale der Regionen und schreibt Karten und Texte nach src/generated. */
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { REGION_DRAWINGS } from "../content/draw-region";
 import { REGION_CLUES, REGION_NAMES, REGION_VIEW } from "../content/regions";
 import type { RegionPhoto } from "../content/region-clue";
 import { holdsIn, regionQuestion, type Region } from "../src/engine/regions";
@@ -37,9 +38,12 @@ const clues = REGION_CLUES.map((c) => {
     if (!p.author || !p.license || !p.source.startsWith("https://")) errors.push(`${c.id}: Bildnachweis fehlt`);
     return { ...p, src: `media/${name}`, kind: "photo" };
   });
-  return photos.length ? { ...c, photos } : c;
+  const svg = REGION_DRAWINGS[c.id.slice("region:".length)], name = `m${createHash("sha256").update(`metamap:drawing:${c.id}`).digest("hex").slice(0, 10)}.svg`;
+  if (svg) writeFileSync(`public/media/${name}`, svg);
+  return { ...c, ...(photos.length && { photos }), ...(svg && { drawing: `media/${name}` }) };
 });
 for (const p of PHOTOS) if (!REGION_CLUES.some((c) => c.id === p.clue)) errors.push(`Foto ${p.file}: Merkmal ${p.clue} fehlt`);
+for (const id of Object.keys(REGION_DRAWINGS)) if (!REGION_CLUES.some((c) => c.id === `region:${id}`)) errors.push(`Zeichnung ${id}: Merkmal fehlt`);
 for (const c of clues) {
   const e = (m: string) => errors.push(`${c.id}: ${m}`), home = countries.find((x) => x.code === c.country);
   if (ids.has(c.id)) e("ID doppelt"); ids.add(c.id);
@@ -60,4 +64,4 @@ for (const h of countries) {
 const sources = JSON.parse(readFileSync(`${OUT}/sources.json`, "utf8")) as string[];
 writeFileSync(`${OUT}/sources.json`, JSON.stringify([...new Set([...sources, ...clues.flatMap((c) => c.sources)])].sort()));
 writeFileSync(`${OUT}/regions.json`, JSON.stringify({ countries, clues }));
-console.log(`${REGION_CLUES.length} Merkmale für Regionen in ${countries.length} Ländern, ${PHOTOS.length} Fotos`);
+console.log(`${REGION_CLUES.length} Merkmale für Regionen in ${countries.length} Ländern, ${PHOTOS.length} Fotos, ${Object.keys(REGION_DRAWINGS).length} Zeichnungen`);

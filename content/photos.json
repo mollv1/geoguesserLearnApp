@@ -1043,15 +1043,6 @@
   "source": "https://www.mapillary.com/app/?pKey=997717447655522"
  },
  {
-  "file": "ml-215283173374364.webp",
-  "clue": "bollard:fr",
-  "country": "FR",
-  "author": "axelf8409",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=215283173374364"
- },
- {
   "file": "ml-374173813934616.webp",
   "clue": "bollard:fr",
   "country": "FR",
@@ -1655,15 +1646,6 @@
   "source": "https://www.mapillary.com/app/?pKey=1774273430330394"
  },
  {
-  "file": "ml-1439890436632384.webp",
-  "clue": "bollard:red-front",
-  "country": "AU",
-  "author": "Cyclops",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=1439890436632384"
- },
- {
   "file": "ml-814987125780613.webp",
   "clue": "bollard:red-front",
   "country": "AU",
@@ -1853,15 +1835,6 @@
   "source": "https://www.mapillary.com/app/?pKey=26466007999655558"
  },
  {
-  "file": "ml-522714082228061.webp",
-  "clue": "chevron:black-yellow",
-  "country": "AU",
-  "author": "maxim75",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=522714082228061"
- },
- {
   "file": "ml-1199019127186681.webp",
   "clue": "chevron:black-yellow",
   "country": "CL",
@@ -1869,15 +1842,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1199019127186681"
- },
- {
-  "file": "ml-770042673702956.webp",
-  "clue": "chevron:black-yellow",
-  "country": "CL",
-  "author": "dalacost",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=770042673702956"
  },
  {
   "file": "ml-604277944307915.webp",
@@ -2256,15 +2220,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=188574189800324"
- },
- {
-  "file": "ml-479086133308586.webp",
-  "clue": "chevron:white-red",
-  "country": "RU",
-  "author": "phoneuploader",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=479086133308586"
  },
  {
   "file": "ml-849803885620516.webp",
@@ -3824,15 +3779,6 @@
   "source": "https://www.mapillary.com/app/?pKey=1163664374446156"
  },
  {
-  "file": "ml-1183118469295282.webp",
-  "clue": "pole:stripes-tw",
-  "country": "TW",
-  "author": "stay347",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=1183118469295282"
- },
- {
   "file": "ml-1192095438967364.webp",
   "clue": "pole:stripes-tw",
   "country": "TW",
@@ -3885,15 +3831,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=2147010049434015"
- },
- {
-  "file": "ml-2369998900167114.webp",
-  "clue": "pole:stripes-tw",
-  "country": "TW",
-  "author": "monica_migu",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=2369998900167114"
  },
  {
   "file": "ml-313312047703912.webp",
@@ -4128,33 +4065,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=10073467632771415"
- },
- {
-  "file": "ml-1019305050162010.webp",
-  "clue": "road-line:ch-yellow",
-  "country": "CH",
-  "author": "fcignat",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=1019305050162010"
- },
- {
-  "file": "ml-1032036385765207.webp",
-  "clue": "road-line:ch-yellow",
-  "country": "CH",
-  "author": "fcignat",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=1032036385765207"
- },
- {
-  "file": "ml-1042905591244769.webp",
-  "clue": "road-line:ch-yellow",
-  "country": "CH",
-  "author": "fcignat",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=1042905591244769"
  },
  {
   "file": "ml-2198325223958539.webp",
@@ -5370,15 +5280,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=334932642524751"
- },
- {
-  "file": "ml-3925578604190320.webp",
-  "clue": "warning-sign:yellow",
-  "country": "GR",
-  "author": "koulaxizis",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=3925578604190320"
  },
  {
   "file": "ml-1341364564421371.webp",
@@ -12649,15 +12550,6 @@
   "source": "https://www.mapillary.com/app/?pKey=1706178829568648"
  },
  {
-  "file": "ml-sg-1861739557335819.webp",
-  "clue": "sign:bilingual-fi",
-  "country": "FI",
-  "author": "hereweg0",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=1861739557335819"
- },
- {
   "file": "ml-sg-919611395493659.webp",
   "clue": "sign:red-dk",
   "country": "DK",
@@ -12757,15 +12649,6 @@
   "source": "https://www.mapillary.com/app/?pKey=464320294825870"
  },
  {
-  "file": "ml-sg-943537093072762.webp",
-  "clue": "sign:arrows-fr",
-  "country": "FR",
-  "author": "bernardvoyageur",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=943537093072762"
- },
- {
   "file": "ml-sg-1382179092148296.webp",
   "clue": "sign:arrows-fr",
   "country": "FR",
@@ -12773,15 +12656,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1382179092148296"
- },
- {
-  "file": "ml-sg-491448002167261.webp",
-  "clue": "sign:arrows-fr",
-  "country": "FR",
-  "author": "sogefi",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=491448002167261"
  },
  {
   "file": "ml-sg-278102453949792.webp",
@@ -13496,5 +13370,50 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=531003591236907",
   "shows": "Mehrstöckige Häuser am steilen Hang, viele Kabel"
+ },
+ {
+  "file": "ml-1768020424078576-m.webp",
+  "clue": "road-line:za-triple",
+  "country": "ZA",
+  "author": "bergie",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1768020424078576"
+ },
+ {
+  "file": "ml-780979936123990-m.webp",
+  "clue": "road-line:za-triple",
+  "country": "ZA",
+  "author": "nuts2001",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=780979936123990"
+ },
+ {
+  "file": "ml-528895496116960-m.webp",
+  "clue": "road-line:za-triple",
+  "country": "ZA",
+  "author": "bergie",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=528895496116960"
+ },
+ {
+  "file": "ml-219911336244815-m.webp",
+  "clue": "road-line:za-triple",
+  "country": "ZA",
+  "author": "kaart_3",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=219911336244815"
+ },
+ {
+  "file": "ml-734946717894384-m.webp",
+  "clue": "pole:il",
+  "country": "IL",
+  "author": "mapfool",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=734946717894384"
  }
 ]

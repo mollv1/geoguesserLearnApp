@@ -327,6 +327,10 @@ describe("Regionen", () => {
     expect(of("BR").clues.filter((c) => /^\(\d\d\)$/.test(c.text ?? ""))).toHaveLength(67);
   });
 
+  it("hat zu jeder Landschaft ein Foto oder eine Zeichnung", () => {
+    expect(data.clues.filter((c) => c.category === "landscape" && !c.photos && !c.drawing).map((c) => c.id)).toEqual([]);
+  });
+
   it("nimmt auf der Karte jede Region an, in der das Merkmal vorkommt", () => {
     const { clues: own, regions } = of("IN"), c = own.find((x) => x.id === "region:IN:script:bn")!;
     const q = regionQuestion("tap", c, own, regions, 1, seeded(2))!;
