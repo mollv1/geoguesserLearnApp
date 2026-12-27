@@ -1,14 +1,12 @@
 import { COMPLETE_CATEGORIES, type Clue, type Country } from "../../content/types";
 
-/** Die Antwort ist immer ein Land: aus einer Liste oder auf der Karte. */
-export type QuestionType = "image-to-country" | "map";
 export type Level = 1 | 2 | 3 | 4;
 /** Was die Fragenauswahl über ein Merkmal wissen muss (ohne Erklärtexte). */
 export type ClueRef = Omit<Clue, "explanation" | "mnemonic" | "sources">;
 export type Random = () => number;
 
+/** Die Antwort ist immer ein Land auf der Karte, nie ein Name aus einer Liste. */
 export type Question = {
-  type: QuestionType;
   clueId: string;
   country: string;
   level: Level;
@@ -19,9 +17,8 @@ export type Question = {
   shot: number;
 };
 
-/** So viele Länder stehen auf Stufe 3 auf der Karte zur Wahl. Auf Stufe 4 sind es alle. */
-const MAP_CHOICES = 12;
-const OPTION_COUNT: Record<Level, number> = { 1: 3, 2: 4, 3: 5, 4: 6 };
+/** So viele Länder stehen auf der Karte zur Wahl. Auf Stufe 4 sind es alle, ausser im Duell. */
+const MAP_CHOICES: Record<Level, number> = { 1: 4, 2: 8, 3: 12, 4: 16 };
 
 export const shuffle = <T,>(items: T[], random: Random): T[] => {
   const a = [...items];
@@ -54,12 +51,12 @@ export function categoryIndex(clues: ClueRef[]): Map<string, Set<string>> {
   return m;
 }
 
-type BuildInput = { type: QuestionType; clue: ClueRef; country: string; level: Level; countries: Country[]; clues: ClueRef[]; confusedWith?: string[]; /** Land, das als Antwort zur Wahl stehen soll, sofern es sicher falsch ist. */ include?: string; /** Nur diese Länder als falsche Antworten, wenn genug davon sicher falsch sind. */ only?: string[]; shot?: number; random: Random };
+type BuildInput = { clue: ClueRef; country: string; level: Level; countries: Country[]; clues: ClueRef[]; confusedWith?: string[]; /** Land, das als Antwort zur Wahl stehen soll, sofern es sicher falsch ist. */ include?: string; /** Nur diese Länder als falsche Antworten, wenn genug davon sicher falsch sind. */ only?: string[]; shot?: number; random: Random };
 
 export function buildQuestion(q: BuildInput): Question | null {
-  const base = { type: q.type, clueId: q.clue.id, country: q.country, level: q.level, shot: q.shot ?? q.random() };
-  if (q.type === "map" && q.level === 4) return { ...base, options: [], answer: q.country };
-  const wanted = (q.type === "map" ? MAP_CHOICES : OPTION_COUNT[q.level]) - 1;
+  const base = { clueId: q.clue.id, country: q.country, level: q.level, shot: q.shot ?? q.random() };
+  if (q.level === 4 && !q.only) return { ...base, options: [], answer: q.country };
+  const wanted = MAP_CHOICES[q.level] - 1;
   const home = q.countries.find((c) => c.code === q.country);
   if (!home) return null;
 
@@ -80,11 +77,7 @@ export function buildQuestion(q: BuildInput): Question | null {
   return { ...base, options: shuffle([q.country, ...wrong], q.random), answer: q.country };
 }
 
-export function pickType(level: Level, allowMap: boolean, random: Random): QuestionType {
-  return allowMap && (level === 4 || (level === 3 && random() < 0.35)) ? "map" : "image-to-country";
-}
-
-/** Bei Kartenfragen zählt jedes Land, in dem das Merkmal vorkommt. */
-export function isCorrect(q: Question, given: string, clue: ClueRef): boolean {
-  return q.type === "map" ? appliesTo(clue, given) : given === q.answer;
+/** Es zählt jedes Land, in dem das Merkmal vorkommt. */
+export function isCorrect(given: string, clue: ClueRef): boolean {
+  return appliesTo(clue, given);
 }

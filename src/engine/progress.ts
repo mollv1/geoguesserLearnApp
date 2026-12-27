@@ -3,7 +3,7 @@ import { cardKey } from "./mastery";
 import { newCard, review, type SrsCard } from "./srs";
 
 export type CardState = { srs: SrsCard; history: { ok: boolean; level: Level; options: number }[] };
-export type Settings = { theme: "system" | "light" | "dark"; sound: boolean; vibration: boolean; percentages: boolean; mapQuestions: boolean; updateCheck: boolean; partial: boolean; level: 0 | Level };
+export type Settings = { theme: "system" | "light" | "dark"; sound: boolean; vibration: boolean; percentages: boolean; updateCheck: boolean; partial: boolean; level: 0 | Level };
 export type Progress = {
   version: 1;
   cards: Record<string, CardState>;
@@ -15,7 +15,7 @@ export type Progress = {
 
 export const emptyProgress = (): Progress => ({
   version: 1, cards: {}, confusions: {}, highscores: {},
-  settings: { theme: "system", sound: true, vibration: true, percentages: false, mapQuestions: true, updateCheck: true, partial: false, level: 0 },
+  settings: { theme: "system", sound: true, vibration: true, percentages: false, updateCheck: true, partial: false, level: 0 },
 });
 
 const HISTORY = 8;

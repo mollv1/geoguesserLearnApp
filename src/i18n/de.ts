@@ -19,14 +19,14 @@ export const de = {
   },
   play: {
     carVaries: "Zeichnung mit erfundener Landschaft. Nicht jede Aufnahme im Land zeigt das Merkmal.",
-    imageToCountry: "Welches Land ist das?", map: "Tippe das Land auf der Karte an", intro: "Neu", introNext: "Verstanden", next: "Weiter",
-    right: "Richtig", wrong: "Falsch", itWas: (c: string) => `Falsch, richtig ist ${c}`, confirm: "Antwort bestätigen", choices: (n: number) => `Zur Wahl: ${n} blaue Gebiete`, pickFirst: "Zuerst ein Land antippen", alsoIn: "Gilt auch für", memo: "Eselsbrücke", tell: "Unterschied",
+    map: "Tippe das Land auf der Karte an", intro: "Neu", introNext: "Verstanden", next: "Weiter",
+    right: "Richtig", wrong: "Falsch", itWas: (c: string) => `Falsch, richtig ist ${c}`, choices: (n: number) => `Zur Wahl: ${n} blaue Gebiete`, pickFirst: "Zuerst ein Land antippen", alsoIn: "Gilt auch für", memo: "Eselsbrücke", tell: "Unterschied",
     stop: "Runde beenden", progress: (a: number, b: number) => `Frage ${a} von ${b}`, toRecord: (n: number) => `Noch ${n} Punkte bis zum Rekord`, overRecord: "Neuer Rekord",
     image: "Bild zur Frage", photo: "Foto", examples: "Weitere Beispiele", shows: "Auf diesem Foto", typical: "Typisch im Land", zoom: "Bild vergrössern", zoomTitle: "Grosses Bild", zoomIn: "Näher heran", zoomOut: "Weiter weg", zoomClose: "Grosses Bild schliessen",
   },
   levels: {
     names: ["Auto", "Leicht", "Mittel", "Schwer", "Profi"],
-    hint: ["Wird schwieriger, je besser du ein Merkmal kennst.", "Wenig Auswahl, auf der Karte nur 4 Regionen.", "Auf der Karte bis zu 8 Regionen, bei Ländern sind ähnliche dabei.", "Auf der Karte bis zu 16 Regionen oder 12 Länder, viele davon in der Nähe.", "Die ganze Karte steht zur Wahl."],
+    hint: ["Wird schwieriger, je besser du ein Merkmal kennst.", "Auf der Karte stehen nur 4 Gebiete zur Wahl.", "Auf der Karte stehen bis zu 8 Gebiete zur Wahl, bei Ländern sind ähnliche dabei.", "Auf der Karte bis zu 16 Regionen oder 12 Länder, viele davon in der Nähe.", "Die ganze Karte steht zur Wahl."],
   },
   tabs: { home: "Länder", regions: "Regionen", label: "Bereich wählen" },
   regions: {
@@ -36,10 +36,10 @@ export const de = {
       ["Plaketten und Mastköpfe:", "In Japan, Indien und Brasilien zeigen sie das Gebiet der Stromfirma."], ["Strassenschilder:", "Nummern und Schilderformen grenzen die Region ein."], ["Vorwahl und Postleitzahl:", "Fast eindeutig. In Brasilien und Russland lohnt es sich, sie auswendig zu lernen."]] },
     categories: { script: "Schrift und Sprache", pole: "Masten und Plaketten", landscape: "Landschaft und Pflanzen", object: "Häuser und Fahrzeuge", road: "Strassennummer", phone: "Vorwahl", postal: "Postleitzahl", place: "Lage" },
     topics: { clues: "Merkmale", places: "Lage auf der Karte" }, topicLabel: "Was lernen?", placesHint: "Du liest einen Namen auf einem Schild. Wo liegt diese Region?", placesLearned: (a: number, b: number) => `${a} von ${b} Regionen gelernt`,
-    where: "Wo liegt diese Region?", marked: "Welche Region ist markiert?", placesList: "Alle Regionen",
+    where: "Wo liegt diese Region?", placesList: "Alle Regionen",
     sign: "Auf Schildern", short: { code: "Kürzel", number: "Nummer", plate: "Kennzeichen beginnt mit" }, near: "Nachbarn",
     mapLabel: (c: string) => `Karte der Regionen von ${c}. Alle Merkmale stehen auch in der Liste darunter.`, tapHint: "Tippe auf eine Region oder auf ein Merkmal in der Liste.", inRegion: (r: string) => `In ${r}`, all: "Alle zeigen", none: "Zu dieser Region gibt es noch kein Merkmal.", sometimes: "kommt vor",
-    tap: "Tippe eine Region an, zu der das passt", which: "Zu welcher Region passt das?", several: "Mehrere Regionen sind richtig. Eine genügt.", pickFirst: "Zuerst eine Region antippen", confirm: (r: string) => `${r} bestätigen`,
+    tap: "Tippe eine Region an, zu der das passt", several: "Mehrere Regionen sind richtig. Eine genügt.", pickFirst: "Zuerst eine Region antippen", confirm: (r: string) => `${r} bestätigen`,
     also: "Kommt auch vor in", holds: "Gilt für", more: (n: number) => `${n} weitere`, alsoRight: "Stimmt auch, typisch ist es aber für die dunkelgrünen Regionen.", back: "Zu den Regionen",
   },
   result: {
@@ -49,7 +49,7 @@ export const de = {
   },
   settings: {
     title: "Einstellungen", theme: "Darstellung", themes: { system: "Wie Handy", light: "Hell", dark: "Dunkel" }, level: "Schwierigkeit", sound: "Ton", vibration: "Vibration",
-    percentages: "Prozentzahlen auf der Karte", percentagesHint: "Hilft, wenn Farben schwer zu unterscheiden sind.", mapQuestions: "Kartenfragen", mapQuestionsHint: "Aus, wenn du mit Vorlesefunktion spielst.",
+    percentages: "Prozentzahlen auf der Karte", percentagesHint: "Hilft, wenn Farben schwer zu unterscheiden sind.",
     partial: "Länder mit Teilabdeckung mischen", partialHint: "Betrifft «Weiter lernen» und Quiz über mehrere Länder.", updateCheck: "Nach neuer Version suchen", updateCheckHint: "Fragt beim Start GitHub. Installiert wird nichts automatisch.",
     data: "Spielstand", export: "Exportieren", import: "Importieren", imported: "Spielstand importiert.", reset: "Zurücksetzen", resetConfirm: "Wirklich alles löschen?", cancel: "Abbrechen",
     importFail: { "not-json": "Die Datei ist kein Spielstand. Wähle eine JSON-Datei, die du aus MetaMap exportiert hast.", "not-metamap": "Die Datei enthält keinen MetaMap-Spielstand.", "too-new": "Der Spielstand stammt aus einer neueren Version. Aktualisiere zuerst die App.", other: "Die Datei liess sich nicht lesen." },

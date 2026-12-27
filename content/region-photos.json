@@ -1632,5 +1632,335 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=749535584765527"
+ },
+ {
+  "file": "r-b927e05f15.webp",
+  "clue": "region:ID:landscape:minang",
+  "region": "ID-SB",
+  "author": "roadroid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=604317177636087",
+  "shows": "Dach mit spitzen Hörnern rechts neben der Strasse"
+ },
+ {
+  "file": "r-1f723fce7a.webp",
+  "clue": "region:ID:landscape:minang",
+  "region": "ID-SB",
+  "author": "roadroid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=917293442171154",
+  "shows": "Spitze, geschwungene Dachhörner am Ende der Strasse"
+ },
+ {
+  "file": "r-23fb680743.webp",
+  "clue": "region:MY:landscape:tea",
+  "region": "MY-06",
+  "author": "remonet",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=2309802062497395",
+  "shows": "Teebüsche bedecken den ganzen Hang"
+ },
+ {
+  "file": "r-1676adaa15.webp",
+  "clue": "region:MY:landscape:tea",
+  "region": "MY-06",
+  "author": "remonet",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=314589006705477",
+  "shows": "Runde Teebüsche an grünen Hügeln"
+ },
+ {
+  "file": "r-0efbd52985.webp",
+  "clue": "region:MY:landscape:tea",
+  "region": "MY-06",
+  "author": "remonet",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1377902929235024",
+  "shows": "Teefeld rechts hinter dem Masten"
+ },
+ {
+  "file": "r-1132b8cf2b.webp",
+  "clue": "region:ZA:landscape:karoo",
+  "region": "ZA-EC",
+  "author": "patrick_dalais",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=478893473320992",
+  "shows": "Steinige Ebene mit flachen Tafelbergen am Horizont"
+ },
+ {
+  "file": "r-cdd1414887.webp",
+  "clue": "region:ZA:landscape:karoo",
+  "region": "ZA-NC",
+  "author": "patrick_dalais",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=643263567070327",
+  "shows": "Trockenes, leeres Land mit niedrigen Büschen und flachen Hügeln"
+ },
+ {
+  "file": "r-769cfec1fe.webp",
+  "clue": "region:ZA:landscape:karoo",
+  "region": "ZA-NC",
+  "author": "patrick_dalais",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=267567241501316",
+  "shows": "Gelbbraunes, trockenes Land ohne Bäume"
+ },
+ {
+  "file": "r-f440303850.webp",
+  "clue": "region:CL:landscape:pine",
+  "region": "CL-BI",
+  "author": "jptolosa",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=512302900365386",
+  "shows": "Eukalyptus mit silbrigen Blättern auf beiden Seiten"
+ },
+ {
+  "file": "r-1a74a29b2d.webp",
+  "clue": "region:CL:landscape:pine",
+  "region": "CL-BI",
+  "author": "Kaart_Local",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=596138431993184",
+  "shows": "Dichte Reihen von Eukalyptus rechts der Strasse"
+ },
+ {
+  "file": "r-e18191304a.webp",
+  "clue": "region:RU:landscape:sandroad",
+  "region": "RU-KHM",
+  "author": "romansl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=127568366072058",
+  "shows": "Breiter Streifen Sand rechts, dahinter junge Nadelbäume"
+ },
+ {
+  "file": "r-136b4a7689.webp",
+  "clue": "region:RU:landscape:sandroad",
+  "region": "RU-KHM",
+  "author": "romansl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=522601212077462",
+  "shows": "Heller Sand rechts neben dem Asphalt"
+ },
+ {
+  "file": "r-df932ed36f.webp",
+  "clue": "region:RU:landscape:karelia",
+  "region": "RU-KR",
+  "author": "stasla",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=178653947486623",
+  "shows": "Rundgeschliffener Fels am Ufer eines Sees"
+ },
+ {
+  "file": "r-67bf7b3615.webp",
+  "clue": "region:IN:object:auto-black",
+  "region": "IN-MH",
+  "author": "Rati24",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=445273764428618",
+  "shows": "Schwarze Rikschas mit gelbem Streifen"
+ },
+ {
+  "file": "r-db3b869def.webp",
+  "clue": "region:IN:object:auto-black",
+  "region": "IN-MH",
+  "author": "riddhee",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1063560374252874",
+  "shows": "Schwarze Rikscha mit gelbem Dach auf der Gegenfahrbahn"
+ },
+ {
+  "file": "r-464797c802.webp",
+  "clue": "region:MX:landscape:cardon",
+  "region": "MX-BCS",
+  "author": "frankaguirre",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=325139529031829",
+  "shows": "Dicker Stamm eines Säulenkaktus am Strassenrand"
+ },
+ {
+  "file": "r-24efa1478f.webp",
+  "clue": "region:MY:landscape:paddy",
+  "region": "MY-02",
+  "author": "akuanaktimur",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=756684258373550",
+  "shows": "Abgeerntetes, nasses Reisfeld bis zum Horizont"
+ },
+ {
+  "file": "r-9b71fecd22.webp",
+  "clue": "region:MY:landscape:paddy",
+  "region": "MY-02",
+  "author": "akuanaktimur",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=950808992128371",
+  "shows": "Flache Reisfelder, dazwischen ein Kiesweg"
+ },
+ {
+  "file": "r-4e8d4b7946.webp",
+  "clue": "region:BR:landscape:cane",
+  "region": "BR-AL",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1142312769571668",
+  "shows": "Zuckerrohr bis zum Horizont hinter der Strasse"
+ },
+ {
+  "file": "r-f53b17e89d.webp",
+  "clue": "region:US:road:I-10",
+  "region": "US-AZ",
+  "author": "drkludge",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1351222451944577",
+  "shows": "Schild der Interstate 10 zwischen Palmen"
+ },
+ {
+  "file": "r-a329492b1f.webp",
+  "clue": "region:US:road:I-10",
+  "region": "US-LA",
+  "author": "2023WR",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=651653457804753",
+  "shows": "Wappen der Interstate 10 an einer Kreuzung"
+ },
+ {
+  "file": "r-821bda9f3c.webp",
+  "clue": "region:US:road:I-15",
+  "region": "US-NV",
+  "author": "matsayz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=2634656466838884",
+  "shows": "Nummer 15 auf der grünen Wegweisertafel"
+ },
+ {
+  "file": "r-8b932f3715.webp",
+  "clue": "region:US:road:I-25",
+  "region": "US-NM",
+  "author": "james_mapillary",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1419576225061004",
+  "shows": "Kleines Schild «To 25» am Strassenrand"
+ },
+ {
+  "file": "r-c245c3c1e8.webp",
+  "clue": "region:US:road:I-25",
+  "region": "US-NM",
+  "author": "james_mapillary",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=792415641408420",
+  "shows": "Nummer 25 mit dem Zusatz «North»"
+ },
+ {
+  "file": "r-28d00bf858.webp",
+  "clue": "region:US:road:I-25",
+  "region": "US-NM",
+  "author": "james_mapillary",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=523306238678132",
+  "shows": "Grosse Wegweisertafel mit der Nummer 25"
+ },
+ {
+  "file": "r-e47048df44.webp",
+  "clue": "region:US:road:I-40",
+  "region": "US-NM",
+  "author": "missmichiko",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=955788685232860",
+  "shows": "Zwei Ausfahrten zur 40, nach Osten und nach Westen"
+ },
+ {
+  "file": "r-b93c3f7adc.webp",
+  "clue": "region:US:road:I-40",
+  "region": "US-NM",
+  "author": "james_mapillary",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=325278032283717",
+  "shows": "Ausfahrtstafel mit der Nummer 40"
+ },
+ {
+  "file": "r-9208ffe4c7.webp",
+  "clue": "region:US:road:I-5",
+  "region": "US-WA",
+  "author": "pedestrian_mapping",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1181115233664031",
+  "shows": "Grünes Schild mit der Nummer 5 mitten in der Stadt"
+ },
+ {
+  "file": "r-8c9eeeb6af.webp",
+  "clue": "region:US:road:I-70",
+  "region": "US-KS",
+  "author": "kc3910",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=2029309087753889",
+  "shows": "Oben die Interstate 70, darunter die weisse Tafel der US-Strasse 40"
+ },
+ {
+  "file": "r-7c343872a0.webp",
+  "clue": "region:US:road:I-70",
+  "region": "US-CO",
+  "author": "coloradomapper",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=935650793885794",
+  "shows": "Schild «To 70» an einem Mast"
+ },
+ {
+  "file": "r-407228b487.webp",
+  "clue": "region:US:road:I-80",
+  "region": "US-NE",
+  "author": "quickness805",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=900433032673660",
+  "shows": "Schilder der 480 und der 80 übereinander"
+ },
+ {
+  "file": "r-32efabfd72.webp",
+  "clue": "region:US:road:I-90",
+  "region": "US-WA",
+  "author": "lvl5",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=308241677574847",
+  "shows": "Ausfahrtstafel mit der Nummer 90"
+ },
+ {
+  "file": "r-80f7cfefb4.webp",
+  "clue": "region:US:road:I-95",
+  "region": "US-CT",
+  "author": "ctphotologrow",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=525943141753673",
+  "shows": "Schild «North 95» am Strassenrand"
  }
 ]

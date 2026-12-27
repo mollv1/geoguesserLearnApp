@@ -1,7 +1,7 @@
 import { COMPLETE_CATEGORIES, type Category, type Country } from "../../content/types";
 import { autoLevel, cardKey } from "./mastery";
 import type { CardState, Progress } from "./progress";
-import { buildQuestion, categoryIndex, isSafeDistractor, pickType, shuffle, type ClueRef, type Level, type Question, type Random } from "./questions";
+import { buildQuestion, categoryIndex, isSafeDistractor, shuffle, type ClueRef, type Level, type Question, type Random } from "./questions";
 import { isDue } from "./srs";
 
 export type Mode = "learn" | "quiz";
@@ -127,12 +127,9 @@ export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Da
 export function questionFor(country: string, clue: ClueRef, mode: Mode, data: Data, p: Progress, now: Date, random: Random, include?: string, only?: string[], shot?: number): Question | null {
   const level: Level = p.settings.level || Math.max(autoLevel(p.cards[cardKey(country, clue.id)], now), only ? 3 : mode === "quiz" || include ? 2 : 1) as Level;
   const confusedWith = Object.entries(p.confusions).filter(([k]) => k.startsWith(`${country}>`) || k.endsWith(`>${country}`)).map(([k]) => k.replace(country, "").replace(">", ""));
-  const picked = pickType(level, p.settings.mapQuestions && !only, random);
-  for (const type of [picked, "image-to-country"] as const) {
-    const q = buildQuestion({ type, clue, country, level, ...data, confusedWith, include, only, shot, random });
-    if (q) return q;
-  }
-  return p.settings.mapQuestions ? buildQuestion({ type: "map", clue, country, level: 4, ...data, random }) : null;
+  const ask = { clue, country, ...data, confusedWith, include, only, shot, random };
+  // Gibt es zu wenige sichere falsche Länder, steht die ganze Karte zur Wahl.
+  return buildQuestion({ ...ask, level }) ?? buildQuestion({ ...ask, level: 4, only: undefined });
 }
 
 /** Falsch beantwortete Fragen kommen in derselben Runde einmal neu gemischt zurück. */

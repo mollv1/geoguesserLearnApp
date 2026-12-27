@@ -60,7 +60,6 @@ export function Settings() {
         <Toggle label={x.sound} value={s.sound} set={(sound) => set({ sound })} />
         {canVibrate && <Toggle label={x.vibration} value={s.vibration} set={(vibration) => set({ vibration })} />}
         <Toggle label={x.percentages} hint={x.percentagesHint} value={s.percentages} set={(percentages) => set({ percentages })} />
-        <Toggle label={x.mapQuestions} hint={x.mapQuestionsHint} value={s.mapQuestions} set={(mapQuestions) => set({ mapQuestions })} />
         <Toggle label={x.partial} hint={x.partialHint} value={s.partial} set={(partial) => set({ partial })} />
         {!isWeb && <Toggle label={x.updateCheck} hint={x.updateCheckHint} value={s.updateCheck} set={(updateCheck) => set({ updateCheck })} />}
       </section>

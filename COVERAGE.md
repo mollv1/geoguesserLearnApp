@@ -18,7 +18,7 @@ Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdec
 | Bulgarien | voll | 7 | 4 | 7 | Kyrillisch in der EU, Plattenbauten, Todesanzeigen; Antenne mit Klebeband; Bulgarisches ъ; «улица (ул.)» |
 | Kroatien | voll | 9 | 6 | 38 | Rote Dächer, unverputzte Ziegel, Küste mit Karst; Grüne Autobahnschilder in Europa; Schwarzes Feld mit rotem Reflektor; Rote Pfeile auf Gelb; Blauer Schimmer unter dir; ć und đ in lateinischer Schrift |
 | Zypern | voll | 6 | 3 | 9 | Griechisch und Linksverkehr; Metallrahmen wie eine Harfe; Griechische Schrift |
-| Tschechien | voll | 8 | 5 | 27 | Alleen mit Obstbäumen, gepflegte Dörfer; Zwei orange Reflektoren vorne; Rote Pfeile auf Weiss; Antenne mit Klebeband; Tschechische Zeichen |
+| Tschechien | voll | 8 | 5 | 30 | Alleen mit Obstbäumen, gepflegte Dörfer; Zwei orange Reflektoren vorne; Rote Pfeile auf Weiss; Antenne mit Klebeband; Tschechische Zeichen |
 | Dänemark | voll | 9 | 6 | 21 | Backsteinhäuser, flache Felder, weisse Quadrate am Rand; Weisse Schilder mit roter Schrift und rotem Rand; Gelber Reflektor, dunkeloranger Streifen; Rand aus kleinen weissen Quadraten; Blauer Schimmer unter dir; Dänische und norwegische Zeichen |
 | Estland | voll | 8 | 5 | 33 | Kiefernwald, Holzhäuser, weisse Pfeile auf Rot; Blaue Wegweiser, Strassennummer auf rotem Feld; Weisse Pfeile auf Rot; 3 Streifen; Estnische Zeichen |
 | Färöer | voll | 7 | 4 | 10 | Steile grüne Inseln ohne Bäume; Gelber Holzstock, oben rot; Dunkles Auto mit grauem Dachträger; Färöische Zeichen |
@@ -34,9 +34,9 @@ Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdec
 | Italien | voll | 9 | 6 | 28 | Pinien, verblasste Farben, enge Orte; Dreieckig, schräger schwarzer Kopf; Blaue Streifen links und rechts; Weisse Pfeile auf Schwarz; Blauer Schimmer unter dir; «via» |
 | Jersey | voll | 5 | 2 | 8 | Schmale Strassen zwischen Granitmauern; Alte Kamera: heller Schein und runder Fleck |
 | Kosovo | voll | 4 | 2 | 5 | Neue Backsteinhäuser, Albanisch, viele Tankstellen; Albanische Zeichen |
-| Lettland | voll | 8 | 5 | 42 | Flach, Birken, «iela» auf Strassenschildern; Blaue Wegweiser, Strassennummer auf rotem Feld; Rote Pfeile auf Weiss; 5 Streifen; Lettische Zeichen |
+| Lettland | voll | 8 | 5 | 45 | Flach, Birken, «iela» auf Strassenschildern; Blaue Wegweiser, Strassennummer auf rotem Feld; Rote Pfeile auf Weiss; 5 Streifen; Lettische Zeichen |
 | Liechtenstein | voll | 8 | 5 | 31 | Wie die Schweiz, aber schwarze Kennzeichen; Rund, schwarzes Band, heller Reflektor; Hohes Schild mit 7 Streifen; Lange gelbe Striche; Kamera auffallend tief |
-| Litauen | voll | 8 | 5 | 24 | Offene Felder, gelbe Häuser, «gatvė»; Blaue Wegweiser, Strassennummer auf rotem Feld; Rote Pfeile auf Weiss; 3 Streifen; Litauische Zeichen |
+| Litauen | voll | 8 | 5 | 27 | Offene Felder, gelbe Häuser, «gatvė»; Blaue Wegweiser, Strassennummer auf rotem Feld; Rote Pfeile auf Weiss; 3 Streifen; Litauische Zeichen |
 | Luxemburg | voll | 8 | 5 | 69 | Hügelig und wohlhabend, gelbe Kennzeichen; Keilförmig, schräges schwarzes Band; Gelb mit blauem Streifen links; Gelbe Pfeile auf Schwarz; 5 Streifen |
 | Malta | voll | 6 | 3 | 8 | Honigfarbener Stein, Linksverkehr; Zwei gelbe Linien am Rand; Maltesische Zeichen |
 | Monaco | voll | 4 | 1 | 7 | Hochhäuser am Hang direkt am Meer |
@@ -44,14 +44,14 @@ Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdec
 | Niederlande | voll | 6 | 3 | 20 | Rote Radwege, Backstein, alles flach; Schlicht weiss, roter Reflektor vorne; Gelb mit blauem Streifen links |
 | Nordmazedonien | voll | 5 | 2 | 7 | Trockene Hügel, nur Kyrillisch, ältere Autos; Mazedonische Buchstaben |
 | Norwegen | voll | 10 | 7 | 44 | Fjorde, Berge und gelbe Mittellinie; Gelbe Wegweiser mit schwarzer Schrift; Gelbe Pfeile auf Schwarz; 4 Streifen; Gelbe Mitte, weiss gestrichelter Rand; Blauer Schimmer unter dir; Dänische und norwegische Zeichen |
-| Polen | voll | 10 | 7 | 50 | Ziegel und Verputz, grüne Wegweiser, Werbetafeln; Rotes Band rundherum; Rote Pfeile auf Weiss; Eine waagrechte Linie; Rotes Dreieck, gelb gefüllt; Betonmast mit durchgehenden Löchern; Polnische Zeichen |
+| Polen | voll | 10 | 7 | 53 | Ziegel und Verputz, grüne Wegweiser, Werbetafeln; Rotes Band rundherum; Rote Pfeile auf Weiss; Eine waagrechte Linie; Rotes Dreieck, gelb gefüllt; Betonmast mit durchgehenden Löchern; Polnische Zeichen |
 | Portugal | voll | 8 | 5 | 45 | Pflaster, Kacheln und rote Dächer; Gelber Streifen rechts; Gelbe Pfeile auf Schwarz; 5 Streifen; Portugiesische Zeichen |
 | Rumänien | voll | 7 | 4 | 12 | Blechdächer, bemalte Tore, Betonmasten mit Löchern; Betonmast mit durchgehenden Löchern; Antenne mit Klebeband; Rumänische Zeichen |
 | Russland | voll | 7 | 4 | 20 | Birken, bunte Holzhäuser, Plattenbauten; Weisse Pfeile auf Rot; Russische Buchstaben; «улица (ул.)» |
 | San Marino | voll | 7 | 4 | 20 | Italien an einem steilen Berg; Dreieckig, schräger schwarzer Kopf; Rote Pfeile auf Gelb; «via» |
 | Serbien | voll | 8 | 5 | 14 | Kyrillisch und Lateinisch, flacher Norden; Gelbe Wegweiser mit schwarzer Schrift; Schwarze Pfeile auf Weiss; Serbische Buchstaben; ć und đ in lateinischer Schrift |
-| Slowakei | voll | 8 | 5 | 25 | Wie Tschechien, aber bergiger; Zwei orange Reflektoren vorne; Rote Pfeile auf Weiss; Antenne mit Klebeband; Slowakische Zeichen |
-| Slowenien | voll | 10 | 7 | 85 | Alpenländisch, sehr grün, gelbe Ortstafeln; Gelbe Wegweiser mit schwarzer Schrift; Grüne Autobahnschilder in Europa; Schwarze Kappe, roter Reflektor vorne; Rote Pfeile auf Weiss; 5 Streifen; Blauer Schimmer unter dir |
+| Slowakei | voll | 8 | 5 | 28 | Wie Tschechien, aber bergiger; Zwei orange Reflektoren vorne; Rote Pfeile auf Weiss; Antenne mit Klebeband; Slowakische Zeichen |
+| Slowenien | voll | 10 | 7 | 88 | Alpenländisch, sehr grün, gelbe Ortstafeln; Gelbe Wegweiser mit schwarzer Schrift; Grüne Autobahnschilder in Europa; Schwarze Kappe, roter Reflektor vorne; Rote Pfeile auf Weiss; 5 Streifen; Blauer Schimmer unter dir |
 | Spanien | voll | 8 | 5 | 26 | Trocken, Olivenhaine, Wohnblocks am Ortsrand; Gelb-oranger Reflektor vorne; Weisse Pfeile auf Schwarz; 8 Streifen; Spanische Zeichen |
 | Spitzbergen | voll | 3 | 1 | 8 | Arktis: kahle Berge und bunte Häuserreihen |
 | Schweden | voll | 8 | 5 | 41 | Rote Holzhäuser, Wald und gelbe Warnschilder; Gelbe Pfeile auf Blau; 4 Streifen; Rotes Dreieck, gelb gefüllt; Schwedische Zeichen |
@@ -68,9 +68,9 @@ Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdec
 | Indien | voll | 5 | 2 | 5 | Viele Schriften, viel Englisch, schwarz-weisse Schildpfosten; Devanagari |
 | Indonesien | voll | 6 | 3 | 14 | Rote Ziegeldächer, Motorräder, Linksverkehr; Eckig, schwarz-weiss gestreift; Schwarzer Stahlmast mit rot-weissem Band |
 | Irak | teilweise | 5 | 2 | 5 | Flach und staubig, Taxis in Orange-Weiss oder Gelb; Arabische Schrift |
-| Israel | voll | 11 | 8 | 43 | Hebräisch, moderne Strassen, gelbe Kennzeichen; Schräges schwarzes Band, hinten zwei weisse Punkte; Gelb mit blauem Streifen links; Weisse Pfeile auf Schwarz; Weisse Hand ohne Text; Gelb am Rand, weiss in der Mitte; Schwarz-weiss gestreifter Fuss; Hebräische Schrift |
+| Israel | voll | 11 | 8 | 45 | Hebräisch, moderne Strassen, gelbe Kennzeichen; Schräges schwarzes Band, hinten zwei weisse Punkte; Gelb mit blauem Streifen links; Weisse Pfeile auf Schwarz; Weisse Hand ohne Text; Gelb am Rand, weiss in der Mitte; Schwarz-weiss gestreifter Fuss; Hebräische Schrift |
 | Japan | voll | 10 | 7 | 51 | Enge Strassen, viele Kabel, kleine Kastenautos; Blaue Zahl im roten Kreis; Schlanker Pfosten mit rundem Reflektor; Gelbe Raute; Gelb-schwarze Matte um den Mast; Kamera auffallend tief; Japanische Silbenschrift |
-| Jordanien | voll | 8 | 5 | 22 | Helle Steinhäuser, Hügel, arabische Schrift; Rote Pfeile auf Weiss; Gelb am Rand, weiss in der Mitte; Schwarzes Auto; Arabische Schrift |
+| Jordanien | voll | 8 | 5 | 27 | Helle Steinhäuser, Hügel, arabische Schrift; Rote Pfeile auf Weiss; Gelb am Rand, weiss in der Mitte; Schwarzes Auto; Arabische Schrift |
 | Kasachstan | voll | 6 | 3 | 8 | Flache, trockene Steppe und breite Strassen; Schräges schwarzes Feld, roter Reflektor; Kasachische Buchstaben |
 | Kirgisistan | voll | 6 | 3 | 6 | Hohe Berge, Pappeln und ältere Autos; Vier Stangen und eckige Spiegel; ө und ү |
 | Laos | voll | 9 | 6 | 21 | Wie Thailand, aber Rechtsverkehr und ruhiger; Eckig, schwarz-weiss gestreift; Beton, rot-weiss gestreift; Eckiger Beton mit Reihe winziger Löcher; Silbernes Auto, Dachträger, silberne runde Spiegel; Laotische Schrift |
@@ -79,7 +79,7 @@ Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdec
 | Malaysia | voll | 6 | 3 | 13 | Gepflegt, Palmöl und viele kleine Autos; Schwarz mit weisser Schrift; BERHENTI |
 | Mongolei | voll | 8 | 5 | 23 | Leere Steppe ohne Bäume, Kyrillisch; Kegelform mit zwei roten Bändern; Zelt und Campinggepäck auf dem Dach; Dachträger und rote Seitenspiegel; ө und ү |
 | Nepal | voll | 7 | 4 | 7 | Bunte, schmale Häuser, Hügel und rote Kennzeichen; Schwarz-weiss mit rotem Kopf; Unscharfe, blasse Kamera; Devanagari |
-| Oman | voll | 8 | 5 | 18 | Kahle, braune Berge hinter weissen Häusern; Gelb am Rand, weiss in der Mitte; Weiss mit orangen Seiten; Pick-up, kurze Antenne kippt nach rechts; Arabische Schrift |
+| Oman | voll | 8 | 5 | 20 | Kahle, braune Berge hinter weissen Häusern; Gelb am Rand, weiss in der Mitte; Weiss mit orangen Seiten; Pick-up, kurze Antenne kippt nach rechts; Arabische Schrift |
 | Pakistan | teilweise | 4 | 1 | 8 | Urdu statt Hindi, trocken und staubig |
 | Palästina | voll | 6 | 3 | 12 | Helle Steinhäuser mit schwarzen Wassertanks; Weisse Hand ohne Text; Arabische Schrift |
 | Philippinen | voll | 5 | 2 | 6 | Betonstrassen, Dreiräder und englische Schilder; Hoher, eckiger gelber Stein |
@@ -90,23 +90,23 @@ Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdec
 | Taiwan | voll | 11 | 8 | 55 | Dichte chinesische Schriftzeichen, Roller, rote Randlinien; Grüne Strassenschilder mit chinesischen Zeichen; Mehrere runde Reflektoren auf Schwarz; Schwarze Pfeile auf Gelb; Doppelte gelbe Mittellinie; Rote Randlinie; Gelb-schwarze Streifen bis zum Boden; Traditionelle chinesische Zeichen |
 | Thailand | voll | 7 | 4 | 18 | Breite Strassen, Kabelgewirr, Betonmasten; Eckig, schwarz-weiss gestreift; Eckiger Beton mit Reihe winziger Löcher; Thailändische Schrift |
 | Türkei | voll | 7 | 4 | 14 | Türkische Sonderzeichen, trockene Hügel, Wohnblocks; Schlicht weiss, roter Reflektor vorne; DUR; Türkische Zeichen |
-| Vereinigte Arabische Emirate | voll | 7 | 4 | 16 | Neue, breite Strassen in der Wüste; Gelb am Rand, weiss in der Mitte; Weisser Pick-up unter dir; Arabische Schrift |
+| Vereinigte Arabische Emirate | voll | 7 | 4 | 18 | Neue, breite Strassen in der Wüste; Gelb am Rand, weiss in der Mitte; Weisser Pick-up unter dir; Arabische Schrift |
 | Vietnam | voll | 7 | 4 | 34 | Lateinische Buchstaben mit vielen Akzenten, Motorräder; Kurzer weisser Stein mit roter Kappe; Rotes Dreieck, gelb gefüllt; Vietnamesische Zeichen |
-| Botswana | voll | 6 | 3 | 15 | Flach, trocken, Dornbüsche und Kühe; Gelb am Rand, weiss in der Mitte; Weisses Heck mit rotem Bremslicht |
+| Botswana | voll | 6 | 3 | 17 | Flach, trocken, Dornbüsche und Kühe; Gelb am Rand, weiss in der Mitte; Weisses Heck mit rotem Bremslicht |
 | Ägypten | teilweise | 5 | 2 | 5 | Ziegelhäuser ohne Verputz, Wüste und Nil; Arabische Schrift |
-| Eswatini | voll | 8 | 5 | 19 | Grüne Hügel, dicht besiedelt; Gelb am Rand, weiss in der Mitte; Dreifache weisse Mittellinie; Drei Isolatoren an einer Seite; Weisses Heck mit rotem Bremslicht |
+| Eswatini | voll | 8 | 5 | 21 | Grüne Hügel, dicht besiedelt; Gelb am Rand, weiss in der Mitte; Dreifache weisse Mittellinie; Drei Isolatoren an einer Seite; Weisses Heck mit rotem Bremslicht |
 | Ghana | voll | 5 | 2 | 6 | Rote Erde, religiöse Ladennamen, Rechtsverkehr; Schwarzes Klebeband vorne rechts am Dachträger |
 | Kenia | voll | 5 | 2 | 6 | Rote Erde, bunte Ladenfronten, Schnorchel am Auto; Schnorchel vorne rechts |
-| Lesotho | voll | 7 | 4 | 18 | Hochland ohne Bäume, Steinhütten; Gelb am Rand, weiss in der Mitte; Dreifache weisse Mittellinie; Weisses Heck mit rotem Bremslicht |
+| Lesotho | voll | 7 | 4 | 20 | Hochland ohne Bäume, Steinhütten; Gelb am Rand, weiss in der Mitte; Dreifache weisse Mittellinie; Weisses Heck mit rotem Bremslicht |
 | Madagaskar | teilweise | 4 | 1 | 6 | Rote Erde, Ziegelhäuser mit steilen Dächern |
 | Mali | teilweise | 3 | 0 | 0 | – |
-| Namibia | voll | 7 | 4 | 17 | Wüste, Schotterpisten und weiter Himmel; Gelb am Rand, weiss in der Mitte; Spitze in A-Form; Pick-up, kurze Antenne kippt nach links |
+| Namibia | voll | 7 | 4 | 19 | Wüste, Schotterpisten und weiter Himmel; Gelb am Rand, weiss in der Mitte; Spitze in A-Form; Pick-up, kurze Antenne kippt nach links |
 | Nigeria | voll | 7 | 4 | 28 | Dichter Verkehr, gelbe Dreiräder und Minibusse; Rotes Dreieck, gelb gefüllt; Leitermast ohne Löcher; Polizeiauto fährt hinterher |
 | Réunion | voll | 6 | 3 | 10 | Französische Strassen auf einer tropischen Vulkaninsel; Rund mit Spitze und Reflektorring; Schwarzes Klebeband hinten rechts am Dachträger |
 | Ruanda | voll | 4 | 1 | 7 | Steile grüne Hügel, sehr sauber, Rechtsverkehr |
 | São Tomé und Príncipe | voll | 6 | 3 | 9 | Tropische Insel mit Holzhäusern auf Stelzen; Unscharfe, blasse Kamera; Portugiesische Zeichen |
 | Senegal | voll | 7 | 4 | 11 | Sand, Baobabs und französische Schilder; Rund mit Spitze und Reflektorring; Gelb mit schwarzen Kotflügeln; Dachträger ohne Klebeband und ohne Spiegel |
-| Südafrika | voll | 10 | 7 | 23 | Gelbe Randlinien, Mauern und Zäune, Linksverkehr; Grünes Schild, Strassennummer in Gelb; Breiter weisser Beton, eckiger Reflektor; Gelb am Rand, weiss in der Mitte; Dreifache weisse Mittellinie; Spitze in A-Form; Weisses Heck mit rotem Bremslicht |
+| Südafrika | voll | 10 | 7 | 25 | Gelbe Randlinien, Mauern und Zäune, Linksverkehr; Grünes Schild, Strassennummer in Gelb; Breiter weisser Beton, eckiger Reflektor; Gelb am Rand, weiss in der Mitte; Dreifache weisse Mittellinie; Spitze in A-Form; Weisses Heck mit rotem Bremslicht |
 | Tansania | teilweise | 4 | 1 | 5 | Swahili, trockener als Uganda, Dreiräder |
 | Tunesien | voll | 7 | 4 | 15 | Weisse Häuser mit blauen Türen, Olivenhaine; Gittermast aus Metall; Begleitauto in Sichtweite; Arabische Schrift |
 | Uganda | voll | 5 | 2 | 6 | Sehr rote Erde und kräftiges Grün, Bananen; Weisser Kasten mit eckigen Spiegeln |
@@ -124,7 +124,7 @@ Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdec
 | Saint-Pierre und Miquelon | teilweise | 3 | 0 | 0 | – |
 | USA | voll | 9 | 6 | 61 | Breite Strassen, gelbe Mittellinie, Meilen; «SPEED LIMIT» auf weissem Rechteck; Rot-blaues Wappen auf grünem Schild; Gelbe Raute; Doppelte gelbe Mittellinie; Holzmast mit Transformator-Tonne |
 | Amerikanische Jungferninseln | voll | 3 | 0 | 0 | – |
-| Argentinien | voll | 9 | 6 | 77 | Endlos flach oder patagonisch leer, alte Autos; Rote Pfeile auf Weiss; PARE; Runder Beton, drei versetzte Arme; Schwarzes Auto; Spanische Zeichen |
+| Argentinien | voll | 9 | 6 | 80 | Endlos flach oder patagonisch leer, alte Autos; Rote Pfeile auf Weiss; PARE; Runder Beton, drei versetzte Arme; Schwarzes Auto; Spanische Zeichen |
 | Bolivien | voll | 7 | 4 | 65 | Rote Backsteinhäuser im Hochland; PARE; Weisses Heck mit rotem Bremslicht; Spanische Zeichen |
 | Brasilien | voll | 10 | 7 | 96 | Portugiesisch, rote Erde, schwarze Schildrückseiten; Gelbe Pfeile auf Schwarz; PARE; Doppelte gelbe Mittellinie; Unten Leiter, oben kleine Löcher; Kurze, dicke Antenne; Portugiesische Zeichen |
 | Chile | voll | 10 | 7 | 88 | Weisse Mittellinien, Anden im Osten; Gelb-oranger Reflektor vorne; Schwarze Pfeile auf Gelb; PARE; Viereckig mit langer Rille; Weisses Heck mit rotem Bremslicht; Spanische Zeichen |
