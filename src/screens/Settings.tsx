@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { COVERAGE_SOURCE, PHOTOS, VERSION } from "../data";
 import { emptyProgress, ImportError, parseProgress, type Settings as S } from "../engine/progress";
-import type { Level } from "../engine/questions";
 import { t } from "../i18n";
 import { exportProgress } from "../storage/storage";
 import { PhotoCredit } from "../ui/ClueMedia";
 import { Page } from "../ui/Page";
+import { LevelPicker } from "../ui/LevelPicker";
 import { useApp } from "../ui/state";
 import { canStoreOffline, canVibrate, isApple, isInstalled, isWeb, offlineState, storeOffline } from "../ui/webapp";
 import srcs from "../generated/sources.json";
@@ -56,7 +56,7 @@ export function Settings() {
     <Page title={x.title}>
       <section>
         <div className="setting"><span>{x.theme}</span><div className="seg">{(["system", "light", "dark"] as const).map((v) => <button key={v} type="button" aria-pressed={s.theme === v} onClick={() => set({ theme: v })}>{x.themes[v]}</button>)}</div></div>
-        <div className="setting"><span>{x.level}</span><div className="seg">{([0, 1, 2, 3, 4] as const).map((v) => <button key={v} type="button" aria-pressed={s.level === v} onClick={() => set({ level: v as 0 | Level })}>{v || x.levelAuto}</button>)}</div></div>
+        <div className="setting setting-wide"><span>{x.level}</span><LevelPicker /></div>
         <Toggle label={x.sound} value={s.sound} set={(sound) => set({ sound })} />
         {canVibrate && <Toggle label={x.vibration} value={s.vibration} set={(vibration) => set({ vibration })} />}
         <Toggle label={x.percentages} hint={x.percentagesHint} value={s.percentages} set={(percentages) => set({ percentages })} />

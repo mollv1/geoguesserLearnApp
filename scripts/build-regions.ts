@@ -2,6 +2,7 @@
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { REGION_DRAWINGS } from "../content/draw-region";
+import { REGION_SHORT, REGION_SIGNS } from "../content/region-signs";
 import { REGION_CLUES, REGION_NAMES, REGION_VIEW } from "../content/regions";
 import type { RegionPhoto } from "../content/region-clue";
 import { holdsIn, regionQuestion, type Region } from "../src/engine/regions";
@@ -12,16 +13,22 @@ rmSync(`${OUT}/regions`, { recursive: true, force: true });
 mkdirSync(`${OUT}/regions`, { recursive: true });
 const errors: string[] = [], ids = new Set<string>();
 const area = (ring: [number, number][]) => Math.abs(ring.reduce((n, [x, y], i) => { const [a, b] = ring[(i + 1) % ring.length]; return n + x * b - a * y; }, 0)) / 2;
-const clean = (name: string) => name.replace(/^Präfektur /, "").replace(/^Provinz /, "").replace(/^Región (de(l| la)? )?/, "");
+const clean = (name: string) => name.replace(/^Département /, "").replace(/^Präfektur /, "").replace(/^Provinz /, "").replace(/^Región (de(l| la)? )?/, "");
 const countries: { code: string; view?: number[]; regions: Region[] }[] = [];
 
 for (const file of readdirSync("content/regions").sort()) {
   const code = file.slice(0, 2), shapes = JSON.parse(readFileSync(`content/regions/${file}`, "utf8")) as Shape[];
-  const regions = shapes.map((s): Region => {
+  // Nachbarn haben mindestens zwei gemeinsame Grenzpunkte.
+  const border = shapes.map((s) => new Set(s.polys.flat(2).map(String)));
+  const near = (i: number) => shapes.flatMap((s, j) => (i !== j && [...border[i]].filter((x) => border[j].has(x)).length > 1 ? [s.code] : []));
+  const regions = shapes.map((s, i): Region => {
     const ring = s.polys.map((p) => p[0]).sort((a, b) => area(b) - area(a))[0], xs = ring.map((p) => p[0]), ys = ring.map((p) => p[1]);
-    return { code: s.code, name: REGION_NAMES[s.code] ?? clean(s.name), center: [+((Math.min(...xs) + Math.max(...xs)) / 2).toFixed(2), +((Math.min(...ys) + Math.max(...ys)) / 2).toFixed(2)] };
+    const name = REGION_NAMES[s.code] ?? clean(s.name), sign = REGION_SIGNS[s.code];
+    return { code: s.code, name, ...(sign && sign !== name && { sign }), ...(REGION_SHORT[code] && { short: s.code.slice(3) }), near: near(i), center: [+((Math.min(...xs) + Math.max(...xs)) / 2).toFixed(2), +((Math.min(...ys) + Math.max(...ys)) / 2).toFixed(2)] };
   });
-  const names = regions.map((r) => r.name);
+  const names = regions.map((r) => r.name), signs = regions.map((r) => r.sign ?? r.name);
+  for (const n of signs) if (signs.indexOf(n) !== signs.lastIndexOf(n)) errors.push(`${code}: Beschriftung ${n} doppelt`);
+  if (["JP", "KR", "RU", "TH"].includes(code)) for (const r of regions) if (!r.sign) errors.push(`${r.code}: Landesschrift fehlt`);
   for (const n of names) if (names.indexOf(n) !== names.lastIndexOf(n)) errors.push(`${code}: Name ${n} doppelt`);
   countries.push({ code, view: REGION_VIEW[code], regions });
   writeFileSync(`${OUT}/regions/${code}.json`, JSON.stringify(Object.fromEntries(shapes.map((s) => [s.code, s.polys]))));
@@ -42,6 +49,7 @@ const clues = REGION_CLUES.map((c) => {
   if (svg) writeFileSync(`public/media/${name}`, svg);
   return { ...c, ...(photos.length && { photos }), ...(svg && { drawing: `media/${name}` }) };
 });
+for (const x of Object.keys(REGION_SIGNS)) if (!countries.some((c) => c.regions.some((r) => r.code === x))) errors.push(`Beschriftung für unbekannte Region ${x}`);
 for (const p of PHOTOS) if (!REGION_CLUES.some((c) => c.id === p.clue)) errors.push(`Foto ${p.file}: Merkmal ${p.clue} fehlt`);
 for (const id of Object.keys(REGION_DRAWINGS)) if (!REGION_CLUES.some((c) => c.id === `region:${id}`)) errors.push(`Zeichnung ${id}: Merkmal fehlt`);
 for (const c of clues) {
@@ -59,7 +67,7 @@ if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 for (const h of countries) {
   const own = clues.filter((c) => c.country === h.code);
   if (!own.length) throw new Error(`${h.code}: keine Merkmale`);
-  for (const c of own) if (!(["region", "clue"] as const).some((t) => regionQuestion(t, c, own, h.regions, 1, Math.random))) console.warn(`${c.id}: nur als Kartenfrage möglich`);
+  for (const c of own) if (!regionQuestion("region", c, h.regions, 1, Math.random)) console.warn(`${c.id}: nur als Kartenfrage möglich`);
 }
 const sources = JSON.parse(readFileSync(`${OUT}/sources.json`, "utf8")) as string[];
 writeFileSync(`${OUT}/sources.json`, JSON.stringify([...new Set([...sources, ...clues.flatMap((c) => c.sources)])].sort()));

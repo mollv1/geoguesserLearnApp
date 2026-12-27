@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import type { Clue, Country } from "../content/types";
-import { buildQuestion, type QuestionType } from "../src/engine/questions";
+import { buildQuestion } from "../src/engine/questions";
 
 export function validateContent(countries: Country[], clues: Clue[], ids: string[] = clues.map((c) => c.id), mediaRoot = "public/"): string[] {
   const errors: string[] = [];
@@ -29,13 +29,11 @@ export function validateContent(countries: Country[], clues: Clue[], ids: string
   if (errors.length) return errors;
   // Jede mögliche Frage muss genau eine richtige Auswahl haben.
   for (const country of countries) for (const clue of clues.filter((c) => c.countries.includes(country.code) && c.confidence !== "unverified"))
-    for (const type of ["image-to-country", "country-to-image"] as QuestionType[]) for (const level of [1, 3] as const) {
-      const q = buildQuestion({ type, clue, country: country.code, level, countries, clues, random: Math.random });
+    for (const level of [1, 3] as const) {
+      const q = buildQuestion({ type: "image-to-country", clue, country: country.code, level, countries, clues, random: Math.random });
       if (!q) continue;
-      const right = q.options.filter((o) => q.type === "image-to-country"
-        ? clue.countries.includes(o) || clue.alsoIn.includes(o)
-        : (() => { const x = clues.find((k) => k.id === o)!; return x.countries.includes(country.code) || x.alsoIn.includes(country.code); })());
-      if (right.length !== 1 || !right.includes(q.answer)) errors.push(`${clue.id}/${country.code}/${type}: ${right.length} richtige Antworten`);
+      const right = q.options.filter((o) => clue.countries.includes(o) || clue.alsoIn.includes(o));
+      if (right.length !== 1 || !right.includes(q.answer)) errors.push(`${clue.id}/${country.code}: ${right.length} richtige Antworten`);
     }
   return errors;
 }

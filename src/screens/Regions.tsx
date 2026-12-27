@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import type { RegionClue } from "../../content/region-clue";
-import { country, loadRegionShapes, REGION_COUNTRIES, regionClues, regionCountry } from "../data";
+import { REGION_SHORT } from "../../content/region-signs";
+import { country, loadRegionShapes, placeClues, REGION_COUNTRIES, regionClues, regionCountry } from "../data";
 import { band, cardKey, cardMastery } from "../engine/mastery";
-import { holdsIn, regionMastery, regionScoreKey } from "../engine/regions";
+import { holdsIn, placeClue, regionMastery, regionScoreKey, type RegionTopic } from "../engine/regions";
 import { t } from "../i18n";
 import { regionLayer, WorldMap, type Paint } from "../map/WorldMap";
 import { BAND_COLOR } from "../ui/colors";
 import { useApp } from "../ui/state";
 import { Zoom } from "../ui/Zoom";
 import { Examples } from "../ui/ClueMedia";
+import { LevelPicker } from "../ui/LevelPicker";
 import { Tabs } from "../ui/Tabs";
 
 export const bandColor = (percent: number, learned: number) => BAND_COLOR[band(percent, learned) as keyof typeof BAND_COLOR];
@@ -59,23 +61,39 @@ const HOLDS = "#2f9a50", ALSO = "#a4cf5c", PLAIN = "#a9b2b3";
 export const cluePaint = (code: string, clue: RegionClue, ring?: Record<string, string>): Map<string, Paint> =>
   new Map(regionCountry(code).regions.map((r) => [r.code, { fill: clue.regions.includes(r.code) ? HOLDS : clue.alsoIn.includes(r.code) ? ALSO : PLAIN, ring: ring?.[r.code] }]));
 
+/** Was man zu einer Region wissen muss: Beschriftung, Kürzel und Nachbarn. */
+export function PlaceFacts({ code, region }: { code: string; region: string }) {
+  const r = regionCountry(code).regions.find((x) => x.code === region)!;
+  return (
+    <>
+      {r.sign && <p><b>{t.regions.sign}:</b> <span lang="und">{r.sign}</span></p>}
+      {r.short && <p><b>{t.regions.short[REGION_SHORT[code]]}:</b> {r.short}</p>}
+      {r.near.length > 0 && <p><b>{t.regions.near}:</b> {r.near.map((x) => regionName(code, x)).join(", ")}.</p>}
+    </>
+  );
+}
+
+/** Bleibt gewählt, solange die App offen ist. */
+let savedTopic: RegionTopic = "clues";
+
 /** Karte eines Landes mit seinen Regionen, dazu Lernen, Quiz und alle Merkmale zum Nachschlagen. */
 export function RegionScreen({ code }: { code: string }) {
   const { progress, go, back } = useApp();
-  const layer = useRegionLayer(code), home = regionCountry(code), clues = regionClues(code);
+  const layer = useRegionLayer(code), home = regionCountry(code), [topic, setTopic] = useState(savedTopic), places = topic === "places", clues = places ? placeClues(code) : regionClues(code);
   const [region, setRegion] = useState<string>();
   const [open, setOpen] = useState<string>();
-  const now = new Date(), m = regionMastery(clues, progress, now), record = progress.highscores[regionScoreKey(code)]?.score;
+  const now = new Date(), m = regionMastery(clues, progress, now), record = progress.highscores[regionScoreKey(code, topic)]?.score;
   const shown = clues.find((c) => c.id === open);
   const paint = useMemo(() => {
     if (shown) return cluePaint(code, shown, region ? { [region]: "#0a4fa3" } : undefined);
     const at = new Date();
-    return new Map<string, Paint>(home.regions.map((r) => { const x = regionMastery(clues.filter((c) => holdsIn(c, r.code)), progress, at); return [r.code, { fill: bandColor(x.percent, x.learned), ring: r.code === region ? "#0a4fa3" : undefined }]; }));
+    return new Map<string, Paint>(home.regions.map((r) => { const x = regionMastery(clues.filter((c) => holdsIn(c, r.code)), progress, at); return [r.code, { fill: bandColor(x.percent, x.learned), ring: r.code === region ? "#0a4fa3" : undefined, label: places && r.code === region ? r.name : undefined }]; }));
     // clues hängt nur vom Land ab
-  }, [code, shown, region, progress]);
-  const list = region ? clues.filter((c) => holdsIn(c, region)) : clues;
+  }, [code, topic, shown, region, progress]);
+  const byName = places ? [...home.regions].sort((a, b) => a.name.localeCompare(b.name, "de")) : [];
+  const list = places ? [] : region ? clues.filter((c) => holdsIn(c, region)) : clues;
   const groups = Object.entries(t.regions.categories).map(([k, name]) => ({ k, name, items: list.filter((c) => c.category === k) })).filter((g) => g.items.length);
-  const play = (mode: "learn" | "quiz") => go({ name: "region-play", code, mode, run: Date.now() });
+  const play = (mode: "learn" | "quiz") => go({ name: "region-play", code, mode, topic, run: Date.now() });
   return (
     <main className="home">
       {layer ? <WorldMap layer={layer} paint={paint} focus="all" onPick={(r) => { setOpen(undefined); setRegion(r === region ? undefined : r); }} label={t.regions.mapLabel(country(code).name)} redraw={progress.settings.theme} /> : <div className="map" />}
@@ -85,13 +103,21 @@ export function RegionScreen({ code }: { code: string }) {
           <span className="percent" style={{ ["--c" as string]: bandColor(m.percent, m.learned) }}>{m.percent}%</span>
           <button type="button" className="icon-btn" aria-label={t.country.close} onClick={back}>×</button>
         </div>
-        <p className="muted">{t.country.learned(m.learned, m.total)}{record ? ` · ${t.country.record}: ${record} ${t.country.points}` : ""}</p>
+        <div className="seg seg-wide" role="group" aria-label={t.regions.topicLabel}>{(["clues", "places"] as const).map((x) => <button key={x} type="button" aria-pressed={topic === x} onClick={() => { savedTopic = x; setTopic(x); setOpen(undefined); setRegion(undefined); }}>{t.regions.topics[x]}</button>)}</div>
+        <p className="muted">{places ? t.regions.placesLearned(m.learned, m.total) : t.country.learned(m.learned, m.total)}{record ? ` · ${t.country.record}: ${record} ${t.country.points}` : ""}</p>
         <div className="dock-main">
           <button type="button" className="btn btn-main" onClick={() => play("learn")}>{t.country.learn}</button>
           <button type="button" className="btn btn-alt" onClick={() => play("quiz")}>{t.country.quiz}</button>
         </div>
-        {region ? <div className="region-head"><h2>{t.regions.inRegion(home.regions.find((r) => r.code === region)!.name)}</h2><button type="button" className="link" onClick={() => setRegion(undefined)}>{t.regions.all}</button></div> : <p className="muted">{t.regions.tapHint}</p>}
-        {!groups.length && <p>{t.regions.none}</p>}
+        <LevelPicker />
+        {places && <p className="muted">{t.regions.placesHint}</p>}
+        {places && region && <section className="region-card"><h2>{regionName(code, region)}</h2><PlaceFacts code={code} region={region} /></section>}
+        {places && <section className="region-group"><h2>{t.regions.placesList}</h2><ul>{byName.map((r) => {
+          const card = progress.cards[cardKey(code, placeClue(code, r).id)];
+          return <li key={r.code}><button type="button" aria-pressed={r.code === region} onClick={() => setRegion(r.code === region ? undefined : r.code)}><i style={{ background: bandColor(cardMastery(card, now) * 100, card ? 1 : 0) }} /><span>{r.name}{r.sign && <small lang="und">{r.sign}</small>}</span>{r.short && <b>{r.short}</b>}</button></li>;
+        })}</ul></section>}
+        {places ? null : region ? <div className="region-head"><h2>{t.regions.inRegion(home.regions.find((r) => r.code === region)!.name)}</h2><button type="button" className="link" onClick={() => setRegion(undefined)}>{t.regions.all}</button></div> : <p className="muted">{t.regions.tapHint}</p>}
+        {!places && !groups.length && <p>{t.regions.none}</p>}
         {groups.map((g) => (
           <section key={g.k} className="region-group"><h2>{g.name}</h2><ul>{g.items.map((c) => {
             const card = progress.cards[cardKey(code, c.id)], on = open === c.id;

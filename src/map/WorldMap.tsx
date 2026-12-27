@@ -8,8 +8,11 @@ import { COUNTRIES, SHAPES } from "../data";
 import { t } from "../i18n";
 
 export type Paint = { fill: string; alpha?: number; label?: string; ring?: string };
+/** Farben einer Kartenfrage: steht zur Wahl, gewählt, steht nicht zur Wahl. */
+export const CHOICE: Paint = { fill: "#6f9fd0" }, PICKED: Paint = { fill: "#ffc81f", ring: "#0a4fa3" }, OFF: Paint = { fill: "#a9b2b3", alpha: 0.35 };
 type Props = {
   paint: Map<string, Paint>;
+  /** «all», ein Kontinent, ein Code oder `withRegions(…)`. */
   focus?: Continent | "all" | string;
   onPick?: (code: string) => void;
   label: string;
@@ -45,6 +48,8 @@ export function regionLayer(country: string, polygons: Record<string, number[][]
   const box: Box = a && b ? [a[0], a[1], b[0], b[1]] : [Math.min(...own.map((s) => s.box[0][0])), Math.min(...own.map((s) => s.box[0][1])), Math.max(...own.map((s) => s.box[1][0])), Math.max(...own.map((s) => s.box[1][1]))];
   return { shapes: own, back, view: box, points: new Map(centers.map((c) => [c.code, projection(c.center) as [number, number]])) };
 }
+/** Ganzes Land, erweitert um diese Regionen. Alaska oder die Kanaren liegen sonst ausserhalb des Bildes. */
+export const withRegions = (codes: string[]) => `+${codes.join("+")}`;
 const TOP = projection([0, 78])![1], BOTTOM = projection([0, -57])![1];
 const countryPoints = new Map(COUNTRIES.map((c) => [c.code, projection(c.center) as [number, number]]));
 const VIEWS: Record<Continent, [number, number, number, number]> = {
@@ -116,6 +121,10 @@ export function WorldMap({ paint, focus = "all", onPick, label, redraw, layer }:
     };
     const target = (f: string): ZoomTransform => {
       if (f === "all") return layer ? fit(...layer.view) : fit(0, TOP, SIZE, BOTTOM, 1);
+      if (f.startsWith("+") && layer) {
+        const boxes = f.slice(1).split("+").flatMap((c) => shapeOf.get(c)?.main ?? []), xs = boxes.map((b) => b[0]), ys = boxes.map((b) => b[1]), [x0, y0, x1, y1] = layer.view;
+        return fit(Math.min(x0, ...xs), Math.min(y0, ...ys), Math.max(x1, ...xs), Math.max(y1, ...ys));
+      }
       if (f in VIEWS) { const [a, b, c, d] = VIEWS[f as Continent], p = projection([a, b])!, q = projection([c, d])!; return fit(p[0], p[1], q[0], q[1], 1); }
       const s = shapeOf.get(f), p = points.get(f);
       if (s && Math.sqrt(s.area) > 1.5) { const mx = (s.main[1][0] - s.main[0][0]) * 0.9 + 6, my = (s.main[1][1] - s.main[0][1]) * 0.9 + 6; return fit(s.main[0][0] - mx, s.main[0][1] - my, s.main[1][0] + mx, s.main[1][1] + my); }

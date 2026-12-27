@@ -107,7 +107,7 @@ export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Da
     if (count >= ROUND) break;
     const again = usedClues.has(x.clue.id);
     if (again && picked.length > ROUND && x.shot === undefined) continue;
-    const q = questionFor(x.country, x.clue, cfg.mode, data, p, now, random, x.versus, mix && !cfg.countries.includes(x.country), cfg.duel ? cfg.countries : undefined, x.shot);
+    const q = questionFor(x.country, x.clue, cfg.mode, data, p, now, random, x.versus, cfg.duel ? cfg.countries : undefined, x.shot);
     if (!q) continue;
     usedClues.add(x.clue.id); count++;
     if (cfg.mode === "learn" && !x.card && !again) intros.push({ kind: "intro", country: x.country, clueId: x.clue.id }, { kind: "question", question: q });
@@ -124,23 +124,21 @@ export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Da
   return [...out, ...steps];
 }
 
-export function questionFor(country: string, clue: ClueRef, mode: Mode, data: Data, p: Progress, now: Date, random: Random, include?: string, nameIt = false, only?: string[], shot?: number): Question | null {
+export function questionFor(country: string, clue: ClueRef, mode: Mode, data: Data, p: Progress, now: Date, random: Random, include?: string, only?: string[], shot?: number): Question | null {
   const level: Level = p.settings.level || Math.max(autoLevel(p.cards[cardKey(country, clue.id)], now), only ? 3 : mode === "quiz" || include ? 2 : 1) as Level;
   const confusedWith = Object.entries(p.confusions).filter(([k]) => k.startsWith(`${country}>`) || k.endsWith(`>${country}`)).map(([k]) => k.replace(country, "").replace(">", ""));
   const picked = pickType(level, p.settings.mapQuestions && !only, random);
-  // Vergleichsländer fragen nach dem Land, sonst verriete schon die Frage, worum es geht.
-  const first = nameIt && picked === "country-to-image" ? "image-to-country" : picked;
-  for (const type of [first, "image-to-country", "country-to-image"] as const) {
+  for (const type of [picked, "image-to-country"] as const) {
     const q = buildQuestion({ type, clue, country, level, ...data, confusedWith, include, only, shot, random });
     if (q) return q;
   }
-  return p.settings.mapQuestions ? buildQuestion({ type: "map", clue, country, level, ...data, random }) : null;
+  return p.settings.mapQuestions ? buildQuestion({ type: "map", clue, country, level: 4, ...data, random }) : null;
 }
 
 /** Falsch beantwortete Fragen kommen in derselben Runde einmal neu gemischt zurück. */
 export function requeue(steps: Step[], at: number, q: Question, data: Data, p: Progress, now: Date, random: Random, only?: string[]): Step[] {
   const clue = data.clues.find((c) => c.id === q.clueId);
-  const again = clue && questionFor(q.country, clue, "learn", data, p, now, random, undefined, false, only);
+  const again = clue && questionFor(q.country, clue, "learn", data, p, now, random, undefined, only);
   if (!again) return steps;
   const pos = Math.min(steps.length, at + 4);
   return [...steps.slice(0, pos), { kind: "question", question: again }, ...steps.slice(pos)];

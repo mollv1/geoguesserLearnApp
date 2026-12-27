@@ -1,7 +1,7 @@
 import type { Media } from "./types";
 
 /** Bauform der Merkmale, die ein Land in Regionen aufteilen. */
-export type RegionCategory = "pole" | "script" | "landscape" | "object" | "road" | "phone" | "postal";
+export type RegionCategory = "pole" | "script" | "landscape" | "object" | "road" | "phone" | "postal" | "place";
 /** Foto aus der Region, aus content/region-photos.json. */
 export type RegionPhoto = Media & { region: string };
 export type RegionClue = {
