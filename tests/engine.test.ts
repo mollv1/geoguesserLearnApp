@@ -7,7 +7,7 @@ import { appliesTo, buildQuestion, categoryIndex, isCorrect, isSafeDistractor, p
 import { points } from "../src/engine/score";
 import { planSession, requeue, ROUND, scoreKey } from "../src/engine/session";
 import { newCard, retrievability, review } from "../src/engine/srs";
-import type { RegionClue } from "../content/regions";
+import type { RegionClue } from "../content/region-clue";
 import { applyRegionAnswer, holdsIn, isRegionCorrect, planRegions, regionMastery, regionQuestion, REGION_ROUND, type Region } from "../src/engine/regions";
 import { isNewer } from "../src/ui/update";
 import { validateContent } from "../scripts/validate";
@@ -263,6 +263,17 @@ describe("Auswahl nach dem Vorbild der Profis", () => {
   });
 });
 
+describe("Reihenfolge der Profis", () => {
+  it("führt Vorwahl und Internet-Endung erst nach dem ein, was man auf der Strasse sieht", () => {
+    for (const code of ["FR", "JP", "BR"]) {
+      const steps = planSession({ mode: "learn", countries: [code] }, index, emptyProgress(), NOW, seeded(3));
+      const intros = steps.flatMap((s) => (s.kind === "intro" && s.country === code ? [s.clueId] : []));
+      expect(intros.length).toBeGreaterThan(0);
+      expect(intros.filter((id) => /^(tld|phone-code):/.test(id))).toEqual([]);
+    }
+  });
+});
+
 describe("Regionen", () => {
   const data = JSON.parse(readFileSync("src/generated/regions.json", "utf8")) as { countries: { code: string; regions: Region[] }[]; clues: RegionClue[] };
   const of = (code: string) => ({ clues: data.clues.filter((c) => c.country === code), regions: data.countries.find((c) => c.code === code)!.regions });
@@ -274,6 +285,25 @@ describe("Regionen", () => {
       if (!q) continue;
       expect(new Set(q.options).size).toBe(4);
       expect(q.options.filter((o) => isRegionCorrect(q, o, own))).toEqual([type === "region" ? q.region : c.id]);
+    }
+  });
+
+  it("zeigt ein Foto nur mit der Region, aus der es stammt", () => {
+    const random = seeded(21);
+    for (const c of data.clues.filter((x) => x.photos)) for (let i = 0; i < 6; i++) {
+      const { clues: own, regions } = of(c.country), q = regionQuestion("region", c, own, regions, 2, random) ?? regionQuestion("tap", c, own, regions, 2, random)!;
+      expect(c.photos!.find((p) => p.src === q.photo)!.region).toBe(q.region);
+    }
+  });
+
+  it("lehrt in Japan zuerst die Masten und fragt im Quiz höchstens zwei Zahlen", () => {
+    const { clues: own, regions } = of("JP"), category = (id: string) => own.find((c) => c.id === id)!.category;
+    const learn = planRegions("learn", own, regions, emptyProgress(), NOW, seeded(8));
+    expect(learn.flatMap((s) => (s.kind === "intro" ? [category(s.clueId)] : []))).toEqual(["pole", "pole", "pole", "pole"]);
+    for (let n = 1; n < 20; n++) {
+      const quiz = planRegions("quiz", own, regions, emptyProgress(), NOW, seeded(n));
+      expect(quiz).toHaveLength(REGION_ROUND);
+      expect(quiz.filter((s) => s.kind === "question" && ["phone", "postal"].includes(category(s.question.clueId))).length).toBeLessThanOrEqual(2);
     }
   });
 

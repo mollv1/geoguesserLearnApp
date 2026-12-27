@@ -1,4 +1,4 @@
-import type { RegionClue } from "../../content/regions";
+import type { RegionClue } from "../../content/region-clue";
 import { autoLevel, cardKey, cardMastery } from "./mastery";
 import type { CardState, Progress } from "./progress";
 import { shuffle, type Level, type Random } from "./questions";
@@ -7,7 +7,7 @@ import { isDue, newCard, review } from "./srs";
 export type Region = { code: string; name: string; center: [number, number] };
 export type RegionQuestionType = "tap" | "region" | "clue";
 /** tap: Region auf der Karte. region: Name der Region. clue: Was passt zur Region? */
-export type RegionQuestion = { type: RegionQuestionType; clueId: string; region: string; options: string[]; level: Level };
+export type RegionQuestion = { type: RegionQuestionType; clueId: string; region: string; options: string[]; level: Level; /** Bild zur Frage. region ist dann der Ort der Aufnahme. */ photo?: string };
 export type RegionStep = { kind: "intro"; clueId: string } | { kind: "question"; question: RegionQuestion };
 export type RegionMode = "learn" | "quiz";
 
@@ -19,12 +19,18 @@ const HISTORY = 8;
 export const holdsIn = (c: RegionClue, region: string) => c.regions.includes(region) || c.alsoIn.includes(region);
 export const isRegionCorrect = (q: RegionQuestion, given: string, clues: RegionClue[]) => holdsIn(clues.find((c) => c.id === (q.type === "clue" ? given : q.clueId))!, q.type === "clue" ? q.region : given);
 
+/** Reihenfolge der Profis: Schrift und Masten entscheiden am meisten, Vorwahl und Postleitzahl sieht man selten. */
+const RANK: Record<RegionClue["category"], number> = { script: 0, pole: 0, landscape: 1, object: 1, road: 1, phone: 2, postal: 2 };
+export const isNumber = (c: RegionClue) => c.category === "phone" || c.category === "postal";
+const NUMBERS_IN_QUIZ = 2;
+
 const distance = (a: Region, b: Region) => Math.hypot((a.center[0] - b.center[0]) * Math.cos((a.center[1] * Math.PI) / 180), a.center[1] - b.center[1]);
 
 /** Vier Auswahlen mit genau einer richtigen, oder null, wenn es zu wenige sichere falsche gibt. */
 export function regionQuestion(type: RegionQuestionType, clue: RegionClue, clues: RegionClue[], regions: Region[], level: Level, random: Random): RegionQuestion | null {
-  const region = clue.regions[Math.floor(random() * clue.regions.length)];
-  const base = { type, clueId: clue.id, region, level };
+  const shot = type === "clue" ? undefined : clue.photos?.[Math.floor(random() * clue.photos.length)];
+  const region = shot?.region ?? clue.regions[Math.floor(random() * clue.regions.length)];
+  const base = { type, clueId: clue.id, region, level, ...(shot && { photo: shot.src }) };
   if (type === "tap") return { ...base, options: [] };
   if (type === "region") {
     const home = regions.find((r) => r.code === region)!;
@@ -33,7 +39,9 @@ export function regionQuestion(type: RegionQuestionType, clue: RegionClue, clues
     const wrong = (level >= 3 ? safe.sort((a, b) => distance(home, a) - distance(home, b)).slice(0, 6) : safe).slice(0, 6);
     return wrong.length < 3 ? null : { ...base, options: shuffle([region, ...shuffle(wrong, random).slice(0, 3).map((r) => r.code)], random) };
   }
-  const wrong = shuffle(clues.filter((c) => c.category === clue.category && !holdsIn(c, region)), random).slice(0, 3);
+  // Zuerst Merkmale der gleichen Art, dann anderes, was man auf der Strasse sieht.
+  const others = shuffle(clues.filter((c) => !holdsIn(c, region)), random), alike = others.filter((c) => c.category === clue.category);
+  const wrong = [...alike, ...(isNumber(clue) ? [] : others.filter((c) => c.category !== clue.category && !isNumber(c)))].slice(0, 3);
   return wrong.length < 3 ? null : { ...base, options: shuffle([clue.id, ...wrong.map((c) => c.id)], random) };
 }
 
@@ -49,11 +57,12 @@ export function regionQuestionFor(clue: RegionClue, clues: RegionClue[], regions
 export function planRegions(mode: RegionMode, clues: RegionClue[], regions: Region[], p: Progress, now: Date, random: Random): RegionStep[] {
   const ask = (c: RegionClue): RegionStep => ({ kind: "question", question: regionQuestionFor(c, clues, regions, p, now, random, mode) });
   const mixed = shuffle(clues, random), cardOf = (c: RegionClue) => p.cards[cardKey(c.country, c.id)];
-  if (mode === "quiz") return mixed.slice(0, REGION_ROUND).map(ask);
+  if (mode === "quiz") {
+    const numbers = mixed.filter(isNumber), sights = mixed.filter((c) => !isNumber(c)).slice(0, REGION_ROUND - Math.min(NUMBERS_IN_QUIZ, numbers.length));
+    return shuffle([...sights, ...numbers.slice(0, REGION_ROUND - sights.length)], random).map(ask);
+  }
   const byDue = (a: RegionClue, b: RegionClue) => cardOf(a).srs.dueAt.localeCompare(cardOf(b).srs.dueAt);
-  // Was man sieht, kommt vor Zahlen: Schrift, Landschaft und Masten helfen in jeder Runde.
-  const seen = (c: RegionClue) => (["phone", "postal"].includes(c.category) ? 1 : 0);
-  const fresh = mixed.filter((c) => !cardOf(c)).sort((a, b) => seen(a) - seen(b)).slice(0, NEW_PER_ROUND);
+  const fresh = mixed.filter((c) => !cardOf(c)).sort((a, b) => RANK[a.category] - RANK[b.category]).slice(0, NEW_PER_ROUND);
   const old = [...mixed.filter((c) => cardOf(c) && isDue(cardOf(c).srs, now)).sort(byDue), ...mixed.filter((c) => cardOf(c) && !isDue(cardOf(c).srs, now)).sort(byDue)].slice(0, REGION_ROUND - fresh.length);
   const out: RegionStep[] = [], known = old.map(ask);
   for (let i = 0; i < fresh.length; i += 2) {

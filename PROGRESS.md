@@ -10,7 +10,8 @@
 - 1733 Fotos aus 121 Ländern (Mapillary und Wikimedia Commons), alle von Auge geprüft. Urheber und Lizenz erscheinen erst nach der Antwort, die ganze Liste steht in den Einstellungen
 - Strassenbilder aus 121 Ländern mit Text, woran man das Land erkennt, dazu 18 Merkmale zu Wegweisern und Tempotafeln
 - 31 Gruppen ähnlicher Länder (zum Beispiel Indien, Nepal, Bangladesch) mit eigener Runde und Unterschieden nach Fehlern
-- Tab «Regionen»: 21 Länder, 336 Merkmale (Schrift, Landschaft, Masten, Strassennummern, Vorwahlen, Postleitzahlen). Antwort durch Antippen der Region, Auswahl der Region oder Auswahl des Merkmals (Fragetypen 4 und 5). Eigene Beherrschung pro Land, sie zählt nicht zur Weltkarte
+- Tab «Regionen»: 21 Länder, 458 Merkmale (Masten und Plaketten, Schrift, Pflanzen und Erde, Häuser, Strassenschilder, Vorwahlen, Postleitzahlen), 75 Fotos bei 47 Merkmalen. Antwort durch Antippen der Region, Auswahl der Region oder Auswahl des Merkmals (Fragetypen 4 und 5). Eigene Beherrschung pro Land, sie zählt nicht zur Weltkarte
+- Reihenfolge der Profis: Neues kommt in Stufen (Schrift, Linksverkehr, dann Poller, Masten, Linien, dann Strassenbild und Schilder, zuletzt Vorwahl und Internet-Endung). In den Regionen kommen Schrift und Masten zuerst, im Quiz höchstens zwei Zahlenfragen pro Runde
 - Car Meta: 37 Merkmale in Worten, mit Link auf einen zufälligen Ort in Google Street View (Blick aufs Auto) und auf Beispielbilder bei Geometas
 - Jedes Bild lässt sich antippen und vergrössern (Finger, Doppeltipp, Tasten). Zurück schliesst zuerst das grosse Bild
 - Beherrschung pro Land und Kategorie, FSRS-7, automatische oder feste Stufe 1 bis 4, Verblassen
@@ -27,6 +28,7 @@
 - Vale: Keine gezeichneten Autos und Kennzeichen. Kennzeichen und Taxis gibt es nur mit Foto, das Car Meta in Worten.
 - Vale: Kein eigener Google-Schlüssel, das ist zu aufwendig. Stattdessen offizielle Maps-Links ohne Schlüssel (`content/places.json` enthält die Orte). Google zeigt dort den Ortsnamen.
 - Regionen: `content/regions.ts` (Merkmale), `content/regions/*.json` (Flächen aus Natural Earth, erzeugt mit `scripts/region-shapes.py`). `alsoIn` zählt auf der Karte als richtig und steht nie in der Auswahl.
+- Merkmale der Profis für Regionen: `content/regions-pro.ts`, Fotos in `content/region-photos/` mit Liste `content/region-photos.json`. Die Region jedes Fotos ist aus den Koordinaten berechnet. Eine Frage mit Foto fragt immer nach der Region, aus der es stammt.
 - App-ID `io.github.mollv1.metamap`, nie ändern.
 - Karte: D3-geo auf Canvas, einmal projiziert. Kein MapLibre, weil es nur Flächen braucht.
 - Spielstand: JSON-Datei im App-Speicher mit Sicherungskopie statt SQLite. Der Stand ist klein und wird immer ganz geladen. Im Browser IndexedDB.
@@ -36,7 +38,9 @@
 
 ## Unsicher oder offen
 
-- **Regionen:** Vorwahlen, Postleitzahlen und Schriften haben Sicherheit `high`. Landschaft, Masten und Kennzeichen stützen sich auf Wikipedia und Community-Seiten (`medium`), Übergänge stehen in `alsoIn`. Es gibt dort noch keine Fotos.
+- **Regionen:** Vorwahlen, Postleitzahlen und Schriften haben Sicherheit `high`. Landschaft, Masten und Kennzeichen stützen sich auf Wikipedia und Community-Seiten (`medium`), Übergänge stehen in `alsoIn`. Fotos gibt es erst für einen Teil.
+- **Mastplaketten in Japan:** Beschreibungen aus dem japanischen GeoGuessr-Wiki, geopinning.space und Geometas. Fotos gibt es für Hokkaidō, Tōhoku, Tepco, Chūbu, Kansai, die Schrift ist darauf oft klein. Für Hokuriku, Chūgoku, Shikoku, Kyūshū und Okinawa fehlt ein eindeutiges Foto. Für Shizuoka und Fukui gelten je zwei Stromfirmen.
+- Wo eine Pflanze auch noch wächst (`alsoIn`), ist grosszügig geschätzt, damit keine Antwort zu Unrecht als falsch gilt.
 - Der Link zu Street View führt zu einem zufälligen Ort. Nicht jede Aufnahme im Land zeigt das Merkmal, und einzelne Orte können ohne Aufnahme sein. Aus der Bauumgebung ist Google Maps nicht erreichbar, darum ungetestet.
 - Die Texte zu den Strassenbildern stützen sich auf Community-Seiten. Für die Ukraine liefert Mapillary keine Bilder, darum fehlt dort das Strassenbild.
 
@@ -64,7 +68,7 @@ Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfs
 
 ## Nächste Schritte
 
-1. Vale testet Version 0.6.0.
-2. Fotos für die Landschaften und Masten der Regionen suchen.
-3. Weitere Länder für die Regionen und mehr Merkmale, wo es erst Vorwahlen gibt (Neuseeland, Südkorea, Türkei).
+1. Vale testet Version 0.7.0.
+2. Fotos für die restlichen Regionen, vor allem Mastköpfe in Japan, Indien und Brasilien.
+3. Weitere Länder für die Regionen und mehr Merkmale, wo es erst Vorwahlen gibt (Südkorea, Neuseeland).
 4. Rest von Phase 2 und Phase 3 nach dem Master-Prompt.

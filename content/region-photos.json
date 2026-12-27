@@ -1,0 +1,677 @@
+[
+ {
+  "file": "r-9ae2c5c41c.webp",
+  "clue": "region:CL:landscape:atacama",
+  "region": "CL-AT",
+  "author": "senid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1008653200323809"
+ },
+ {
+  "file": "r-4234abafd9.webp",
+  "clue": "region:CL:landscape:atacama",
+  "region": "CL-AN",
+  "author": "bct",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1161292936477942"
+ },
+ {
+  "file": "r-e2de795cc4.webp",
+  "clue": "region:ES:landscape:canary",
+  "region": "ES-Kanaren",
+  "author": "ogladaj",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=168414208532016"
+ },
+ {
+  "file": "r-b8df532d38.webp",
+  "clue": "region:ES:landscape:canary",
+  "region": "ES-Kanaren",
+  "author": "Brainus",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=151393770580520"
+ },
+ {
+  "file": "r-85ac8ad767.webp",
+  "clue": "region:US:landscape:joshua",
+  "region": "US-CA",
+  "author": "muthu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=300527714891621"
+ },
+ {
+  "file": "r-3ad52c5ede.webp",
+  "clue": "region:US:landscape:joshua",
+  "region": "US-CA",
+  "author": "hshearer",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=295221432104737"
+ },
+ {
+  "file": "r-becc67f7db.webp",
+  "clue": "region:US:landscape:joshua",
+  "region": "US-CA",
+  "author": "muthu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=258641766058773"
+ },
+ {
+  "file": "r-f9efb62b30.webp",
+  "clue": "region:US:landscape:saguaro",
+  "region": "US-AZ",
+  "author": "cookry",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1055463574979373"
+ },
+ {
+  "file": "r-b9c01bfac6.webp",
+  "clue": "region:US:landscape:saguaro",
+  "region": "US-AZ",
+  "author": "jalessio",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=137205648395837"
+ },
+ {
+  "file": "r-02173e82f2.webp",
+  "clue": "region:FR:landscape:landes",
+  "region": "FR-40",
+  "author": "miguel_andrade",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1414642870542954"
+ },
+ {
+  "file": "r-2f66d11fb0.webp",
+  "clue": "region:FR:landscape:landes",
+  "region": "FR-40",
+  "author": "miguel_andrade",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1603969001357425"
+ },
+ {
+  "file": "r-e6e69b05f9.webp",
+  "clue": "region:TR:landscape:cappadocia",
+  "region": "TR-50",
+  "author": "asturksever",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1210702076051609"
+ },
+ {
+  "file": "r-473aa5ae53.webp",
+  "clue": "region:NZ:landscape:hedges",
+  "region": "NZ-CAN",
+  "author": "3stripes",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=215155990144227"
+ },
+ {
+  "file": "r-838861ad1c.webp",
+  "clue": "region:NZ:landscape:hedges",
+  "region": "NZ-CAN",
+  "author": "1111",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=2918312338384803"
+ },
+ {
+  "file": "r-15e2dc0c10.webp",
+  "clue": "region:NZ:landscape:tussock",
+  "region": "NZ-OTA",
+  "author": "bmannz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=163823292334509"
+ },
+ {
+  "file": "r-92de019b4c.webp",
+  "clue": "region:NZ:landscape:tussock",
+  "region": "NZ-OTA",
+  "author": "elphix",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=5017441838350447"
+ },
+ {
+  "file": "r-cc230eaa86.webp",
+  "clue": "region:NZ:landscape:tussock",
+  "region": "NZ-OTA",
+  "author": "skillsy",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1278937067552090"
+ },
+ {
+  "file": "r-9b614c3cbb.webp",
+  "clue": "region:IT:landscape:tuscany",
+  "region": "IT-Toskana",
+  "author": "adirricor",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1168821273636195"
+ },
+ {
+  "file": "r-f119f645fe.webp",
+  "clue": "region:IT:landscape:puglia",
+  "region": "IT-Apulien",
+  "author": "bct",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1478442034083135"
+ },
+ {
+  "file": "r-b35750962d.webp",
+  "clue": "region:IT:landscape:poplar",
+  "region": "IT-Lombardei",
+  "author": "lucia_",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1476942417316213"
+ },
+ {
+  "file": "r-d61c0b6550.webp",
+  "clue": "region:IT:landscape:dolomites",
+  "region": "IT-Venetien",
+  "author": "atze02",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1682636396319914"
+ },
+ {
+  "file": "r-7d00743388.webp",
+  "clue": "region:ES:landscape:olives",
+  "region": "ES-Andalusien",
+  "author": "agpericot",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=269635604879678"
+ },
+ {
+  "file": "r-19bc673b7f.webp",
+  "clue": "region:ES:landscape:olives",
+  "region": "ES-Andalusien",
+  "author": "rainerup",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1203959473371393"
+ },
+ {
+  "file": "r-83e333cac4.webp",
+  "clue": "region:ES:landscape:dehesa",
+  "region": "ES-Extremadura",
+  "author": "juasmita",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=200147568775763"
+ },
+ {
+  "file": "r-1134df5dce.webp",
+  "clue": "region:ES:landscape:mancha",
+  "region": "ES-Kastilien-La Mancha",
+  "author": "miguel_andrade",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1711810923369874"
+ },
+ {
+  "file": "r-89607d2f27.webp",
+  "clue": "region:MX:landscape:yucatan",
+  "region": "MX-YUC",
+  "author": "z0rg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=225124902286048"
+ },
+ {
+  "file": "r-7173ca6fb4.webp",
+  "clue": "region:CL:landscape:steppe",
+  "region": "CL-MA",
+  "author": "kibour",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=154809309992731"
+ },
+ {
+  "file": "r-23202b1cf4.webp",
+  "clue": "region:US:landscape:plains",
+  "region": "US-KS",
+  "author": "kdot_restricted_use_23_usc_409",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=292497302357984"
+ },
+ {
+  "file": "r-dfdbdfe61e.webp",
+  "clue": "region:US:landscape:plains",
+  "region": "US-KS",
+  "author": "kdot_restricted_use_23_usc_409",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=4035605063163173"
+ },
+ {
+  "file": "r-8d11d81287.webp",
+  "clue": "region:US:landscape:corn",
+  "region": "US-IA",
+  "author": "quickness805",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1200826088795175"
+ },
+ {
+  "file": "r-48ee6f54f8.webp",
+  "clue": "region:US:landscape:redrock",
+  "region": "US-UT",
+  "author": "asellars",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=143710501128037"
+ },
+ {
+  "file": "r-99c09da238.webp",
+  "clue": "region:US:landscape:moss",
+  "region": "US-GA",
+  "author": "davegis",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=309738484020721"
+ },
+ {
+  "file": "r-177c4d69a8.webp",
+  "clue": "region:CA:landscape:bc",
+  "region": "CA-BC",
+  "author": "networklanman",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=148796574353745"
+ },
+ {
+  "file": "r-a3c8c023ce.webp",
+  "clue": "region:TH:landscape:oilpalm",
+  "region": "TH-81",
+  "author": "mapfool",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=280874233663205"
+ },
+ {
+  "file": "r-c472f0f7e6.webp",
+  "clue": "region:TH:landscape:oilpalm",
+  "region": "TH-81",
+  "author": "jrcarlsen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1393444914372216"
+ },
+ {
+  "file": "r-dad3c3a612.webp",
+  "clue": "region:FR:script:basque",
+  "region": "FR-64",
+  "author": "floetcheto",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1059830182947784"
+ },
+ {
+  "file": "r-0d9f7dd3ef.webp",
+  "clue": "region:FR:object:brick",
+  "region": "FR-62",
+  "author": "whatismoss",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1159124409288627"
+ },
+ {
+  "file": "r-302c333436.webp",
+  "clue": "region:FR:object:brick",
+  "region": "FR-59",
+  "author": "bernardvoyageur",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=150823743724900"
+ },
+ {
+  "file": "r-e3dba35ab4.webp",
+  "clue": "region:FR:landscape:beauce",
+  "region": "FR-28",
+  "author": "jerome_pietri",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=295391598989433"
+ },
+ {
+  "file": "r-97b3e7682f.webp",
+  "clue": "region:JP:landscape:hokkaido",
+  "region": "JP-01",
+  "author": "musashino5",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1609988532843113"
+ },
+ {
+  "file": "r-701ce7e554.webp",
+  "clue": "region:JP:landscape:hokkaido",
+  "region": "JP-01",
+  "author": "irvinfly",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=2690244767850684"
+ },
+ {
+  "file": "r-3a8302d152.webp",
+  "clue": "region:JP:landscape:okinawa",
+  "region": "JP-47",
+  "author": "Kamikou",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1118314523753673"
+ },
+ {
+  "file": "r-c24b4a7356.webp",
+  "clue": "region:JP:landscape:okinawa",
+  "region": "JP-47",
+  "author": "okkin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1689747048872029"
+ },
+ {
+  "file": "r-4db51ef400.webp",
+  "clue": "region:JP:object:roof-red",
+  "region": "JP-32",
+  "author": "yasunari",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1081003758086807"
+ },
+ {
+  "file": "r-7a4a0f654f.webp",
+  "clue": "region:JP:object:roof-red",
+  "region": "JP-32",
+  "author": "yasunari",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1091822256587761"
+ },
+ {
+  "file": "r-90aac8b082.webp",
+  "clue": "region:AR:landscape:misiones",
+  "region": "AR-N",
+  "author": "santiagoperalta",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=289099022894346"
+ },
+ {
+  "file": "r-9c04e8da13.webp",
+  "clue": "region:AU:landscape:red",
+  "region": "AU-WA",
+  "author": "bob3bob3",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=293254975825674"
+ },
+ {
+  "file": "r-cbaf4abd95.webp",
+  "clue": "region:BR:landscape:terraroxa",
+  "region": "BR-PR",
+  "author": "adrianitaga28",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1375931482821996"
+ },
+ {
+  "file": "r-e05c0157fa.webp",
+  "clue": "region:IN:landscape:palmyra",
+  "region": "IN-TN",
+  "author": "jothishbabu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=182655000435980"
+ },
+ {
+  "file": "r-9e3025c4b2.webp",
+  "clue": "region:IN:landscape:coconut-coast",
+  "region": "IN-GA",
+  "author": "edz3056",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1447650858918787"
+ },
+ {
+  "file": "r-a0b69ca66e.webp",
+  "clue": "region:IN:landscape:desert",
+  "region": "IN-RJ",
+  "author": "BhavinShah",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1271967400305002"
+ },
+ {
+  "file": "r-ee133c5b92.webp",
+  "clue": "region:TR:landscape:east",
+  "region": "TR-36",
+  "author": "healixx",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=308915394008078"
+ },
+ {
+  "file": "r-47a86dfe49.webp",
+  "clue": "region:ZA:landscape:cape",
+  "region": "ZA-WC",
+  "author": "bergie",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=125483322877840"
+ },
+ {
+  "file": "r-c12d880c3e.webp",
+  "clue": "region:AU:landscape:cane",
+  "region": "AU-QLD",
+  "author": "orbac",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=204252501368431"
+ },
+ {
+  "file": "r-aa63104d9e.webp",
+  "clue": "region:DE:landscape:brick",
+  "region": "DE-NI",
+  "author": "camdrive2000",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=2102348193578807"
+ },
+ {
+  "file": "r-ae4314c788.webp",
+  "clue": "region:DE:landscape:steep-vines",
+  "region": "DE-RP",
+  "author": "VIA_CH",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1254849421774855"
+ },
+ {
+  "file": "r-665cee65e2.webp",
+  "clue": "region:JP:pole:plate-hokkaido",
+  "region": "JP-01",
+  "author": "aHS",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1304692954828809"
+ },
+ {
+  "file": "r-6725211448.webp",
+  "clue": "region:JP:pole:plate-tohoku",
+  "region": "JP-15",
+  "author": "jmmapiranger",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1804034716433742"
+ },
+ {
+  "file": "r-a40a3b4326.webp",
+  "clue": "region:JP:pole:plate-tohoku",
+  "region": "JP-15",
+  "author": "jmmapiranger",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=295777009035493"
+ },
+ {
+  "file": "r-da7129a849.webp",
+  "clue": "region:JP:pole:plate-tohoku",
+  "region": "JP-15",
+  "author": "jmmapiranger",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1302118003636823"
+ },
+ {
+  "file": "r-df2fe867ef.webp",
+  "clue": "region:JP:pole:plate-tepco",
+  "region": "JP-14",
+  "author": "T_M",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1448587773963281"
+ },
+ {
+  "file": "r-302f4d8a89.webp",
+  "clue": "region:JP:pole:plate-tepco",
+  "region": "JP-19",
+  "author": "gc27",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1681958649572070"
+ },
+ {
+  "file": "r-16773bd3f5.webp",
+  "clue": "region:JP:pole:plate-chubu",
+  "region": "JP-23",
+  "author": "tom_g3x",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=421320787707867"
+ },
+ {
+  "file": "r-3d3bec3fa2.webp",
+  "clue": "region:JP:pole:plate-chubu",
+  "region": "JP-22",
+  "author": "kudarisenmon",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=578269399786490"
+ },
+ {
+  "file": "r-5239370ede.webp",
+  "clue": "region:JP:pole:plate-kansai",
+  "region": "JP-25",
+  "author": "irvinfly",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1275290591039974"
+ },
+ {
+  "file": "r-b2bfc311da.webp",
+  "clue": "region:JP:pole:plate-kansai",
+  "region": "JP-29",
+  "author": "okadatsuneo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1336385644327054"
+ },
+ {
+  "file": "r-898abed986.webp",
+  "clue": "region:JP:pole:band-tohoku",
+  "region": "JP-15",
+  "author": "jmmapiranger",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=295777009035493"
+ },
+ {
+  "file": "r-cacbd8dad3.webp",
+  "clue": "region:JP:pole:band-tohoku",
+  "region": "JP-07",
+  "author": "tometome",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=3046653568914057"
+ },
+ {
+  "file": "r-ml-1215985982168780.webp",
+  "clue": "region:AU:object:stobie",
+  "region": "AU-SA",
+  "author": "didz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1215985982168780"
+ },
+ {
+  "file": "r-ml-1425405081140137.webp",
+  "clue": "region:AU:object:stobie",
+  "region": "AU-SA",
+  "author": "didz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1425405081140137"
+ },
+ {
+  "file": "r-ml-160478509379072.webp",
+  "clue": "region:AU:object:stobie",
+  "region": "AU-SA",
+  "author": "portenf",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=160478509379072"
+ },
+ {
+  "file": "r-ml-1851148815065398.webp",
+  "clue": "region:AU:object:stobie",
+  "region": "AU-SA",
+  "author": "portenf",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1851148815065398"
+ },
+ {
+  "file": "r-ml-2794948794093431.webp",
+  "clue": "region:AU:object:stobie",
+  "region": "AU-SA",
+  "author": "didz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2794948794093431"
+ },
+ {
+  "file": "r-ml-375410191092759.webp",
+  "clue": "region:AU:object:stobie",
+  "region": "AU-SA",
+  "author": "N_Farnworth",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=375410191092759"
+ },
+ {
+  "file": "r-ml-749535584765527.webp",
+  "clue": "region:AU:object:stobie",
+  "region": "AU-SA",
+  "author": "flakefrost",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=749535584765527"
+ }
+]
