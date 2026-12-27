@@ -20,6 +20,12 @@ def shot(name: str) -> None:
         f.write(adb("exec-out", "screencap", "-p", binary=True))
 
 
+def fail(message: str) -> None:
+    shot("fehler")
+    print(adb("logcat", "-d", "-t", "150", "AndroidRuntime:E", "Capacitor:*", "Capacitor/Console:*", "chromium:*", "*:S"))
+    sys.exit(message)
+
+
 def nodes() -> list[tuple[str, int, int]]:
     try:
         adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
@@ -32,6 +38,17 @@ def nodes() -> list[tuple[str, int, int]]:
         x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag).groups())
         if text:
             found.append((text, (x1 + x2) // 2, (y1 + y2) // 2))
+    # Der frisch gestartete Emulator ist langsam, dann hängen manchmal Launcher oder Systemdienste.
+    # Fremde Dialoge schliessen, einen Hänger oder Absturz von MetaMap aber melden.
+    dialog = next((n[0] for n in found if re.search(r"isn't responding|keeps stopping|has stopped", n[0].replace("&apos;", "'"))), None)
+    if dialog:
+        if "MetaMap" in dialog:
+            fail(f"MetaMap: {dialog}")
+        print(f"Systemdialog geschlossen: {dialog}")
+        button = next((n for n in found if n[0] in ("Wait", "Close app")), None)
+        if button:
+            adb("shell", "input", "tap", str(button[1]), str(button[2]))
+        return []
     return found
 
 
@@ -43,8 +60,7 @@ def find(pattern: str, seconds: int = 60) -> tuple[str, int, int]:
             if re.search(pattern, node[0]):
                 return node
         time.sleep(1)
-    shot("fehler")
-    sys.exit(f"Nicht gefunden: {pattern}. Sichtbar: {[n[0] for n in seen]}")
+    fail(f"Nicht gefunden: {pattern}. Sichtbar: {[n[0] for n in seen]}")
 
 
 def tap(pattern: str) -> None:
@@ -62,8 +78,7 @@ start()
 find("Weiter lernen", 120)
 shot("1-start")
 tap("^Weiter lernen$")
-while not any("Verstanden" in n[0] for n in nodes()):
-    time.sleep(1)
+find("^Verstanden$")
 shot("2-einfuehrung")
 for _ in range(4):
     if any(n[0] == "Verstanden" for n in nodes()):
