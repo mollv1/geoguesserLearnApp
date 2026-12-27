@@ -1,0 +1,64 @@
+name: Prüfen
+on:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run check
+      - name: COVERAGE.md ist aktuell
+        run: git diff --exit-code COVERAGE.md
+
+  # Baut mit einem Wegwerf-Schlüssel zwei signierte Versionen und testet Installation, Update und Flugmodus.
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci
+      - run: npm run android:sync
+      - name: Wegwerf-Schlüssel erzeugen
+        run: |
+          bash scripts/create-signing-key.sh "$RUNNER_TEMP/key"
+          echo "::add-mask::$(cat "$RUNNER_TEMP/key/passwort.txt")"
+          echo "METAMAP_KEYSTORE=$RUNNER_TEMP/key/metamap.p12" >> "$GITHUB_ENV"
+          echo "METAMAP_KEYSTORE_PASSWORD=$(cat "$RUNNER_TEMP/key/passwort.txt")" >> "$GITHUB_ENV"
+      - name: Zwei Versionen bauen
+        run: |
+          mkdir -p apk
+          (cd android && ./gradlew --no-daemon assembleRelease)
+          cp android/app/build/outputs/apk/release/app-release.apk apk/old.apk
+          npm version patch --no-git-tag-version
+          (cd android && ./gradlew --no-daemon assembleRelease)
+          cp android/app/build/outputs/apk/release/app-release.apk apk/new.apk
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs apk/new.apk
+          ls -lh apk
+      - name: Emulator freischalten
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Im Emulator testen
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: python3 .github/scripts/emulator_test.py apk/old.apk apk/new.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: emulator-bilder, path: shots, if-no-files-found: ignore }

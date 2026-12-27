@@ -1,36 +1,33 @@
 # PROGRESS
 
-**Stand (27.12.2026):** Master-Prompt gelesen, Vorgaben geprüft, Plan erstellt. Noch kein App-Code. Es wird auf das OK zum Plan gewartet (Kapitel 1, Schritt 2).
+**Stand (27.12.2026):** Phase 1 ist gebaut, Version 0.1.0. Vale testet, danach folgt Phase 2.
 
-## Architektur (Vorschlag)
+## Was läuft
 
-- React, TypeScript, Vite und Capacitor 9 (minSdk 26 = Android 8, targetSdk 37)
-- Karte: D3-geo auf Canvas mit vereinfachtem TopoJSON aus Natural Earth. Das braucht weder Kartenkacheln noch Internet, und Muster für den Farbenblind-Modus sind einfach. MapLibre wäre für reine Flächen mehr als nötig.
-- Spielstand: SQLite auf Android, IndexedDB im Browser, beide hinter derselben Schnittstelle, mit Versionsnummer und getesteten Migrationen
-- Wiederholung: `ts-fsrs`
-- Spiellogik (Punkte, Beherrschung, Fragenauswahl, Falschantworten) ohne React, damit sie einzeln testbar ist
+- Weltkarte mit 135 Ländern und Gebieten, 652 Merkmale. Zahlen pro Land: [COVERAGE.md](COVERAGE.md)
+- Lernen (zeigen, abfragen, wiederholen) und Quiz mit Punkten und Rekord, Fragetypen 1 bis 3
+- Beherrschung pro Land und Kategorie, FSRS-7, automatische oder feste Stufe 1 bis 4, Verblassen
+- Filter nach Kontinent und Merkmal, Länderliste, Export und Import, hell und dunkel, Info-Seiten
+- GitHub Actions: Prüfung mit Emulator-Test, Webseite, signiertes APK
 
-## Ordner
+## Entscheidungen
 
-```
-content/countries/CH.json …   Merkmale pro Land
-content/regions/JP.json …     Regionsgruppen (ab Phase 2)
-content/coverage.json         Street-View-Status, Quelle, Prüfdatum
-content/media/                Bilder und SVG, Name ohne Lösung
-src/engine/                   Spiellogik
-src/map/  src/screens/  src/storage/  src/i18n/
-scripts/validate-content.ts   Prüfskript, bricht den Build ab
-android/                      Capacitor-Projekt
-.github/workflows/            Prüfung, Pages, signiertes APK
-```
+- Vale: Name «MetaMap», App vorerst nur für ihn, später vielleicht für Freunde. Computer mit Linux. **Alle GeoGuessr-Länder schon in Phase 1** statt nur 10.
+- App-ID `io.github.mollv1.metamap`, nie ändern.
+- Karte: D3-geo auf Canvas, einmal projiziert. Kein MapLibre, weil es nur Flächen braucht.
+- Spielstand: JSON-Datei im App-Speicher mit Sicherungskopie statt SQLite. Der Stand ist klein und wird immer ganz geladen. Im Browser IndexedDB.
+- Falsche Antworten: Ein Land ist nur dann falsche Antwort, wenn es weder in `countries` noch in `alsoIn` steht und für diese Kategorie selbst ein Merkmal erfasst ist. `npm run validate` prüft das für jedes Merkmal in jedem Land.
+- Beherrschung 100 % verlangt mindestens 85 % in jeder Kategorie. Der Goldrand durch die Boss-Prüfung kommt in Phase 3.
+- Nicht spielbar: Antarktis, Südgeorgien, BIOT, US-Aussengebiete, Akrotiri und Dekelia (`EXCLUDED` in `content/countries.ts`).
 
-## Datenmodell
+## Unsicher oder offen
 
-`Clue` wie in Kapitel 7, mit drei Ergänzungen:
-
-- `value`: maschinenlesbarer Wert, z. B. `+41` oder `.ch`, für Codefragen und zur Erkennung mehrdeutiger Antworten
-- `alsoIn`: Länder, in denen das Merkmal seltener oder ähnlich vorkommt. Sie dürfen nie als falsche Antwort erscheinen.
-- `revealsText`: das Bild enthält lesbaren Text, der die Lösung verrät, und wird im Quiz nicht gezeigt
+- **Fotos fehlen noch.** Alle Bilder sind eigene Zeichnungen oder Flaggen. Wikimedia liefert automatisch nur Vorschaubilder über `thumb.wikimedia.org`, dieser Zugriff muss in der Umgebung erlaubt werden.
+- **Die Zeichnungen beruhen auf Beschreibungen, nicht auf einem Bildvergleich.** Form und Proportion der Poller sind vereinfacht.
+- Strassenmerkmale stützen sich meist auf eine Community-Quelle (Plonk It) und haben Sicherheit `medium`. Grunddaten und Schriften haben `high`.
+- Plonk It verbietet automatisches Auslesen in `robots.txt`. Künftig nur noch einzelne Seiten von Hand prüfen, keine Massenabfragen und keine Bilder.
+- Seiten zu Rumänien, Mongolei, Belgien, Vietnam, Georgien, Kosovo, Bosnien, Ruanda, Paraguay und Libanon fehlten in der Community-Quelle. Diese Länder haben darum weniger Strassenmerkmale.
+- 19 Gebiete haben nur Grunddaten. Liste am Ende der Ausgabe von `npm run content`.
 
 ## Phasen
 
@@ -43,13 +40,8 @@ Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfs
 - **Capacitor 9:** Node 24 oder neuer, compileSdk und targetSdk 37 ([Doku](https://capacitorjs.com/docs/updating/9-0))
 - **Bauumgebung:** Kein lokaler Android-Emulator möglich. Das APK entsteht in der GitHub Action, dort soll auch der Emulator-Test laufen.
 
-## Offene Fragen
+## Nächste Schritte
 
-1. App-Name «MetaMap» und App-ID `io.github.mollv1.metamap` (nie mehr änderbar)?
-2. App nur für dich oder auch für andere?
-3. Computer für den Signaturschlüssel: Windows, Mac oder Linux?
-4. Die 10 Startländer wie vorgeschlagen?
-
-## Nächster Schritt
-
-Nach dem OK: Phase 1.
+1. Vale legt den Signaturschlüssel an ([INSTALL.md](INSTALL.md)) und testet Phase 1.
+2. Fotos von Wikimedia ergänzen, Zeichnungen damit abgleichen.
+3. Phase 2: Regionskarte und Fragetypen 4 und 5 für Japan, USA, Brasilien.

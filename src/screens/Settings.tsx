@@ -1,0 +1,76 @@
+import { useRef, useState } from "react";
+import { COVERAGE_SOURCE, VERSION } from "../data";
+import { emptyProgress, ImportError, parseProgress, type Settings as S } from "../engine/progress";
+import type { Level } from "../engine/questions";
+import { t } from "../i18n";
+import { exportProgress } from "../storage/storage";
+import { Page } from "../ui/Page";
+import { useApp } from "../ui/state";
+import srcs from "../generated/sources.json";
+
+function Toggle({ label, hint, value, set }: { label: string; hint?: string; value: boolean; set: (v: boolean) => void }) {
+  return <label className="setting"><span>{label}{hint && <small>{hint}</small>}</span><input type="checkbox" role="switch" checked={value} onChange={(e) => set(e.target.checked)} /></label>;
+}
+
+export function Settings() {
+  const { progress, update, go } = useApp();
+  const s = progress.settings, x = t.settings;
+  const set = (part: Partial<S>) => update((p) => ({ ...p, settings: { ...p.settings, ...part } }));
+  const file = useRef<HTMLInputElement>(null);
+  const [msg, setMsg] = useState("");
+  const [ask, setAsk] = useState(false);
+  const read = async (f: File | undefined) => {
+    if (!f) return;
+    try { const p = parseProgress(await f.text()); update(() => p); setMsg(x.imported); }
+    catch (e) { setMsg(e instanceof ImportError ? x.importFail[e.message as keyof typeof x.importFail] : x.importFail.other); }
+  };
+  return (
+    <Page title={x.title}>
+      <section>
+        <div className="setting"><span>{x.theme}</span><div className="seg">{(["system", "light", "dark"] as const).map((v) => <button key={v} type="button" aria-pressed={s.theme === v} onClick={() => set({ theme: v })}>{x.themes[v]}</button>)}</div></div>
+        <div className="setting"><span>{x.level}</span><div className="seg">{([0, 1, 2, 3, 4] as const).map((v) => <button key={v} type="button" aria-pressed={s.level === v} onClick={() => set({ level: v as 0 | Level })}>{v || x.levelAuto}</button>)}</div></div>
+        <Toggle label={x.sound} value={s.sound} set={(sound) => set({ sound })} />
+        <Toggle label={x.vibration} value={s.vibration} set={(vibration) => set({ vibration })} />
+        <Toggle label={x.percentages} hint={x.percentagesHint} value={s.percentages} set={(percentages) => set({ percentages })} />
+        <Toggle label={x.mapQuestions} hint={x.mapQuestionsHint} value={s.mapQuestions} set={(mapQuestions) => set({ mapQuestions })} />
+        <Toggle label={x.partial} hint={x.partialHint} value={s.partial} set={(partial) => set({ partial })} />
+        <Toggle label={x.updateCheck} hint={x.updateCheckHint} value={s.updateCheck} set={(updateCheck) => set({ updateCheck })} />
+      </section>
+      <section>
+        <h2>{x.data}</h2>
+        <p className="muted">{x.importReplace}</p>
+        <div className="row-btns">
+          <button type="button" className="btn btn-alt" onClick={() => void exportProgress(progress).catch(() => undefined)}>{x.export}</button>
+          <button type="button" className="btn btn-alt" onClick={() => file.current?.click()}>{x.import}</button>
+          <button type="button" className="btn btn-alt" onClick={() => setAsk(true)}>{x.reset}</button>
+        </div>
+        {ask && <div className="note"><p>{x.resetConfirm}</p><div className="row-btns"><button type="button" className="btn btn-danger" onClick={() => { update((p) => ({ ...emptyProgress(), settings: p.settings })); setAsk(false); }}>{x.reset}</button><button type="button" className="btn btn-alt" onClick={() => setAsk(false)}>{x.cancel}</button></div></div>}
+        <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => { void read(e.target.files?.[0]); e.target.value = ""; }} />
+        <p role="status">{msg}</p>
+      </section>
+      <section>
+        <h2>{x.about}</h2>
+        <ul className="rows"><li><button type="button" onClick={() => go({ name: "formula" })}><span>{x.formula}</span></button></li><li><button type="button" onClick={() => go({ name: "credits" })}><span>{x.credits}</span></button></li></ul>
+        <p className="muted">{x.version} {VERSION}</p>
+      </section>
+    </Page>
+  );
+}
+
+export function Formula() {
+  const f = t.formula;
+  return <Page title={t.settings.formula}><section className="prose"><p>{f.intro}</p><ul>{f.parts.map((p) => <li key={p}>{p}</li>)}</ul><p>{f.evidence}</p><p>{f.country}</p><p>{f.confusion}</p><p>{f.fade}</p></section></Page>;
+}
+
+export function Credits() {
+  const c = t.credits;
+  return (
+    <Page title={t.settings.credits}>
+      <section className="prose"><p>{c.drawings}</p>
+        <ul><li><a href="https://github.com/lipis/flag-icons" target="_blank" rel="noreferrer">{c.flags}</a></li><li><a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">{c.map}</a></li><li><a href="https://github.com/mledoze/countries" target="_blank" rel="noreferrer">{c.data}</a></li><li>{c.fonts}</li></ul>
+        <p>{c.disclaimer}</p><h2>{c.sources}</h2>
+        <ul className="sources">{[COVERAGE_SOURCE, ...srcs].map((s) => <li key={s}><a href={s} target="_blank" rel="noreferrer">{decodeURIComponent(s.replace("https://", ""))}</a></li>)}</ul>
+      </section>
+    </Page>
+  );
+}

@@ -1,0 +1,331 @@
+import { C, drawBollard, drawChevron, drawCrossing, drawPlate, drawPole, drawRoad, drawStop, drawTaxi, drawWarning } from "./draw";
+import type { Category, Clue } from "./types";
+
+const { INK, SIGN_RED: RED, SIGN_BLUE: BLUE, SIGN_YELLOW: YELLOW, WHITE } = C;
+const EU = "#1746a2", ORANGE = "#f07f13", SOFT = "#d7dcdd";
+
+/** Quellen: Community-Guide Plonk It (nur zum Nachprüfen, Texte und Bilder sind eigene) und Wikipedia. */
+const pk = (...slugs: string[]) => slugs.map((s) => `https://www.plonkit.net/${s}`);
+const wp = (...pages: string[]) => pages.map((p) => `https://en.wikipedia.org/wiki/${p}`);
+
+export type VisualClue = Pick<Clue, "id" | "countries" | "alsoIn" | "category" | "title" | "explanation" | "mnemonic" | "difficulty" | "usefulness" | "text" | "sources" | "confidence"> & { svg?: string };
+
+const list = (s: string) => (s.trim() ? s.trim().split(/\s+/) : []);
+type Opt = { svg?: string; text?: string; also?: string; memo?: string; d?: Clue["difficulty"]; u?: Clue["usefulness"]; src: string[]; conf?: Clue["confidence"] };
+const c = (category: Category, id: string, countries: string, title: string, explanation: string, o: Opt): VisualClue => ({
+  id: `${category}:${id}`, category, countries: list(countries), alsoIn: list(o.also ?? "").filter((x) => !list(countries).includes(x)), title, explanation, mnemonic: o.memo,
+  difficulty: o.d ?? 2, usefulness: o.u ?? 2, svg: o.svg, text: o.text, sources: o.src, confidence: o.conf ?? "medium",
+});
+
+/* ================= Poller ================= */
+const band = (y: number, h: number, fill: string, skew = 0) => ({ y, h, fill, skew });
+const rect = (y: number, h: number, fill: string, w = 0.36, x = 0) => ({ kind: "rect" as const, y, h, fill, w, x });
+const circ = (y: number, h: number, fill: string, x = 0) => ({ kind: "circle" as const, y, h, fill, x });
+
+const bollards: VisualClue[] = [
+  c("bollard", "ch", "CH LI", "Rund, schwarzes Band, heller Reflektor", "Weisser Pfosten mit schwarzem Band und weissem oder grauem Reflektor. Oben oft abgerundet.",
+    { svg: drawBollard({ shape: "round", marks: [band(0.13, 0.2, INK), rect(0.16, 0.14, SOFT, 0.34)] }), also: "DE LU AT SE FI NO LT LV EE RU KZ BE", memo: "Rund wie ein Fünfliber.", u: 3, src: pk("switzerland", "liechtenstein") }),
+  c("bollard", "de", "DE LU", "Keilförmig, schräges schwarzes Band", "Weisser, keilförmiger Leitpfosten mit schrägem schwarzem Band und hohem hellgrauem Reflektor. In Deutschland stehen sie sehr dicht.",
+    { svg: drawBollard({ shape: "wedge", marks: [band(0.12, 0.23, INK, 0.12), rect(0.15, 0.17, SOFT, 0.3)] }), also: "CH LI RU SE FI NO AT LT LV EE KZ BE UA BY", memo: "Alle 50 Meter einer: Deutschland mag Ordnung.", u: 3, src: pk("germany", "luxembourg") }),
+  c("bollard", "at", "AT SI ME", "Schwarze Kappe, roter Reflektor vorne", "Weisser Pfosten mit schwarzem Kopf. Darunter sitzt vorne ein roter Reflektor. In Österreich ist er eher dunkelrot, in Slowenien leuchtend rot.",
+    { svg: drawBollard({ shape: "wedge", marks: [band(-0.05, 0.19, INK), rect(0.18, 0.13, "#b3121b", 0.4)] }), also: "IT AL SM MC HR HU MK BA RS XK", memo: "Schwarze Mütze für die Alpen.", u: 3, src: pk("austria", "slovenia", "montenegro") }),
+  c("bollard", "it", "IT AL SM", "Dreieckig, schräger schwarzer Kopf", "Im Querschnitt dreieckig, weiss mit schwarzem, schrägem Kopf. Vorne roter, hinten heller Reflektor.",
+    { svg: drawBollard({ shape: "slant", marks: [band(-0.05, 0.3, INK), rect(0.15, 0.1, "#d0161f", 0.4)] }), also: "AT SI ME MC XK MK HR", u: 3, src: pk("italy", "albania", "san-marino") }),
+  c("bollard", "fr", "FR SN RE", "Rund mit Spitze und Reflektorring", "Runder weisser Pfosten mit spitzem Kopf. Der graue oder rote Reflektor läuft als Ring ganz herum.",
+    { svg: drawBollard({ shape: "point", marks: [band(0.16, 0.1, "#a9b0b4")] }), also: "NL MC LU MQ PM BE AD CH", memo: "Spitz wie ein Bleistift.", u: 3, src: pk("france", "senegal", "reunion") }),
+  c("bollard", "pl", "PL", "Rotes Band rundherum", "Weisser Pfosten, dessen roter Streifen ganz um den Pfosten läuft. Darin sitzt der Reflektor.",
+    { svg: drawBollard({ shape: "wedge", marks: [band(0.12, 0.17, "#cf1b24", 0.08), rect(0.15, 0.1, "#f0646a", 0.3)] }), also: "NZ", memo: "Weiss und Rot wie die Flagge.", u: 3, src: pk("poland") }),
+  c("bollard", "dk", "DK", "Gelber Reflektor, dunkeloranger Streifen", "Weisser Pfosten mit gelbem Reflektor und dunkelorangem Streifen. Diese Kombination gibt es nur in Dänemark.",
+    { svg: drawBollard({ shape: "wedge", marks: [band(0.1, 0.05, "#c9560c"), rect(0.18, 0.13, "#ffd21c", 0.42)] }), also: "BE", u: 3, src: pk("denmark") }),
+  c("bollard", "cz", "CZ SK", "Zwei orange Reflektoren vorne", "Vorne zwei orange Reflektoren übereinander im schwarzen Band, hinten nur ein weisser.",
+    { svg: drawBollard({ shape: "wedge", marks: [band(0.1, 0.27, INK, 0.1), rect(0.13, 0.08, ORANGE, 0.36), rect(0.24, 0.08, ORANGE, 0.36)], back: [band(0.1, 0.27, INK, -0.1), rect(0.17, 0.12, "#f6f7f7", 0.36)] }), memo: "Tschechien und Slowakei: zwei Länder, zwei Reflektoren.", u: 3, src: pk("czechia", "slovakia") }),
+  c("bollard", "hu", "HU HR", "Schwarzes Feld mit rotem Reflektor", "Weisser, keilförmiger Pfosten mit schwarzem Feld. Vorne roter, hinten weisser Reflektor. Beim kroatischen sind die Kanten schärfer, beim ungarischen runder.",
+    { svg: drawBollard({ shape: "wedge", marks: [band(0.12, 0.24, INK), rect(0.16, 0.15, "#d0161f", 0.4)] }), also: "MK LT RS BA AT SI ME RU UA", d: 3, src: pk("hungary", "croatia") }),
+  c("bollard", "is", "IS", "Gelb mit weissem Reflektor", "Kräftig gelber Pfosten mit weissem Reflektor. Steht an fast jeder Landstrasse.",
+    { svg: drawBollard({ shape: "wedge", body: "#f7c80e", marks: [rect(0.13, 0.12, "#ffffff", 0.44)] }), also: "FO TR FR", memo: "Gelb sieht man auch im Schneesturm.", d: 1, u: 3, src: pk("iceland") }),
+  c("bollard", "es", "ES AD CL", "Gelb-oranger Reflektor vorne", "Weisser, meist hohler Pfosten mit gelb-orangem Reflektor. In Spanien hinten oft zwei weisse Punkte.",
+    { svg: drawBollard({ shape: "round", marks: [band(0.13, 0.19, INK), rect(0.16, 0.13, "#ffa414", 0.4)] }), also: "PT BE DK LT LV EE", u: 3, src: pk("spain", "andorra", "chile") }),
+  c("bollard", "gb", "GB", "Schwarz oben und unten, weiss in der Mitte", "Abgerundeter Pfosten: Kopf und Fuss schwarz, in der Mitte weiss mit rotem Reflektor.",
+    { svg: drawBollard({ shape: "round", marks: [band(-0.05, 0.22, INK), rect(0.22, 0.12, "#d0161f", 0.4), band(0.6, 0.5, INK)] }), also: "ID CY IE IM JE GI MT MY", u: 3, src: pk("united-kingdom") }),
+  c("bollard", "red-front", "AU NL TR CX", "Schlicht weiss, roter Reflektor vorne", "Einfacher weisser Pfosten mit rotem Reflektor auf der Vorderseite, ohne schwarzes Band.",
+    { svg: drawBollard({ shape: "block", marks: [rect(0.1, 0.12, "#d0161f", 0.42)] }), also: "NZ CY RO BE CC AT SI ME DK GR", memo: "Drei Kontinente, ein Pfosten: hier entscheidet die Landschaft.", u: 3, src: pk("australia", "netherlands", "turkey", "christmas-island") }),
+  c("bollard", "nz", "NZ", "Roter Streifen um den Kopf", "Der rote Streifen läuft oben um den Pfosten. Vorne oder hinten sitzt ein schmaler gelber oder weisser Reflektor.",
+    { svg: drawBollard({ shape: "round", marks: [band(0.09, 0.13, "#cf1b24"), rect(0.26, 0.12, "#ffe27a", 0.16)] }), also: "PL AU", u: 3, src: pk("new-zealand") }),
+  c("bollard", "mx", "MX", "Kleiner weisser Zylinder, schwarzer Fuss", "Kurzer, weisser, zylindrischer Pfosten mit schwarzem unterem Teil. Nur in Mexiko.",
+    { svg: drawBollard({ shape: "block", marks: [band(0.66, 0.4, INK), rect(0.12, 0.08, "#ffd21c", 0.4)] }), also: "LK GT", src: pk("mexico") }),
+  c("bollard", "th", "TH KH LA ID", "Eckig, schwarz-weiss gestreift", "Quadratischer Betonpfosten mit schwarzen und weissen Streifen. In Thailand oben zugespitzt.",
+    { svg: drawBollard({ shape: "square-point", marks: [band(0.2, 0.15, INK), band(0.5, 0.15, INK), band(0.8, 0.2, INK)] }), also: "NP MY VN PH IN BD LK", u: 3, src: pk("thailand", "cambodia", "laos", "indonesia") }),
+  c("bollard", "bd", "BD KH LA", "Beton, rot-weiss gestreift", "Klobiger Betonpfosten in Rot und Weiss, rund oder eckig.",
+    { svg: drawBollard({ shape: "block", marks: [band(-0.02, 0.2, "#cf1b24"), band(0.38, 0.2, "#cf1b24"), band(0.78, 0.25, "#cf1b24")] }), also: "EC PE NP TH IN VN MY ID LK PK", d: 3, src: pk("bangladesh", "cambodia", "laos") }),
+  c("bollard", "lk", "LK", "Kurz und breit, schwarzer Fuss", "Niedriger, breiter Stein, der sich nach oben verjüngt. Fuss schwarz, Kopf weiss. Nur in Sri Lanka.",
+    { svg: drawBollard({ shape: "low", marks: [band(0.52, 0.5, INK)] }), also: "MX IN", src: pk("sri-lanka") }),
+  c("bollard", "np", "NP", "Schwarz-weiss mit rotem Kopf", "Betonpfosten mit drei bis fünf schwarz-weissen Streifen und oft roter Spitze.",
+    { svg: drawBollard({ shape: "block", marks: [band(-0.02, 0.16, "#cf1b24"), band(0.3, 0.15, INK), band(0.58, 0.15, INK), band(0.86, 0.2, INK)] }), also: "TH KH LA ID MY IN BD BT", src: pk("nepal") }),
+  c("bollard", "ec", "EC", "Rund mit zwei roten Streifen", "Runder weisser Pfosten mit zwei roten Ringen. Ecuador ist eines der wenigen lateinamerikanischen Länder mit vielen Pollern.",
+    { svg: drawBollard({ shape: "round", marks: [band(0.12, 0.09, "#cf1b24"), band(0.3, 0.09, "#cf1b24")] }), also: "BD KH LA PL NZ CO", d: 3, src: pk("ecuador") }),
+  c("bollard", "pe", "PE", "Betonkeil in Rot oder Gelb", "Dreieckiger, bemalter Betonklotz am Strassenrand, rot oder gelb.",
+    { svg: drawBollard({ shape: "cone", body: "#d8332b", marks: [band(0.0, 0.18, "#f2c51b")] }), also: "BO CO EC BD KH", d: 3, src: pk("peru") }),
+  c("bollard", "tw", "TW", "Mehrere runde Reflektoren auf Schwarz", "Zwei oder drei runde Reflektoren übereinander auf schwarzem Feld.",
+    { svg: drawBollard({ shape: "round", marks: [band(0.07, 0.36, INK), circ(0.15, 0.045, ORANGE), circ(0.26, 0.045, ORANGE), circ(0.37, 0.045, ORANGE)] }), also: "JP KR", src: pk("taiwan") }),
+  c("bollard", "jp", "JP", "Schlanker Pfosten mit rundem Reflektor", "Einfacher, schlanker weisser Pfosten mit rundem Reflektor ganz oben.",
+    { svg: drawBollard({ shape: "baton", marks: [circ(0.1, 0.055, ORANGE)] }), also: "TW KR EE", u: 3, src: pk("japan") }),
+  c("bollard", "fo", "FO", "Gelber Holzstock, oben rot", "Dünner Holzstock, meist gelb gestrichen, die Spitze manchmal rot.",
+    { svg: drawBollard({ shape: "stick", body: "#f3c51d", marks: [band(-0.02, 0.14, "#cf1b24")] }), also: "IS NO SE", src: pk("faroe-islands") }),
+  c("bollard", "ph", "PH", "Hoher, eckiger gelber Stein", "Hohe, eckige gelbe Strassensteine. Diese Form gibt es nur auf den Philippinen.",
+    { svg: drawBollard({ shape: "block", body: "#f3c51d", marks: [band(0.86, 0.2, INK)] }), also: "ID IS FO", u: 3, src: pk("philippines") }),
+  c("bollard", "ie", "IE", "Grün und weiss", "Grün-weisser Pfosten. Nicht nur in Irland zu finden, aber hilfreich, um es von Grossbritannien zu trennen.",
+    { svg: drawBollard({ shape: "round", marks: [band(-0.05, 0.36, "#1f7a43"), rect(0.13, 0.11, SOFT, 0.4), band(0.7, 0.4, "#1f7a43")] }), also: "DK GB FR JE IM", memo: "Grüne Insel, grüner Pfosten.", src: pk("ireland") }),
+];
+
+/* ================= Kennzeichen ================= */
+const W = "#f6f7f5", YP = "#f5c518";
+const plates: VisualClue[] = [
+  c("plate", "eu", "AT DE PL ES IE HU BG EE LV LT SE RS GR DK NO FI TR SK CZ RO HR SI", "Lang und weiss, links ein blauer Streifen", "Das europäische Standardmuster: weiss mit blauem Streifen links. Hilft vor allem beim Ausschliessen.",
+    { svg: drawPlate({ bg: W, left: EU }), also: "PT CY MT ME MK SN FR IT AL MC BA XK GE GB UA KZ AD BE LU NL VN PM RE MQ SM BY", d: 3, u: 1, src: pk("austria", "poland", "ireland", "sweden", "turkey") }),
+  c("plate", "two-blue", "FR IT AL", "Blaue Streifen links und rechts", "Weiss mit blauem Streifen auf beiden Seiten. In Italien ist das vordere Schild deutlich kürzer.",
+    { svg: drawPlate({ bg: W, left: EU, right: EU }), also: "RE MQ PM MC SM", memo: "Zwei Streifen wie zwei Riviera-Küsten: Frankreich und Italien.", u: 3, src: pk("france", "italy", "albania") }),
+  c("plate", "red-left", "AL KG", "Roter Streifen links", "Weiss mit rotem Streifen links. In Europa gibt es das nur in Albanien.",
+    { svg: drawPlate({ bg: W, left: "#c8202a" }), also: "AE QA ME MK IM JE", d: 3, src: pk("albania", "kyrgyzstan") }),
+  c("plate", "yellow-blue", "NL LU IL", "Gelb mit blauem Streifen links", "Vorne und hinten gelb, links ein blauer Streifen. In Europa typisch für die Niederlande und Luxemburg.",
+    { svg: drawPlate({ bg: YP, left: EU }), also: "PS DK GB FR CY PM SE GR GI JE IM BE RE MQ MC", u: 3, src: pk("netherlands", "luxembourg", "israel-west-bank") }),
+  c("plate", "uk", "GB GI HK KE UG LK", "Vorne weiss, hinten gelb", "Britisches Muster: Das vordere Schild ist weiss, das hintere gelb.",
+    { svg: drawPlate({ bg: W }, { bg: YP }), also: "JE IM CY SG BW MT ZA LS SZ NA FR IE MY RW TZ BM FK", memo: "Hinten Senf, vorne Mayo: sehr britisch.", u: 3, src: pk("united-kingdom", "hong-kong", "kenya", "uganda", "sri-lanka", "gibraltar") }),
+  c("plate", "ch", "CH", "Kurz und weiss mit zwei Wappen", "Weiss ohne blauen Streifen. Hinten links das Schweizer Wappen, rechts das Kantonswappen. Das vordere Schild ist auffallend kurz.",
+    { svg: drawPlate({ bg: W, short: true, emblem: ["#d5202a", "#2d6bb5"], blocks: 5 }), also: "LI", d: 1, u: 3, src: pk("switzerland") }),
+  c("plate", "black", "LI MY ID TN MO SG", "Schwarz mit weisser Schrift", "Schwarzes Schild, helle Zeichen. Verpixelt zeigt Malaysia meist zwei helle Blöcke, Indonesien drei.",
+    { svg: drawPlate({ bg: "#1b1f22", fg: "#eef0ef", border: "#6b7478" }), also: "AR BD NP QA HK IN PK LB AU TH VN PS IL", u: 3, src: pk("liechtenstein", "malaysia", "indonesia", "tunisia", "macau", "singapore") }),
+  c("plate", "pt", "PT", "Gelber Streifen rechts", "Links blau, rechts ein gelber Streifen. Neuere Schilder haben nur noch den blauen.",
+    { svg: drawPlate({ bg: W, left: EU, right: YP }), memo: "Portugal liegt am Rand, der gelbe Streifen auch.", u: 3, src: pk("portugal") }),
+  c("plate", "ad", "AD", "Oranger Punkt links", "Weisses Schild mit einem orangen Fleck auf der linken Seite. In Europa einzigartig.",
+    { svg: drawPlate({ bg: W, dot: ORANGE }), src: pk("andorra") }),
+  c("plate", "be", "BE", "Rote Schrift auf Weiss", "Weisser Grund mit roten Zeichen. Verpixelt wirkt das Schild rötlich.",
+    { svg: drawPlate({ bg: W, fg: "#b01522", left: EU, border: "#b01522" }), u: 3, conf: "high", src: wp("Vehicle_registration_plates_of_Belgium") }),
+  c("plate", "blue-text", "IS BO CR KH SM LS", "Weiss mit blauer Schrift, ohne Streifen", "Ganz weiss, die Zeichen sind blau. Durch die Verpixelung bleibt nur ein bläulicher Schimmer.",
+    { svg: drawPlate({ bg: W, fg: "#2a5caa" }), also: "AX CL UY NA CW BE RU GR PA JP VN GT DO PH QA", d: 3, src: pk("iceland", "bolivia", "costa-rica", "cambodia", "san-marino", "lesotho") }),
+  c("plate", "ua", "UA", "Blau-gelber Streifen links", "Weiss, links ein Streifen in den Farben der ukrainischen Flagge.",
+    { svg: drawPlate({ bg: W, left: ["#1f63c4", "#ffd500"] }), memo: "Die Flagge steht auf dem Schild.", u: 3, src: pk("ukraine") }),
+  c("plate", "ru", "RU BM UY NZ", "Ganz weiss mit schwarzer Schrift", "Kein Streifen, keine Farbe. In Europa spricht das stark für Russland.",
+    { svg: drawPlate({ bg: W }), also: "BY MC GR MK HR JO KZ CH AE GB MT CW BW KR NG GH PE CL PH IN BD KG LB EG IQ MN TH LA VN TW HK QA US CA MX CO EC BO CR GT DO PR AU ZA SZ LS NA KE UG IS SM KH AX BA XK GE RS AR BR PY PA TZ RW CX", d: 4, u: 1, src: pk("russia", "bermuda", "uruguay", "new-zealand") }),
+  c("plate", "red", "BT NP", "Rotes Schild", "Vollständig rotes Schild mit heller Schrift. In Bhutan fast überall, in Nepal bei Privatfahrzeugen.",
+    { svg: drawPlate({ bg: "#c01d26", fg: "#f7f2ec" }), also: "OM BR CY SG BE TR", memo: "Rot im Himalaja.", d: 1, u: 3, src: pk("bhutan", "nepal") }),
+  c("plate", "yellow", "CO LA OM CX NA", "Ganz gelb, ohne Streifen", "Gelbes Schild ohne blauen Streifen. In Südamerika fast nur in Kolumbien.",
+    { svg: drawPlate({ bg: YP }), also: "PE GH TH IN KR BT GR SE HU BW GB HK KE UG LK JP FR DK GI IM JE ZA CY MC PM RE NL LU IL PS ID MY CC BD VN QA MT", u: 3, src: pk("colombia", "laos", "oman", "christmas-island", "namibia") }),
+  c("plate", "sn", "SN", "Blaues Schild", "Ganz blau mit heller Schrift. In Afrika nur im Senegal; neuere Schilder sind weiss mit blauem Streifen.",
+    { svg: drawPlate({ bg: "#1d57b0", fg: "#f4f6f8" }), also: "NL LA QA VN CN", u: 3, src: pk("senegal") }),
+  c("plate", "blue-top", "AR BR", "Blauer Balken oben", "Weiss mit blauem Balken über die ganze Oberkante. Das neuere südamerikanische Muster.",
+    { svg: drawPlate({ bg: W, top: "#1b49a5" }), also: "UY PY PA CO EC", u: 3, src: pk("argentina", "brazil") }),
+  c("plate", "pa", "PA", "Kurz, türkiser Balken oben", "Kurzes weisses Schild mit türkisem Streifen oben. Vorne fehlt es oft.",
+    { svg: drawPlate({ bg: W, short: true, top: "#1fa7a6", blocks: 5 }), also: "AR BR PY", src: pk("panama") }),
+  c("plate", "do", "DO", "Kurz, oben blassgelb", "Oben blassgelb, unten weiss. Vorne ist kein Schild vorgeschrieben.",
+    { svg: drawPlate({ bg: W, short: true, top: "#f1df86", blocks: 6 }), also: "US PE", d: 3, src: pk("dominican-republic") }),
+  c("plate", "jp", "JP", "Kurz, weiss mit grüner Schrift", "Kurzes weisses Schild mit grünen Zeichen. Kleinwagen haben gelbe Schilder mit schwarzer Schrift.",
+    { svg: drawPlate({ bg: W, short: true, fg: "#1c7244", blocks: 4 }), also: "PH KR NG", u: 3, src: pk("japan") }),
+  c("plate", "ng", "NG", "Kurz mit grünem Schimmer", "Kurzes helles Schild, das verpixelt leicht grünlich wirkt.",
+    { svg: drawPlate({ bg: "#e6f0e4", short: true, fg: "#3d8a56", blocks: 5 }), also: "PH JP PK KR", d: 3, src: pk("nigeria") }),
+  c("plate", "qa", "QA", "Weinroter Streifen links", "Lang und weiss, links ein weinroter Streifen in der Farbe der Flagge.",
+    { svg: drawPlate({ bg: W, left: "#7d1638" }), also: "AL KG AE", src: pk("qatar") }),
+  c("plate", "green-left", "JO PK", "Grüner Streifen links", "Weiss mit grünem Streifen links. In Jordanien bei Taxis und Lieferwagen, in Pakistan beim Schild der Provinz Punjab.",
+    { svg: drawPlate({ bg: W, left: "#1d7d45" }), also: "GB NO", d: 3, src: pk("jordan", "pakistan") }),
+  c("plate", "sz", "SZ", "Untere Hälfte grün", "Langes Schild, dessen unterer Teil grün ist.",
+    { svg: drawPlate({ bg: W, bottom: "#57a35f" }), also: "ZA LS", d: 3, src: pk("eswatini") }),
+  c("plate", "uk-red", "IM JE", "Vorne weiss, hinten gelb, links ein rotes Feld", "Britisches Muster mit rotem Feld links: auf der Insel Man ein roter Streifen, in Jersey das rote Wappen.",
+    { svg: drawPlate({ bg: W, left: "#c8202a" }, { bg: YP, left: "#c8202a" }), also: "GB AL KG", d: 3, u: 3, src: pk("isle-of-man", "jersey") }),
+  c("plate", "red-emblem", "ME MK", "Rotes Feld links neben den Zeichen", "Weiss, neben dem linken Rand ein roter Fleck. In Montenegro ist es das Wappen auf rotem Kreis.",
+    { svg: drawPlate({ bg: W, left: EU, emblem: ["#cc2530"] }), also: "RS SM LI CH XK AL SK CZ", d: 3, src: pk("montenegro", "north-macedonia") }),
+];
+
+/* ================= Kurvenpfeile ================= */
+const redWhiteMix = "BG RO TR MK DE HR ZA PH KZ AT HU QA NG BW SZ LS NA ME DK NL BE ID MY IN KE UG TN SN GH RU UA EE BA XK GE SE NO OM AE CL";
+const chevrons: VisualClue[] = [
+  c("chevron", "white-black", "CH GB AL IT GR ES IL", "Weisse Pfeile auf Schwarz", "Weisse Pfeile auf schwarzem Grund. Trennt Grossbritannien von Irland und Italien von Slowenien.",
+    { svg: drawChevron(WHITE, INK), also: "AU NZ HU LI IM JE GI SM AD MT CY RS SI IE FR HK SG LK BA XK PT TN", u: 2, src: pk("switzerland", "united-kingdom", "albania", "israel-west-bank") }),
+  c("chevron", "black-white", "RS ME", "Schwarze Pfeile auf Weiss", "Schwarze Pfeile auf weissem Grund. In Europa nur auf dem Balkan üblich.",
+    { svg: drawChevron(INK, WHITE), also: "SI MK CH HU GR LI BA XK GB IT AL ES", d: 3, src: pk("serbia", "montenegro") }),
+  c("chevron", "red-white", "PL LV LT CZ SK SI AR JO", "Rote Pfeile auf Weiss", "Rote Pfeile auf weissem Grund. In Amerika nur in Argentinien.",
+    { svg: drawChevron(RED, WHITE), also: redWhiteMix, u: 3, src: pk("poland", "latvia", "lithuania", "czechia", "argentina", "jordan") }),
+  c("chevron", "white-red", "EE RU UA HU AT", "Weisse Pfeile auf Rot", "Weisse Pfeile auf rotem Grund. Damit lässt sich Estland von Lettland und Litauen trennen.",
+    { svg: drawChevron(WHITE, RED), also: redWhiteMix + " PL LV LT CZ SK SI AR JO BY MN KG", u: 3, memo: "Estland macht es umgekehrt wie die baltischen Nachbarn.", src: pk("estonia", "ukraine", "hungary", "austria") }),
+  c("chevron", "yellow-black", "IE PT FI LU BR KH IS NO", "Gelbe Pfeile auf Schwarz", "Gelbe Pfeile auf schwarzem Grund. In Südamerika nur in Brasilien, am Mittelmeer nur in Portugal.",
+    { svg: drawChevron(YELLOW, INK), also: "OM KZ AX FO SJ GL PY TR ST MO", memo: "Gelb auf Schwarz verbindet Portugal und Brasilien, wie die Sprache.", u: 3, src: pk("ireland", "portugal", "finland", "luxembourg", "brazil", "cambodia") }),
+  c("chevron", "black-yellow", "CL UY TW NZ AU", "Schwarze Pfeile auf Gelb", "Schwarze Pfeile auf gelbem Grund. In Amerika der Normalfall.",
+    { svg: drawChevron(INK, YELLOW), also: "CO PE EC BO PY US CA MX GT CR PA DO PR VI GU MP AS KZ OM TH MY ID LA VN PH KR JP CX CC LK CW BM TR MN KG IL BR KH AR", u: 2, src: pk("chile", "uruguay", "taiwan", "new-zealand", "australia") }),
+  c("chevron", "red-yellow", "HR ME SM", "Rote Pfeile auf Gelb", "Rote Pfeile auf gelbem Grund. San Marino verwendet ein dunkles Weinrot.",
+    { svg: drawChevron("#a9151f", YELLOW), also: "AT DE CZ SK SI IT BA RS XK MK PL SE", d: 3, src: pk("croatia", "montenegro", "san-marino") }),
+  c("chevron", "white-blue", "FR", "Weisse Pfeile auf Blau", "Weisse Pfeile auf blauem Grund.",
+    { svg: drawChevron(WHITE, BLUE), also: "QA RE MQ PM MC SN LU TN", u: 3, src: pk("united-kingdom") }),
+  c("chevron", "yellow-blue", "SE", "Gelbe Pfeile auf Blau", "Gelbe Pfeile auf blauem Grund, genau wie die schwedische Flagge.",
+    { svg: drawChevron(YELLOW, BLUE), also: "LU AX", memo: "Farben der Flagge.", d: 1, u: 3, src: pk("finland", "luxembourg") }),
+];
+
+/* ================= Fussgängerstreifen-Schild ================= */
+const crossing: VisualClue[] = [
+  c("crossing-sign", "7", "CH LI", "Hohes Schild mit 7 Streifen", "Sieben Streifen auf einem auffallend hohen blauen Rechteck. In Europa praktisch einzigartig.",
+    { svg: drawCrossing({ vertical: 7, tall: true }), memo: "Sieben Bundesräte, sieben Streifen.", u: 3, src: pk("switzerland", "liechtenstein") }),
+  c("crossing-sign", "8", "ES AD", "8 Streifen", "Acht schmale Streifen, die höchste Zahl in Europa.", { svg: drawCrossing({ vertical: 8 }), also: "GI", u: 3, src: pk("spain", "andorra") }),
+  c("crossing-sign", "5", "FI LV LU PT HU SI", "5 Streifen", "Fünf Streifen. Im Baltikum hat nur Lettland fünf, die Nachbarn haben drei.", { svg: drawCrossing({ vertical: 5 }), also: "NO DE FR IT CZ SK HR BG RO TR RS BA MK ME XK NL GB AL UA RU DK AX ST MC SM GE CY MT", u: 2, src: pk("finland", "latvia", "luxembourg", "portugal", "hungary", "slovenia") }),
+  c("crossing-sign", "4", "SE NO", "4 Streifen", "Vier Streifen. Damit unterscheidest du Schweden von Finnland, das fünf hat.", { svg: drawCrossing({ vertical: 4 }), also: "IS HU DE FR IT CZ SK HR BG RO TR RS BA MK ME XK NL GB AL UA RU DK SJ FO MC SM GE CY MT", u: 3, src: pk("sweden", "norway", "finland") }),
+  c("crossing-sign", "4y", "IS", "4 Streifen, gelblicher Grund", "Vier Streifen, das Dreieck ist leicht gelb statt weiss. In Europa nur in Island.", { svg: drawCrossing({ vertical: 4, yellow: true }), src: pk("iceland") }),
+  c("crossing-sign", "3", "EE LT", "3 Streifen", "Nur drei Streifen. Typisch für Estland und Litauen.", { svg: drawCrossing({ vertical: 3 }), also: "RU UA BY KZ DE FR IT DK BG RO KG MN GE", u: 3, src: pk("latvia") }),
+  c("crossing-sign", "h1", "PL", "Eine waagrechte Linie", "Statt Zebrastreifen nur eine einzige waagrechte Linie. Nur in Polen.", { svg: drawCrossing({ horizontal: 1 }), memo: "Polen spart: ein Strich reicht.", d: 1, u: 3, src: pk("poland") }),
+  c("crossing-sign", "h2", "BE AT", "Zwei waagrechte Linien", "Zwei waagrechte Linien statt Streifen.", { svg: drawCrossing({ horizontal: 2 }), also: "GR NL", u: 3, src: pk("luxembourg", "slovenia", "poland") }),
+];
+
+/* ================= Warnschilder ================= */
+const warning: VisualClue[] = [
+  c("warning-sign", "diamond", "US CA MX AU NZ JP IE", "Gelbe Raute", "Gelbe Raute mit schwarzem Rand. In Europa nur in Irland.", { svg: drawWarning("diamond"), memo: "Irland schaut über den Atlantik.", also: "AR TW LK BR CL CO PE UY EC BO PY GT CR PA DO PR GU MP AS VI TH MY ID KH LA VN PH CX CC CW BM NG PN KR", d: 1, u: 3, conf: "high", src: [...wp("Traffic_warning_sign"), ...pk("ireland", "new-zealand")] }),
+  c("warning-sign", "yellow", "PL SE FI IS GR KR VN NG MK", "Rotes Dreieck, gelb gefüllt", "Dreieck mit rotem Rand und gelbem Grund statt weissem.", { svg: drawWarning("triangle-yellow"), also: "SI HR BA RS ME XK AX CY ID TH FR ES NO IT PT DE AT CH BE NL GB DK CZ SK HU RO BG LV LT EE LU KZ MN", u: 3, conf: "high", src: [...wp("Traffic_warning_sign"), ...pk("poland", "south-korea", "north-macedonia")] }),
+  c("warning-sign", "white", "DE FR IT ES GB CH ZA", "Rotes Dreieck, weiss gefüllt", "Das übliche europäische Warnschild. Auch das südliche Afrika verwendet es.", { svg: drawWarning("triangle-white"), also: "AR TW LK AT PT BE NL LU DK NO CZ SK HU RO BG SI HR BA RS ME XK AL AD MC SM LI MT CY GI IM JE LV LT EE UA RU BY TR GE KZ KG MN IL PS JO LB AE QA OM EG IQ TN SN GH KE UG RW TZ BW NA SZ LS MG ML ST RE MQ PM IN BD NP BT PK SG HK MO MY PH KH LA GL FO SJ AF IS SE CN MK VU FK KR VN NG GR PL FI", u: 1, conf: "high", src: [...wp("Traffic_warning_sign"), ...pk("south-africa")] }),
+];
+
+/* ================= Stoppschilder ================= */
+const ws = wp("Stop_sign");
+const stops: VisualClue[] = [
+  c("stop-sign", "pare", "AR BO BR CL CO DO EC PY PE PR UY", "PARE", "«PARE» steht in ganz Südamerika, dazu in der Dominikanischen Republik und in Puerto Rico.", { svg: drawStop(["PARE"]), u: 3, d: 1, conf: "high", src: [...ws, ...pk("puerto-rico")] }),
+  c("stop-sign", "alto", "MX GT CR PA", "ALTO", "«ALTO» steht in Mexiko und Mittelamerika. Südamerika schreibt «PARE».", { svg: drawStop(["ALTO"]), u: 3, d: 1, memo: "Oben im Norden der spanischen Welt: alto heisst auch hoch.", conf: "high", src: [...ws, ...pk("panama")] }),
+  c("stop-sign", "dur", "TR", "DUR", "Die Türkei schreibt «DUR» statt «STOP».", { svg: drawStop(["DUR"]), u: 3, d: 1, conf: "high", src: ws }),
+  c("stop-sign", "berhenti", "MY", "BERHENTI", "«BERHENTI» heisst anhalten auf Malaiisch. Unter den Ländern dieser App nur in Malaysia.", { svg: drawStop(["BERHENTI"]), u: 3, d: 1, conf: "high", src: [...ws, ...pk("malaysia")] }),
+  c("stop-sign", "th", "TH", "Thailändische Schrift", "Drei Zeichen in thailändischer Schrift. Laos hat nur zwei Grundzeichen.", { svg: drawStop(["หยุด"]), conf: "high", src: [...ws, ...pk("laos")] }),
+  c("stop-sign", "la", "LA", "Laotische Schrift", "Laotische Schrift mit zwei Grundzeichen, manchmal steht darunter «STOP».", { svg: drawStop(["ຢຸດ"]), d: 3, conf: "high", src: [...ws, ...pk("laos")] }),
+  c("stop-sign", "kh", "KH", "Khmer-Schrift", "Kambodscha schreibt das Stoppschild in Khmer.", { svg: drawStop(["ឈប់"]), d: 3, conf: "high", src: ws }),
+  c("stop-sign", "tw", "TW", "Nur 停", "Ein einzelnes chinesisches Zeichen ohne «STOP». In Hongkong steht zusätzlich «STOP».", { svg: drawStop(["停"]), also: "CN HK MO", conf: "high", src: ws }),
+  c("stop-sign", "hk", "HK", "停 und STOP", "Chinesisches Zeichen und englisches «STOP» zusammen.", { svg: drawStop(["停", "STOP"]), also: "MO TW CN", conf: "high", src: ws }),
+  c("stop-sign", "jp", "JP", "Rotes Dreieck mit 止まれ", "Kein Achteck, sondern ein rotes Dreieck mit der Spitze nach unten.", { svg: drawStop(["止まれ", "STOP"], { shape: "triangle" }), d: 1, u: 3, conf: "high", src: ws }),
+  c("stop-sign", "kr", "KR", "정지 und STOP", "Koreanische Schrift, dazu «STOP».", { svg: drawStop(["정지", "STOP"]), conf: "high", src: ws }),
+  c("stop-sign", "mn", "MN", "ЗОГС", "Mongolisch in kyrillischer Schrift.", { svg: drawStop(["ЗОГС"]), conf: "high", src: ws }),
+  c("stop-sign", "hand", "IL PS", "Weisse Hand ohne Text", "Statt eines Worts eine erhobene Hand.", { svg: drawStop([], { hand: true }), d: 1, u: 3, memo: "Eine Hand braucht keine Sprache.", conf: "high", src: [...ws, ...pk("israel-west-bank")] }),
+  c("stop-sign", "ar", "AE QA OM JO EG TN IQ", "قف", "Arabisch für «halt». Oft steht zusätzlich «STOP» auf dem Schild.", { svg: drawStop(["قف"]), also: "LB PS IL", conf: "high", src: ws }),
+  c("stop-sign", "stop", "US GB DE FR IT ES PT CH AT PL SE", "STOP", "In Europa steht praktisch überall «STOP», egal in welcher Sprache. Auch Spanien und Portugal schreiben nicht «PARE».", { svg: drawStop(["STOP"]), also: "CA AD AX BY BE BA BG HR CY CZ DK EE FO FI GI GR HU IS IE IM JE XK LV LI LT LU MT MC ME NL MK NO RO RU SM RS SK SI SJ UA AU NZ ZA KE UG GH SN RE MQ PM IN ID PH SG LK LB BW NA LS SZ RW TZ KZ KG GE BM GU MP AS VI CW CX CC GL NG LA HK KR JP AE QA OM JO EG TN IQ MO PN FK VU MG ML ST PK VN BT KH BD NP", u: 1, d: 3, conf: "high", src: ws }),
+];
+
+/* ================= Strassenlinien ================= */
+const y = "#f3b71b", w = "#f4f5f2";
+const edges = (color: string, dash?: "none" | "long" | "short" | "square") => [{ x: -0.86, color, dash }, { x: 0.86, color, dash }];
+const lines: VisualClue[] = [
+  c("road-line", "yellow-edge", "ZA BW LS SZ NA IL JO OM AE", "Gelb am Rand, weiss in der Mitte", "Gelbe Randlinien und eine weisse Mittellinie. Im südlichen Afrika fährt man dazu links, im Nahen Osten rechts.",
+    { svg: drawRoad([...edges(y), { x: 0, color: w, dash: "long" }]), also: "QA HK NP PS LB EG IN IE GB SG LK BD PK KE", u: 3, src: pk("south-africa", "namibia", "jordan", "oman", "united-arab-emirates") }),
+  c("road-line", "double-yellow", "US BR TW", "Doppelte gelbe Mittellinie", "Zwei gelbe Linien in der Mitte, weisse Randlinien. In Amerika verbreitet, in Europa sehr selten.",
+    { svg: drawRoad([...edges(w), { x: -0.05, color: y }, { x: 0.05, color: y }]), also: "AR CA MX PE CO CL EC BO PY UY GT CR PA DO PR GU MP AS VI NZ FI KR JP PH TH CW ID GL NO GR HK AU ZA LS SZ KE IS VN LA KH QA AE", u: 2, src: pk("united-states", "brazil", "taiwan") }),
+  c("road-line", "dk-squares", "DK", "Rand aus kleinen weissen Quadraten", "Die Randlinie besteht aus kleinen, dicht gesetzten Quadraten.",
+    { svg: drawRoad([...edges(w, "square"), { x: 0, color: w, dash: "long" }]), also: "SE NO EE LT NL IS AX FI", d: 3, u: 3, src: pk("denmark") }),
+  c("road-line", "no-yellow", "NO", "Gelbe Mitte, weiss gestrichelter Rand", "Gelbe Mittellinie mit leichtem Orangeton. An kleineren Strassen sind die Randlinien lang gestrichelt.",
+    { svg: drawRoad([...edges(w, "long"), { x: 0, color: "#f0a01c", dash: "long" }]), also: "FI SJ CA US SE IS CL JP KR TH TW", u: 3, memo: "Gelb in der Mitte heisst im Norden zuerst an Norwegen denken.", src: pk("norway", "sweden") }),
+  c("road-line", "double-yellow-edge", "GB IE MT", "Zwei gelbe Linien am Rand", "Doppelte gelbe Linie am Strassenrand: Parkverbot nach britischem Muster.",
+    { svg: drawRoad([{ x: -0.88, color: y }, { x: -0.78, color: y }, { x: 0.78, color: y }, { x: 0.88, color: y }, { x: 0, color: w, dash: "long" }]), also: "SG HK JE IM GI CY MY LK ZA KE BM FK MO", u: 3, src: pk("united-kingdom", "ireland", "malta") }),
+  c("road-line", "uy-triple", "UY", "Zwei gelbe Linien, dazwischen weiss gestrichelt", "Dreifache Mittellinie: aussen zwei gelbe, dazwischen weisse Striche. In Amerika nur in Uruguay.",
+    { svg: drawRoad([...edges(w), { x: -0.1, color: y }, { x: 0, color: w, dash: "long" }, { x: 0.1, color: y }]), also: "AR", d: 3, u: 2, src: pk("uruguay") }),
+  c("road-line", "za-triple", "ZA LS SZ", "Dreifache weisse Mittellinie", "Zwei durchgezogene weisse Linien mit gestrichelter Linie dazwischen, aussen gelb. Nur im südlichen Afrika.",
+    { svg: drawRoad([...edges(y), { x: -0.1, color: w }, { x: 0, color: w, dash: "long" }, { x: 0.1, color: w }]), also: "BW NA", d: 3, u: 2, src: pk("south-africa", "lesotho", "eswatini") }),
+  c("road-line", "tw-red", "TW", "Rote Randlinie", "Rote Linie am Strassenrand: Halteverbot in Taiwan.",
+    { svg: drawRoad([...edges("#cf2a2a"), { x: -0.05, color: y }, { x: 0.05, color: y }]), also: "GB KR", u: 3, src: pk("taiwan") }),
+  c("road-line", "ch-yellow", "CH LI", "Lange gelbe Striche", "Lang gestrichelte gelbe Linien neben weissen Linien, dazu gelbe Fussgängerstreifen. Typisch für die Schweiz und Liechtenstein.",
+    { svg: drawRoad([{ x: 0, color: w, dash: "long" }, { x: -0.62, color: y, dash: "long" }, { x: 0.62, color: y, dash: "long" }]), also: "FI BE", u: 3, src: pk("switzerland", "liechtenstein") }),
+  c("road-line", "edge-only", "IT", "Nur Randlinien, keine Mittellinie", "Durchgezogene weisse Randlinien ohne Mittellinie. In Italien sehr häufig.",
+    { svg: drawRoad(edges(w)), also: "PA PE TW LK NL DK BE GB IE FR ES PT DE AT SM BR UY CR SE NO CH LI IS", d: 4, u: 1, src: pk("italy", "taiwan", "panama") }),
+];
+
+/* ================= Strommasten ================= */
+const poles: VisualClue[] = [
+  c("pole", "holes", "PL HU RO", "Betonmast mit durchgehenden Löchern", "Schmaler Betonmast, durch dessen Löcher man hindurchsieht. In Ungarn reichen sie bis zum Boden, in Polen oft nicht.",
+    { svg: drawPole("holes"), also: "LK KH LA TH FR ES PT BA RS UA BG MK", memo: "Löcher wie im Käse, aber in Osteuropa.", u: 3, src: pk("poland", "hungary", "sri-lanka") }),
+  c("pole", "ladder-br", "BR PY", "Unten Leiter, oben kleine Löcher", "Rechteckiger Betonmast, unten mit Vertiefungen wie eine Leiter, oben mit kleinen Löchern.",
+    { svg: drawPole("ladder"), also: "CL NG PT FR ES EC KH BG AR CO ST BO UY", u: 3, src: pk("brazil") }),
+  c("pole", "ladder-fr", "FR", "Leitermast mit blauem Plättchen", "Betonmast mit durchgehenden Stufen. Die kleinen blauen Plättchen an Masten gibt es nur in Frankreich, vor allem an Holz- und Metallmasten.",
+    { svg: drawPole("ladder-plate"), also: "ES PT RE MQ PM SN MC BR BG", u: 3, src: pk("france") }),
+  c("pole", "octagon", "MX CO", "Achteckiger Betonmast", "Betonmast mit acht Kanten, in Mexiko oft mit eingravierter Schrift.",
+    { svg: drawPole("octagon"), also: "EC DO PH BD MY GT FR CR", u: 3, src: pk("mexico", "colombia") }),
+  c("pole", "harp", "GR CY", "Metallrahmen wie eine Harfe", "Dunkler Holzmast mit seitlichem Metallrahmen, an dem Isolatoren übereinander sitzen.",
+    { svg: drawPole("harp"), memo: "Eine Harfe wie bei Orpheus: griechisch.", u: 3, src: pk("greece", "cyprus") }),
+  c("pole", "stripes-tw", "TW", "Gelb-schwarze Streifen bis zum Boden", "Schräge gelb-schwarze Markierung, die bis ganz unten reicht.",
+    { svg: drawPole("stripes-full"), also: "JP", u: 3, src: pk("taiwan", "south-korea") }),
+  c("pole", "stripes-kr", "KR", "Gelb-schwarze Streifen, nicht bis zum Boden", "Wie in Taiwan, aber die Markierung endet deutlich über dem Boden.",
+    { svg: drawPole("stripes-band"), also: "JP", u: 3, d: 3, src: pk("south-korea", "taiwan") }),
+  c("pole", "us", "US CA", "Holzmast mit Transformator-Tonne", "Holzmast mit einem grossen, zylindrischen Transformator aus Metall. Typisch für Nordamerika.",
+    { svg: drawPole("can-transformer"), also: "MX PR GU MP AS VI BM GT CR PA DO CO EC PE PH JP TW KR AU NZ BR BO LB TH CW KE", u: 3, src: pk("canada") }),
+];
+
+/* ================= Taxis ================= */
+const taxis: VisualClue[] = [
+  c("taxi", "pa", "PA", "Gelb mit Schachbrettstreifen", "Gelbes Taxi mit waagrechtem Schachbrettmuster.", { svg: drawTaxi({ body: "#f6c619", check: true }), also: "US", src: pk("panama") }),
+  c("taxi", "cr", "CR", "Rotes Taxi", "In Costa Rica sind Taxis rot, in Panama gelb.", { svg: drawTaxi({ body: "#d12a2a" }), also: "HK NP TN UA", memo: "Rot in Costa Rica: beides mit R.", src: pk("costa-rica") }),
+  c("taxi", "sn", "SN", "Gelb mit schwarzen Kotflügeln", "Gelb-oranges Taxi mit schwarzen Kotflügeln.", { svg: drawTaxi({ body: "#f5b51b", fender: "#23292c" }), src: pk("senegal") }),
+  c("taxi", "om", "OM", "Weiss mit orangen Seiten", "Weisses Taxi mit orangen Flächen an den Seiten.", { svg: drawTaxi({ body: "#f3f4f2", fender: ORANGE }), also: "GH", src: pk("oman") }),
+  c("taxi", "bt", "BT", "Gelbes Dach", "Taxis in Bhutan haben ein gelbes Dach und ein gelbes Schild.", { svg: drawTaxi({ body: "#f3f4f2", roof: "#f6c619" }), also: "IN BD", src: pk("bhutan") }),
+];
+
+/* ================= Aufnahmefahrzeug und Kamera ================= */
+const car = (id: string, countries: string, title: string, expl: string, o: Omit<Opt, "src"> & { src: string[] }) => c("car", id, countries, title, expl, { ...o, text: o.text ?? title });
+const cars: VisualClue[] = [
+  car("lowcam", "CH LI JP", "Kamera auffallend tief", "Die Kamera ist tiefer montiert als sonst. Die Strasse wirkt breiter, der verpixelte Fleck des Autos ist grösser.", { also: "LK CY RS TW", d: 3, u: 3, src: pk("switzerland", "liechtenstein") }),
+  car("snorkel", "KE MN", "Schnorchel am Auto", "Ein Schnorchel ragt vorne am Aufnahmefahrzeug hoch.", { u: 3, d: 1, src: pk("kenya") }),
+  car("tape", "GH", "Dachträger mit schwarzem Klebeband vorne rechts", "Sichtbarer Dachträger, am rechten Ende der vorderen Stange klebt schwarzes Band.", { also: "RE", u: 3, src: pk("ghana") }),
+  car("tape-back", "RE", "Dachträger mit schwarzem Klebeband hinten rechts", "Wie in Ghana, aber das Band klebt hinten rechts. Dazu sind Seitenspiegel zu sehen.", { also: "GH", d: 3, src: pk("reunion") }),
+  car("police", "NG", "Polizeiauto fährt hinterher", "Fast überall folgt dem Aufnahmefahrzeug ein Polizeiauto.", { also: "TN KE EG", u: 3, d: 1, src: pk("nigeria") }),
+  car("follow", "TN", "Begleitfahrzeug vor oder hinter der Kamera", "Schwarzes Aufnahmefahrzeug mit dünner Antenne, begleitet von einem zweiten Auto.", { also: "NG KE EG", u: 3, src: pk("tunisia") }),
+  car("bars", "KG", "Silbernes Auto mit vier Stangen", "Silbernes Auto mit vier sichtbaren Stangen des Dachträgers.", { also: "MN LA GT", u: 3, src: pk("kyrgyzstan") }),
+  car("red", "UA", "Rotes Auto", "Ein grosser Teil der Ukraine wurde mit einem roten Auto aufgenommen.", { also: "RU SK BG LV LT SE", src: pk("ukraine", "bulgaria") }),
+  car("tricolore", "LK", "Blau-weiss-rote Flecken am Auto", "Die Front schimmert blau, weiss und rot durch die Verpixelung.", { u: 3, src: pk("sri-lanka") }),
+  car("pickup-silver", "CX", "Silberner Pick-up mit sichtbarer Ladefläche", "Die Ladefläche des silbernen Pick-ups ist zu sehen.", { also: "NG SN", u: 3, src: pk("christmas-island") }),
+  car("black-rack", "CW FO", "Schwarzes Auto mit Dachträger", "Schwarzes Auto mit gut sichtbarem Dachträger. Die Landschaft trennt Karibik und Nordatlantik sofort.", { also: "AE GH KE SN", src: pk("curacao", "faroe-islands") }),
+  car("do-stripes", "DO", "Zwei Stangen mit dicken schwarzen Streifen", "Zwei Metallstangen mit schwarzen Streifen, vorne ist die weisse Motorhaube zu sehen.", { also: "MN", src: pk("dominican-republic") }),
+  car("wrong-antenna", "NA", "Weisser Pick-up, Antenne nach links geneigt", "Weisser Pick-up mit kurzer Antenne vorne, die immer leicht nach links kippt.", { also: "OM QA AE GH CR PA", d: 3, u: 3, src: pk("namibia") }),
+  car("gi-antenna", "GI", "Lange Antenne mit silberner Spitze", "Diese Antenne gibt es sonst nur in Teilen Spaniens.", { also: "ES", d: 3, src: pk("gibraltar") }),
+  car("costa-truck", "CR", "Grosser weisser Pick-up, gut sichtbar", "Der Pick-up ist oft ganz oder teilweise zu sehen. In Panama ist er meist vollständig verpixelt.", { also: "PA EC OM QA AE NA", d: 3, src: pk("costa-rica", "panama") }),
+];
+
+/* ================= Schrift und Sonderzeichen ================= */
+const sc = (id: string, countries: string, text: string, title: string, expl: string, page: string, o: Partial<Opt> = {}) => c("script", id, countries, title, expl, { text, conf: "high", src: wp(page), ...o });
+const scripts: VisualClue[] = [
+  sc("sharp-s", "DE AT", "ß", "Das Eszett", "Das ß gibt es nur im Deutschen. Die Schweiz und Liechtenstein schreiben immer ss.", "%C3%9F", { also: "BE LU IT", u: 3, memo: "Kein ß heisst: vielleicht Schweiz." }),
+  sc("pl", "PL", "ł ą ę ż", "Polnische Zeichen", "Das durchgestrichene ł und die Häkchen ą und ę zeigen Polnisch an.", "Polish_alphabet", { also: "LT", u: 3 }),
+  sc("hu", "HU", "ő ű", "Doppelter Akut", "Die langen Doppelstriche auf ő und ű gibt es nur im Ungarischen.", "Hungarian_alphabet", { also: "RO SK RS SI UA HR AT", u: 3, d: 1 }),
+  sc("cz", "CZ", "ř ě ů", "Tschechische Zeichen", "ř, ě und ů kommen im Slowakischen nicht vor.", "Czech_orthography", { u: 3 }),
+  sc("sk", "SK", "ľ ĺ ŕ ô", "Slowakische Zeichen", "ľ, ĺ, ŕ und ô kommen im Tschechischen nicht vor.", "Slovak_orthography", { u: 3, d: 3 }),
+  sc("ro", "RO", "ș ț ă", "Rumänische Zeichen", "s und t mit Komma darunter, dazu ă.", "Romanian_alphabet", { u: 3, also: "VN" }),
+  sc("tr", "TR", "ğ ı ş", "Türkische Zeichen", "Das i ohne Punkt und das ğ zeigen Türkisch an.", "Turkish_alphabet", { also: "CY KZ", u: 3 }),
+  sc("is", "IS", "þ ð æ", "Isländische Zeichen", "þ gibt es heute nur noch im Isländischen. ð hat auch das Färöische.", "Icelandic_orthography", { u: 3, d: 1 }),
+  sc("fo", "FO", "ð ø á", "Färöische Zeichen", "ð zusammen mit ø. Island hat kein ø, Dänemark kein ð.", "Faroese_orthography", { u: 3, d: 3 }),
+  sc("se", "SE FI AX", "å ä ö", "Schwedische Zeichen", "å zusammen mit ä und ö. Finnland ist teilweise zweisprachig und zeigt sie auch.", "Swedish_alphabet", { also: "EE NO DK", u: 3 }),
+  sc("dk", "DK NO", "æ ø å", "Dänische und norwegische Zeichen", "æ und ø statt ä und ö.", "Danish_and_Norwegian_alphabet", { also: "FO GL SJ IS", u: 3 }),
+  sc("al", "AL XK", "ë ç", "Albanische Zeichen", "Sehr viele ë, dazu ç.", "Albanian_alphabet", { also: "MK ME LU FR BE NL TR PT BR AD RE MQ PM MC CH CA", d: 3 }),
+  sc("pt", "PT BR ST", "ã õ ç", "Portugiesische Zeichen", "Die Tilde sitzt auf a und o. Im Spanischen sitzt sie auf dem n.", "Portuguese_orthography", { also: "MO VN EE PY", u: 3, d: 1 }),
+  sc("es", "ES AR CL CO MX PE UY BO EC GT CR PA DO PR PY", "ñ ¿ ¡", "Spanische Zeichen", "ñ und umgekehrte Satzzeichen am Anfang gibt es im Portugiesischen nicht.", "Spanish_orthography", { also: "AD PH GU GI US SN", u: 2, d: 1 }),
+  sc("mt", "MT", "ċ ġ ħ ż", "Maltesische Zeichen", "ħ und Punkte auf c, g und z.", "Maltese_alphabet", { also: "PL" }),
+  sc("lv", "LV", "ā ī ū ģ ķ ļ", "Lettische Zeichen", "Querstriche auf Vokalen und Häkchen unter Konsonanten.", "Latvian_orthography", { u: 3 }),
+  sc("lt", "LT", "ė ų į", "Litauische Zeichen", "Der Punkt auf dem ė gehört zum Litauischen. Viele Wörter enden auf -as oder -is.", "Lithuanian_orthography", { u: 3, d: 3 }),
+  sc("ee", "EE", "õ ä ö ü", "Estnische Zeichen", "Wie Finnisch, aber mit õ und ü.", "Estonian_orthography", { u: 3, d: 3 }),
+  sc("ua", "UA", "ї є ґ", "Ukrainische Buchstaben", "ї und є gibt es im Russischen nicht.", "Ukrainian_alphabet", { u: 3, memo: "ї mit zwei Punkten, wie zwei Farben der Flagge." }),
+  sc("by", "BY", "ў і", "Belarussische Buchstaben", "Das ў (kurzes u) hat unter den slawischen Sprachen nur Belarussisch.", "Belarusian_alphabet", { d: 3 }),
+  sc("ru", "RU", "ы э ё", "Russische Buchstaben", "ы, э und ё fehlen im Ukrainischen und im Bulgarischen.", "Russian_alphabet", { also: "BY KZ KG MN UA EE LV GE BG", u: 3 }),
+  sc("bg", "BG", "ъ mitten im Wort", "Bulgarisches ъ", "Im Bulgarischen ist ъ ein häufiger Vokal, im Russischen ist es selten.", "Bulgarian_alphabet", { also: "RU KG KZ MN MK BY", u: 3, d: 3 }),
+  sc("mk", "MK", "ѓ ќ ѕ", "Mazedonische Buchstaben", "ѓ und ќ gibt es nur im Mazedonischen.", "Macedonian_alphabet", { d: 3, also: "RS" }),
+  sc("rs", "RS", "ђ ћ", "Serbische Buchstaben", "ђ und ћ zeigen Serbisch in kyrillischer Schrift an.", "Serbian_Cyrillic_alphabet", { also: "BA ME XK MK", u: 3, d: 3 }),
+  sc("hr", "HR BA ME RS", "ć đ č š ž", "ć und đ in lateinischer Schrift", "ć und đ fehlen im Slowenischen. Damit lässt sich Slowenien abgrenzen.", "Gaj%27s_Latin_alphabet", { also: "SI XK MK PL AL", u: 2, d: 3 }),
+  sc("kz", "KZ", "қ ғ ұ ә", "Kasachische Buchstaben", "Zusätzliche kyrillische Buchstaben wie қ, ғ, ұ und ә.", "Kazakh_alphabets", { u: 3, d: 3, also: "MN KG RU" }),
+  sc("mn", "MN KG", "ө ү", "ө und ү", "Kyrillisch mit ө und ү. In Kirgisistan kommt noch ң dazu.", "Mongolian_Cyrillic_alphabet", { also: "KZ RU", u: 3, d: 3 }),
+  sc("vn", "VN", "ơ ư đ ạ ế", "Vietnamesische Zeichen", "Lateinische Buchstaben mit gestapelten Zeichen darüber und darunter.", "Vietnamese_alphabet", { u: 3, d: 1 }),
+  sc("greek", "GR CY", "Σ Λ Ω δ π", "Griechische Schrift", "Nur in Griechenland und Zypern. In Zypern fährt man links.", "Greek_alphabet", { u: 3, d: 1 }),
+  sc("hebrew", "IL", "שלום", "Hebräische Schrift", "Eckige Buchstaben, von rechts nach links geschrieben.", "Hebrew_alphabet", { also: "PS", u: 3, d: 1 }),
+  sc("arabic", "AE QA OM JO TN EG IQ LB PS", "شارع", "Arabische Schrift", "Verbundene Buchstaben mit Punkten, von rechts nach links.", "Arabic_alphabet", { also: "IL PK AF MY SN KE", u: 2, d: 1 }),
+  sc("hangul", "KR", "도로", "Koreanische Schrift", "Achte auf Kreise und klare Blöcke. Chinesische und japanische Zeichen haben keine Kreise.", "Hangul", { also: "GU MP US", u: 3, d: 1, memo: "Kreise heissen Korea." }),
+  sc("kana", "JP", "の は ア", "Japanische Silbenschrift", "Geschwungene, einfache Zeichen zwischen den komplexen Kanji.", "Hiragana", { also: "GU MP TW", u: 3, d: 1 }),
+  sc("hant", "TW HK MO", "國 臺 學", "Traditionelle chinesische Zeichen", "Viele Striche pro Zeichen und keine japanischen Silbenzeichen dazwischen.", "Traditional_Chinese_characters", { also: "CN JP SG MY KR US CA AU MP GU", u: 3, d: 3 }),
+  sc("thai", "TH", "ถนน", "Thailändische Schrift", "Kleine Kreise an vielen Buchstaben.", "Thai_script", { u: 3, d: 2, also: "LA" }),
+  sc("lao", "LA", "ຖະໜົນ", "Laotische Schrift", "Ähnlich wie Thailändisch, aber rundlicher und mit weniger geraden Strichen.", "Lao_script", { also: "TH", d: 3 }),
+  sc("khmer", "KH", "ផ្លូវ", "Khmer-Schrift", "Verschnörkelt, mit Häkchen über und Zeichen unter der Zeile.", "Khmer_script", { u: 3, also: "VN TH" }),
+  sc("bengali", "BD", "বাংলা", "Bengalische Schrift", "Durchgehende Linie oben, darunter viele dreieckige Formen.", "Bengali%E2%80%93Assamese_script", { also: "IN", u: 3 }),
+  sc("devanagari", "IN NP", "सड़क", "Devanagari", "Durchgehende Linie oben und gerade senkrechte Striche. Hindi und Nepali.", "Devanagari", { also: "BT BD", u: 3 }),
+  sc("sinhala", "LK", "ශ්‍රී ලංකා", "Singhalesische Schrift", "Sehr runde, geschwungene Buchstaben.", "Sinhala_script", { u: 3, d: 1 }),
+  sc("tibetan", "BT", "འབྲུག", "Dzongkha in tibetischer Schrift", "Waagrechte Kopflinien mit spitz nach unten laufenden Strichen.", "Tibetan_script", { also: "NP IN CN", u: 3 }),
+  sc("georgian", "GE", "საქართველო", "Georgische Schrift", "Runde, bogenförmige Buchstaben ohne Grossschreibung.", "Georgian_scripts", { u: 3, d: 1 }),
+];
+
+/* ================= Wörter für Strasse ================= */
+const sw = (id: string, countries: string, word: string, expl: string, src: string[], o: Partial<Opt> = {}) => c("street-word", id, countries, `«${word}»`, expl, { text: word, src, ...o });
+const words: VisualClue[] = [
+  sw("utca", "HU", "utca", "Ungarisch für Strasse. Grössere Strassen heissen «út».", pk("hungary"), { u: 3, d: 1, also: "RO SK RS" }),
+  sw("via", "IT SM", "via", "Italienisch für Strasse. Steht auch im Tessin auf den Schildern.", pk("italy"), { also: "CH", u: 3, d: 1 }),
+  sw("ul-ru", "RU BG", "улица (ул.)", "Russisch und Bulgarisch für Strasse. Die Ukraine schreibt вулиця.", pk("russia"), { also: "MK RS KZ KG BY UA MN BA EE LV", u: 3 }),
+  sw("vul", "UA", "вулиця (вул.)", "Ukrainisch für Strasse. Das в am Anfang unterscheidet es vom Russischen.", pk("russia", "ukraine"), { also: "BY", u: 3, memo: "Ein в mehr als in Russland." }),
+];
+
+export const VISUAL: VisualClue[] = [...bollards, ...plates, ...chevrons, ...crossing, ...warning, ...stops, ...lines, ...poles, ...taxis, ...cars, ...scripts, ...words];

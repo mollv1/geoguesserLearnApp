@@ -1,0 +1,49 @@
+/** Alle Texte der Oberfläche. Für Englisch: Datei kopieren, übersetzen, in index.ts eintragen. */
+export const de = {
+  appName: "MetaMap",
+  continents: { all: "Welt", europe: "Europa", asia: "Asien", africa: "Afrika", "north-america": "Nordamerika", "south-america": "Südamerika", oceania: "Ozeanien" },
+  categories: {
+    bollard: "Poller", plate: "Kennzeichen", chevron: "Kurvenpfeile", "crossing-sign": "Fussgängerschild", "warning-sign": "Warnschild", "stop-sign": "Stoppschild",
+    "road-line": "Strassenlinien", pole: "Strommasten", car: "Kamera-Auto", taxi: "Taxis", script: "Schrift", "street-word": "Wort für Strasse",
+    tld: "Internet-Endung", "phone-code": "Vorwahl", currency: "Währung", side: "Fahrseite", flag: "Flagge",
+  },
+  home: {
+    continue: "Weiter lernen", quiz: "Quiz", list: "Länderliste", settings: "Einstellungen", allCategories: "Alle Merkmale", categoryLabel: "Merkmal wählen",
+    mapLabel: "Weltkarte. Tippe auf ein Land. Alle Länder findest du auch in der Länderliste.", summary: (a: number, b: number) => `${a} von ${b} Ländern begonnen`,
+    legend: ["neu", "ab 0 %", "ab 20 %", "ab 40 %", "ab 60 %", "ab 80 %", "gemeistert"], zoomIn: "Vergrössern", zoomOut: "Verkleinern",
+  },
+  country: {
+    learn: "Lernen", quiz: "Quiz", weakest: "Schwächstes Merkmal", confusion: "Oft verwechselt mit", none: "noch nichts", record: "Rekord", learned: (a: number, b: number) => `${a} von ${b} Merkmalen gelernt`,
+    partial: "Street View gibt es hier nur an einzelnen Orten.", clues: "Merkmale", close: "Schliessen", points: "Punkte", fading: "Schon länger nicht geübt. Eine kurze Runde frischt es auf.",
+  },
+  play: {
+    imageToCountry: "Welches Land ist das?", countryToImage: (c: string) => `Was gehört zu ${c}?`, map: "Tippe das Land auf der Karte an", intro: "Neu", introNext: "Verstanden", next: "Weiter",
+    right: "Richtig", wrong: "Falsch", itWas: (c: string) => `Falsch, richtig ist ${c}`, confirm: "Antwort bestätigen", pickFirst: "Zuerst ein Land antippen", alsoIn: "Gilt auch für", memo: "Eselsbrücke",
+    stop: "Runde beenden", progress: (a: number, b: number) => `Frage ${a} von ${b}`, toRecord: (n: number) => `Noch ${n} Punkte bis zum Rekord`, overRecord: "Neuer Rekord",
+    image: "Bild zur Frage", option: (n: number) => `Bild ${n}`,
+  },
+  result: {
+    title: "Runde fertig", correct: (a: number, b: number) => `${a} von ${b} richtig`, record: "Neuer Rekord!", again: "Nochmals", toMap: "Zur Karte", points: "Punkte",
+    goal: (n: number, c: string, b: string) => `Noch etwa ${n} richtige Antworten, dann ist ${c} ${b}.`, bands: { orange: "orange", yellow: "gelb", lime: "hellgrün", green: "grün", gold: "gemeistert" },
+    empty: "Zu dieser Auswahl gibt es keine Fragen.",
+  },
+  settings: {
+    title: "Einstellungen", theme: "Darstellung", themes: { system: "Wie Handy", light: "Hell", dark: "Dunkel" }, level: "Schwierigkeit", levelAuto: "Auto", sound: "Ton", vibration: "Vibration",
+    percentages: "Prozentzahlen auf der Karte", percentagesHint: "Hilft, wenn Farben schwer zu unterscheiden sind.", mapQuestions: "Kartenfragen", mapQuestionsHint: "Aus, wenn du mit Vorlesefunktion spielst.",
+    partial: "Länder mit Teilabdeckung mischen", partialHint: "Betrifft «Weiter lernen» und Quiz über mehrere Länder.", updateCheck: "Nach neuer Version suchen", updateCheckHint: "Fragt beim Start GitHub. Installiert wird nichts automatisch.",
+    data: "Spielstand", export: "Exportieren", import: "Importieren", imported: "Spielstand importiert.", reset: "Zurücksetzen", resetConfirm: "Wirklich alles löschen?", cancel: "Abbrechen",
+    importFail: { "not-json": "Die Datei ist kein Spielstand. Wähle eine JSON-Datei, die du aus MetaMap exportiert hast.", "not-metamap": "Die Datei enthält keinen MetaMap-Spielstand.", "too-new": "Der Spielstand stammt aus einer neueren Version. Aktualisiere zuerst die App.", other: "Die Datei liess sich nicht lesen." },
+    importReplace: "Der Import ersetzt deinen jetzigen Spielstand.", about: "Über die App", formula: "So wird Beherrschung berechnet", credits: "Bildnachweise und Quellen", version: "Version", back: "Zurück",
+    saveFail: "Der Spielstand konnte nicht gespeichert werden. Exportiere ihn zur Sicherheit.",
+  },
+  update: { available: (v: string) => `Version ${v} ist da.`, open: "Ansehen", later: "Später" },
+  formula: {
+    intro: "Jedes Merkmal eines Landes hat einen Wert von 0 bis 100 %. Er besteht aus drei Teilen:",
+    parts: ["50 % Trefferquote deiner letzten 8 Antworten. Neuere zählen mehr. Fehler ziehen etwas ab, damit Raten nichts bringt.", "25 % Erinnerung: Wie wahrscheinlich weisst du es jetzt noch? Das berechnet das Lernverfahren FSRS.", "25 % höchste Stufe, auf der du es richtig hattest."],
+    evidence: "Der volle Wert ist erst nach 4 Antworten möglich. Eine einzelne richtige Antwort bringt also wenig.",
+    country: "Der Wert eines Landes ist der Durchschnitt aller Merkmale. Merkmale, die du im Spiel oft siehst, zählen bis zu dreimal so viel. 100 % gibt es nur, wenn jede Kategorie mindestens 85 % hat.",
+    confusion: "Verwechselst du zwei Länder, zählt der Fehler bei beiden.", fade: "Übst du ein Land lange nicht, sinkt die Erinnerung und das Land verblasst auf der Karte.",
+  },
+  credits: { drawings: "Alle Zeichnungen von Pollern, Schildern, Kennzeichen, Linien, Masten und Taxis sind eigene Arbeiten für MetaMap.", flags: "Flaggen: flag-icons von Panayiotis Lipiridis, MIT-Lizenz.", map: "Karte: Natural Earth, gemeinfrei.", data: "Länderdaten: mledoze/countries, Open Database License.", fonts: "Schrift: Overpass, SIL Open Font License.", sources: "Quellen der Merkmale", disclaimer: "MetaMap ist ein privates Lernprojekt und steht in keiner Verbindung zu GeoGuessr oder Google." },
+};
+export type Texts = typeof de;
