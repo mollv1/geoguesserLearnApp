@@ -1,5 +1,955 @@
 [
  {
+  "file": "r-832e1cd1f0.webp",
+  "clue": "region:AR:landscape:northwest",
+  "region": "AR-Y",
+  "author": "ejegg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=3025792494368962",
+  "shows": "Bunt gestreifte, kahle Berge hinter Feldern"
+ },
+ {
+  "file": "r-d01de92d58.webp",
+  "clue": "region:AR:landscape:northwest",
+  "region": "AR-Y",
+  "author": "ejegg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=489414529075475",
+  "shows": "Farbige Felsschichten, davor Kakteen"
+ },
+ {
+  "file": "r-31cca6fabb.webp",
+  "clue": "region:AR:landscape:northwest",
+  "region": "AR-Y",
+  "author": "brivadeneiraa",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=455406355556726",
+  "shows": "Haus aus rohen Ziegeln an einer staubigen Strasse vor kahlen Bergen"
+ },
+ {
+  "file": "r-85513e1b2a.webp",
+  "clue": "region:AR:landscape:northwest",
+  "region": "AR-Y",
+  "author": "brivadeneiraa",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=303432854793174",
+  "shows": "Rötlicher, kahler Berghang neben einer Schotterstrasse"
+ },
+ {
+  "file": "r-6b7270d5db.webp",
+  "clue": "region:AR:landscape:patagonia",
+  "region": "AR-U",
+  "author": "dinorbertus",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=516825100115619",
+  "shows": "Niedrige Büsche auf kargem Boden, kein Baum"
+ },
+ {
+  "file": "r-ec5b5e171b.webp",
+  "clue": "region:AU:landscape:nullarbor",
+  "region": "AU-WA",
+  "author": "bob3bob3",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=737722466898099",
+  "shows": "Schnurgerade Strasse durch flaches Land mit niedrigen Büschen"
+ },
+ {
+  "file": "r-bdd83e3663.webp",
+  "clue": "region:AU:landscape:cane",
+  "region": "AU-QLD",
+  "author": "jthnz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=2853776881504239",
+  "shows": "Zuckerrohrfeld links der Strasse"
+ },
+ {
+  "file": "r-59927040fb.webp",
+  "clue": "region:AU:landscape:cane",
+  "region": "AU-QLD",
+  "author": "jthnz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=175301567839400",
+  "shows": "Zuckerrohr auf beiden Seiten der Strasse"
+ },
+ {
+  "file": "r-fc19130872.webp",
+  "clue": "region:BR:landscape:babassu",
+  "region": "BR-MA",
+  "author": "MuitoAlemdasFronteiras",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=192759380028896",
+  "shows": "Palmen mit langen, aufrechten Wedeln über dem Buschland"
+ },
+ {
+  "file": "r-d2f07de21f.webp",
+  "clue": "region:BR:landscape:babassu",
+  "region": "BR-MA",
+  "author": "MuitoAlemdasFronteiras",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=524561566450768",
+  "shows": "Einzelne Palmen und dichter Palmwald am Strassenrand"
+ },
+ {
+  "file": "r-fc17c7556d.webp",
+  "clue": "region:BR:landscape:pampa",
+  "region": "BR-RS",
+  "author": "santamariense",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=3201700540089932",
+  "shows": "Sanfte grüne Hügel ohne Wald"
+ },
+ {
+  "file": "r-7091ba2e3e.webp",
+  "clue": "region:BR:landscape:pampa",
+  "region": "BR-RS",
+  "author": "santamariense",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1726276814389665",
+  "shows": "Weites, offenes Grasland an der Strasse"
+ },
+ {
+  "file": "r-a256950b08.webp",
+  "clue": "region:BR:landscape:soy",
+  "region": "BR-MT",
+  "author": "klaime",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=2317185512117191",
+  "shows": "Flaches grünes Feld bis zum Horizont, rote Erde"
+ },
+ {
+  "file": "r-2a827fa5ce.webp",
+  "clue": "region:BR:landscape:soy",
+  "region": "BR-MT",
+  "author": "klaime",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1538689877255377",
+  "shows": "Erdstrasse zwischen riesigen Feldern"
+ },
+ {
+  "file": "r-447be5214b.webp",
+  "clue": "region:CA:landscape:canola",
+  "region": "CA-SK",
+  "author": "peter0",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1135718228366549",
+  "shows": "Leuchtend gelbes Rapsfeld hinter der Strasse"
+ },
+ {
+  "file": "r-3194a2591f.webp",
+  "clue": "region:CA:landscape:prairie",
+  "region": "CA-SK",
+  "author": "rps333",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1422215991490850",
+  "shows": "Flaches Grasland ohne Bäume, gerade Strasse"
+ },
+ {
+  "file": "r-bf2ef8c341.webp",
+  "clue": "region:CA:landscape:prairie",
+  "region": "CA-SK",
+  "author": "christopherius",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=488068958978858",
+  "shows": "Ganz flache Felder bis zum Horizont"
+ },
+ {
+  "file": "r-679709cc35.webp",
+  "clue": "region:DE:landscape:eastfields",
+  "region": "DE-BB",
+  "author": "masterofnoroad",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=888184997594347",
+  "shows": "Baumallee zwischen weiten Feldern"
+ },
+ {
+  "file": "r-07d85c188f.webp",
+  "clue": "region:DE:landscape:eastfields",
+  "region": "DE-BB",
+  "author": "rausk",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=475590543520480",
+  "shows": "Allee an der Landstrasse, daneben ein grosses Feld"
+ },
+ {
+  "file": "r-d8b22b3357.webp",
+  "clue": "region:DE:landscape:eastfields",
+  "region": "DE-ST",
+  "author": "tobiaso",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1353237348391972",
+  "shows": "Baumreihen an der Strasse, daneben flache Felder"
+ },
+ {
+  "file": "r-7f19b5dede.webp",
+  "clue": "region:ES:landscape:north",
+  "region": "ES-Baskenland",
+  "author": "mikelo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=127463922699366",
+  "shows": "Steile grüne Wiese, dahinter Berge"
+ },
+ {
+  "file": "r-f37ef60a80.webp",
+  "clue": "region:ES:landscape:north",
+  "region": "ES-Cantabria",
+  "author": "javitum",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=323305485821120",
+  "shows": "Grüne, bewaldete Hügel an der Autobahn"
+ },
+ {
+  "file": "r-67713db7d5.webp",
+  "clue": "region:IN:landscape:coconut-coast",
+  "region": "IN-KL",
+  "author": "V15",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1246226852659885",
+  "shows": "Dichte Kokospalmen an der Küstenstrasse"
+ },
+ {
+  "file": "r-cfa62beeaa.webp",
+  "clue": "region:IN:landscape:coconut-coast",
+  "region": "IN-KL",
+  "author": "V15",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=122559723869953",
+  "shows": "Kokospalmen am Strassenrand"
+ },
+ {
+  "file": "r-82e2cb94f6.webp",
+  "clue": "region:IN:landscape:coconut-coast",
+  "region": "IN-KL",
+  "author": "Gannu03",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1097367831313580",
+  "shows": "Kokospalmen auf beiden Seiten der Strasse"
+ },
+ {
+  "file": "r-d618d6f98c.webp",
+  "clue": "region:IN:object:auto-green",
+  "region": "IN-DL",
+  "author": "robot8a",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1559790069189084",
+  "shows": "Rikscha mit grünem Aufbau und gelbem Dach"
+ },
+ {
+  "file": "r-904694cb09.webp",
+  "clue": "region:IT:landscape:tuscany",
+  "region": "IT-Toskana",
+  "author": "adirricor",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=485912635986719",
+  "shows": "Zypressengruppe auf einem sanften Hügel"
+ },
+ {
+  "file": "r-05a36a5d63.webp",
+  "clue": "region:IT:landscape:tuscany",
+  "region": "IT-Toskana",
+  "author": "adirricor",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=935714370615584",
+  "shows": "Kahle Hügel mit Kiesweg und einzelnen Zypressen"
+ },
+ {
+  "file": "r-251dec8fa5.webp",
+  "clue": "region:JP:object:rail-yamaguchi",
+  "region": "JP-35",
+  "author": "yasunari",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=4513912678889582",
+  "shows": "Gelbe Leitplanke links und rechts"
+ },
+ {
+  "file": "r-8a7c2b2ff9.webp",
+  "clue": "region:JP:object:rail-yamaguchi",
+  "region": "JP-35",
+  "author": "yasunari",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=184399256782337",
+  "shows": "Gelbe Leitplanke auf der rechten Seite"
+ },
+ {
+  "file": "r-4c39c75566.webp",
+  "clue": "region:JP:landscape:hokkaido",
+  "region": "JP-01",
+  "author": "irvinfly",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1636445773899263",
+  "shows": "Schnurgerade Strasse zwischen flachen Feldern"
+ },
+ {
+  "file": "r-0c16b2a4d7.webp",
+  "clue": "region:JP:landscape:hokkaido",
+  "region": "JP-01",
+  "author": "ChenJJ",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=821512796082943",
+  "shows": "Grosses Feld, dahinter flache Hofgebäude"
+ },
+ {
+  "file": "r-efae1f8393.webp",
+  "clue": "region:MX:landscape:yucatan",
+  "region": "MX-YUC",
+  "author": "z0rg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1192685304483205",
+  "shows": "Gerade, flache Strasse durch niedrigen, dichten Wald"
+ },
+ {
+  "file": "r-c73f3d2da3.webp",
+  "clue": "region:MX:landscape:yucatan",
+  "region": "MX-YUC",
+  "author": "xe1gyp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=296272772033181",
+  "shows": "Flaches Land mit niedrigem Buschwald bis zum Horizont"
+ },
+ {
+  "file": "r-7655bf6d46.webp",
+  "clue": "region:MX:landscape:wetgreen",
+  "region": "MX-TAB",
+  "author": "rafaecheve",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=500196491115481",
+  "shows": "Bananenplantage auf beiden Seiten, blaue Schutzsäcke an den Stauden"
+ },
+ {
+  "file": "r-323c668382.webp",
+  "clue": "region:MY:landscape:oilpalm",
+  "region": "MY-01",
+  "author": "kaart_3",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1455978954746226",
+  "shows": "Ölpalmen auf beiden Seiten der Autobahn"
+ },
+ {
+  "file": "r-24ab03666b.webp",
+  "clue": "region:MY:landscape:oilpalm",
+  "region": "MY-01",
+  "author": "alandl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=385322092805727",
+  "shows": "Dichte Reihen von Ölpalmen hinter der Leitplanke"
+ },
+ {
+  "file": "r-20f3e89caf.webp",
+  "clue": "region:NZ:landscape:kiwi",
+  "region": "NZ-BOP",
+  "author": "skillsy",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1106662126497796",
+  "shows": "Hohe, gerade geschnittene Windschutzhecken an der Strasse"
+ },
+ {
+  "file": "r-957eb19502.webp",
+  "clue": "region:RU:landscape:volcano",
+  "region": "RU-KAM",
+  "author": "alekssanatarchuk",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=475816996801120",
+  "shows": "Verschneiter Vulkankegel hinter einer Bucht mit drei Felsnadeln"
+ },
+ {
+  "file": "r-22987cc594.webp",
+  "clue": "region:RU:landscape:volcano",
+  "region": "RU-KAM",
+  "author": "alekssanatarchuk",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=552018175760442",
+  "shows": "Verschneiter Vulkankegel unter Wolken"
+ },
+ {
+  "file": "r-501e06b520.webp",
+  "clue": "region:RU:landscape:tundra",
+  "region": "RU-MUR",
+  "author": "mikhagor",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=172251328151610",
+  "shows": "Baumlose Küste mit Moos und blankem Fels"
+ },
+ {
+  "file": "r-130cefc093.webp",
+  "clue": "region:TH:landscape:karst",
+  "region": "TH-82",
+  "author": "aNDYG33",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1605415940072049",
+  "shows": "Senkrechte Kalkwand mit Pflanzen direkt am Wasser"
+ },
+ {
+  "file": "r-2a7deacf0b.webp",
+  "clue": "region:TH:landscape:karst",
+  "region": "TH-82",
+  "author": "aNDYG33",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1125282105784317",
+  "shows": "Bewachsene, runde Kalkfelsen am Meer"
+ },
+ {
+  "file": "r-ce0deb72d8.webp",
+  "clue": "region:TH:landscape:karst",
+  "region": "TH-81",
+  "author": "pimpitcha",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1038311880259127",
+  "shows": "Einzelner Kalkfelsen hinter der Kurve"
+ },
+ {
+  "file": "r-475ac0e902.webp",
+  "clue": "region:TR:landscape:cappadocia",
+  "region": "TR-50",
+  "author": "chrisbeddow",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=132422758932116",
+  "shows": "Spitze Tuffkegel mitten zwischen den Häusern"
+ },
+ {
+  "file": "r-a97880f572.webp",
+  "clue": "region:TR:landscape:cappadocia",
+  "region": "TR-50",
+  "author": "asturksever",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1163149030854948",
+  "shows": "Heller, zerfurchter Tuff am Ende der Piste"
+ },
+ {
+  "file": "r-e44a4ee65b.webp",
+  "clue": "region:TR:landscape:cappadocia",
+  "region": "TR-50",
+  "author": "asturksever",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1613555498854303",
+  "shows": "Einzelne Felstürme vor einer hellen Tuffwand"
+ },
+ {
+  "file": "r-782a8e82e0.webp",
+  "clue": "region:US:landscape:conifer",
+  "region": "US-WA",
+  "author": "natfoot",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=164432818826262",
+  "shows": "Hohe, dunkle Nadelbäume direkt an der Strasse"
+ },
+ {
+  "file": "r-e54ee17831.webp",
+  "clue": "region:US:landscape:conifer",
+  "region": "US-WA",
+  "author": "natfoot",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=452476242717076",
+  "shows": "Hohe Nadelbäume hinter einer Brückenmauer"
+ },
+ {
+  "file": "r-ac8d43932e.webp",
+  "clue": "region:US:landscape:conifer",
+  "region": "US-WA",
+  "author": "robinmonks",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1174209724241554",
+  "shows": "Dunkle Nadelbäume unter grauem Himmel"
+ },
+ {
+  "file": "r-322b679f94.webp",
+  "clue": "region:US:landscape:corn",
+  "region": "US-IL",
+  "author": "apmwa",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=165119826117634",
+  "shows": "Reifes Maisfeld rechts, Farm mit Silos links"
+ },
+ {
+  "file": "r-db882e3e5e.webp",
+  "clue": "region:US:landscape:corn",
+  "region": "US-IL",
+  "author": "apmwa",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=111402364942687",
+  "shows": "Schnurgerade Strasse, flache Felder und Silos am Horizont"
+ },
+ {
+  "file": "r-cd9df59e76.webp",
+  "clue": "region:US:landscape:redrock",
+  "region": "US-UT",
+  "author": "asellars",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=131807865591159",
+  "shows": "Dunkle Tafelberge und Felstürme in der Ebene"
+ },
+ {
+  "file": "r-8a41068e04.webp",
+  "clue": "region:US:landscape:redrock",
+  "region": "US-UT",
+  "author": "asellars",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=2569043443391236",
+  "shows": "Rote, geschichtete Felswand neben der Strasse"
+ },
+ {
+  "file": "r-12c0af76ec.webp",
+  "clue": "region:US:landscape:redrock",
+  "region": "US-UT",
+  "author": "africa_mapper",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=2883124865282848",
+  "shows": "Rote Tafelberge hinter der Wüstenstrasse"
+ },
+ {
+  "file": "r-fbc0c3bd04.webp",
+  "clue": "region:US:landscape:saguaro",
+  "region": "US-AZ",
+  "author": "adotgis",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=3910907835688042",
+  "shows": "Viele Säulenkakteen zwischen Büschen"
+ },
+ {
+  "file": "r-47d2c56678.webp",
+  "clue": "region:US:landscape:sagebrush",
+  "region": "US-NV",
+  "author": "clydel",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=311270710368813",
+  "shows": "Graugrüne Büsche bis zum Horizont"
+ },
+ {
+  "file": "r-813f986422.webp",
+  "clue": "region:US:landscape:sagebrush",
+  "region": "US-NV",
+  "author": "clydel",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=291206772618689",
+  "shows": "Trockene Ebene mit graugrünen Büschen an der Autobahn"
+ },
+ {
+  "file": "r-4caf2b8bda.webp",
+  "clue": "region:ZA:landscape:cape",
+  "region": "ZA-WC",
+  "author": "kaartcam",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=4132118090179620",
+  "shows": "Grüne Ebene mit Reben vor schroffen Bergen"
+ },
+ {
+  "file": "r-ce9fdc35d4.webp",
+  "clue": "region:AU:landscape:boab",
+  "region": "AU-WA",
+  "author": "bob3bob3",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=4102521399770605",
+  "shows": "Flaschenbaum mit dickem Stamm rechts der Strasse"
+ },
+ {
+  "file": "r-b2d8fee96e.webp",
+  "clue": "region:AU:landscape:boab",
+  "region": "AU-WA",
+  "author": "bob3bob3",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=483692662838418",
+  "shows": "Drei Flaschenbäume auf dem Mittelstreifen"
+ },
+ {
+  "file": "r-7ae4dcec4b.webp",
+  "clue": "region:AU:landscape:boab",
+  "region": "AU-WA",
+  "author": "bob3bob3",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=309637827334467",
+  "shows": "Flaschenbaum auf der Wiese rechts"
+ },
+ {
+  "file": "r-7cd9568b4a.webp",
+  "clue": "region:BR:landscape:araucaria",
+  "region": "BR-SC",
+  "author": "tomio",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1014410820864967",
+  "shows": "Araukarie links: kahler Stamm, runde, flache Krone"
+ },
+ {
+  "file": "r-11d5eae5e3.webp",
+  "clue": "region:BR:landscape:caatinga",
+  "region": "BR-PB",
+  "author": "usuariopar",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=2329101403890484",
+  "shows": "Trockener, grauer Dornbusch, dahinter kahle Hügel"
+ },
+ {
+  "file": "r-20752c8ed8.webp",
+  "clue": "region:BR:landscape:carnauba",
+  "region": "BR-CE",
+  "author": "Glailton_L",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=2119152352346951",
+  "shows": "Links zwei Palmen mit kugelrundem Kopf"
+ },
+ {
+  "file": "r-c880114195.webp",
+  "clue": "region:DE:landscape:bavaria",
+  "region": "DE-BY",
+  "author": "msdess",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1406919006307103",
+  "shows": "Weisses Haus mit Holzbalkon und Blumen vor Bergen"
+ },
+ {
+  "file": "r-8f89b5e0e5.webp",
+  "clue": "region:DE:landscape:bavaria",
+  "region": "DE-BY",
+  "author": "renade",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=189136566366287",
+  "shows": "Häuser mit breitem Dach und dunklen Holzbalkonen"
+ },
+ {
+  "file": "r-cf5229e6ab.webp",
+  "clue": "region:DE:landscape:bavaria",
+  "region": "DE-BY",
+  "author": "changchun1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=642432668095546",
+  "shows": "Gasthof mit Holzbalkon und Blumen, dahinter ein Felsgipfel"
+ },
+ {
+  "file": "r-216c750f4e.webp",
+  "clue": "region:DE:object:slate",
+  "region": "DE-NW",
+  "author": "uwekoch",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1312900403289036",
+  "shows": "Häuser mit dunklen Schieferdächern und Schieferwänden"
+ },
+ {
+  "file": "r-5d8a97ca90.webp",
+  "clue": "region:DE:object:slate",
+  "region": "DE-NW",
+  "author": "uwekoch",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1604910727976225",
+  "shows": "Mehrere Häuser mit dunkler Schieferfassade"
+ },
+ {
+  "file": "r-b1cab39e27.webp",
+  "clue": "region:DE:object:slate",
+  "region": "DE-NW",
+  "author": "chuck",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=569902330661368",
+  "shows": "Links ein ganz mit Schiefer verkleidetes Haus, rechts Fachwerk"
+ },
+ {
+  "file": "r-dd5880884b.webp",
+  "clue": "region:FR:script:alsace",
+  "region": "FR-67",
+  "author": "vst",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=6354228881334406",
+  "shows": "Fachwerkhaus mitten im Dorf"
+ },
+ {
+  "file": "r-0f7947a440.webp",
+  "clue": "region:FR:script:alsace",
+  "region": "FR-68",
+  "author": "maxim752",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1857523014668505",
+  "shows": "Farbige Häuser mit Fachwerk an der Dorfstrasse"
+ },
+ {
+  "file": "r-cf047e32d9.webp",
+  "clue": "region:FR:script:alsace",
+  "region": "FR-67",
+  "author": "batyrmastyr",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=507386943734175",
+  "shows": "Enge Gasse mit Fachwerk und Holzläden"
+ },
+ {
+  "file": "r-b082d67097.webp",
+  "clue": "region:ID:landscape:bali",
+  "region": "ID-BA",
+  "author": "lucomsky",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1198483788067414",
+  "shows": "Rechts eine Penjor, eine hohe, gebogene Bambusstange als Opfergabe"
+ },
+ {
+  "file": "r-b786af1f93.webp",
+  "clue": "region:ID:landscape:oilpalm",
+  "region": "ID-SU",
+  "author": "yeniprimasari3094",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=923120025191995",
+  "shows": "Ölpalmen auf beiden Seiten der Strasse"
+ },
+ {
+  "file": "r-fcac2c24f3.webp",
+  "clue": "region:ID:landscape:oilpalm",
+  "region": "ID-SU",
+  "author": "yeniprimasari3094",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=475719333517611",
+  "shows": "Dichte Reihen von Ölpalmen in der Kurve"
+ },
+ {
+  "file": "r-f6775dc36f.webp",
+  "clue": "region:ID:landscape:oilpalm",
+  "region": "ID-SU",
+  "author": "yeniprimasari3094",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=512784990088543",
+  "shows": "Ölpalmen links, bis an die Strasse"
+ },
+ {
+  "file": "r-c4551ea72f.webp",
+  "clue": "region:IN:landscape:tea",
+  "region": "IN-KL",
+  "author": "manojkmohan",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=2868825246766697",
+  "shows": "Teebüsche an steilen Hängen"
+ },
+ {
+  "file": "r-7f76b108a9.webp",
+  "clue": "region:IN:landscape:tea",
+  "region": "IN-KL",
+  "author": "manojkmohan",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1039438636590396",
+  "shows": "Teeplantagen ziehen sich über den ganzen Berghang"
+ },
+ {
+  "file": "r-58ac14293a.webp",
+  "clue": "region:KR:landscape:jeju",
+  "region": "KR-49",
+  "author": "velaia",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=178011217547621",
+  "shows": "Links eine Mauer aus aufgeschichteten Lavasteinen"
+ },
+ {
+  "file": "r-22a63149c3.webp",
+  "clue": "region:KR:landscape:jeju",
+  "region": "KR-49",
+  "author": "eneerhut",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=4394902467196133",
+  "shows": "Dunkle Lavasteinmauer rechts der Strasse"
+ },
+ {
+  "file": "r-d9161c3e26.webp",
+  "clue": "region:MX:landscape:agave",
+  "region": "MX-JAL",
+  "author": "danielpc",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1389768488971621",
+  "shows": "Links ein Feld mit blaugrauen Agaven"
+ },
+ {
+  "file": "r-7a860f1cb8.webp",
+  "clue": "region:MX:landscape:agave",
+  "region": "MX-JAL",
+  "author": "xe1gyp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=294775882250115",
+  "shows": "Rechts Reihen von blaugrauen Agaven"
+ },
+ {
+  "file": "r-992bcede7b.webp",
+  "clue": "region:TR:landscape:greenhouse",
+  "region": "TR-07",
+  "author": "nazif",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=4195981500440542",
+  "shows": "Gewächshäuser links und rechts, dahinter Berge"
+ },
+ {
+  "file": "r-c441431d88.webp",
+  "clue": "region:TR:landscape:greenhouse",
+  "region": "TR-07",
+  "author": "nazif",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1089834754842870",
+  "shows": "Reihen von Gewächshäusern links der Strasse"
+ },
+ {
+  "file": "r-dcac5c1994.webp",
+  "clue": "region:US:landscape:moss",
+  "region": "US-FL",
+  "author": "lordsutch",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=152784013882519",
+  "shows": "Spanisches Moos hängt rechts in dichten Bärten von den Ästen"
+ },
+ {
+  "file": "r-65741dc9ae.webp",
+  "clue": "region:US:landscape:redsoil",
+  "region": "US-GA",
+  "author": "jackdripper",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=480358610065264",
+  "shows": "Rötliche Erde am Strassenrand vor hohen Kiefern"
+ },
+ {
+  "file": "r-a6d055471b.webp",
+  "clue": "region:US:landscape:redsoil",
+  "region": "US-GA",
+  "author": "jackdripper",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=576177773358335",
+  "shows": "Rotbrauner Feldweg"
+ },
+ {
+  "file": "r-d0c493abb1.webp",
+  "clue": "region:ZA:landscape:kzn",
+  "region": "ZA-NL",
+  "author": "kaart_3",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=219911336244815",
+  "shows": "Zuckerrohr rechts neben der Strasse"
+ },
+ {
+  "file": "r-5615100d29.webp",
+  "clue": "region:ZA:landscape:kzn",
+  "region": "ZA-NL",
+  "author": "kaart_3",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=306605917707113",
+  "shows": "Hügel mit Feldern, rechts hohes Zuckerrohr"
+ },
+ {
+  "file": "r-99396e302b.webp",
+  "clue": "region:JP:object:roof-black",
+  "region": "JP-16",
+  "author": "Zaneo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=974101256990004",
+  "shows": "Häuser mit dunklen, glänzenden Ziegeldächern"
+ },
+ {
+  "file": "r-b45a8b1762.webp",
+  "clue": "region:CL:road:yellow",
+  "region": "CL-MA",
+  "author": "jloaiza",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1522682835031935",
+  "shows": "Mittellinie und Randlinie in Gelb"
+ },
+ {
+  "file": "r-523d8d96fa.webp",
+  "clue": "region:JP:landscape:cane",
+  "region": "JP-47",
+  "author": "okadatsuneo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=457028070781436",
+  "shows": "Hohes Zuckerrohr auf beiden Seiten des Wegs"
+ },
+ {
+  "file": "r-4e50e1352b.webp",
+  "clue": "region:JP:landscape:cane",
+  "region": "JP-47",
+  "author": "okadatsuneo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1602280307075184",
+  "shows": "Hohes Zuckerrohr links neben dem Feldweg"
+ },
+ {
   "file": "r-d9623d3189.webp",
   "clue": "region:RU:landscape:caucasus",
   "region": "RU-DA",
@@ -297,15 +1247,6 @@
   "source": "https://www.mapillary.com/app/?pKey=1200826088795175"
  },
  {
-  "file": "r-48ee6f54f8.webp",
-  "clue": "region:US:landscape:redrock",
-  "region": "US-UT",
-  "author": "asellars",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://www.mapillary.com/app/?pKey=143710501128037"
- },
- {
   "file": "r-99c09da238.webp",
   "clue": "region:US:landscape:moss",
   "region": "US-GA",
@@ -322,15 +1263,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://www.mapillary.com/app/?pKey=148796574353745"
- },
- {
-  "file": "r-a3c8c023ce.webp",
-  "clue": "region:TH:landscape:oilpalm",
-  "region": "TH-81",
-  "author": "mapfool",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://www.mapillary.com/app/?pKey=280874233663205"
  },
  {
   "file": "r-c472f0f7e6.webp",

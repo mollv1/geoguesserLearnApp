@@ -8,7 +8,7 @@ import { regionLayer, WorldMap, type Paint } from "../map/WorldMap";
 import { BAND_COLOR } from "../ui/colors";
 import { useApp } from "../ui/state";
 import { Zoom } from "../ui/Zoom";
-import { PhotoCredit } from "../ui/ClueMedia";
+import { Examples } from "../ui/ClueMedia";
 import { Tabs } from "../ui/Tabs";
 
 export const bandColor = (percent: number, learned: number) => BAND_COLOR[band(percent, learned) as keyof typeof BAND_COLOR];
@@ -39,15 +39,20 @@ export function Regions() {
   );
 }
 
-/** Foto des Merkmals, falls es eines gibt, sonst der grosse Text. alt verrät nie die Lösung. */
+/** Bild einer Karte: Foto, sonst Zeichnung. */
+export const regionImage = (clue: RegionClue) => clue.photos?.[0].src ?? clue.drawing;
+
+/** Foto des Merkmals, falls es eines gibt, sonst die Zeichnung oder der grosse Text. alt verrät nie die Lösung. */
 export function RegionMedia({ clue, src, alt, small }: { clue: RegionClue; src?: string; alt: string; small?: boolean }) {
-  const photo = clue.photos?.find((p) => p.src === src) ?? clue.photos?.[0];
-  return photo ? <Zoom src={photo.src} alt={alt}><img className="media region-photo" src={photo.src} alt={alt} draggable={false} /></Zoom> : <RegionText clue={clue} small={small} />;
+  const image = src ?? regionImage(clue);
+  return image ? <Zoom src={image} alt={alt}><img className="media region-photo" src={image} alt={alt} draggable={false} /></Zoom> : <RegionText clue={clue} small={small} />;
 }
 
 export function RegionText({ clue, small }: { clue: RegionClue; small?: boolean }) {
   return <div lang={clue.category === "script" ? "und" : undefined} className={`media media-text${small ? " is-small" : ""}${(clue.text?.length ?? 0) > 14 ? " is-long" : ""}`}><span>{clue.text}</span></div>;
 }
+
+export const regionName = (code: string, region?: string) => regionCountry(code).regions.find((r) => r.code === region)?.name;
 
 const HOLDS = "#2f9a50", ALSO = "#a4cf5c", PLAIN = "#a9b2b3";
 /** Färbt, wo ein Merkmal gilt (dunkelgrün) und wo es auch vorkommt (hellgrün). */
@@ -93,7 +98,7 @@ export function RegionScreen({ code }: { code: string }) {
             return (
               <li key={c.id}>
                 <button type="button" aria-expanded={on} onClick={() => setOpen(on ? undefined : c.id)}><i style={{ background: bandColor(cardMastery(card, now) * 100, card ? 1 : 0) }} /><span>{c.title}{region && !c.regions.includes(region) && <small>{t.regions.sometimes}</small>}</span></button>
-                {on && <div className="region-more">{c.photos ? <div className="region-shots">{c.photos.map((x) => <figure key={x.src}><RegionMedia clue={c} src={x.src} alt={c.title} /><PhotoCredit photo={x} /></figure>)}</div> : ["script", "road"].includes(c.category) && <RegionText clue={c} small />}<p>{c.explanation}</p><Where clue={c} />{c.mnemonic && <p className="memo"><b>{t.play.memo}:</b> {c.mnemonic}</p>}</div>}
+                {on && <div className="region-more">{c.photos ? <Examples items={c.photos} alt={c.title} place={(p) => regionName(code, p.region)} /> : c.drawing ? <div className="region-drawing"><RegionMedia clue={c} alt={c.title} /></div> : ["script", "road"].includes(c.category) && <RegionText clue={c} small />}<p>{c.explanation}</p><Where clue={c} />{c.mnemonic && <p className="memo"><b>{t.play.memo}:</b> {c.mnemonic}</p>}</div>}
               </li>
             );
           })}</ul></section>

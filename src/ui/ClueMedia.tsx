@@ -30,6 +30,29 @@ export function Explanation({ text, photo }: { text?: string; photo?: Media }) {
   return <><p className="shows"><b>{t.play.shows}:</b> {photo.shows}.</p><p><b>{t.play.typical}:</b> {text}</p></>;
 }
 
+const MAX_EXAMPLES = 8;
+/** Weitere Fotos zu einem Merkmal: zuerst aus demselben Land, dann aus anderen. */
+export const moreExamples = (clue: ClueRef, country: string, shown?: Media): Media[] => {
+  const rest = photosFrom(clue).filter((m) => m.src !== shown?.src), own = rest.filter((m) => m.country === country);
+  return [...own, ...rest.filter((m) => m.country !== country)].slice(0, MAX_EXAMPLES);
+};
+
+/** Reihe zum Wischen. Jedes Bild lässt sich vergrössern. place nennt den Ort, wenn er vom gefragten abweicht. */
+export function Examples<T extends Media>({ items, alt, title, place }: { items: T[]; alt: string; title?: string; place?: (m: T) => string | undefined }) {
+  if (!items.length) return null;
+  return (
+    <section className="examples">
+      {title && <h3>{title}</h3>}
+      <div className="shots">{items.map((m) => (
+        <figure key={m.src}>
+          <Zoom src={m.src} alt={alt}><img className="media" src={m.src} alt={alt} loading="lazy" draggable={false} /></Zoom>
+          <figcaption>{place?.(m) && <b>{place(m)}</b>}{m.shows && <span>{m.shows}.</span>}<PhotoCredit photo={m} /></figcaption>
+        </figure>
+      ))}</div>
+    </section>
+  );
+}
+
 /** Bildnachweis, erst nach der Antwort zeigen. */
 export function PhotoCredit({ photo }: { photo: Media }) {
   return <p className="credit">{t.play.photo}: <a href={photo.source} target="_blank" rel="noreferrer">{photo.author}</a>, {photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a> : photo.license}{photo.source.includes("mapillary.com") && <a href={photo.source} target="_blank" rel="noreferrer" className="mly"><img src="mapillary.svg" alt="Mapillary" /></a>}</p>;

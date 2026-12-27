@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import type { Category, Clue, Country } from "../../content/types";
 import { clueRef, country as byCode, loadClues, lookalikesOf } from "../data";
 import { band, cardKey, cardMastery, type CountryMastery } from "../engine/mastery";
+import { photosFrom } from "../engine/questions";
 import { topConfusion } from "../engine/progress";
 import { scoreKey } from "../engine/session";
 import { t } from "../i18n";
-import { ClueMedia, Explanation, pickPhoto } from "../ui/ClueMedia";
+import { ClueMedia, Examples, Explanation, pickPhoto } from "../ui/ClueMedia";
 import { BAND_COLOR } from "../ui/colors";
 import { useApp } from "../ui/state";
 
@@ -52,7 +53,7 @@ export function CountrySheet({ country, category, mastery }: { country: Country;
       {group && <section className="tells"><h2>{t.country.tell}</h2><ul className="tell">{Object.entries(group.tell).map(([c, text]) => <li key={c}><b>{byCode(c).name}:</b> {text}</li>)}</ul></section>}
       <button type="button" className="link" aria-expanded={open} onClick={() => setOpen(!open)}>{t.country.clues} ({mine.length})</button>
       {open && <ul className="clues">{mine.map((c) => (
-        <li key={c.id}><ClueMedia clue={clueRef(c.id)} alt={c.title} small marked photo={pickPhoto(clueRef(c.id), country.code, 0)} /><div><h2>{c.title}</h2><p className="muted">{t.categories[c.category]}</p><Explanation text={c.explanation} photo={pickPhoto(clueRef(c.id), country.code, 0)} /></div></li>
+        <li key={c.id}><ClueMedia clue={clueRef(c.id)} alt={c.title} small marked photo={pickPhoto(clueRef(c.id), country.code, 0)} /><div><h2>{c.title}</h2><p className="muted">{t.categories[c.category]}</p><Explanation text={c.explanation} photo={pickPhoto(clueRef(c.id), country.code, 0)} /></div><Examples alt={c.title} items={photosFrom(clueRef(c.id), country.code).slice(1, 9)} /></li>
       ))}</ul>}
     </section>
   );

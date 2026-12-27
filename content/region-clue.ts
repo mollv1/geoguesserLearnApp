@@ -11,6 +11,8 @@ export type RegionClue = {
   regions: string[]; alsoIn: string[]; explanation: string; mnemonic?: string; sources: string[]; confidence: "high" | "medium";
   /** Setzt scripts/build-regions.ts ein. */
   photos?: RegionPhoto[];
+  /** Eigene Zeichnung aus content/draw-region.ts, wo es kein gutes Foto gibt. */
+  drawing?: string;
 };
 export type More = { text?: string; also?: string; memo?: string; src: string[]; conf?: "high" | "medium" };
 
