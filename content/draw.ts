@@ -43,7 +43,7 @@ export function drawPlate(front: PlateSpec, rear?: PlateSpec): string {
 }
 
 /* ---------- Poller ---------- */
-export type BollardShape = "wedge" | "slant" | "round" | "point" | "stick" | "baton" | "cone" | "block" | "low" | "square-point";
+export type BollardShape = "wedge" | "slant" | "round" | "point" | "stick" | "baton" | "cone" | "block" | "low" | "square-point" | "skittle";
 export type Mark = { y: number; h: number; fill: string; w?: number; x?: number; skew?: number; kind?: "band" | "rect" | "circle" };
 export type BollardSpec = { shape: BollardShape; body?: string; marks: Mark[]; back?: Mark[] };
 
@@ -59,6 +59,7 @@ function bollard(spec: BollardSpec, marks: Mark[], cx: number, id: string): stri
     cone: [104, 110, (l, r, t) => `M${l},${base}L${cx - 18},${t}H${cx + 18}L${r},${base}Z`],
     block: [62, 60, (l, r, t) => `M${l},${base}V${t}H${r}V${base}Z`],
     low: [92, 150, (l, r, t) => `M${l},${base}L${l + 14},${t + 10}Q${l + 16},${t} ${l + 26},${t}H${r - 26}Q${r - 16},${t} ${r - 14},${t + 10}L${r},${base}Z`],
+    skittle: [52, 44, (l, r, t) => `M${l},${base}V${t + 122}L${l + 9},${t + 104}V${t + 8}Q${l + 10},${t} ${cx},${t}Q${r - 10},${t} ${r - 9},${t + 8}V${t + 104}L${r},${t + 122}V${base}Z`],
     "square-point": [56, 44, (l, r, t) => `M${l},${base}V${t + 26}L${cx},${t}L${r},${t + 26}V${base}Z`],
   };
   const [w, t, path] = S[spec.shape], l = cx - w / 2, r = cx + w / 2, d = path(l, r, t), H = base - t;
@@ -137,7 +138,10 @@ export function drawRoad(lines: LineSpec[]): string {
 }
 
 /* ---------- Strommasten ---------- */
-export function drawPole(kind: "holes" | "ladder" | "ladder-plate" | "octagon" | "harp" | "stripes-full" | "stripes-band" | "bands" | "can-transformer"): string {
+/** Mastformen ausserhalb Europas. */
+export type PoleExtra = "possum" | "red-band" | "tiny-holes" | "low-holes" | "groove" | "steps" | "stobie" | "striped-base" | "trident" | "three-arms" | "small-steps" | "white-base" | "a-top" | "lattice" | "pad" | "side-three" | "tricolour";
+
+export function drawPole(kind: "holes" | "ladder" | "ladder-plate" | "octagon" | "harp" | "stripes-full" | "stripes-band" | "bands" | "can-transformer" | PoleExtra): string {
   const g = `<rect width="400" height="250" fill="#d3e0e6"/><rect y="250" width="400" height="50" fill="#a9b79b"/>`;
   const wires = (y: number) => `<path d="M0,${y + 6}Q100,${y + 16} 200,${y}T400,${y + 6}" stroke="#2b3236" stroke-width="1.6" fill="none"/>`;
   const conc = "#b4b2a9", wood = "#7a5a3d";
@@ -160,6 +164,25 @@ export function drawPole(kind: "holes" | "ladder" | "ladder-plate" | "octagon" |
   if (kind === "stripes-band") b = shaft(conc, 15, 21) + stripes(158, 218) + arm;
   if (kind === "bands") { b = shaft("#8f8d86", 14, 20); for (let i = 0; i < 5; i++) b += `<rect x="180" y="${176 + i * 16}" width="40" height="16" fill="${i % 2 ? SIGN_YELLOW : INK}"/>`; b += arm; }
   if (kind === "can-transformer") b = `${shaft(wood, 11, 15)}${arm}<rect x="216" y="76" width="46" height="66" rx="8" fill="#9aa3a6" stroke="#4a4f50" stroke-width="2"/><rect x="224" y="64" width="7" height="13" fill="#7b4a35"/><rect x="246" y="64" width="7" height="13" fill="#7b4a35"/><rect x="209" y="92" width="8" height="8" fill="#4a4f50"/>`;
+  const paint = (y: number, h: number, fill: string, w = 46) => `<rect x="${200 - w / 2}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
+  const isolator = (x: number, y: number) => `<rect x="${x - 4}" y="${y - 15}" width="8" height="15" rx="3" fill="#7b4a35"/>`;
+  if (kind === "possum") b = `${shaft(wood, 12, 16)}<rect x="183" y="120" width="34" height="44" fill="#cfd6d8" stroke="#6b7478" stroke-width="2"/>${arm}`;
+  if (kind === "red-band") b = `${shaft("#2f3538", 9, 13)}${paint(176, 24, "#cf1b24", 27)}${paint(200, 24, "#f4f5f2", 27)}${arm}`;
+  if (kind === "tiny-holes") { b = shaft(conc, 15, 21); for (let i = 0; i < 17; i++) b += `<ellipse cx="200" cy="${62 + i * 12}" rx="1.8" ry="3.4" fill="#3d4243"/>`; b += arm; }
+  if (kind === "low-holes") { b = shaft(conc, 14, 26); for (let i = 0; i < 5; i++) b += `<rect x="${190 - i * 0.6}" y="${152 + i * 22}" width="${20 + i * 1.2}" height="15" rx="4" fill="#d3e0e6" stroke="#6c6c64"/>`; b += arm; }
+  if (kind === "groove") { b = `${shaft(conc, 15, 23)}<path d="M196,92H204L207,240H193Z" fill="#85837b"/>`; for (let i = 0; i < 4; i++) b += `<circle cx="200" cy="${56 + i * 9}" r="2.2" fill="#3d4243"/>`; b += arm; }
+  if (kind === "steps") { b = shaft(conc, 14, 26); for (let i = 0; i < 10; i++) { const w = 9 + i * 0.9; b += `<rect x="${200 - w}" y="${58 + i * 21}" width="${w * 2}" height="13" fill="#85837b"/>`; } b += arm; }
+  if (kind === "small-steps") { b = shaft(conc, 11, 18); for (let i = 0; i < 20; i++) b += `<rect x="195" y="${54 + i * 10.8}" width="10" height="5" fill="#6f6d66"/>`; b += arm; }
+  if (kind === "stobie") b = `<path d="M184,22L176,276H224L216,22Z" fill="${conc}"/><path d="M184,22L176,276H184L191,22ZM209,22L216,276H224L216,22Z" fill="#7c4c36"/>${[70, 120, 170, 220].map((y) => `<circle cx="200" cy="${y}" r="3" fill="#7c4c36"/>`).join("")}${arm}`;
+  if (kind === "striped-base") { b = shaft("#8f999d", 10, 15); for (let i = 0; i < 6; i++) b += paint(168 + i * 18, 18, i % 2 ? "#f4f5f2" : INK, 31); b += arm; }
+  if (kind === "trident") b = `${shaft(wood, 10, 15)}<g stroke="#5d666a" stroke-width="6" fill="none"><path d="M152,40V62H248V40M200,62V20"/></g>${isolator(152, 42)}${isolator(200, 24)}${isolator(248, 42)}`;
+  if (kind === "three-arms") b = `${shaft(conc, 11, 17)}<g stroke="#5d666a" stroke-width="7"><path d="M200,48H254M200,78H146M200,108H254"/></g>${isolator(250, 46)}${isolator(150, 76)}${isolator(250, 106)}`;
+  if (kind === "side-three") b = `${shaft(wood, 10, 15)}${[44, 74, 104].map((y) => `<path d="M210,${y}H232" stroke="#5d666a" stroke-width="5"/><rect x="230" y="${y - 9}" width="18" height="13" rx="4" fill="#7b4a35"/>`).join("")}`;
+  if (kind === "white-base") b = `${shaft(wood, 11, 16)}<path d="M186,190L184,276H216L214,190Z" fill="#f4f5f2"/>${arm}`;
+  if (kind === "a-top") b = `${shaft(wood, 10, 15)}<path d="M150,72L200,26L250,72M150,72H250" stroke="#5d666a" stroke-width="7" fill="none" stroke-linejoin="round"/>${isolator(150, 70)}${isolator(200, 26)}${isolator(250, 70)}`;
+  if (kind === "lattice") { b = `<path d="M188,22L174,276M212,22L226,276" stroke="#6d777b" stroke-width="5" fill="none"/>`; for (let i = 0; i < 10; i++) { const a = 188 - i * 1.4, z = 212 + i * 1.4, y = 26 + i * 25; b += `<path d="M${a},${y}L${z + 1},${y + 25}M${z},${y}L${a - 1},${y + 25}" stroke="#6d777b" stroke-width="3"/>`; } b += arm; }
+  if (kind === "pad") { b = shaft(conc, 15, 21) + `<clipPath id="pd"><rect x="181" y="204" width="38" height="56"/></clipPath><rect x="181" y="204" width="38" height="56" fill="${SIGN_YELLOW}"/><g clip-path="url(#pd)">${[0, 1, 2, 3].map((i) => `<path d="M176,${222 + i * 22}L226,${190 + i * 22}V${200 + i * 22}L176,${232 + i * 22}Z" fill="${INK}"/>`).join("")}</g>` + arm; }
+  if (kind === "tricolour") b = shaft(conc, 13, 18) + paint(170, 18, "#f07f13", 36) + paint(188, 18, "#f4f5f2", 36) + paint(206, 18, SIGN_BLUE, 37) + arm;
   return svg(400, 300, g + wires(34) + b);
 }
 
