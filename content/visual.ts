@@ -8,7 +8,7 @@ const EU = "#1746a2", ORANGE = "#f07f13", SOFT = "#d7dcdd";
 const pk = (...slugs: string[]) => slugs.map((s) => `https://www.plonkit.net/${s}`);
 const wp = (...pages: string[]) => pages.map((p) => `https://en.wikipedia.org/wiki/${p}`);
 
-export type VisualClue = Pick<Clue, "id" | "countries" | "alsoIn" | "category" | "title" | "explanation" | "mnemonic" | "difficulty" | "usefulness" | "text" | "sources" | "confidence"> & { svg?: string };
+export type VisualClue = Omit<Pick<Clue, "id" | "countries" | "alsoIn" | "category" | "title" | "explanation" | "mnemonic" | "difficulty" | "usefulness" | "text" | "sources" | "confidence">, "mnemonic"> & { mnemonic?: string; svg?: string };
 
 const list = (s: string) => (s.trim() ? s.trim().split(/\s+/) : []);
 type Opt = { svg?: string; text?: string; also?: string; memo?: string; d?: Clue["difficulty"]; u?: Clue["usefulness"]; src: string[]; conf?: Clue["confidence"] };

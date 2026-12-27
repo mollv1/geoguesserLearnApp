@@ -64,7 +64,7 @@ describe("Falschantworten", () => {
     expect(q.options.some((o) => ["DE", "CZ", "SK", "UA", "LT", "BY", "RU"].includes(o))).toBe(true);
   });
   it("lässt bei Kartenfragen jedes zutreffende Land gelten", () => {
-    const q: Question = { type: "map", clueId: "stop-sign:alto", country: "MX", level: 4, options: [], answer: "MX" };
+    const q: Question = { type: "map", clueId: "stop-sign:alto", country: "MX", level: 4, options: [], answer: "MX", shot: 0 };
     expect(isCorrect(q, "GT", clue("stop-sign:alto"))).toBe(true);
     expect(isCorrect(q, "BR", clue("stop-sign:alto"))).toBe(false);
   });
@@ -116,7 +116,7 @@ describe("Beherrschung", () => {
 });
 
 describe("Antwort verbuchen", () => {
-  const q: Question = { type: "image-to-country", clueId: "tld:.pl", country: "PL", level: 2, options: ["PL", "CZ", "SK", "DE"], answer: "PL" };
+  const q: Question = { type: "image-to-country", clueId: "tld:.pl", country: "PL", level: 2, options: ["PL", "CZ", "SK", "DE"], answer: "PL", shot: 0 };
   it("zählt eine Verwechslung bei beiden Ländern", () => {
     let p = emptyProgress();
     p.cards[cardKey("CZ", "tld:.cz")] = card(Array(4).fill([true, 2, 4]));
@@ -161,9 +161,9 @@ describe("Runde", () => {
   });
   it("nimmt fällige Karten zuerst", () => {
     let p = emptyProgress();
-    p = applyAnswer(p, { type: "image-to-country", clueId: "flag:PL", country: "PL", level: 1, options: ["PL", "BR", "JP"], answer: "PL" }, "PL", true, false, clues, NOW);
+    p = applyAnswer(p, { type: "image-to-country", clueId: "tld:.pl", country: "PL", level: 1, options: ["PL", "BR", "JP"], answer: "PL", shot: 0 }, "PL", true, false, clues, NOW);
     const steps = planSession({ mode: "learn", countries: ["PL"] }, data, p, later(60), seeded(6));
-    expect(steps.some((s) => s.kind === "question" && s.question.clueId === "flag:PL")).toBe(true);
+    expect(steps.some((s) => s.kind === "question" && s.question.clueId === "tld:.pl")).toBe(true);
   });
   it("liefert für jedes Land eine spielbare Runde", () => {
     for (const c of countries) for (const mode of ["learn", "quiz"] as const)
@@ -194,7 +194,7 @@ describe("Runde", () => {
 
 describe("Spielstand", () => {
   it("übersteht Speichern und Laden", () => {
-    const p = applyAnswer(emptyProgress(), { type: "map", clueId: "flag:JP", country: "JP", level: 4, options: [], answer: "JP" }, "JP", true, true, clues, NOW);
+    const p = applyAnswer(emptyProgress(), { type: "map", clueId: "tld:.jp", country: "JP", level: 4, options: [], answer: "JP", shot: 0 }, "JP", true, true, clues, NOW);
     expect(parseProgress(JSON.stringify(p))).toEqual(p);
   });
   it("ergänzt fehlende Felder älterer Stände", () => {
@@ -227,4 +227,36 @@ it("vergleicht Versionen", () => {
   expect(isNewer("v0.10.0", "0.9.3")).toBe(true);
   expect(isNewer("0.1.0", "0.1.0")).toBe(false);
   expect(isNewer("0.1.0", "0.2.0")).toBe(false);
+});
+
+describe("Auswahl nach dem Vorbild der Profis", () => {
+  const rounds = (cfg: Parameters<typeof planSession>[0], seeds = 20) => Array.from({ length: seeds }, (_, i) => planSession(cfg, { countries, clues }, emptyProgress(), NOW, seeded(i + 1)).flatMap((s) => (s.kind === "question" ? [s.question] : [])));
+  it("fragt nichts ab, was die Schrift schon verrät", () => {
+    for (const id of ["stop-sign:jp", "stop-sign:th", "stop-sign:stop", "plate:eu"]) expect(clue(id)).toBeUndefined();
+    expect(clues.some((c) => (c.category as string) === "flag")).toBe(false);
+  });
+  it("zeigt Autos, Taxis und Kennzeichen nie als Zeichnung", () => {
+    for (const c of clues.filter((x) => ["plate", "taxi", "car"].includes(x.category))) expect(c.media.every((m) => m.kind === "photo"), c.id).toBe(true);
+  });
+  it("stellt Indien, Nepal und Bangladesch einander gegenüber", () => {
+    const qs = rounds({ mode: "quiz", countries: ["IN"], category: "scene" }).flat().filter((q) => q.type === "image-to-country");
+    expect(qs.length).toBeGreaterThan(40);
+    for (const q of qs) expect(q.options.filter((o) => ["IN", "NP", "BD", "LK", "PK", "BT"].includes(o)).length, q.options.join()).toBeGreaterThanOrEqual(3);
+  });
+  it("lässt beim Duell nur ähnliche Länder und keine reinen Textmerkmale zu", () => {
+    const group = ["IN", "NP", "BD", "LK", "PK", "BT"];
+    for (const qs of rounds({ mode: "learn", duel: true, countries: group })) {
+      expect(qs.length).toBeGreaterThanOrEqual(8);
+      for (const q of qs) {
+        expect(["tld", "phone-code", "side"]).not.toContain(clue(q.clueId).category);
+        if (q.type === "image-to-country" && clue(q.clueId).category === "scene") expect(q.options.every((o) => group.includes(o))).toBe(true);
+      }
+    }
+  });
+  it("wiederholt ein Strassenbild in einer Runde nur mit einem anderen Foto", () => {
+    for (const qs of rounds({ mode: "quiz", countries: ["IN"], category: "scene" })) {
+      const shown = qs.filter((q) => q.clueId === "scene:in").map((q) => { const all = photosFrom(clue(q.clueId), q.country); return all[Math.floor(q.shot * all.length)].src; });
+      expect(new Set(shown).size).toBe(shown.length);
+    }
+  });
 });

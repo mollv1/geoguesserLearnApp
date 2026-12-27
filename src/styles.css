@@ -71,7 +71,9 @@ button { cursor: pointer; touch-action: manipulation; }
 .clues h2 { font-size: 1rem; line-height: 1.25; }
 
 .media { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 8px; user-select: none; }
-.media-flag { padding: 4%; filter: drop-shadow(0 0 1px #0008); }
+.media-scene { object-fit: cover; }
+.btn-duel { width: 100%; }
+.tell { display: grid; gap: 6px; line-height: 1.35; } .tells h2 { font-size: 1rem; padding-bottom: 6px; }
 .media-text { display: grid; place-items: center; text-align: center; background: var(--card); box-shadow: inset 0 0 0 2px var(--line); padding: 12px; font-weight: 700; font-size: clamp(2rem, 12vw, 4rem); line-height: 1.15; overflow-wrap: anywhere; }
 .media-text.is-long { font-size: clamp(1.3rem, 6.4vw, 2rem); }
 .media-text.is-small { font-size: 1.35rem; padding: 8px; min-height: 72px; }

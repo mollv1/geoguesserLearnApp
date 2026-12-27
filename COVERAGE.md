@@ -2,144 +2,144 @@
 
 Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdeckung laut [Wikipedia](https://en.wikipedia.org/wiki/Google_Street_View_coverage).
 
-- 135 Länder und Gebiete, 622 Merkmale in 16 Kategorien
-- «Grund» umfasst Flagge, Vorwahl, Internet-Endung und Fahrseite. Die Spalte «Strasse» zählt alles andere.
+- 135 Länder und Gebiete, 530 Merkmale in 15 Kategorien
+- «Grund» umfasst Vorwahl, Internet-Endung und Fahrseite. Die Spalte «Strasse» zählt alles andere.
 - Regionale Merkmale folgen ab Phase 2.
 
 | Land | Street View | Merkmale | Strasse | Bilder | Strassenmerkmale |
 |---|---|---|---|---|---|
-| Albanien | voll | 10 | 6 | 26 | Dreieckig, schräger schwarzer Kopf; Blaue Streifen links und rechts; Roter Streifen links; Weisse Pfeile auf Schwarz; Risse im Himmel; Albanische Zeichen |
-| Andorra | voll | 7 | 3 | 12 | Gelb-oranger Reflektor vorne; Oranger Punkt links; 8 Streifen |
-| Österreich | voll | 10 | 6 | 95 | Schwarze Kappe, roter Reflektor vorne; Lang und weiss, links ein blauer Streifen; Weisse Pfeile auf Rot; Zwei waagrechte Linien; STOP; Das Eszett |
-| Åland | voll | 5 | 1 | 1 | Schwedische Zeichen |
-| Belarus | teilweise | 5 | 1 | 1 | Belarussische Buchstaben |
-| Belgien | voll | 6 | 2 | 11 | Rote Schrift auf Weiss; Zwei waagrechte Linien |
-| Bosnien und Herzegowina | voll | 5 | 1 | 1 | ć und đ in lateinischer Schrift |
-| Bulgarien | voll | 8 | 4 | 3 | Lang und weiss, links ein blauer Streifen; Antenne mit Klebeband; Bulgarisches ъ; «улица (ул.)» |
-| Kroatien | voll | 9 | 5 | 28 | Schwarzes Feld mit rotem Reflektor; Lang und weiss, links ein blauer Streifen; Rote Pfeile auf Gelb; Blauer Schimmer unter dir; ć und đ in lateinischer Schrift |
-| Zypern | voll | 6 | 2 | 3 | Metallrahmen wie eine Harfe; Griechische Schrift |
-| Tschechien | voll | 9 | 5 | 22 | Zwei orange Reflektoren vorne; Lang und weiss, links ein blauer Streifen; Rote Pfeile auf Weiss; Antenne mit Klebeband; Tschechische Zeichen |
-| Dänemark | voll | 9 | 5 | 17 | Gelber Reflektor, dunkeloranger Streifen; Lang und weiss, links ein blauer Streifen; Rand aus kleinen weissen Quadraten; Blauer Schimmer unter dir; Dänische und norwegische Zeichen |
-| Estland | voll | 8 | 4 | 26 | Lang und weiss, links ein blauer Streifen; Weisse Pfeile auf Rot; 3 Streifen; Estnische Zeichen |
-| Färöer | voll | 7 | 3 | 3 | Gelber Holzstock, oben rot; Dunkles Auto mit grauem Dachträger; Färöische Zeichen |
-| Finnland | voll | 9 | 5 | 60 | Lang und weiss, links ein blauer Streifen; Gelbe Pfeile auf Schwarz; 5 Streifen; Rotes Dreieck, gelb gefüllt; Schwedische Zeichen |
-| Frankreich | voll | 11 | 7 | 77 | Rund mit Spitze und Reflektorring; Blaue Streifen links und rechts; Weisse Pfeile auf Blau; Rotes Dreieck, weiss gefüllt; STOP; Leitermast mit blauem Plättchen; Blauer Schimmer unter dir |
-| Deutschland | voll | 10 | 6 | 80 | Keilförmig, schräges schwarzes Band; Lang und weiss, links ein blauer Streifen; Rotes Dreieck, weiss gefüllt; STOP; Blauer Schimmer unter dir; Das Eszett |
-| Gibraltar | voll | 6 | 2 | 6 | Vorne weiss, hinten gelb; Lange Antenne mit silberner Spitze |
-| Griechenland | voll | 9 | 5 | 35 | Lang und weiss, links ein blauer Streifen; Weisse Pfeile auf Schwarz; Rotes Dreieck, gelb gefüllt; Metallrahmen wie eine Harfe; Griechische Schrift |
-| Ungarn | voll | 12 | 8 | 71 | Schwarzes Feld mit rotem Reflektor; Lang und weiss, links ein blauer Streifen; Weisse Pfeile auf Rot; 5 Streifen; Betonmast mit durchgehenden Löchern; Antenne mit Klebeband; Doppelter Akut; «utca» |
-| Island | voll | 10 | 6 | 48 | Gelb mit weissem Reflektor; Weiss mit blauer Schrift, ohne Streifen; Gelbe Pfeile auf Schwarz; 4 Streifen, gelblicher Grund; Rotes Dreieck, gelb gefüllt; Isländische Zeichen |
-| Irland | voll | 9 | 5 | 50 | Grün und weiss; Lang und weiss, links ein blauer Streifen; Gelbe Pfeile auf Schwarz; Gelbe Raute; Zwei gelbe Linien am Rand |
-| Insel Man | voll | 6 | 2 | 3 | Vorne weiss, hinten gelb, links ein rotes Feld; Alte Kamera: heller Schein und runder Fleck |
-| Italien | voll | 12 | 8 | 86 | Dreieckig, schräger schwarzer Kopf; Blaue Streifen links und rechts; Weisse Pfeile auf Schwarz; Rotes Dreieck, weiss gefüllt; STOP; Nur Randlinien, keine Mittellinie; Blauer Schimmer unter dir; «via» |
-| Jersey | voll | 6 | 2 | 3 | Vorne weiss, hinten gelb, links ein rotes Feld; Alte Kamera: heller Schein und runder Fleck |
-| Kosovo | voll | 4 | 1 | 1 | Albanische Zeichen |
-| Lettland | voll | 8 | 4 | 34 | Lang und weiss, links ein blauer Streifen; Rote Pfeile auf Weiss; 5 Streifen; Lettische Zeichen |
-| Liechtenstein | voll | 9 | 5 | 34 | Rund, schwarzes Band, heller Reflektor; Schwarz mit weisser Schrift; Hohes Schild mit 7 Streifen; Lange gelbe Striche; Kamera auffallend tief |
-| Litauen | voll | 8 | 4 | 16 | Lang und weiss, links ein blauer Streifen; Rote Pfeile auf Weiss; 3 Streifen; Litauische Zeichen |
-| Luxemburg | voll | 8 | 4 | 66 | Keilförmig, schräges schwarzes Band; Gelb mit blauem Streifen links; Gelbe Pfeile auf Schwarz; 5 Streifen |
-| Malta | voll | 6 | 2 | 4 | Zwei gelbe Linien am Rand; Maltesische Zeichen |
-| Monaco | voll | 4 | 0 | 1 | – |
-| Montenegro | voll | 10 | 6 | 42 | Schwarze Kappe, roter Reflektor vorne; Rotes Feld links neben den Zeichen; Schwarze Pfeile auf Weiss; Rote Pfeile auf Gelb; Risse im Himmel; ć und đ in lateinischer Schrift |
-| Niederlande | voll | 6 | 2 | 17 | Schlicht weiss, roter Reflektor vorne; Gelb mit blauem Streifen links |
-| Nordmazedonien | voll | 6 | 2 | 2 | Rotes Feld links neben den Zeichen; Mazedonische Buchstaben |
-| Norwegen | voll | 10 | 6 | 32 | Lang und weiss, links ein blauer Streifen; Gelbe Pfeile auf Schwarz; 4 Streifen; Gelbe Mitte, weiss gestrichelter Rand; Blauer Schimmer unter dir; Dänische und norwegische Zeichen |
-| Polen | voll | 12 | 8 | 79 | Rotes Band rundherum; Lang und weiss, links ein blauer Streifen; Rote Pfeile auf Weiss; Eine waagrechte Linie; Rotes Dreieck, gelb gefüllt; STOP; Betonmast mit durchgehenden Löchern; Polnische Zeichen |
-| Portugal | voll | 9 | 5 | 77 | Gelber Streifen rechts; Gelbe Pfeile auf Schwarz; 5 Streifen; STOP; Portugiesische Zeichen |
-| Rumänien | voll | 8 | 4 | 9 | Lang und weiss, links ein blauer Streifen; Betonmast mit durchgehenden Löchern; Antenne mit Klebeband; Rumänische Zeichen |
-| Russland | voll | 8 | 4 | 18 | Ganz weiss mit schwarzer Schrift; Weisse Pfeile auf Rot; Russische Buchstaben; «улица (ул.)» |
-| San Marino | voll | 8 | 4 | 16 | Dreieckig, schräger schwarzer Kopf; Weiss mit blauer Schrift, ohne Streifen; Rote Pfeile auf Gelb; «via» |
-| Serbien | voll | 8 | 4 | 3 | Lang und weiss, links ein blauer Streifen; Schwarze Pfeile auf Weiss; Serbische Buchstaben; ć und đ in lateinischer Schrift |
-| Slowakei | voll | 9 | 5 | 22 | Zwei orange Reflektoren vorne; Lang und weiss, links ein blauer Streifen; Rote Pfeile auf Weiss; Antenne mit Klebeband; Slowakische Zeichen |
-| Slowenien | voll | 9 | 5 | 68 | Schwarze Kappe, roter Reflektor vorne; Lang und weiss, links ein blauer Streifen; Rote Pfeile auf Weiss; 5 Streifen; Blauer Schimmer unter dir |
-| Spanien | voll | 11 | 7 | 82 | Gelb-oranger Reflektor vorne; Lang und weiss, links ein blauer Streifen; Weisse Pfeile auf Schwarz; 8 Streifen; Rotes Dreieck, weiss gefüllt; STOP; Spanische Zeichen |
-| Spitzbergen | voll | 3 | 0 | 1 | – |
-| Schweden | voll | 10 | 6 | 74 | Lang und weiss, links ein blauer Streifen; Gelbe Pfeile auf Blau; 4 Streifen; Rotes Dreieck, gelb gefüllt; STOP; Schwedische Zeichen |
-| Schweiz | voll | 12 | 8 | 101 | Rund, schwarzes Band, heller Reflektor; Kurz und weiss mit zwei Wappen; Weisse Pfeile auf Schwarz; Hohes Schild mit 7 Streifen; Rotes Dreieck, weiss gefüllt; STOP; Lange gelbe Striche; Kamera auffallend tief |
-| Ukraine | voll | 9 | 5 | 19 | Blau-gelber Streifen links; Weisse Pfeile auf Rot; Rotes Auto; Ukrainische Buchstaben; «вулиця (вул.)» |
-| Grossbritannien | voll | 11 | 7 | 80 | Schwarz oben und unten, weiss in der Mitte; Vorne weiss, hinten gelb; Weisse Pfeile auf Schwarz; Rotes Dreieck, weiss gefüllt; STOP; Zwei gelbe Linien am Rand; Blauer Schimmer unter dir |
-| Afghanistan | teilweise | 4 | 0 | 1 | – |
-| Bangladesch | voll | 7 | 3 | 3 | Beton, rot-weiss gestreift; Dachträger und rote Seitenspiegel; Bengalische Schrift |
-| Bhutan | voll | 7 | 3 | 3 | Rotes Schild; Gelbes Dach; Dzongkha in tibetischer Schrift |
-| Kambodscha | voll | 10 | 6 | 27 | Eckig, schwarz-weiss gestreift; Beton, rot-weiss gestreift; Weiss mit blauer Schrift, ohne Streifen; Gelbe Pfeile auf Schwarz; Khmer-Schrift; Khmer-Schrift |
-| China | teilweise | 4 | 0 | 1 | – |
-| Georgien | voll | 5 | 1 | 1 | Georgische Schrift |
-| Hongkong | voll | 7 | 3 | 9 | Vorne weiss, hinten gelb; 停 und STOP; Traditionelle chinesische Zeichen |
-| Indien | voll | 5 | 1 | 1 | Devanagari |
-| Indonesien | voll | 7 | 3 | 13 | Eckig, schwarz-weiss gestreift; Schwarz mit weisser Schrift; Schwarzer Stahlmast mit rot-weissem Band |
-| Irak | teilweise | 5 | 1 | 1 | Arabische Schrift |
-| Israel | voll | 11 | 7 | 38 | Schräges schwarzes Band, hinten zwei weisse Punkte; Gelb mit blauem Streifen links; Weisse Pfeile auf Schwarz; Weisse Hand ohne Text; Gelb am Rand, weiss in der Mitte; Schwarz-weiss gestreifter Fuss; Hebräische Schrift |
-| Japan | voll | 11 | 7 | 44 | Schlanker Pfosten mit rundem Reflektor; Kurz, weiss mit grüner Schrift; Gelbe Raute; Rotes Dreieck mit 止まれ; Gelb-schwarze Matte um den Mast; Kamera auffallend tief; Japanische Silbenschrift |
-| Jordanien | voll | 10 | 6 | 36 | Grüner Streifen links; Rote Pfeile auf Weiss; قف; Gelb am Rand, weiss in der Mitte; Schwarzes Auto; Arabische Schrift |
-| Kasachstan | voll | 6 | 2 | 3 | Schräges schwarzes Feld, roter Reflektor; Kasachische Buchstaben |
-| Kirgisistan | voll | 8 | 4 | 4 | Klobig mit schmalem, schrägem Streifen; Roter Streifen links; Vier Stangen und eckige Spiegel; ө und ү |
-| Laos | voll | 11 | 7 | 20 | Eckig, schwarz-weiss gestreift; Beton, rot-weiss gestreift; Ganz gelb, ohne Streifen; Laotische Schrift; Eckiger Beton mit Reihe winziger Löcher; Silbernes Auto, Dachträger, silberne runde Spiegel; Laotische Schrift |
-| Libanon | voll | 6 | 2 | 2 | Unscharfe, blasse Kamera; Arabische Schrift |
-| Macau | voll | 7 | 3 | 6 | Schwarz mit weisser Schrift; Alte Kamera: heller Schein und runder Fleck; Traditionelle chinesische Zeichen |
-| Malaysia | voll | 7 | 3 | 10 | Schlank, roter Reflektor, unten schwarz; Schwarz mit weisser Schrift; BERHENTI |
-| Mongolei | voll | 9 | 5 | 19 | Kegelform mit zwei roten Bändern; ЗОГС; Zelt und Campinggepäck auf dem Dach; Dachträger und rote Seitenspiegel; ө und ү |
-| Nepal | voll | 8 | 4 | 4 | Schwarz-weiss mit rotem Kopf; Rotes Schild; Unscharfe, blasse Kamera; Devanagari |
-| Oman | voll | 10 | 6 | 38 | Ganz gelb, ohne Streifen; قف; Gelb am Rand, weiss in der Mitte; Weiss mit orangen Seiten; Pick-up, kurze Antenne kippt nach rechts; Arabische Schrift |
-| Pakistan | teilweise | 5 | 1 | 2 | Grüner Streifen links |
-| Palästina | voll | 6 | 2 | 8 | Weisse Hand ohne Text; Arabische Schrift |
-| Philippinen | voll | 5 | 1 | 2 | Hoher, eckiger gelber Stein |
-| Katar | voll | 8 | 4 | 23 | Weinroter Streifen links; قف; Weisser Pick-up unter dir; Arabische Schrift |
-| Singapur | voll | 5 | 1 | 5 | Schwarz mit weisser Schrift |
-| Südkorea | voll | 9 | 5 | 32 | Schräges schwarzes Feld, grosser runder Reflektor; Rotes Dreieck, gelb gefüllt; 정지 und STOP; Gelb-schwarze Streifen, nicht bis zum Boden; Koreanische Schrift |
-| Sri Lanka | voll | 10 | 6 | 14 | Kurz und breit, schwarzer Fuss; Vorne weiss, hinten gelb; Grosse Löcher in der unteren Hälfte; Blau, weiss und rot vorne am Auto; Kamera auffallend tief; Singhalesische Schrift |
-| Taiwan | voll | 11 | 7 | 56 | Mehrere runde Reflektoren auf Schwarz; Schwarze Pfeile auf Gelb; Nur 停; Doppelte gelbe Mittellinie; Rote Randlinie; Gelb-schwarze Streifen bis zum Boden; Traditionelle chinesische Zeichen |
-| Thailand | voll | 8 | 4 | 18 | Eckig, schwarz-weiss gestreift; Thailändische Schrift; Eckiger Beton mit Reihe winziger Löcher; Thailändische Schrift |
-| Türkei | voll | 8 | 4 | 11 | Schlicht weiss, roter Reflektor vorne; Lang und weiss, links ein blauer Streifen; DUR; Türkische Zeichen |
-| Vereinigte Arabische Emirate | voll | 8 | 4 | 29 | قف; Gelb am Rand, weiss in der Mitte; Weisser Pick-up unter dir; Arabische Schrift |
-| Vietnam | voll | 8 | 4 | 31 | Kurzer weisser Stein mit roter Kappe; Rotes Dreieck, gelb gefüllt; Motorrad mit Helm im Bild; Vietnamesische Zeichen |
-| Botswana | voll | 6 | 2 | 9 | Gelb am Rand, weiss in der Mitte; Weisses Heck mit rotem Bremslicht |
-| Ägypten | teilweise | 6 | 2 | 21 | قف; Arabische Schrift |
-| Eswatini | voll | 9 | 5 | 12 | Untere Hälfte grün; Gelb am Rand, weiss in der Mitte; Dreifache weisse Mittellinie; Drei Isolatoren an einer Seite; Weisses Heck mit rotem Bremslicht |
-| Ghana | voll | 5 | 1 | 2 | Schwarzes Klebeband vorne rechts am Dachträger |
-| Kenia | voll | 6 | 2 | 6 | Vorne weiss, hinten gelb; Schnorchel vorne rechts |
-| Lesotho | voll | 8 | 4 | 11 | Weiss mit blauer Schrift, ohne Streifen; Gelb am Rand, weiss in der Mitte; Dreifache weisse Mittellinie; Weisses Heck mit rotem Bremslicht |
-| Madagaskar | teilweise | 5 | 1 | 2 | Ein Ochse zieht die Kamera |
-| Mali | teilweise | 4 | 0 | 1 | – |
-| Namibia | voll | 8 | 4 | 14 | Ganz gelb, ohne Streifen; Gelb am Rand, weiss in der Mitte; Spitze in A-Form; Pick-up, kurze Antenne kippt nach links |
-| Nigeria | voll | 8 | 4 | 25 | Kurz mit grünem Schimmer; Rotes Dreieck, gelb gefüllt; Leitermast ohne Löcher; Polizeiauto fährt hinterher |
-| Réunion | voll | 6 | 2 | 5 | Rund mit Spitze und Reflektorring; Schwarzes Klebeband hinten rechts am Dachträger |
-| Ruanda | voll | 5 | 1 | 2 | Dick und rund, rot-weiss gestreift |
-| São Tomé und Príncipe | voll | 6 | 2 | 2 | Unscharfe, blasse Kamera; Portugiesische Zeichen |
-| Senegal | voll | 8 | 4 | 9 | Rund mit Spitze und Reflektorring; Blaues Schild; Gelb mit schwarzen Kotflügeln; Dachträger ohne Klebeband und ohne Spiegel |
-| Südafrika | voll | 11 | 7 | 38 | Breiter weisser Beton, eckiger Reflektor; Rotes Dreieck, weiss gefüllt; Gelb am Rand, weiss in der Mitte; Dreifache weisse Mittellinie; Spitze in A-Form; Auto mit Tarnmuster; Weisses Heck mit rotem Bremslicht |
-| Tansania | teilweise | 4 | 0 | 1 | – |
-| Tunesien | voll | 10 | 6 | 35 | Rund mit rotem Band oben; Schwarz mit weisser Schrift; قف; Gittermast aus Metall; Begleitauto in Sichtweite; Arabische Schrift |
-| Uganda | voll | 6 | 2 | 6 | Vorne weiss, hinten gelb; Weisser Kasten mit eckigen Spiegeln |
-| Bermuda | voll | 6 | 2 | 3 | Ganz weiss mit schwarzer Schrift; Schwarze Front mit etwas Gelb in den Spiegeln |
-| Kanada | voll | 7 | 3 | 40 | Schwarzer Kopf und zweites schwarzes Band; Gelbe Raute; Holzmast mit Transformator-Tonne |
-| Costa Rica | voll | 9 | 5 | 28 | Weiss mit blauer Schrift, ohne Streifen; ALTO; Rotes Taxi; Weisse Ladefläche mit schwarzem Band; Spanische Zeichen |
-| Curaçao | voll | 6 | 2 | 4 | Holzmast mit weissem Fuss; Schwarze Motorhaube, zwei weisse Kleber |
-| Dominikanische Republik | voll | 8 | 4 | 62 | Kurz, oben blassgelb; PARE; Zwei Stangen mit dicken schwarzen Streifen; Spanische Zeichen |
-| Grönland | voll | 4 | 0 | 1 | – |
-| Guatemala | voll | 8 | 4 | 23 | Rund mit zwei schwarzen Ringen; ALTO; Graues Auto, Dachträger, schwarze runde Spiegel; Spanische Zeichen |
-| Martinique | teilweise | 4 | 0 | 1 | – |
-| Mexiko | voll | 10 | 6 | 60 | Kleiner weisser Zylinder, schwarzer Fuss; Gelbe Raute; ALTO; Achteckiger Betonmast; Kurze, dicke Antenne; Spanische Zeichen |
-| Panama | voll | 8 | 4 | 23 | Kurz, türkiser Balken oben; ALTO; Gelb mit Schachbrettstreifen; Spanische Zeichen |
-| Puerto Rico | voll | 7 | 3 | 61 | PARE; Bänder in Orange, Weiss und Blau; Spanische Zeichen |
-| Saint-Pierre und Miquelon | teilweise | 4 | 0 | 1 | – |
-| USA | voll | 9 | 5 | 88 | Dünner Metallpfosten mit kleinem Reflektor; Gelbe Raute; STOP; Doppelte gelbe Mittellinie; Holzmast mit Transformator-Tonne |
-| Amerikanische Jungferninseln | voll | 5 | 1 | 2 | Rote Ladefläche |
-| Argentinien | voll | 10 | 6 | 73 | Blauer Balken oben; Rote Pfeile auf Weiss; PARE; Runder Beton, drei versetzte Arme; Schwarzes Auto; Spanische Zeichen |
-| Bolivien | voll | 8 | 4 | 62 | Weiss mit blauer Schrift, ohne Streifen; PARE; Weisses Heck mit rotem Bremslicht; Spanische Zeichen |
-| Brasilien | voll | 12 | 8 | 92 | Rund, Reflektor im schwarzen Rahmen; Blauer Balken oben; Gelbe Pfeile auf Schwarz; PARE; Doppelte gelbe Mittellinie; Unten Leiter, oben kleine Löcher; Kurze, dicke Antenne; Portugiesische Zeichen |
-| Chile | voll | 10 | 6 | 85 | Gelb-oranger Reflektor vorne; Schwarze Pfeile auf Gelb; PARE; Viereckig mit langer Rille; Weisses Heck mit rotem Bremslicht; Spanische Zeichen |
-| Kolumbien | voll | 9 | 5 | 68 | Ganz gelb, ohne Streifen; PARE; Achteckiger Betonmast; Kurze, dicke Antenne; Spanische Zeichen |
-| Ecuador | voll | 9 | 5 | 67 | Rund, unter dem Kopf rot; PARE; Rund mit vielen kleinen Stufen; Kurze, dicke Antenne; Spanische Zeichen |
-| Falklandinseln | teilweise | 4 | 0 | 1 | – |
-| Paraguay | teilweise | 7 | 3 | 65 | PARE; Unten Leiter, oben kleine Löcher; Spanische Zeichen |
-| Peru | voll | 9 | 5 | 70 | Betonkeil in Rot oder Gelb; Weisser Pfosten mit gelbem Kopf; PARE; Weisses Heck mit rotem Bremslicht; Spanische Zeichen |
-| Uruguay | voll | 12 | 8 | 82 | Hoher weisser Betonpfosten mit Reflektor; Ganz weiss mit schwarzer Schrift; Schwarze Pfeile auf Gelb; PARE; Zwei gelbe Linien, dazwischen weiss gestrichelt; Dreizack mit drei Isolatoren; Schwarzes Auto; Spanische Zeichen |
-| Amerikanisch-Samoa | voll | 5 | 1 | 2 | Dunkle Ladefläche |
-| Australien | voll | 8 | 4 | 62 | Schlicht weiss, roter Reflektor vorne; Schwarze Pfeile auf Gelb; Gelbe Raute; Stobie-Mast aus Stahl und Beton |
-| Weihnachtsinsel | voll | 7 | 3 | 11 | Schlicht weiss, roter Reflektor vorne; Ganz gelb, ohne Streifen; Silberne Ladefläche |
-| Kokosinseln | voll | 5 | 1 | 2 | Graue Ladefläche und Schnorchel mit Kappe |
-| Guam | voll | 5 | 1 | 2 | Antenne rechts, kleine Stange links |
-| Nördliche Marianen | voll | 5 | 1 | 2 | Lange Antenne vorne rechts |
-| Neuseeland | voll | 9 | 5 | 72 | Roter Streifen um den Kopf; Ganz weiss mit schwarzer Schrift; Schwarze Pfeile auf Gelb; Gelbe Raute; Metallband gegen Possums |
-| Pitcairninseln | voll | 4 | 0 | 1 | – |
-| Vanuatu | teilweise | 4 | 0 | 1 | – |
+| Albanien | voll | 7 | 4 | 28 | Ë und Ç, Berge, bunte Neubauten; Dreieckig, schräger schwarzer Kopf; Weisse Pfeile auf Schwarz; Albanische Zeichen |
+| Andorra | voll | 6 | 3 | 19 | Enges Pyrenäental, graue Steinhäuser; Gelb-oranger Reflektor vorne; 8 Streifen |
+| Österreich | voll | 8 | 5 | 67 | Alpenhäuser mit Holzbalkon, schwarze Pfostenköpfe; Schwarze Kappe, roter Reflektor vorne; Weisse Pfeile auf Rot; Zwei waagrechte Linien; Das Eszett |
+| Åland | voll | 5 | 2 | 9 | Rötlicher Asphalt und schwedische Schilder; Schwedische Zeichen |
+| Belarus | teilweise | 5 | 2 | 9 | Sehr sauber, flach, Wald und breite Strassen; Belarussische Buchstaben |
+| Belgien | voll | 5 | 2 | 18 | Backsteinhäuser, Betonplatten, Masten vor dem Haus; Zwei waagrechte Linien |
+| Bosnien und Herzegowina | voll | 5 | 2 | 9 | Berge, neue Backsteinhäuser, zwei Schriften; ć und đ in lateinischer Schrift |
+| Bulgarien | voll | 6 | 3 | 9 | Kyrillisch in der EU, Plattenbauten, Todesanzeigen; Bulgarisches ъ; «улица (ул.)» |
+| Kroatien | voll | 7 | 4 | 33 | Rote Dächer, unverputzte Ziegel, Küste mit Karst; Schwarzes Feld mit rotem Reflektor; Rote Pfeile auf Gelb; ć und đ in lateinischer Schrift |
+| Zypern | voll | 6 | 3 | 11 | Griechisch und Linksverkehr; Metallrahmen wie eine Harfe; Griechische Schrift |
+| Tschechien | voll | 7 | 4 | 28 | Alleen mit Obstbäumen, gepflegte Dörfer; Zwei orange Reflektoren vorne; Rote Pfeile auf Weiss; Tschechische Zeichen |
+| Dänemark | voll | 7 | 4 | 23 | Backsteinhäuser, flache Felder, weisse Quadrate am Rand; Gelber Reflektor, dunkeloranger Streifen; Rand aus kleinen weissen Quadraten; Dänische und norwegische Zeichen |
+| Estland | voll | 7 | 4 | 33 | Kiefernwald, Holzhäuser, weisse Pfeile auf Rot; Weisse Pfeile auf Rot; 3 Streifen; Estnische Zeichen |
+| Färöer | voll | 6 | 3 | 10 | Steile grüne Inseln ohne Bäume; Gelber Holzstock, oben rot; Färöische Zeichen |
+| Finnland | voll | 8 | 5 | 67 | Endloser Wald, Birken, gelbe Linien bei Überholverbot; Gelbe Pfeile auf Schwarz; 5 Streifen; Rotes Dreieck, gelb gefüllt; Schwedische Zeichen |
+| Frankreich | voll | 8 | 5 | 23 | Platanen, graue Fensterläden, Betonmasten; Rund mit Spitze und Reflektorring; Blaue Streifen links und rechts; Weisse Pfeile auf Blau; Leitermast mit blauem Plättchen |
+| Deutschland | voll | 6 | 3 | 26 | Rote Ziegeldächer, dichte Leitpfosten, gelbe Ortstafeln; Keilförmig, schräges schwarzes Band; Das Eszett |
+| Gibraltar | voll | 4 | 1 | 4 | Britisch, aber mit Felsen und Mittelmeer |
+| Griechenland | voll | 8 | 5 | 42 | Griechische Buchstaben, Olivenbäume, flache Dächer; Weisse Pfeile auf Schwarz; Rotes Dreieck, gelb gefüllt; Metallrahmen wie eine Harfe; Griechische Schrift |
+| Ungarn | voll | 10 | 7 | 77 | Flach, quadratische Häuser mit Zeltdach; Schwarzes Feld mit rotem Reflektor; Weisse Pfeile auf Rot; 5 Streifen; Betonmast mit durchgehenden Löchern; Doppelter Akut; «utca» |
+| Island | voll | 9 | 6 | 55 | Baumlos, Lavafelder, gelbe Leitpfosten; Gelb mit weissem Reflektor; Gelbe Pfeile auf Schwarz; 4 Streifen, gelblicher Grund; Rotes Dreieck, gelb gefüllt; Isländische Zeichen |
+| Irland | voll | 8 | 5 | 57 | Linksverkehr, gelbe Randlinien, zweisprachige Schilder; Grün und weiss; Gelbe Pfeile auf Schwarz; Gelbe Raute; Zwei gelbe Linien am Rand |
+| Insel Man | voll | 4 | 1 | 9 | Wie Nordengland, dazu Schilder für das Motorradrennen |
+| Italien | voll | 8 | 5 | 31 | Pinien, verblasste Farben, enge Orte; Dreieckig, schräger schwarzer Kopf; Blaue Streifen links und rechts; Weisse Pfeile auf Schwarz; «via» |
+| Jersey | voll | 4 | 1 | 9 | Schmale Strassen zwischen Granitmauern |
+| Kosovo | voll | 4 | 2 | 9 | Neue Backsteinhäuser, Albanisch, viele Tankstellen; Albanische Zeichen |
+| Lettland | voll | 7 | 4 | 41 | Flach, Birken, «iela» auf Strassenschildern; Rote Pfeile auf Weiss; 5 Streifen; Lettische Zeichen |
+| Liechtenstein | voll | 7 | 4 | 37 | Wie die Schweiz, aber schwarze Kennzeichen; Rund, schwarzes Band, heller Reflektor; Hohes Schild mit 7 Streifen; Lange gelbe Striche |
+| Litauen | voll | 7 | 4 | 23 | Offene Felder, gelbe Häuser, «gatvė»; Rote Pfeile auf Weiss; 3 Streifen; Litauische Zeichen |
+| Luxemburg | voll | 8 | 5 | 73 | Hügelig und wohlhabend, gelbe Kennzeichen; Keilförmig, schräges schwarzes Band; Gelb mit blauem Streifen links; Gelbe Pfeile auf Schwarz; 5 Streifen |
+| Malta | voll | 6 | 3 | 12 | Honigfarbener Stein, Linksverkehr; Zwei gelbe Linien am Rand; Maltesische Zeichen |
+| Monaco | voll | 4 | 1 | 9 | Hochhäuser am Hang direkt am Meer |
+| Montenegro | voll | 8 | 5 | 48 | Steile Berge und Karst bis ans Meer; Schwarze Kappe, roter Reflektor vorne; Schwarze Pfeile auf Weiss; Rote Pfeile auf Gelb; ć und đ in lateinischer Schrift |
+| Niederlande | voll | 6 | 3 | 24 | Rote Radwege, Backstein, alles flach; Schlicht weiss, roter Reflektor vorne; Gelb mit blauem Streifen links |
+| Nordmazedonien | voll | 5 | 2 | 9 | Trockene Hügel, nur Kyrillisch, ältere Autos; Mazedonische Buchstaben |
+| Norwegen | voll | 8 | 5 | 38 | Fjorde, Berge und gelbe Mittellinie; Gelbe Pfeile auf Schwarz; 4 Streifen; Gelbe Mitte, weiss gestrichelter Rand; Dänische und norwegische Zeichen |
+| Polen | voll | 10 | 7 | 51 | Ziegel und Verputz, grüne Wegweiser, Werbetafeln; Rotes Band rundherum; Rote Pfeile auf Weiss; Eine waagrechte Linie; Rotes Dreieck, gelb gefüllt; Betonmast mit durchgehenden Löchern; Polnische Zeichen |
+| Portugal | voll | 8 | 5 | 49 | Pflaster, Kacheln und rote Dächer; Gelber Streifen rechts; Gelbe Pfeile auf Schwarz; 5 Streifen; Portugiesische Zeichen |
+| Rumänien | voll | 6 | 3 | 15 | Blechdächer, bemalte Tore, Betonmasten mit Löchern; Betonmast mit durchgehenden Löchern; Rumänische Zeichen |
+| Russland | voll | 7 | 4 | 25 | Birken, bunte Holzhäuser, Plattenbauten; Weisse Pfeile auf Rot; Russische Buchstaben; «улица (ул.)» |
+| San Marino | voll | 7 | 4 | 19 | Italien an einem steilen Berg; Dreieckig, schräger schwarzer Kopf; Rote Pfeile auf Gelb; «via» |
+| Serbien | voll | 7 | 4 | 10 | Kyrillisch und Lateinisch, flacher Norden; Schwarze Pfeile auf Weiss; Serbische Buchstaben; ć und đ in lateinischer Schrift |
+| Slowakei | voll | 7 | 4 | 28 | Wie Tschechien, aber bergiger; Zwei orange Reflektoren vorne; Rote Pfeile auf Weiss; Slowakische Zeichen |
+| Slowenien | voll | 7 | 4 | 74 | Alpenländisch, sehr grün, gelbe Ortstafeln; Schwarze Kappe, roter Reflektor vorne; Rote Pfeile auf Weiss; 5 Streifen |
+| Spanien | voll | 8 | 5 | 29 | Trocken, Olivenhaine, Wohnblocks am Ortsrand; Gelb-oranger Reflektor vorne; Weisse Pfeile auf Schwarz; 8 Streifen; Spanische Zeichen |
+| Spitzbergen | voll | 3 | 1 | 9 | Arktis: kahle Berge und bunte Häuserreihen |
+| Schweden | voll | 8 | 5 | 46 | Rote Holzhäuser, Wald und gelbe Warnschilder; Gelbe Pfeile auf Blau; 4 Streifen; Rotes Dreieck, gelb gefüllt; Schwedische Zeichen |
+| Schweiz | voll | 8 | 5 | 47 | Gelbe Zebrastreifen, Berge, kurze Kennzeichen; Rund, schwarzes Band, heller Reflektor; Weisse Pfeile auf Schwarz; Hohes Schild mit 7 Streifen; Lange gelbe Striche |
+| Ukraine | voll | 6 | 3 | 16 | Weisse Pfeile auf Rot; Ukrainische Buchstaben; «вулиця (вул.)» |
+| Grossbritannien | voll | 8 | 5 | 26 | Linksverkehr, Hecken, gelbe Kennzeichen hinten; Schwarz oben und unten, weiss in der Mitte; Vorne weiss, hinten gelb; Weisse Pfeile auf Schwarz; Zwei gelbe Linien am Rand |
+| Afghanistan | teilweise | 3 | 0 | 0 | – |
+| Bangladesch | voll | 6 | 3 | 10 | Nur Bengalisch, flach, nass und sehr grün; Beton, rot-weiss gestreift; Bengalische Schrift |
+| Bhutan | voll | 5 | 2 | 6 | Traditionelle Häuser mit bemaltem Holz, Berge; Dzongkha in tibetischer Schrift |
+| Kambodscha | voll | 8 | 5 | 27 | Flach, rötlicher Staub, Häuser auf Stelzen; Eckig, schwarz-weiss gestreift; Beton, rot-weiss gestreift; Gelbe Pfeile auf Schwarz; Khmer-Schrift |
+| China | teilweise | 4 | 1 | 9 | Einfachere Schriftzeichen, blaue Kennzeichen |
+| Georgien | voll | 5 | 2 | 9 | Eigene runde Schrift, grüne Berge, Gasleitungen; Georgische Schrift |
+| Hongkong | voll | 5 | 2 | 9 | Chinesisch und Englisch, Linksverkehr, Doppeldecker; Traditionelle chinesische Zeichen |
+| Indien | voll | 5 | 2 | 8 | Viele Schriften, viel Englisch, schwarz-weisse Schildpfosten; Devanagari |
+| Indonesien | voll | 6 | 3 | 16 | Rote Ziegeldächer, Motorräder, Linksverkehr; Eckig, schwarz-weiss gestreift; Schwarzer Stahlmast mit rot-weissem Band |
+| Irak | teilweise | 5 | 2 | 9 | Flach und staubig, Taxis in Orange-Weiss oder Gelb; Arabische Schrift |
+| Israel | voll | 11 | 8 | 45 | Hebräisch, moderne Strassen, gelbe Kennzeichen; Schräges schwarzes Band, hinten zwei weisse Punkte; Gelb mit blauem Streifen links; Weisse Pfeile auf Schwarz; Weisse Hand ohne Text; Gelb am Rand, weiss in der Mitte; Schwarz-weiss gestreifter Fuss; Hebräische Schrift |
+| Japan | voll | 8 | 5 | 47 | Enge Strassen, viele Kabel, kleine Kastenautos; Schlanker Pfosten mit rundem Reflektor; Gelbe Raute; Gelb-schwarze Matte um den Mast; Japanische Silbenschrift |
+| Jordanien | voll | 7 | 4 | 22 | Helle Steinhäuser, Hügel, arabische Schrift; Rote Pfeile auf Weiss; Gelb am Rand, weiss in der Mitte; Arabische Schrift |
+| Kasachstan | voll | 6 | 3 | 11 | Flache, trockene Steppe und breite Strassen; Schräges schwarzes Feld, roter Reflektor; Kasachische Buchstaben |
+| Kirgisistan | voll | 5 | 2 | 9 | Hohe Berge, Pappeln und ältere Autos; ө und ү |
+| Laos | voll | 8 | 5 | 21 | Wie Thailand, aber Rechtsverkehr und ruhiger; Eckig, schwarz-weiss gestreift; Beton, rot-weiss gestreift; Eckiger Beton mit Reihe winziger Löcher; Laotische Schrift |
+| Libanon | voll | 5 | 2 | 9 | Berge direkt am Meer, Arabisch und Französisch; Arabische Schrift |
+| Macau | voll | 5 | 2 | 9 | Chinesisch und Portugiesisch zusammen; Traditionelle chinesische Zeichen |
+| Malaysia | voll | 6 | 3 | 14 | Gepflegt, Palmöl und viele kleine Autos; Schwarz mit weisser Schrift; BERHENTI |
+| Mongolei | voll | 6 | 3 | 22 | Leere Steppe ohne Bäume, Kyrillisch; Kegelform mit zwei roten Bändern; ө und ү |
+| Nepal | voll | 6 | 3 | 9 | Bunte, schmale Häuser, Hügel und rote Kennzeichen; Schwarz-weiss mit rotem Kopf; Devanagari |
+| Oman | voll | 7 | 4 | 20 | Kahle, braune Berge hinter weissen Häusern; Gelb am Rand, weiss in der Mitte; Weiss mit orangen Seiten; Arabische Schrift |
+| Pakistan | teilweise | 4 | 1 | 7 | Urdu statt Hindi, trocken und staubig |
+| Palästina | voll | 6 | 3 | 14 | Helle Steinhäuser mit schwarzen Wassertanks; Weisse Hand ohne Text; Arabische Schrift |
+| Philippinen | voll | 5 | 2 | 9 | Betonstrassen, Dreiräder und englische Schilder; Hoher, eckiger gelber Stein |
+| Katar | voll | 5 | 2 | 9 | Flache Wüste, sandfarbene Mauern; Arabische Schrift |
+| Singapur | voll | 4 | 1 | 9 | Tropisch, makellos sauber, Hochhäuser |
+| Südkorea | voll | 8 | 5 | 37 | Kreise in der Schrift, Wohntürme, gelbe Mittellinie; Schräges schwarzes Feld, grosser runder Reflektor; Rotes Dreieck, gelb gefüllt; Gelb-schwarze Streifen, nicht bis zum Boden; Koreanische Schrift |
+| Sri Lanka | voll | 7 | 4 | 16 | Runde Schrift neben eckiger, gepflegte Strassen; Kurz und breit, schwarzer Fuss; Grosse Löcher in der unteren Hälfte; Singhalesische Schrift |
+| Taiwan | voll | 10 | 7 | 59 | Dichte chinesische Schriftzeichen, Roller, rote Randlinien; Mehrere runde Reflektoren auf Schwarz; Schwarze Pfeile auf Gelb; Doppelte gelbe Mittellinie; Rote Randlinie; Gelb-schwarze Streifen bis zum Boden; Traditionelle chinesische Zeichen |
+| Thailand | voll | 7 | 4 | 20 | Breite Strassen, Kabelgewirr, Betonmasten; Eckig, schwarz-weiss gestreift; Eckiger Beton mit Reihe winziger Löcher; Thailändische Schrift |
+| Türkei | voll | 7 | 4 | 18 | Türkische Sonderzeichen, trockene Hügel, Wohnblocks; Schlicht weiss, roter Reflektor vorne; DUR; Türkische Zeichen |
+| Vereinigte Arabische Emirate | voll | 6 | 3 | 16 | Neue, breite Strassen in der Wüste; Gelb am Rand, weiss in der Mitte; Arabische Schrift |
+| Vietnam | voll | 7 | 4 | 37 | Lateinische Buchstaben mit vielen Akzenten, Motorräder; Kurzer weisser Stein mit roter Kappe; Rotes Dreieck, gelb gefüllt; Vietnamesische Zeichen |
+| Botswana | voll | 5 | 2 | 16 | Flach, trocken, Dornbüsche und Kühe; Gelb am Rand, weiss in der Mitte |
+| Ägypten | teilweise | 5 | 2 | 9 | Ziegelhäuser ohne Verputz, Wüste und Nil; Arabische Schrift |
+| Eswatini | voll | 7 | 4 | 15 | Grüne Hügel, dicht besiedelt; Gelb am Rand, weiss in der Mitte; Dreifache weisse Mittellinie; Drei Isolatoren an einer Seite |
+| Ghana | voll | 4 | 1 | 8 | Rote Erde, religiöse Ladennamen, Rechtsverkehr |
+| Kenia | voll | 4 | 1 | 8 | Rote Erde, bunte Ladenfronten, Schnorchel am Auto |
+| Lesotho | voll | 6 | 3 | 17 | Hochland ohne Bäume, Steinhütten; Gelb am Rand, weiss in der Mitte; Dreifache weisse Mittellinie |
+| Madagaskar | teilweise | 4 | 1 | 9 | Rote Erde, Ziegelhäuser mit steilen Dächern |
+| Mali | teilweise | 3 | 0 | 0 | – |
+| Namibia | voll | 6 | 3 | 17 | Wüste, Schotterpisten und weiter Himmel; Gelb am Rand, weiss in der Mitte; Spitze in A-Form |
+| Nigeria | voll | 6 | 3 | 30 | Dichter Verkehr, gelbe Dreiräder und Minibusse; Rotes Dreieck, gelb gefüllt; Leitermast ohne Löcher |
+| Réunion | voll | 5 | 2 | 12 | Französische Strassen auf einer tropischen Vulkaninsel; Rund mit Spitze und Reflektorring |
+| Ruanda | voll | 4 | 1 | 9 | Steile grüne Hügel, sehr sauber, Rechtsverkehr |
+| São Tomé und Príncipe | voll | 5 | 2 | 9 | Tropische Insel mit Holzhäusern auf Stelzen; Portugiesische Zeichen |
+| Senegal | voll | 6 | 3 | 14 | Sand, Baobabs und französische Schilder; Rund mit Spitze und Reflektorring; Gelb mit schwarzen Kotflügeln |
+| Südafrika | voll | 8 | 5 | 19 | Gelbe Randlinien, Mauern und Zäune, Linksverkehr; Breiter weisser Beton, eckiger Reflektor; Gelb am Rand, weiss in der Mitte; Dreifache weisse Mittellinie; Spitze in A-Form |
+| Tansania | teilweise | 4 | 1 | 9 | Swahili, trockener als Uganda, Dreiräder |
+| Tunesien | voll | 6 | 3 | 17 | Weisse Häuser mit blauen Türen, Olivenhaine; Gittermast aus Metall; Arabische Schrift |
+| Uganda | voll | 4 | 1 | 7 | Sehr rote Erde und kräftiges Grün, Bananen |
+| Bermuda | voll | 4 | 1 | 9 | Pastellfarbene Häuser mit weissen Stufendächern |
+| Kanada | voll | 7 | 4 | 48 | Wie die USA, aber «MAXIMUM» und Kilometer; Schwarzer Kopf und zweites schwarzes Band; Gelbe Raute; Holzmast mit Transformator-Tonne |
+| Costa Rica | voll | 7 | 4 | 33 | Tropisch grün, gepflegt, rote Taxis; ALTO; Rotes Taxi; Spanische Zeichen |
+| Curaçao | voll | 5 | 2 | 11 | Trockene Karibikinsel mit Kakteen; Holzmast mit weissem Fuss |
+| Dominikanische Republik | voll | 6 | 3 | 68 | Bunte Holzhäuser, Palmen, Motorräder; PARE; Spanische Zeichen |
+| Grönland | voll | 4 | 1 | 9 | Bunte Holzhäuser auf nacktem Fels |
+| Guatemala | voll | 6 | 3 | 29 | Bemalte Mastfüsse, Vulkane, bunte Busse; ALTO; Spanische Zeichen |
+| Martinique | teilweise | 3 | 0 | 0 | – |
+| Mexiko | voll | 9 | 6 | 67 | Farbige Mauern, Wassertanks, Betonmasten; Kleiner weisser Zylinder, schwarzer Fuss; Gelbe Raute; ALTO; Achteckiger Betonmast; Spanische Zeichen |
+| Panama | voll | 6 | 3 | 29 | Tropisch, viele amerikanische Autos, kein Kennzeichen vorne; ALTO; Spanische Zeichen |
+| Puerto Rico | voll | 7 | 4 | 69 | Spanisch mit amerikanischen Strassen; PARE; Bänder in Orange, Weiss und Blau; Spanische Zeichen |
+| Saint-Pierre und Miquelon | teilweise | 3 | 0 | 0 | – |
+| USA | voll | 7 | 4 | 60 | Breite Strassen, gelbe Mittellinie, Meilen; Gelbe Raute; Doppelte gelbe Mittellinie; Holzmast mit Transformator-Tonne |
+| Amerikanische Jungferninseln | voll | 3 | 0 | 0 | – |
+| Argentinien | voll | 8 | 5 | 79 | Endlos flach oder patagonisch leer, alte Autos; Rote Pfeile auf Weiss; PARE; Runder Beton, drei versetzte Arme; Spanische Zeichen |
+| Bolivien | voll | 6 | 3 | 68 | Rote Backsteinhäuser im Hochland; PARE; Spanische Zeichen |
+| Brasilien | voll | 9 | 6 | 97 | Portugiesisch, rote Erde, schwarze Schildrückseiten; Gelbe Pfeile auf Schwarz; PARE; Doppelte gelbe Mittellinie; Unten Leiter, oben kleine Löcher; Portugiesische Zeichen |
+| Chile | voll | 9 | 6 | 92 | Weisse Mittellinien, Anden im Osten; Gelb-oranger Reflektor vorne; Schwarze Pfeile auf Gelb; PARE; Viereckig mit langer Rille; Spanische Zeichen |
+| Kolumbien | voll | 8 | 5 | 74 | Gelbe Kennzeichen, Kreuz auf der Schildrückseite; Ganz gelb, ohne Streifen; PARE; Achteckiger Betonmast; Spanische Zeichen |
+| Ecuador | voll | 8 | 5 | 74 | Sehr grün, Vulkane, gelbe Mittellinien; Rund, unter dem Kopf rot; PARE; Rund mit vielen kleinen Stufen; Spanische Zeichen |
+| Falklandinseln | teilweise | 3 | 0 | 0 | – |
+| Paraguay | teilweise | 7 | 4 | 73 | Rote Erde und kleine Wahltafeln; PARE; Unten Leiter, oben kleine Löcher; Spanische Zeichen |
+| Peru | voll | 8 | 5 | 77 | Wüste an der Küste, unfertige Backsteinhäuser; Betonkeil in Rot oder Gelb; Weisser Pfosten mit gelbem Kopf; PARE; Spanische Zeichen |
+| Uruguay | voll | 10 | 7 | 88 | Flache grüne Weiden, ruhige Strassen; Hoher weisser Betonpfosten mit Reflektor; Schwarze Pfeile auf Gelb; PARE; Zwei gelbe Linien, dazwischen weiss gestrichelt; Dreizack mit drei Isolatoren; Spanische Zeichen |
+| Amerikanisch-Samoa | voll | 3 | 0 | 0 | – |
+| Australien | voll | 8 | 5 | 70 | Eukalyptus, trockenes Gras, Linksverkehr; Schlicht weiss, roter Reflektor vorne; Schwarze Pfeile auf Gelb; Gelbe Raute; Stobie-Mast aus Stahl und Beton |
+| Weihnachtsinsel | voll | 4 | 1 | 5 | Schlicht weiss, roter Reflektor vorne |
+| Kokosinseln | voll | 3 | 0 | 0 | – |
+| Guam | voll | 3 | 0 | 0 | – |
+| Nördliche Marianen | voll | 3 | 0 | 0 | – |
+| Neuseeland | voll | 8 | 5 | 79 | Sattgrüne Hügel, Schafe, gelbe Überholverbotslinien; Roter Streifen um den Kopf; Schwarze Pfeile auf Gelb; Gelbe Raute; Metallband gegen Possums |
+| Pitcairninseln | voll | 3 | 0 | 0 | – |
+| Vanuatu | teilweise | 3 | 0 | 0 | – |

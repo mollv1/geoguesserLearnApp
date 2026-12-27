@@ -3,9 +3,10 @@ export const de = {
   appName: "MetaMap",
   continents: { all: "Welt", europe: "Europa", asia: "Asien", africa: "Afrika", "north-america": "Nordamerika", "south-america": "Südamerika", oceania: "Ozeanien" },
   categories: {
+    scene: "Strassenbild", sign: "Wegweiser und Schilder",
     bollard: "Poller", plate: "Kennzeichen", chevron: "Kurvenpfeile", "crossing-sign": "Fussgängerschild", "warning-sign": "Warnschild", "stop-sign": "Stoppschild",
     "road-line": "Strassenlinien", pole: "Strommasten", car: "Car Meta", taxi: "Taxis", script: "Schrift", "street-word": "Wort für Strasse",
-    tld: "Internet-Endung", "phone-code": "Vorwahl", side: "Fahrseite", flag: "Flagge",
+    tld: "Internet-Endung", "phone-code": "Vorwahl", side: "Fahrseite",
   },
   home: {
     continue: "Weiter lernen", quiz: "Quiz", list: "Länderliste", settings: "Einstellungen", allCategories: "Alle Merkmale", categoryLabel: "Merkmal wählen",
@@ -14,11 +15,11 @@ export const de = {
   },
   country: {
     learn: "Lernen", quiz: "Quiz", weakest: "Schwächstes Merkmal", confusion: "Oft verwechselt mit", none: "noch nichts", record: "Rekord", learned: (a: number, b: number) => `${a} von ${b} Merkmalen gelernt`,
-    partial: "Street View gibt es hier nur an einzelnen Orten.", clues: "Merkmale", close: "Schliessen", points: "Punkte", fading: "Schon länger nicht geübt. Eine kurze Runde frischt es auf.",
+    partial: "Street View gibt es hier nur an einzelnen Orten.", clues: "Merkmale", close: "Schliessen", points: "Punkte", duel: "Gegen ähnliche Länder", tell: "So unterscheidest du sie", fading: "Schon länger nicht geübt. Eine kurze Runde frischt es auf.",
   },
   play: {
     imageToCountry: "Welches Land ist das?", countryToImage: (c: string) => `Was gehört zu ${c}?`, map: "Tippe das Land auf der Karte an", intro: "Neu", introNext: "Verstanden", next: "Weiter",
-    right: "Richtig", wrong: "Falsch", itWas: (c: string) => `Falsch, richtig ist ${c}`, confirm: "Antwort bestätigen", pickFirst: "Zuerst ein Land antippen", alsoIn: "Gilt auch für", memo: "Eselsbrücke",
+    right: "Richtig", wrong: "Falsch", itWas: (c: string) => `Falsch, richtig ist ${c}`, confirm: "Antwort bestätigen", pickFirst: "Zuerst ein Land antippen", alsoIn: "Gilt auch für", memo: "Eselsbrücke", tell: "Unterschied",
     stop: "Runde beenden", progress: (a: number, b: number) => `Frage ${a} von ${b}`, toRecord: (n: number) => `Noch ${n} Punkte bis zum Rekord`, overRecord: "Neuer Rekord",
     image: "Bild zur Frage", photo: "Foto", zoom: "Bild vergrössern", zoomTitle: "Grosses Bild", zoomIn: "Näher heran", zoomOut: "Weiter weg", zoomClose: "Grosses Bild schliessen", option: (n: number) => `Bild ${n}`,
   },
@@ -44,6 +45,6 @@ export const de = {
     country: "Der Wert eines Landes ist der Durchschnitt aller Merkmale. Merkmale, die du im Spiel oft siehst, zählen bis zu dreimal so viel. 100 % gibt es nur, wenn jede Kategorie mindestens 85 % hat.",
     confusion: "Verwechselst du zwei Länder, zählt der Fehler bei beiden.", fade: "Übst du ein Land lange nicht, sinkt die Erinnerung und das Land verblasst auf der Karte.",
   },
-  credits: { drawings: "Alle Zeichnungen von Pollern, Schildern, Kennzeichen, Linien, Masten und Taxis sind eigene Arbeiten für MetaMap.", flags: "Flaggen: flag-icons von Panayiotis Lipiridis, MIT-Lizenz.", map: "Karte: Natural Earth, gemeinfrei.", data: "Länderdaten: mledoze/countries, Open Database License.", fonts: "Schrift: Overpass, SIL Open Font License.", photos: "Fotos", photosNote: "Fotos sind verkleinert und teilweise zugeschnitten. Es gilt jeweils die genannte Lizenz.", sources: "Quellen der Merkmale", disclaimer: "MetaMap ist ein privates Lernprojekt und steht in keiner Verbindung zu GeoGuessr oder Google." },
+  credits: { drawings: "Alle Zeichnungen von Pollern, Schildern, Linien und Masten sind eigene Arbeiten für MetaMap.", map: "Karte: Natural Earth, gemeinfrei.", data: "Länderdaten: mledoze/countries, Open Database License.", fonts: "Schrift: Overpass, SIL Open Font License.", photos: "Fotos", photosNote: "Fotos sind verkleinert und teilweise zugeschnitten. Es gilt jeweils die genannte Lizenz.", sources: "Quellen der Merkmale", disclaimer: "MetaMap ist ein privates Lernprojekt und steht in keiner Verbindung zu GeoGuessr oder Google." },
 };
 export type Texts = typeof de;

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Category, Clue, Country } from "../../content/types";
-import { clueRef, country as byCode, loadClues } from "../data";
+import { clueRef, country as byCode, loadClues, lookalikesOf } from "../data";
 import { band, cardKey, cardMastery, type CountryMastery } from "../engine/mastery";
 import { topConfusion } from "../engine/progress";
 import { scoreKey } from "../engine/session";
@@ -21,6 +21,7 @@ export function CountrySheet({ country, category, mastery }: { country: Country;
   const confusion = topConfusion(progress, country.code);
   const quiz = { mode: "quiz" as const, countries: [country.code], category };
   const record = progress.highscores[scoreKey(quiz)]?.score;
+  const group = lookalikesOf(country.code);
   const color = (p: number, l: number) => BAND_COLOR[band(p, l) as keyof typeof BAND_COLOR];
 
   return (
@@ -37,6 +38,7 @@ export function CountrySheet({ country, category, mastery }: { country: Country;
         <button type="button" className="btn btn-main" onClick={() => play({ mode: "learn", countries: [country.code], category })}>{t.country.learn}</button>
         <button type="button" className="btn btn-alt" onClick={() => play(quiz)}>{t.country.quiz}</button>
       </div>
+      {group && <button type="button" className="btn btn-alt btn-duel" onClick={() => play({ mode: "learn", duel: true, countries: Object.keys(group.tell), category })}>{t.country.duel}</button>}
       <dl className="facts">
         <div><dt>{t.country.weakest}</dt><dd>{weakest ? t.categories[weakest.category] : t.country.none}</dd></div>
         <div><dt>{t.country.confusion}</dt><dd>{confusion ? byCode(confusion.country).name : t.country.none}</dd></div>
@@ -47,6 +49,7 @@ export function CountrySheet({ country, category, mastery }: { country: Country;
           return <li key={c}><span>{t.categories[c]}</span><span className="bar"><i style={{ width: `${p}%`, background: color(p, l) }} /></span><b>{Math.floor(p)}%</b></li>;
         })}
       </ul>
+      {group && <section className="tells"><h2>{t.country.tell}</h2><ul className="tell">{Object.entries(group.tell).map(([c, text]) => <li key={c}><b>{byCode(c).name}:</b> {text}</li>)}</ul></section>}
       <button type="button" className="link" aria-expanded={open} onClick={() => setOpen(!open)}>{t.country.clues} ({mine.length})</button>
       {open && <ul className="clues">{mine.map((c) => (
         <li key={c.id}><ClueMedia clue={clueRef(c.id)} alt={c.title} small photo={pickPhoto(clueRef(c.id), country.code, 0)} /><div><h2>{c.title}</h2><p className="muted">{t.categories[c.category]}</p><p>{c.explanation}</p></div></li>
