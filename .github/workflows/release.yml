@@ -43,13 +43,7 @@ jobs:
         env:
           KEY: ${{ secrets.METAMAP_KEYSTORE_BASE64 }}
           PASSWORD: ${{ secrets.METAMAP_KEYSTORE_PASSWORD }}
-        run: |
-          if [ -z "$KEY" ] || [ -z "$PASSWORD" ]; then
-            echo "::error::Die Secrets METAMAP_KEYSTORE_BASE64 und METAMAP_KEYSTORE_PASSWORD fehlen. Anleitung: INSTALL.md, Abschnitt «Signaturschlüssel»."
-            exit 1
-          fi
-          umask 077
-          printf '%s' "$KEY" | base64 -d > "$RUNNER_TEMP/metamap.p12"
+        run: bash .github/scripts/prepare_key.sh
       - uses: actions/setup-node@v5
         if: steps.version.outputs.new == 'true'
         with: { node-version: 24, cache: npm }
@@ -58,9 +52,6 @@ jobs:
         with: { distribution: temurin, java-version: 21, cache: gradle }
       - name: APK bauen
         if: steps.version.outputs.new == 'true'
-        env:
-          METAMAP_KEYSTORE: ${{ runner.temp }}/metamap.p12
-          METAMAP_KEYSTORE_PASSWORD: ${{ secrets.METAMAP_KEYSTORE_PASSWORD }}
         run: |
           npm ci
           npm run android:sync
