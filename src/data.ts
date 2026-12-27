@@ -1,11 +1,11 @@
-import type { Category, Clue, Country } from "../content/types";
+import type { Category, Clue, Country, Media } from "../content/types";
 import type { ClueRef } from "./engine/questions";
 import index from "./generated/index.json";
 import lookalikes from "./generated/lookalikes.json";
 import mapShapes from "./generated/map.json";
 import places from "./generated/places.json";
 import regions from "./generated/regions.json";
-import type { RegionClue } from "../content/regions";
+import type { RegionClue } from "../content/region-clue";
 import type { Region } from "./engine/regions";
 
 export const VERSION: string = index.version;
@@ -27,7 +27,6 @@ export const clueRef = (id: string): ClueRef => clueById.get(id)!;
 export const isClue = (id: string) => clueById.has(id);
 export const CATEGORIES = [...new Set(CLUES.map((c) => c.category))] as Category[];
 
-export const PHOTOS = CLUES.flatMap((c) => c.media.filter((m) => m.kind === "photo"));
 
 const files = import.meta.glob<{ default: Clue[] }>("./generated/countries/*.json");
 /** Vollständige Merkmale eines Landes, erst bei Bedarf geladen. */
@@ -37,6 +36,7 @@ export const loadClue = async (id: string): Promise<Clue> => (await loadClues(cl
 export type RegionCountry = { code: string; view?: [number, number, number, number]; regions: Region[] };
 export const REGION_COUNTRIES = regions.countries as unknown as RegionCountry[];
 const regionClueList = regions.clues as unknown as RegionClue[];
+export const PHOTOS: Media[] = [...CLUES.flatMap((c) => c.media.filter((m) => m.kind === "photo")), ...regionClueList.flatMap((c) => c.photos ?? [])];
 const regionClueById = new Map(regionClueList.map((c) => [c.id, c]));
 export const regionCountry = (code: string): RegionCountry => REGION_COUNTRIES.find((c) => c.code === code)!;
 export const regionClues = (code: string): RegionClue[] => regionClueList.filter((c) => c.country === code);

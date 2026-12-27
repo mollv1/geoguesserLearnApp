@@ -4,9 +4,10 @@ import { applyRegionAnswer, isRegionCorrect, planRegions, regionMastery, regionQ
 import { points, SPEED_WINDOW_MS } from "../engine/score";
 import { t } from "../i18n";
 import { WorldMap, type Paint } from "../map/WorldMap";
+import { PhotoCredit } from "../ui/ClueMedia";
 import { feedback } from "../ui/feedback";
 import { useApp } from "../ui/state";
-import { bandColor, cluePaint, RegionText, useRegionLayer, Where } from "./Regions";
+import { bandColor, cluePaint, RegionMedia, RegionText, useRegionLayer, Where } from "./Regions";
 
 type Layer = ReturnType<typeof useRegionLayer>;
 const MAX_STEPS = 24;
@@ -79,10 +80,11 @@ function Intro({ code, clueId, layer, next }: { code: string; clueId: string; la
       <section className="panel intro">
         <p className="tag">{t.play.intro}: {t.regions.categories[clue.category]}</p>
         <h2>{clue.title}</h2>
-        {clue.category === "script" && <RegionText clue={clue} small />}
+        {(clue.photos || clue.category === "script") && <RegionMedia clue={clue} alt={clue.title} small />}
         <p>{clue.explanation}</p>
         <Where clue={clue} />
         {clue.mnemonic && <p className="memo"><b>{t.play.memo}:</b> {clue.mnemonic}</p>}
+        {clue.photos && <PhotoCredit photo={clue.photos[0]} />}
         <button type="button" className="btn btn-main" onClick={next}>{t.play.introNext}</button>
       </section>
     </>
@@ -102,6 +104,7 @@ function Ask({ code, q, layer, answer, next }: { code: string; q: RegionQuestion
     if (given) return cluePaint(code, clue, q.type === "clue" ? { [q.region]: "#0a4fa3" } : { [given]: ok ? "#14532a" : "#7c1f16" });
     return new Map<string, Paint>(regions.map((r) => [r.code, r.code === mark ? { fill: "#ffc81f", ring: "#0a4fa3" } : { fill: "#a9b2b3" }]));
   }, [given, mark, ok, code, clue, q, regions]);
+  const photo = clue.photos?.find((p) => p.src === q.photo) ?? (given ? clue.photos?.[0] : undefined);
   const correct = q.type === "clue" ? q.clueId : q.region;
   const state = (o: string) => (!given ? "" : o === correct ? " is-right" : o === given ? " is-wrong" : " is-off");
   const map = layer && <WorldMap layer={layer} paint={paint} focus="all" onPick={given || q.type !== "tap" ? undefined : setMark} label={q.type === "tap" ? t.regions.tap : t.regions.mapLabel(country(code).name)} />;
@@ -114,11 +117,12 @@ function Ask({ code, q, layer, answer, next }: { code: string; q: RegionQuestion
         <h2>{ok ? `✓ ${t.play.right}` : `✗ ${t.play.wrong}`}{!ok && q.type !== "clue" ? `, ${name(given)}` : ""}</h2>
         {!typical && ok && <p>{t.regions.alsoRight}</p>}
         <p><b>{clue.title}</b></p>
-        {clue.category === "script" && <RegionText clue={clue} small />}
+        {photo ? <RegionMedia clue={clue} src={photo.src} alt={clue.title} /> : clue.category === "script" && <RegionText clue={clue} small />}
         <p>{clue.explanation}</p>
         <Where clue={clue} />
         {!ok && q.type === "clue" && <><p><b>{regionClue(given).title}</b></p><Where clue={regionClue(given)} /></>}
         {clue.mnemonic && <p className="memo"><b>{t.play.memo}:</b> {clue.mnemonic}</p>}
+        {photo && <PhotoCredit photo={photo} />}
         <button ref={button} type="button" className="btn btn-main" onClick={next}>{t.play.next}</button>
       </section>
     </>
@@ -131,7 +135,7 @@ function Ask({ code, q, layer, answer, next }: { code: string; q: RegionQuestion
   );
   return (
     <>
-      <div className={q.type === "tap" ? "stage stage-small" : "stage"}><RegionText clue={clue} /></div>
+      <div className={q.type === "tap" ? "stage stage-small" : "stage"}><RegionMedia clue={clue} src={q.photo} alt={t.play.image} /></div>
       <p className="tag region-tag">{t.regions.categories[clue.category]}{clue.category === "phone" || clue.category === "postal" || clue.category === "script" ? "" : `: ${clue.title}`}</p>
       <h1 className="question">{q.type === "tap" ? t.regions.tap : t.regions.which}</h1>
       {q.type === "tap" ? (

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import type { RegionClue } from "../../content/regions";
+import type { RegionClue } from "../../content/region-clue";
 import { country, loadRegionShapes, REGION_COUNTRIES, regionClues, regionCountry } from "../data";
 import { band, cardKey, cardMastery } from "../engine/mastery";
 import { holdsIn, regionMastery, regionScoreKey } from "../engine/regions";
@@ -7,6 +7,8 @@ import { t } from "../i18n";
 import { regionLayer, WorldMap, type Paint } from "../map/WorldMap";
 import { BAND_COLOR } from "../ui/colors";
 import { useApp } from "../ui/state";
+import { Zoom } from "../ui/Zoom";
+import { PhotoCredit } from "../ui/ClueMedia";
 import { Tabs } from "../ui/Tabs";
 
 export const bandColor = (percent: number, learned: number) => BAND_COLOR[band(percent, learned) as keyof typeof BAND_COLOR];
@@ -27,6 +29,7 @@ export function Regions() {
       <header className="page-head page-head-plain"><h1>{t.regions.title}</h1></header>
       <div className="page-body">
         <p>{t.regions.intro}</p>
+        <details className="pro"><summary>{t.regions.pro.title}</summary><ol>{t.regions.pro.steps.map(([a, b]) => <li key={a}><b>{a}</b> {b}</li>)}</ol></details>
         <ul className="rows">{rows.map(({ c, name, m }) => (
           <li key={c.code}><button type="button" onClick={() => go({ name: "region", code: c.code })}><i style={{ background: bandColor(m.percent, m.learned) }} /><span>{name}<small>{t.regions.clueCount(m.total, c.regions.length)}</small></span><b>{m.percent}%</b></button></li>
         ))}</ul>
@@ -34,6 +37,12 @@ export function Regions() {
       <Tabs active="regions" />
     </main>
   );
+}
+
+/** Foto des Merkmals, falls es eines gibt, sonst der grosse Text. alt verrät nie die Lösung. */
+export function RegionMedia({ clue, src, alt, small }: { clue: RegionClue; src?: string; alt: string; small?: boolean }) {
+  const photo = clue.photos?.find((p) => p.src === src) ?? clue.photos?.[0];
+  return photo ? <Zoom src={photo.src} alt={alt}><img className="media region-photo" src={photo.src} alt={alt} draggable={false} /></Zoom> : <RegionText clue={clue} small={small} />;
 }
 
 export function RegionText({ clue, small }: { clue: RegionClue; small?: boolean }) {
@@ -84,7 +93,7 @@ export function RegionScreen({ code }: { code: string }) {
             return (
               <li key={c.id}>
                 <button type="button" aria-expanded={on} onClick={() => setOpen(on ? undefined : c.id)}><i style={{ background: bandColor(cardMastery(card, now) * 100, card ? 1 : 0) }} /><span>{c.title}{region && !c.regions.includes(region) && <small>{t.regions.sometimes}</small>}</span></button>
-                {on && <div className="region-more">{["script", "road"].includes(c.category) && <RegionText clue={c} small />}<p>{c.explanation}</p><Where clue={c} />{c.mnemonic && <p className="memo"><b>{t.play.memo}:</b> {c.mnemonic}</p>}</div>}
+                {on && <div className="region-more">{c.photos ? <div className="region-shots">{c.photos.map((x) => <figure key={x.src}><RegionMedia clue={c} src={x.src} alt={c.title} /><PhotoCredit photo={x} /></figure>)}</div> : ["script", "road"].includes(c.category) && <RegionText clue={c} small />}<p>{c.explanation}</p><Where clue={c} />{c.mnemonic && <p className="memo"><b>{t.play.memo}:</b> {c.mnemonic}</p>}</div>}
               </li>
             );
           })}</ul></section>

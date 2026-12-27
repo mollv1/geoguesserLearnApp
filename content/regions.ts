@@ -2,26 +2,13 @@
  * Merkmale, die ein Land in Regionen aufteilen. Codes wie in content/regions/XX.json (ohne Länderkürzel).
  * IDs nie ändern, sie stehen im Spielstand. alsoIn: Regionen, in denen es auch vorkommt. Sie gelten nie als falsch.
  */
-export type RegionCategory = "script" | "phone" | "postal" | "road" | "landscape" | "object";
-export type RegionClue = {
-  id: string; country: string; category: RegionCategory; title: string;
-  /** Grosser Text, zum Beispiel eine Vorwahl oder ein Schriftbeispiel. */
-  text?: string;
-  regions: string[]; alsoIn: string[]; explanation: string; mnemonic?: string; sources: string[]; confidence: "high" | "medium";
-};
+import { PRO_REGION_CLUES } from "./regions-pro";
+import { r, wp, type RegionClue } from "./region-clue";
 
-const wp = (p: string) => `https://en.wikipedia.org/wiki/${p}`;
 const GT = (a: string) => `https://geotips.net/${a}/`;
 const PK = (a: string) => `https://www.plonkit.net/${a}`;
 const DOC = "https://docs.google.com/presentation/d/1A1C7qhiNqyjyTctR0AtNLOVVJQUUd18f/htmlpresent";
 const GEO = "https://geo-guide.vercel.app/countries/IND";
-/** Codes mit Leerzeichen stehen in den Listen mit Unterstrich. */
-const list = (s = "") => s.split(/\s+/).filter(Boolean).map((x) => x.replaceAll("_", " "));
-type More = { text?: string; also?: string; memo?: string; src: string[]; conf?: "high" | "medium" };
-const r = (country: string, category: RegionCategory, id: string, title: string, regions: string, explanation: string, m: More): RegionClue => {
-  const own = list(regions);
-  return { id: `region:${country}:${category}:${id}`, country, category, title, text: m.text, regions: own.map((x) => `${country}-${x}`), alsoIn: list(m.also).filter((x) => !own.includes(x)).map((x) => `${country}-${x}`), explanation, mnemonic: m.memo, sources: m.src, confidence: m.conf ?? "medium" };
-};
 /** Vorwahlen: erste Ziffern → Regionen. */
 const phones = (country: string, src: string, rows: [digits: string, regions: string, where: string, also?: string][]) =>
   rows.map(([d, regions, where, also]) => r(country, "phone", d.replace(/\D/g, ""), `Vorwahl ${d}`, regions, `Festnetznummern mit ${d} am Anfang gehören zu ${where}. Du findest sie auf Ladenschildern und Lieferwagen.`, { text: d, also, src: [src], conf: "high" }));
@@ -214,7 +201,9 @@ const malaysia: RegionClue[] = [
 
 const korea = phones("KR", wp("Telephone_numbers_in_South_Korea"), [["02", "11", "Seoul", "41"], ["031", "41", "Gyeonggi rund um Seoul"], ["032", "28", "Incheon", "41"], ["033", "42", "Gangwon im Nordosten"], ["041", "44", "Süd-Chungcheong"], ["043", "43", "Nord-Chungcheong"], ["051", "26", "Busan"], ["053", "27", "Daegu", "47"], ["054", "47", "Nord-Gyeongsang"], ["055", "48", "Süd-Gyeongsang"], ["061", "46", "Süd-Jeolla"], ["063", "45", "Nord-Jeolla"], ["064", "49", "der Insel Jeju"]]);
 
-export const REGION_CLUES: RegionClue[] = [...india, ...usa, ...canada, ...australia, ...japan, ...mexico, ...argentina, ...brazil, ...russia, ...indonesia, ...southAfrica, ...turkey, ...france, ...germany, ...italy, ...spain, ...thailand, ...chile, ...newZealand, ...malaysia, ...korea];
+/** Diese älteren Merkmale zeigen Masten. Die ID behält den alten Namen, weil sie im Spielstand steht. */
+const POLES = new Set(["region:IN:object:holes", "region:IN:object:ladder", "region:IN:object:kerala-yellow", "region:AU:object:stobie", "region:AU:object:metal"]);
+export const REGION_CLUES: RegionClue[] = [...india, ...usa, ...canada, ...australia, ...japan, ...mexico, ...argentina, ...brazil, ...russia, ...indonesia, ...southAfrica, ...turkey, ...france, ...germany, ...italy, ...spain, ...thailand, ...chile, ...newZealand, ...malaysia, ...korea, ...PRO_REGION_CLUES].map((c) => (POLES.has(c.id) ? { ...c, category: "pole" } : c));
 
 /** Ausschnitt beim Öffnen [West, Nord, Ost, Süd], wo das ganze Land zu klein erscheinen würde. */
 export const REGION_VIEW: Record<string, [number, number, number, number]> = { US: [-126, 50, -66, 24], RU: [26, 72, 180, 42], CA: [-141, 62, -52, 41], ES: [-10, 44, 5, 35] };

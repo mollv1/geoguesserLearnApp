@@ -1,7 +1,9 @@
 /** Prüft die Merkmale der Regionen und schreibt Karten und Texte nach src/generated. */
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { REGION_CLUES, REGION_NAMES, REGION_VIEW } from "../content/regions";
-import { regionQuestion, type Region } from "../src/engine/regions";
+import type { RegionPhoto } from "../content/region-clue";
+import { holdsIn, regionQuestion, type Region } from "../src/engine/regions";
 
 const OUT = "src/generated";
 type Shape = { code: string; name: string; polys: [number, number][][][] };
@@ -23,7 +25,22 @@ for (const file of readdirSync("content/regions").sort()) {
   countries.push({ code, view: REGION_VIEW[code], regions });
   writeFileSync(`${OUT}/regions/${code}.json`, JSON.stringify(Object.fromEntries(shapes.map((s) => [s.code, s.polys]))));
 }
-for (const c of REGION_CLUES) {
+/** Fotos mit neutralem Dateinamen, damit er nichts verrät. */
+type Source = Omit<RegionPhoto, "src" | "kind"> & { file: string; clue: string };
+const PHOTOS = JSON.parse(readFileSync("content/region-photos.json", "utf8")) as Source[];
+const clues = REGION_CLUES.map((c) => {
+  const photos = PHOTOS.filter((p) => p.clue === c.id).map(({ file, clue: _c, ...p }): RegionPhoto => {
+    const name = `m${createHash("sha256").update(`metamap:region:${file}`).digest("hex").slice(0, 10)}.webp`;
+    if (!existsSync(`content/region-photos/${file}`)) errors.push(`${c.id}: Foto ${file} fehlt`);
+    else copyFileSync(`content/region-photos/${file}`, `public/media/${name}`);
+    if (!holdsIn(c, p.region)) errors.push(`${c.id}: Foto aus ${p.region} passt nicht`);
+    if (!p.author || !p.license || !p.source.startsWith("https://")) errors.push(`${c.id}: Bildnachweis fehlt`);
+    return { ...p, src: `media/${name}`, kind: "photo" };
+  });
+  return photos.length ? { ...c, photos } : c;
+});
+for (const p of PHOTOS) if (!REGION_CLUES.some((c) => c.id === p.clue)) errors.push(`Foto ${p.file}: Merkmal ${p.clue} fehlt`);
+for (const c of clues) {
   const e = (m: string) => errors.push(`${c.id}: ${m}`), home = countries.find((x) => x.code === c.country);
   if (ids.has(c.id)) e("ID doppelt"); ids.add(c.id);
   if (!home) { e("Karte fehlt"); continue; }
@@ -36,9 +53,11 @@ for (const c of REGION_CLUES) {
 }
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 for (const h of countries) {
-  const own = REGION_CLUES.filter((c) => c.country === h.code);
+  const own = clues.filter((c) => c.country === h.code);
   if (!own.length) throw new Error(`${h.code}: keine Merkmale`);
   for (const c of own) if (!(["region", "clue"] as const).some((t) => regionQuestion(t, c, own, h.regions, 1, Math.random))) console.warn(`${c.id}: nur als Kartenfrage möglich`);
 }
-writeFileSync(`${OUT}/regions.json`, JSON.stringify({ countries, clues: REGION_CLUES }));
-console.log(`${REGION_CLUES.length} Merkmale für Regionen in ${countries.length} Ländern`);
+const sources = JSON.parse(readFileSync(`${OUT}/sources.json`, "utf8")) as string[];
+writeFileSync(`${OUT}/sources.json`, JSON.stringify([...new Set([...sources, ...clues.flatMap((c) => c.sources)])].sort()));
+writeFileSync(`${OUT}/regions.json`, JSON.stringify({ countries, clues }));
+console.log(`${REGION_CLUES.length} Merkmale für Regionen in ${countries.length} Ländern, ${PHOTOS.length} Fotos`);
