@@ -8,7 +8,7 @@ import { points } from "../src/engine/score";
 import { planSession, requeue, ROUND, scoreKey } from "../src/engine/session";
 import { newCard, retrievability, review } from "../src/engine/srs";
 import type { RegionClue } from "../content/region-clue";
-import { applyRegionAnswer, holdsIn, isRegionCorrect, mapChoices, planRegions, regionMastery, regionQuestion, REGION_ROUND, type Region } from "../src/engine/regions";
+import { applyRegionAnswer, holdsIn, isRegionCorrect, mapChoices, placeClue, planRegions, regionMastery, regionQuestion, REGION_ROUND, type Region } from "../src/engine/regions";
 import { isNewer } from "../src/ui/update";
 import { validateContent } from "../scripts/validate";
 
@@ -331,6 +331,30 @@ describe("Regionen", () => {
     expect([1, 2, 3, 4].map((l) => mapChoices(l as Level, 9))).toEqual([4, 5, 7, 9]);
     expect(sizes("JP")).toEqual([4, 8, 16, 0]);
     for (const c of data.clues) for (const l of [1, 2, 3] as const) { const { clues: own, regions } = of(c.country), q = regionQuestion("tap", c, regions, l, random)!; if (q.options.length) expect(q.options.filter((o) => isRegionCorrect(q, o, own))).toEqual([q.region]); }
+  });
+
+  it("lehrt die Lage aller Regionen und fragt immer nach einer Region", () => {
+    for (const { code, regions } of data.countries) {
+      const places = regions.map((r) => placeClue(code, r));
+      expect(new Set([...places, ...data.clues].map((c) => c.id)).size).toBe(places.length + data.clues.length);
+      for (const level of [0, 1, 2, 3, 4] as const) for (const mode of ["learn", "quiz"] as const) {
+        const p = { ...emptyProgress(), settings: { ...emptyProgress().settings, level } }, steps = planRegions(mode, places, regions, p, NOW, seeded(6));
+        const asked = steps.flatMap((s) => (s.kind === "question" ? [s.question] : []));
+        expect(asked.length).toBeGreaterThanOrEqual(8);
+        for (const q of asked) {
+          const home = regions.find((r) => r.code === q.region)!;
+          expect(q.options.length ? q.options.filter((o) => isRegionCorrect(q, o, places)) : [q.region]).toEqual([q.region]);
+          expect(!!q.show).toBe(q.type === "tap");
+          if (q.show) expect([home.name, home.sign, home.short]).toContain(q.show.text);
+        }
+      }
+    }
+  });
+
+  it("kennt die Nachbarn in beide Richtungen", () => {
+    const { regions } = of("DE"), near = (c: string) => regions.find((r) => r.code === c)!.near;
+    expect(near("DE-BY").sort()).toEqual(["DE-BW", "DE-HE", "DE-SN", "DE-TH"]);
+    for (const { regions: all } of data.countries) for (const r of all) for (const x of r.near) expect(all.find((y) => y.code === x)!.near).toContain(r.code);
   });
 
   it("nimmt auf der Karte jede Region an, in der das Merkmal vorkommt", () => {

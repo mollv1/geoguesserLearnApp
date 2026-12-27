@@ -4,10 +4,14 @@ import type { CardState, Progress } from "./progress";
 import { shuffle, type Level, type Random } from "./questions";
 import { isDue, newCard, review } from "./srs";
 
-export type Region = { code: string; name: string; center: [number, number] };
+export type Region = { code: string; name: string; center: [number, number]; /** Name auf Schildern, falls er vom deutschen abweicht. */ sign?: string; /** Kürzel oder Nummer. */ short?: string; near: string[] };
+/** clues: Merkmale. places: Lage der Regionen auf der Karte. */
+export type RegionTopic = "clues" | "places";
+/** Die Lage einer Region wird wie ein Merkmal gelernt, das nur in dieser Region gilt. */
+export const placeClue = (country: string, r: Region): RegionClue => ({ id: `region:${country}:place:${r.code.slice(3)}`, country, category: "place", title: r.name, text: r.sign ?? r.name, regions: [r.code], alsoIn: [], explanation: "", sources: [], confidence: "high" });
 export type RegionQuestionType = "tap" | "region";
 /** Die Antwort ist immer eine Region. tap: auf der Karte, region: aus einer Liste. */
-export type RegionQuestion = { type: RegionQuestionType; clueId: string; region: string; /** Regionen zur Wahl. Bei tap leer, wenn die ganze Karte zur Wahl steht. */ options: string[]; level: Level; /** Bild zur Frage. region ist dann der Ort der Aufnahme. */ photo?: string };
+export type RegionQuestion = { type: RegionQuestionType; clueId: string; region: string; /** Regionen zur Wahl. Bei tap leer, wenn die ganze Karte zur Wahl steht. */ options: string[]; level: Level; /** Lage: was auf dem Schild steht. */ show?: { text: string; name?: string }; /** Bild zur Frage. region ist dann der Ort der Aufnahme. */ photo?: string };
 export type RegionStep = { kind: "intro"; clueId: string } | { kind: "question"; question: RegionQuestion };
 export type RegionMode = "learn" | "quiz";
 
@@ -20,7 +24,7 @@ export const holdsIn = (c: RegionClue, region: string) => c.regions.includes(reg
 export const isRegionCorrect = (q: RegionQuestion, given: string, clues: RegionClue[]) => holdsIn(clues.find((c) => c.id === q.clueId)!, given);
 
 /** Reihenfolge der Profis: Schrift und Masten entscheiden am meisten, Vorwahl und Postleitzahl sieht man selten. */
-const RANK: Record<RegionClue["category"], number> = { script: 0, pole: 0, landscape: 1, object: 1, road: 1, phone: 2, postal: 2 };
+const RANK: Record<RegionClue["category"], number> = { script: 0, pole: 0, landscape: 1, object: 1, road: 1, phone: 2, postal: 2, place: 0 };
 export const isNumber = (c: RegionClue) => c.category === "phone" || c.category === "postal";
 /** In Brasilien und Russland grenzen Vorwahlen die Region am besten ein. Zuerst kommt die grobe erste Ziffer wie (4x), dann die einzelnen Vorwahlen. */
 const PHONE_COUNTRIES = ["BR", "RU"];
@@ -29,6 +33,12 @@ const numbersInQuiz = (clues: RegionClue[]) => (PHONE_COUNTRIES.includes(clues[0
 
 const distance = (a: Region, b: Region) => Math.hypot((a.center[0] - b.center[0]) * Math.cos((a.center[1] * Math.PI) / 180), a.center[1] - b.center[1]);
 
+/** Beschriftung zur Frage nach der Lage. Ab Stufe 3 ohne deutschen Namen, manchmal nur das Kürzel. */
+function signText(r: Region, level: Level, random: Random): { text: string; name?: string } {
+  if (level >= 3) return { text: r.short && random() < 0.5 ? r.short : r.sign ?? r.name };
+  return r.sign ? { text: r.sign, name: r.name } : { text: r.name };
+}
+
 /** So viele Regionen stehen auf der Karte zur Wahl: leicht 4, mittel bis 8, schwer bis 16, Profi alle. */
 export const mapChoices = (level: Level, total: number) => Math.min(total, Math.max(4, [0, 4, Math.min(8, Math.ceil(total / 2)), Math.min(16, Math.ceil(total * 0.75)), total][level]));
 
@@ -36,9 +46,9 @@ export const mapChoices = (level: Level, total: number) => Math.min(total, Math.
 export function regionQuestion(type: RegionQuestionType, clue: RegionClue, regions: Region[], level: Level, random: Random): RegionQuestion | null {
   const shot = clue.photos?.[Math.floor(random() * clue.photos.length)];
   const region = shot?.region ?? clue.regions[Math.floor(random() * clue.regions.length)];
-  const base = { type, clueId: clue.id, region, level, ...(shot && { photo: shot.src }) };
-  if (type === "tap" && level === 4) return { ...base, options: [] };
   const home = regions.find((r) => r.code === region)!;
+  const base = { type, clueId: clue.id, region, level, ...(shot && { photo: shot.src }), ...(clue.category === "place" && type === "tap" && { show: signText(home, level, random) }) };
+  if (type === "tap" && level === 4) return { ...base, options: [] };
   const safe = shuffle(regions.filter((r) => !holdsIn(clue, r.code)), random);
   // Ab Stufe 3 stehen Regionen aus der Nähe zur Wahl.
   const count = type === "tap" ? mapChoices(level, regions.length) - 1 : 3;
@@ -63,7 +73,11 @@ export function planRegions(mode: RegionMode, clues: RegionClue[], regions: Regi
     return shuffle([...sights, ...numbers.slice(0, REGION_ROUND - sights.length)], random).map(ask);
   }
   const byDue = (a: RegionClue, b: RegionClue) => cardOf(a).srs.dueAt.localeCompare(cardOf(b).srs.dueAt);
-  const fresh = mixed.filter((c) => !cardOf(c)).sort((a, b) => rank(a) - rank(b)).slice(0, NEW_PER_ROUND);
+  const unseen = mixed.filter((c) => !cardOf(c)).sort((a, b) => rank(a) - rank(b));
+  // Lage: vier Regionen, die nahe beieinander liegen, damit ein Stück Karte entsteht.
+  const spot = (c: RegionClue) => regions.find((r) => r.code === c.regions[0])!;
+  if (unseen[0]?.category === "place") { const first = spot(unseen[0]); unseen.sort((a, b) => distance(first, spot(a)) - distance(first, spot(b))); }
+  const fresh = unseen.slice(0, NEW_PER_ROUND);
   const old = [...mixed.filter((c) => cardOf(c) && isDue(cardOf(c).srs, now)).sort(byDue), ...mixed.filter((c) => cardOf(c) && !isDue(cardOf(c).srs, now)).sort(byDue)].slice(0, REGION_ROUND - fresh.length);
   const out: RegionStep[] = [], known = old.map(ask);
   for (let i = 0; i < fresh.length; i += 2) {
@@ -87,4 +101,4 @@ export function regionMastery(clues: RegionClue[], p: Progress, now: Date): Regi
   const cards = clues.map((c) => p.cards[cardKey(c.country, c.id)]);
   return { percent: clues.length ? Math.floor((cards.reduce((n, c) => n + cardMastery(c, now), 0) / clues.length) * 100) : 0, learned: cards.filter((c) => c?.history.length).length, total: clues.length };
 }
-export const regionScoreKey = (country: string) => `region:${country}`;
+export const regionScoreKey = (country: string, topic: RegionTopic = "clues") => `region:${country}${topic === "places" ? ":places" : ""}`;

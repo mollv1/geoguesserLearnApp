@@ -5,7 +5,7 @@ import lookalikes from "./generated/lookalikes.json";
 import mapShapes from "./generated/map.json";
 import regions from "./generated/regions.json";
 import type { RegionClue } from "../content/region-clue";
-import type { Region } from "./engine/regions";
+import { placeClue, type Region } from "./engine/regions";
 
 export const VERSION: string = index.version;
 export const COVERAGE_SOURCE: string = index.coverageSource;
@@ -36,9 +36,11 @@ export type RegionCountry = { code: string; view?: [number, number, number, numb
 export const REGION_COUNTRIES = regions.countries as unknown as RegionCountry[];
 const regionClueList = regions.clues as unknown as RegionClue[];
 export const PHOTOS: Media[] = [...CLUES.flatMap((c) => c.media.filter((m) => m.kind === "photo")), ...regionClueList.flatMap((c) => c.photos ?? [])];
-const regionClueById = new Map(regionClueList.map((c) => [c.id, c]));
+const placeClueList = REGION_COUNTRIES.flatMap((c) => c.regions.map((r) => placeClue(c.code, r)));
+const regionClueById = new Map([...regionClueList, ...placeClueList].map((c) => [c.id, c]));
 export const regionCountry = (code: string): RegionCountry => REGION_COUNTRIES.find((c) => c.code === code)!;
 export const regionClues = (code: string): RegionClue[] => regionClueList.filter((c) => c.country === code);
+export const placeClues = (code: string): RegionClue[] => placeClueList.filter((c) => c.country === code);
 export const regionClue = (id: string): RegionClue => regionClueById.get(id)!;
 const regionFiles = import.meta.glob<{ default: Record<string, number[][][][]> }>("./generated/regions/*.json");
 export const loadRegionShapes = async (code: string) => (await regionFiles[`./generated/regions/${code}.json`]()).default;

@@ -182,3 +182,6 @@ button { cursor: pointer; touch-action: manipulation; }
 .levels { display: grid; gap: 6px; } .levels .seg { width: 100%; } .levels .seg button { flex: 1; min-width: 0; padding: 0 2px; font-size: .92rem; } .levels p { font-size: .88rem; }
 .setting-wide { flex-direction: column; align-items: stretch; }
 .choices { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px 8px; font-size: .92rem; } .choices i { width: 14px; height: 14px; border-radius: 4px; }
+.seg-wide { width: 100%; min-height: 48px; } .seg-wide button { flex: 1; }
+.stage-sign .media-text { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; } .stage-sign small { font-size: 1rem; font-weight: 600; color: var(--muted); }
+.region-card { display: grid; gap: 6px; padding: 12px 14px; border-radius: 12px; border: 2px solid #0a4fa3; background: var(--card); } .sheet .region-card h2 { font-size: 1.15rem; }

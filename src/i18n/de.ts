@@ -34,7 +34,10 @@ export const de = {
     pro: { title: "So gehen Profis vor", steps: [
       ["Schrift und Fahrseite:", "Sie schliessen in einer Sekunde die meisten Länder aus."], ["Poller, Masten und Linien:", "Sie stehen an fast jeder Strasse und verraten das Land am sichersten."], ["Pflanzen, Erde und Häuser:", "Damit findest du den Teil des Landes."],
       ["Plaketten und Mastköpfe:", "In Japan, Indien und Brasilien zeigen sie das Gebiet der Stromfirma."], ["Strassenschilder:", "Nummern und Schilderformen grenzen die Region ein."], ["Vorwahl und Postleitzahl:", "Fast eindeutig. In Brasilien und Russland lohnt es sich, sie auswendig zu lernen."]] },
-    categories: { script: "Schrift und Sprache", pole: "Masten und Plaketten", landscape: "Landschaft und Pflanzen", object: "Häuser und Fahrzeuge", road: "Strassennummer", phone: "Vorwahl", postal: "Postleitzahl" },
+    categories: { script: "Schrift und Sprache", pole: "Masten und Plaketten", landscape: "Landschaft und Pflanzen", object: "Häuser und Fahrzeuge", road: "Strassennummer", phone: "Vorwahl", postal: "Postleitzahl", place: "Lage" },
+    topics: { clues: "Merkmale", places: "Lage auf der Karte" }, topicLabel: "Was lernen?", placesHint: "Du liest einen Namen auf einem Schild. Wo liegt diese Region?", placesLearned: (a: number, b: number) => `${a} von ${b} Regionen gelernt`,
+    where: "Wo liegt diese Region?", marked: "Welche Region ist markiert?", placesList: "Alle Regionen",
+    sign: "Auf Schildern", short: { code: "Kürzel", number: "Nummer", plate: "Kennzeichen beginnt mit" }, near: "Nachbarn",
     mapLabel: (c: string) => `Karte der Regionen von ${c}. Alle Merkmale stehen auch in der Liste darunter.`, tapHint: "Tippe auf eine Region oder auf ein Merkmal in der Liste.", inRegion: (r: string) => `In ${r}`, all: "Alle zeigen", none: "Zu dieser Region gibt es noch kein Merkmal.", sometimes: "kommt vor",
     tap: "Tippe eine Region an, zu der das passt", which: "Zu welcher Region passt das?", several: "Mehrere Regionen sind richtig. Eine genügt.", pickFirst: "Zuerst eine Region antippen", confirm: (r: string) => `${r} bestätigen`,
     also: "Kommt auch vor in", holds: "Gilt für", more: (n: number) => `${n} weitere`, alsoRight: "Stimmt auch, typisch ist es aber für die dunkelgrünen Regionen.", back: "Zu den Regionen",

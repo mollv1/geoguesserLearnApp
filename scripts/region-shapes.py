@@ -24,6 +24,7 @@ reader = shapefile.Reader(next(os.path.join(SRC, f) for f in os.listdir(SRC) if 
 lands = collections.defaultdict(lambda: collections.defaultdict(list)); names = {}
 for item in reader.iterShapeRecords():
     d = item.record.as_dict(); cc, code = d["iso_a2"], d["iso_3166_2"]
+    code = {"RU-MOS": "RU-MOW", "RU-MOW": "RU-MOS"}.get(code, code)  # in der Quelle vertauscht
     if cc not in LANDS or code in SKIP or "~" in code: continue
     geo = shape(item.shape.__geo_interface__).buffer(0)
     if cc in WINDOW: geo = geo.intersection(box(*WINDOW[cc]))
