@@ -22,7 +22,10 @@ export const isRegionCorrect = (q: RegionQuestion, given: string, clues: RegionC
 /** Reihenfolge der Profis: Schrift und Masten entscheiden am meisten, Vorwahl und Postleitzahl sieht man selten. */
 const RANK: Record<RegionClue["category"], number> = { script: 0, pole: 0, landscape: 1, object: 1, road: 1, phone: 2, postal: 2 };
 export const isNumber = (c: RegionClue) => c.category === "phone" || c.category === "postal";
-const NUMBERS_IN_QUIZ = 2;
+/** In Brasilien und Russland grenzen Vorwahlen die Region am besten ein. Zuerst kommt die grobe erste Ziffer wie (4x), dann die einzelnen Vorwahlen. */
+const PHONE_COUNTRIES = ["BR", "RU"];
+const rank = (c: RegionClue) => (c.category === "phone" && PHONE_COUNTRIES.includes(c.country) && c.text?.includes("x") ? 1 : RANK[c.category]);
+const numbersInQuiz = (clues: RegionClue[]) => (PHONE_COUNTRIES.includes(clues[0]?.country) ? 4 : 2);
 
 const distance = (a: Region, b: Region) => Math.hypot((a.center[0] - b.center[0]) * Math.cos((a.center[1] * Math.PI) / 180), a.center[1] - b.center[1]);
 
@@ -58,11 +61,11 @@ export function planRegions(mode: RegionMode, clues: RegionClue[], regions: Regi
   const ask = (c: RegionClue): RegionStep => ({ kind: "question", question: regionQuestionFor(c, clues, regions, p, now, random, mode) });
   const mixed = shuffle(clues, random), cardOf = (c: RegionClue) => p.cards[cardKey(c.country, c.id)];
   if (mode === "quiz") {
-    const numbers = mixed.filter(isNumber), sights = mixed.filter((c) => !isNumber(c)).slice(0, REGION_ROUND - Math.min(NUMBERS_IN_QUIZ, numbers.length));
+    const numbers = mixed.filter(isNumber), sights = mixed.filter((c) => !isNumber(c)).slice(0, REGION_ROUND - Math.min(numbersInQuiz(clues), numbers.length));
     return shuffle([...sights, ...numbers.slice(0, REGION_ROUND - sights.length)], random).map(ask);
   }
   const byDue = (a: RegionClue, b: RegionClue) => cardOf(a).srs.dueAt.localeCompare(cardOf(b).srs.dueAt);
-  const fresh = mixed.filter((c) => !cardOf(c)).sort((a, b) => RANK[a.category] - RANK[b.category]).slice(0, NEW_PER_ROUND);
+  const fresh = mixed.filter((c) => !cardOf(c)).sort((a, b) => rank(a) - rank(b)).slice(0, NEW_PER_ROUND);
   const old = [...mixed.filter((c) => cardOf(c) && isDue(cardOf(c).srs, now)).sort(byDue), ...mixed.filter((c) => cardOf(c) && !isDue(cardOf(c).srs, now)).sort(byDue)].slice(0, REGION_ROUND - fresh.length);
   const out: RegionStep[] = [], known = old.map(ask);
   for (let i = 0; i < fresh.length; i += 2) {

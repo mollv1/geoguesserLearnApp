@@ -1,5 +1,32 @@
 [
  {
+  "file": "r-d9623d3189.webp",
+  "clue": "region:RU:landscape:caucasus",
+  "region": "RU-DA",
+  "author": "azimuth",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1428233827949191"
+ },
+ {
+  "file": "r-2ed65ff334.webp",
+  "clue": "region:RU:landscape:caucasus",
+  "region": "RU-DA",
+  "author": "azimuth",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=778086963971194"
+ },
+ {
+  "file": "r-c374daaf04.webp",
+  "clue": "region:RU:landscape:caucasus",
+  "region": "RU-DA",
+  "author": "azimuth",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=617974343612450"
+ },
+ {
   "file": "r-9ae2c5c41c.webp",
   "clue": "region:CL:landscape:atacama",
   "region": "CL-AT",
