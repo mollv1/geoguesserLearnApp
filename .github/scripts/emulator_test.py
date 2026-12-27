@@ -94,10 +94,15 @@ shot("1-start")
 tap("^Weiter lernen$")
 find("^Verstanden$")
 shot("2-einfuehrung")
-for _ in range(4):
-    if any(n[0] == "Verstanden" for n in nodes()):
-        tap("^Verstanden$")
-choices = find(r"^Zur Wahl: \d+ blaue Gebiete")
+# Pro Runde nur einmal nachsehen: Zwischen zwei Abfragen kann der langsame Emulator schon weiter sein.
+for _ in range(8):
+    choices = find(r"^Verstanden$|^Zur Wahl: \d+ blaue Gebiete")
+    if choices[0] != "Verstanden":
+        break
+    adb("shell", "input", "tap", str(choices[1]), str(choices[2]))
+    time.sleep(1)
+else:
+    fail("Nach der Einführung kommt keine Frage")
 time.sleep(2)
 shot("3-frage")
 spot = blue_spot(adb("exec-out", "screencap", binary=True), choices[2] + 40)
