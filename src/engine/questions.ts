@@ -1,6 +1,7 @@
 import { COMPLETE_CATEGORIES, type Clue, type Country } from "../../content/types";
 
-export type QuestionType = "image-to-country" | "country-to-image" | "map";
+/** Die Antwort ist immer ein Land: aus einer Liste oder auf der Karte. */
+export type QuestionType = "image-to-country" | "map";
 export type Level = 1 | 2 | 3 | 4;
 /** Was die Fragenauswahl über ein Merkmal wissen muss (ohne Erklärtexte). */
 export type ClueRef = Omit<Clue, "explanation" | "mnemonic" | "sources">;
@@ -11,7 +12,7 @@ export type Question = {
   clueId: string;
   country: string;
   level: Level;
-  /** Ländercodes oder Merkmal-IDs. Leer bei Kartenfragen. */
+  /** Ländercodes. Leer bei Kartenfragen. */
   options: string[];
   answer: string;
   /** 0 bis 1: welches Foto gezeigt wird. Bei Wiederholungen kommt so ein anderes Bild. */
@@ -39,10 +40,6 @@ export function isSafeDistractor(clue: ClueRef, country: string, knownIn: Map<st
 
 export const photosFrom = (clue: Pick<Clue, "media">, country?: string) => clue.media.filter((m) => m.kind === "photo" && (!country || m.country === country));
 
-/** Auswahlbilder: entweder überall Fotos oder überall Zeichnungen, sonst verriete die Bildart die Lösung. */
-export const tilesAsPhotos = (options: Pick<Clue, "media">[], answer: Pick<Clue, "media">, country: string) =>
-  photosFrom(answer, country).length > 0 && options.every((o) => photosFrom(o).length > 0);
-
 const cache = new WeakMap<ClueRef[], Map<string, Set<string>>>();
 /** Kategorie → Länder, für die mindestens ein Merkmal dieser Kategorie erfasst ist. */
 export function categoryIndex(clues: ClueRef[]): Map<string, Set<string>> {
@@ -64,36 +61,25 @@ export function buildQuestion(q: BuildInput): Question | null {
   const home = q.countries.find((c) => c.code === q.country);
   if (!home) return null;
 
-  if (q.type === "image-to-country") {
-    const known = categoryIndex(q.clues);
-    const safe = shuffle(q.countries.filter((c) => isSafeDistractor(q.clue, c.code, known)), q.random);
-    const closeness = (c: Country) => (home.similar.includes(c.code) ? 5 : 0) + (q.confusedWith?.includes(c.code) ? 4 : 0) + (home.neighbours.includes(c.code) ? 2 : 0) + (c.continent === home.continent ? 1 : 0);
-    /** Stufe 2: ähnliche und verwechselte Länder zuerst, dann der gleiche Kontinent, sonst zufällig. */
-    const step = (c: Country) => (closeness(c) >= 4 ? 2 : Math.min(1, closeness(c)));
-    const main = (c: Country) => (c.coverage === "full" ? 0 : 1);
-    const ranked = safe.sort((a, b) =>
-      q.level === 1 ? main(a) - main(b) || Math.min(1, closeness(a)) - Math.min(1, closeness(b))
-        : q.level === 2 ? step(b) - step(a) || main(a) - main(b)
-          : closeness(b) - closeness(a) || main(a) - main(b));
-    const rivals = ranked.filter((c) => q.only?.includes(c.code));
-    const from = rivals.length >= 2 ? rivals : ranked;
-    const wrong = [...from.filter((c) => c.code === q.include), ...from.filter((c) => c.code !== q.include)].slice(0, wanted).map((c) => c.code);
-    if (wrong.length < 2) return null;
-    return { ...base, options: shuffle([q.country, ...wrong], q.random), answer: q.country };
-  }
-
-  const others = shuffle(q.clues.filter((k) => k.category === q.clue.category && k.id !== q.clue.id && !appliesTo(k, q.country)), q.random);
-  const near = (k: ClueRef) => (k.countries.some((c) => home.similar.includes(c) || q.only?.includes(c)) ? 4 : 0) + (k.countries.some((c) => home.neighbours.includes(c)) ? 2 : 0) + (k.countries.some((c) => q.countries.find((x) => x.code === c)?.continent === home.continent) ? 1 : 0);
-  if (q.level >= 2) others.sort((a, b) => near(b) - near(a));
-  const wrong = others.slice(0, Math.min(wanted, 3)).map((k) => k.id);
+  const known = categoryIndex(q.clues);
+  const safe = shuffle(q.countries.filter((c) => isSafeDistractor(q.clue, c.code, known)), q.random);
+  const closeness = (c: Country) => (home.similar.includes(c.code) ? 5 : 0) + (q.confusedWith?.includes(c.code) ? 4 : 0) + (home.neighbours.includes(c.code) ? 2 : 0) + (c.continent === home.continent ? 1 : 0);
+  /** Stufe 2: ähnliche und verwechselte Länder zuerst, dann der gleiche Kontinent, sonst zufällig. */
+  const step = (c: Country) => (closeness(c) >= 4 ? 2 : Math.min(1, closeness(c)));
+  const main = (c: Country) => (c.coverage === "full" ? 0 : 1);
+  const ranked = safe.sort((a, b) =>
+    q.level === 1 ? main(a) - main(b) || Math.min(1, closeness(a)) - Math.min(1, closeness(b))
+      : q.level === 2 ? step(b) - step(a) || main(a) - main(b)
+        : closeness(b) - closeness(a) || main(a) - main(b));
+  const rivals = ranked.filter((c) => q.only?.includes(c.code));
+  const from = rivals.length >= 2 ? rivals : ranked;
+  const wrong = [...from.filter((c) => c.code === q.include), ...from.filter((c) => c.code !== q.include)].slice(0, wanted).map((c) => c.code);
   if (wrong.length < 2) return null;
-  return { ...base, options: shuffle([q.clue.id, ...wrong], q.random), answer: q.clue.id };
+  return { ...base, options: shuffle([q.country, ...wrong], q.random), answer: q.country };
 }
 
 export function pickType(level: Level, allowMap: boolean, random: Random): QuestionType {
-  const r = random();
-  if (allowMap && (level === 4 || (level === 3 && r < 0.35))) return "map";
-  return r < 0.65 ? "image-to-country" : "country-to-image";
+  return allowMap && (level === 4 || (level === 3 && random() < 0.35)) ? "map" : "image-to-country";
 }
 
 /** Bei Kartenfragen zählt jedes Land, in dem das Merkmal vorkommt. */

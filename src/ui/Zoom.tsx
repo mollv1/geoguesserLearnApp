@@ -6,8 +6,8 @@ const MAX = 6;
 type View = { s: number; x: number; y: number };
 const START: View = { s: 1, x: 0, y: 0 };
 
-/** Macht ein Bild antippbar. children ist das sichtbare Vorschaubild, ohne children erscheint nur eine Lupe. */
-export function Zoom({ src, alt, children }: { src: string; alt: string; children?: ReactNode }) {
+/** Macht ein Bild antippbar. children ist das sichtbare Vorschaubild. */
+export function Zoom({ src, alt, children }: { src: string; alt: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   // Ein eigener Eintrag im Verlauf: Zurück-Taste und Zurück-Geste schliessen zuerst das grosse Bild.
   const show = () => { history.pushState({ ...history.state, zoom: true }, ""); setOpen(true); };
@@ -19,8 +19,8 @@ export function Zoom({ src, alt, children }: { src: string; alt: string; childre
   }, [open]);
   return (
     <>
-      <button type="button" className={children ? "zoom" : "zoom-lens"} aria-label={t.play.zoom} onClick={show}>
-        {children ?? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.5 15.5 21 21M7.5 10.5h6M10.5 7.5v6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>}
+      <button type="button" className="zoom" aria-label={t.play.zoom} onClick={show}>
+        {children}
       </button>
       {open && createPortal(<Viewer src={src} alt={alt} />, document.body)}
     </>

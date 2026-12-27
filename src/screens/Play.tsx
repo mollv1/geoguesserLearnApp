@@ -2,13 +2,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Clue, Media } from "../../content/types";
 import { clueRef, CLUES, COUNTRIES, country, DATA, loadClue, lookalikesOf } from "../data";
 import { applyAnswer } from "../engine/progress";
-import { isCorrect, tilesAsPhotos, type ClueRef, type Question } from "../engine/questions";
+import { isCorrect, type ClueRef, type Question } from "../engine/questions";
 import { points, SPEED_WINDOW_MS } from "../engine/score";
 import { planSession, requeue, scoreKey, type SessionConfig, type Step } from "../engine/session";
 import { listNames, t } from "../i18n";
 import { WorldMap, type Paint } from "../map/WorldMap";
-import { ClueMedia, Examples, Explanation, imageOf, moreExamples, PhotoCredit, pickPhoto } from "../ui/ClueMedia";
-import { Zoom } from "../ui/Zoom";
+import { ClueMedia, Examples, Explanation, moreExamples, PhotoCredit, pickPhoto } from "../ui/ClueMedia";
 import { feedback } from "../ui/feedback";
 import { useApp } from "../ui/state";
 import { Result } from "./Result";
@@ -95,11 +94,7 @@ function Ask({ q, answer, next }: { q: Question; answer: (q: Question, given: st
   const [mark, setMark] = useState<string | null>(null);
   const shown = useRef(performance.now());
   const ref = clueRef(q.clueId);
-  const seed = q.shot;
-  const tiles = q.type === "country-to-image";
-  const withPhotos = tiles && tilesAsPhotos(q.options.map(clueRef), ref, q.country);
-  const photoOf = (o: string): Media | undefined => (withPhotos ? pickPhoto(clueRef(o), o === q.clueId ? q.country : undefined, seed) : undefined);
-  const photo = tiles ? photoOf(q.clueId) : pickPhoto(ref, q.country, seed);
+  const photo = pickPhoto(ref, q.country, q.shot);
   const give = (code: string) => { if (given) return; setOk(answer(q, code, performance.now() - shown.current)); setGiven(code); };
 
   const paint = useMemo(() => new Map<string, Paint>(COUNTRIES.map((c) => {
@@ -110,19 +105,10 @@ function Ask({ q, answer, next }: { q: Question; answer: (q: Question, given: st
     return [c.code, c.code === mark ? { fill: "#ffc81f", ring: "#0a4fa3" } : { fill: "#a9b2b3" }];
   })), [given, mark, ok, q.country, ref]);
 
-  const title = q.type === "image-to-country" ? t.play.imageToCountry : q.type === "map" ? t.play.map : t.play.countryToImage(country(q.country).name);
+  const title = q.type === "map" ? t.play.map : t.play.imageToCountry;
   const state = (o: string) => (!given ? "" : o === q.answer ? " is-right" : o === given ? " is-wrong" : " is-off");
   return (
     <>
-      {q.type === "country-to-image" ? (
-        <div className="stage stage-grid">
-          <h1 className="question">{title}</h1>
-          <div className="tiles">{q.options.map((o, i) => (
-            <div key={o} className="tile-box"><button type="button" className={`tile${state(o)}`} disabled={!!given} aria-label={clueRef(o).media.length ? t.play.option(i + 1) : undefined} onClick={() => give(o)}><ClueMedia clue={clueRef(o)} alt="" small plain marked={!!given} photo={photoOf(o)} /></button>{imageOf(clueRef(o)) && <Zoom src={imageOf(clueRef(o), photoOf(o))!.src} alt={t.play.option(i + 1)} />}</div>
-          ))}</div>
-        </div>
-      ) : (
-        <>
           <div className={q.type === "map" ? `stage stage-small${given ? " is-gone" : ""}` : "stage"}><ClueMedia clue={ref} alt={t.play.image} photo={photo} marked={!!given} /></div>
           <h1 className={`question${q.type === "map" && given ? " is-gone" : ""}`}>{title}</h1>
           {q.type === "map" ? (
@@ -133,8 +119,6 @@ function Ask({ q, answer, next }: { q: Question; answer: (q: Question, given: st
           ) : (
             <div className="answers">{q.options.map((o) => <button key={o} type="button" className={`answer${state(o)}`} disabled={!!given} onClick={() => give(o)}>{country(o).name}</button>)}</div>
           )}
-        </>
-      )}
       {given && <Feedback q={q} given={given} ok={ok} photo={photo} next={next} />}
     </>
   );
@@ -148,14 +132,14 @@ function Feedback({ q, given, ok, photo, next }: { q: Question; given: string; o
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => { button.current?.focus({ preventScroll: true }); }, []);
   // Bei Fehlern: das eigene Merkmal des getippten Landes daneben zeigen.
-  const wrongCountry = ok ? null : q.type === "country-to-image" ? clueRef(given).countries[0] : given;
-  const wrongId = ok ? undefined : q.type === "country-to-image" ? given : CLUES.find((c) => c.category === ref.category && c.countries.includes(given))?.id;
+  const wrongCountry = ok ? null : given;
+  const wrongId = ok ? undefined : CLUES.find((c) => c.category === ref.category && c.countries.includes(given))?.id;
   const wrongClue = useClue(wrongId);
   const also = others(ref.countries, q.country);
   const group = wrongCountry ? lookalikesOf(q.country, wrongCountry) : undefined;
   return (
     <section className={`panel feedback ${ok ? "is-ok" : "is-bad"}${q.type === "map" ? " is-docked" : ""}`} aria-live="assertive">
-      <h2>{ok ? `✓ ${t.play.right}` : q.type === "country-to-image" ? `✗ ${t.play.wrong}` : `✗ ${t.play.itWas(country(q.country).name)}`}</h2>
+      <h2>{ok ? `✓ ${t.play.right}` : `✗ ${t.play.itWas(country(q.country).name)}`}</h2>
       {<p><b>{ref.title}</b></p>}
       <Explanation text={clue?.explanation} photo={photo} />
       {!ok && wrongId && wrongCountry && (

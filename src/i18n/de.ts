@@ -19,10 +19,10 @@ export const de = {
   },
   play: {
     carVaries: "Zeichnung mit erfundener Landschaft. Nicht jede Aufnahme im Land zeigt das Merkmal.",
-    imageToCountry: "Welches Land ist das?", countryToImage: (c: string) => `Was gehört zu ${c}?`, map: "Tippe das Land auf der Karte an", intro: "Neu", introNext: "Verstanden", next: "Weiter",
+    imageToCountry: "Welches Land ist das?", map: "Tippe das Land auf der Karte an", intro: "Neu", introNext: "Verstanden", next: "Weiter",
     right: "Richtig", wrong: "Falsch", itWas: (c: string) => `Falsch, richtig ist ${c}`, confirm: "Antwort bestätigen", pickFirst: "Zuerst ein Land antippen", alsoIn: "Gilt auch für", memo: "Eselsbrücke", tell: "Unterschied",
     stop: "Runde beenden", progress: (a: number, b: number) => `Frage ${a} von ${b}`, toRecord: (n: number) => `Noch ${n} Punkte bis zum Rekord`, overRecord: "Neuer Rekord",
-    image: "Bild zur Frage", photo: "Foto", examples: "Weitere Beispiele", shows: "Auf diesem Foto", typical: "Typisch im Land", zoom: "Bild vergrössern", zoomTitle: "Grosses Bild", zoomIn: "Näher heran", zoomOut: "Weiter weg", zoomClose: "Grosses Bild schliessen", option: (n: number) => `Bild ${n}`,
+    image: "Bild zur Frage", photo: "Foto", examples: "Weitere Beispiele", shows: "Auf diesem Foto", typical: "Typisch im Land", zoom: "Bild vergrössern", zoomTitle: "Grosses Bild", zoomIn: "Näher heran", zoomOut: "Weiter weg", zoomClose: "Grosses Bild schliessen",
   },
   tabs: { home: "Länder", regions: "Regionen", label: "Bereich wählen" },
   regions: {
@@ -32,7 +32,7 @@ export const de = {
       ["Plaketten und Mastköpfe:", "In Japan, Indien und Brasilien zeigen sie das Gebiet der Stromfirma."], ["Strassenschilder:", "Nummern und Schilderformen grenzen die Region ein."], ["Vorwahl und Postleitzahl:", "Fast eindeutig. In Brasilien und Russland lohnt es sich, sie auswendig zu lernen."]] },
     categories: { script: "Schrift und Sprache", pole: "Masten und Plaketten", landscape: "Landschaft und Pflanzen", object: "Häuser und Fahrzeuge", road: "Strassennummer", phone: "Vorwahl", postal: "Postleitzahl" },
     mapLabel: (c: string) => `Karte der Regionen von ${c}. Alle Merkmale stehen auch in der Liste darunter.`, tapHint: "Tippe auf eine Region oder auf ein Merkmal in der Liste.", inRegion: (r: string) => `In ${r}`, all: "Alle zeigen", none: "Zu dieser Region gibt es noch kein Merkmal.", sometimes: "kommt vor",
-    tap: "Tippe eine Region an, zu der das passt", which: "Zu welcher Region passt das?", clue: (r: string) => `Was passt zu ${r}?`, several: "Mehrere Regionen sind richtig. Eine genügt.", pickFirst: "Zuerst eine Region antippen", confirm: (r: string) => `${r} bestätigen`,
+    tap: "Tippe eine Region an, zu der das passt", which: "Zu welcher Region passt das?", several: "Mehrere Regionen sind richtig. Eine genügt.", pickFirst: "Zuerst eine Region antippen", confirm: (r: string) => `${r} bestätigen`,
     also: "Kommt auch vor in", holds: "Gilt für", more: (n: number) => `${n} weitere`, alsoRight: "Stimmt auch, typisch ist es aber für die dunkelgrünen Regionen.", back: "Zu den Regionen",
   },
   result: {

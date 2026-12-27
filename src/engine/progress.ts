@@ -21,7 +21,7 @@ export const emptyProgress = (): Progress => ({
 const HISTORY = 8;
 const push = (card: CardState, entry: CardState["history"][number]): CardState["history"] => [...card.history, entry].slice(-HISTORY);
 
-/** Verbucht eine Antwort. given ist ein Ländercode oder bei der Bildauswahl eine Merkmal-ID. */
+/** Verbucht eine Antwort. given ist ein Ländercode. */
 export function applyAnswer(p: Progress, q: Question, given: string, ok: boolean, fast: boolean, clues: ClueRef[], now: Date): Progress {
   const key = cardKey(q.country, q.clueId), old = p.cards[key] ?? { srs: newCard(now), history: [] };
   const options = q.type === "map" ? 20 : q.options.length;
@@ -29,12 +29,11 @@ export function applyAnswer(p: Progress, q: Question, given: string, ok: boolean
   const confusions = { ...p.confusions };
   if (!ok) {
     const clue = clues.find((c) => c.id === q.clueId);
-    const other = q.type === "country-to-image" ? clues.find((c) => c.id === given)?.countries[0] : given;
-    if (other && clue) {
-      confusions[`${q.country}>${other}`] = (confusions[`${q.country}>${other}`] ?? 0) + 1;
+    if (clue) {
+      confusions[`${q.country}>${given}`] = (confusions[`${q.country}>${given}`] ?? 0) + 1;
       // Wer A mit B verwechselt, kennt auch B nicht sicher: bereits gelernte Karte von B zählt den Fehler mit.
-      const twin = clues.find((c) => c.category === clue.category && c.countries.includes(other) && cards[cardKey(other, c.id)]);
-      if (twin) { const k = cardKey(other, twin.id); cards[k] = { ...cards[k], history: push(cards[k], { ok: false, level: q.level, options }) }; }
+      const twin = clues.find((c) => c.category === clue.category && c.countries.includes(given) && cards[cardKey(given, c.id)]);
+      if (twin) { const k = cardKey(given, twin.id); cards[k] = { ...cards[k], history: push(cards[k], { ok: false, level: q.level, options }) }; }
     }
   }
   return { ...p, cards, confusions };

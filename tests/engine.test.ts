@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Clue, Country } from "../content/types";
 import { accuracy, autoLevel, band, cardKey, cardMastery, countryMastery } from "../src/engine/mastery";
 import { applyAnswer, emptyProgress, ImportError, parseProgress, topConfusion, type CardState } from "../src/engine/progress";
-import { appliesTo, buildQuestion, categoryIndex, isCorrect, isSafeDistractor, photosFrom, tilesAsPhotos, type ClueRef, type Level, type Question } from "../src/engine/questions";
+import { appliesTo, buildQuestion, categoryIndex, isCorrect, isSafeDistractor, photosFrom, type ClueRef, type Level, type Question } from "../src/engine/questions";
 import { points } from "../src/engine/score";
 import { planSession, requeue, ROUND, scoreKey } from "../src/engine/session";
 import { newCard, retrievability, review } from "../src/engine/srs";
@@ -32,13 +32,6 @@ describe("Falschantworten", () => {
       if (!q) continue;
       expect(q.options.filter((o) => appliesTo(c, o)), `${c.id} ${country}`).toEqual([country]);
       expect(new Set(q.options).size).toBe(q.options.length);
-    }
-  });
-  it("bietet bei der Bildauswahl kein zweites Bild an, das zum Land passt", () => {
-    const random = seeded(2);
-    for (const c of clues) for (const country of c.countries) {
-      const q = buildQuestion({ type: "country-to-image", clue: c, country, level: 2, countries, clues, random });
-      if (q) expect(q.options.filter((o) => appliesTo(clue(o), country))).toEqual([c.id]);
     }
   });
   it("schliesst Länder aus, deren Merkmal in der Kategorie unbekannt ist", () => {
@@ -145,15 +138,16 @@ describe("Fotos", () => {
     expect(photosFrom(c, "CH")).toHaveLength(1);
     expect(photosFrom(c, "DE")).toHaveLength(0);
   });
-  it("mischt bei Auswahlbildern nie Fotos und Zeichnungen", () => {
-    const a = { media: [photo("CH")] }, none = { media: [] };
-    expect(tilesAsPhotos([a, a], a, "CH")).toBe(true);
-    expect(tilesAsPhotos([a, none], a, "CH")).toBe(false);
-    expect(tilesAsPhotos([a, a], a, "LI")).toBe(false);
-  });
 });
 
 describe("Runde", () => {
+  it("fragt immer nach einem Land", () => {
+    for (let n = 1; n < 20; n++) for (const mode of ["learn", "quiz"] as const)
+      for (const s of planSession({ mode, countries: ["BR"] }, { countries, clues }, emptyProgress(), NOW, seeded(n))) if (s.kind === "question") {
+        expect(s.question.answer).toBe(s.question.country);
+        expect(s.question.options.every((o) => countries.some((c) => c.code === o))).toBe(true);
+      }
+  });
   const data = { countries, clues };
   it("stellt jedes neue Merkmal zuerst vor", () => {
     const steps = planSession({ mode: "learn", countries: ["CH", "DE"] }, data, emptyProgress(), NOW, seeded(5));
@@ -289,18 +283,18 @@ describe("Regionen", () => {
 
   it("hat in jeder Auswahl genau eine richtige Antwort", () => {
     const random = seeded(7);
-    for (const c of data.clues) for (const type of ["region", "clue"] as const) for (const level of [1, 3] as const) for (let i = 0; i < 5; i++) {
-      const { clues: own, regions } = of(c.country), q = regionQuestion(type, c, own, regions, level, random);
+    for (const c of data.clues) for (const level of [1, 3] as const) for (let i = 0; i < 5; i++) {
+      const { clues: own, regions } = of(c.country), q = regionQuestion("region", c, regions, level, random);
       if (!q) continue;
       expect(new Set(q.options).size).toBe(4);
-      expect(q.options.filter((o) => isRegionCorrect(q, o, own))).toEqual([type === "region" ? q.region : c.id]);
+      expect(q.options.filter((o) => isRegionCorrect(q, o, own))).toEqual([q.region]);
     }
   });
 
   it("zeigt ein Foto nur mit der Region, aus der es stammt", () => {
     const random = seeded(21);
     for (const c of data.clues.filter((x) => x.photos)) for (let i = 0; i < 6; i++) {
-      const { clues: own, regions } = of(c.country), q = regionQuestion("region", c, own, regions, 2, random) ?? regionQuestion("tap", c, own, regions, 2, random)!;
+      const { regions } = of(c.country), q = regionQuestion("region", c, regions, 2, random) ?? regionQuestion("tap", c, regions, 2, random)!;
       expect(c.photos!.find((p) => p.src === q.photo)!.region).toBe(q.region);
     }
   });
@@ -333,7 +327,7 @@ describe("Regionen", () => {
 
   it("nimmt auf der Karte jede Region an, in der das Merkmal vorkommt", () => {
     const { clues: own, regions } = of("IN"), c = own.find((x) => x.id === "region:IN:script:bn")!;
-    const q = regionQuestion("tap", c, own, regions, 1, seeded(2))!;
+    const q = regionQuestion("tap", c, regions, 1, seeded(2))!;
     for (const r of regions) expect(isRegionCorrect(q, r.code, own)).toBe(holdsIn(c, r.code));
     expect(isRegionCorrect(q, "IN-TN", own)).toBe(false);
   });
@@ -349,7 +343,7 @@ describe("Regionen", () => {
   });
 
   it("verbucht Antworten, ohne die Beherrschung des Landes zu verändern", () => {
-    const { clues: own, regions } = of("BR"), q = regionQuestion("tap", own[0], own, regions, 2, seeded(5))!;
+    const { clues: own, regions } = of("BR"), q = regionQuestion("tap", own[0], regions, 2, seeded(5))!;
     const p = applyRegionAnswer(emptyProgress(), q, "BR", true, false, regions.length, NOW);
     expect(regionMastery(own, p, NOW).learned).toBe(1);
     expect(countryMastery("BR", clues, p, NOW)).toEqual(countryMastery("BR", clues, emptyProgress(), NOW));

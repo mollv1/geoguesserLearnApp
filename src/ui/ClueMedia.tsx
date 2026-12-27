@@ -12,13 +12,13 @@ export const pickPhoto = (clue: ClueRef, country: string | undefined, seed: numb
 /** Das Bild, das ein Merkmal zeigt: Foto oder Zeichnung. Manche Merkmale haben nur Fotos. */
 export const imageOf = (clue: ClueRef, photo?: Media) => photo ?? clue.media.find((m) => m.kind === "svg") ?? clue.media[0];
 
-/** Zeigt ein Merkmal: Foto, Zeichnung oder grosser Text. alt verrät nie die Lösung. plain: Bild ohne Vergrössern, zum Beispiel in einer Antwort. marked: Merkmal in der Zeichnung einkreisen, erst nach der Antwort. */
-export function ClueMedia({ clue, alt, small, photo, plain, marked }: { clue: ClueRef; alt: string; small?: boolean; photo?: Media; plain?: boolean; marked?: boolean }) {
+/** Zeigt ein Merkmal: Foto, Zeichnung oder grosser Text. alt verrät nie die Lösung. marked: Merkmal in der Zeichnung einkreisen, erst nach der Antwort. */
+export function ClueMedia({ clue, alt, small, photo, marked }: { clue: ClueRef; alt: string; small?: boolean; photo?: Media; marked?: boolean }) {
   const image = imageOf(clue, photo);
   if (image) {
     const src = (marked && image.marked) || image.src;
     const img = <img className={clue.category === "scene" ? "media media-scene" : "media"} src={src} alt={alt} draggable={false} />;
-    return plain ? img : <Zoom src={src} alt={alt}>{img}</Zoom>;
+    return <Zoom src={src} alt={alt}>{img}</Zoom>;
   }
   const long = (clue.text?.length ?? 0) > 16;
   return <div className={`media media-text cat-${clue.category}${small ? " is-small" : ""}${long ? " is-long" : ""}`}><span>{clue.text}</span></div>;
