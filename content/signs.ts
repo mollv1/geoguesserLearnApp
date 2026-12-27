@@ -1,0 +1,31 @@
+/** Wegweiser und Tempotafeln, nur mit echten Fotos. Aufgenommen ist, was Farbe oder Aufbau verrät und nicht schon die Schrift. IDs nie ändern. */
+import type { VisualClue } from "./visual";
+
+const EU = "https://en.wikipedia.org/wiki/Comparison_of_European_road_signs";
+const wp = (...p: string[]) => p.map((x) => `https://en.wikipedia.org/wiki/${x}`);
+const list = (s: string) => s.split(/\s+/).filter(Boolean);
+type More = { also?: string; memo?: string; d?: VisualClue["difficulty"]; u?: VisualClue["usefulness"]; src: string[]; conf?: VisualClue["confidence"] };
+const s = (id: string, countries: string, title: string, explanation: string, o: More): VisualClue => ({
+  id: `sign:${id}`, category: "sign", countries: list(countries), alsoIn: list(o.also ?? ""), title, explanation, mnemonic: o.memo, difficulty: o.d ?? 2, usefulness: o.u ?? 3, sources: o.src, confidence: o.conf ?? "medium",
+});
+
+export const SIGNS: VisualClue[] = [
+  s("yellow", "DE NO SI RS", "Gelbe Wegweiser mit schwarzer Schrift", "Auf normalen Hauptstrassen sind die Wegweiser gelb. In Norwegen stehen dazu nordische Buchstaben wie ø, in Serbien kyrillische, in Slowenien č, š und ž.", { also: "HR BA ME MK XK AL AT LU NL BG CH IE IS SE", src: [EU] }),
+  s("green-motorway", "CH HR SI", "Grüne Autobahnschilder in Europa", "In diesen Ländern sind die Schilder an der Autobahn grün. In Deutschland, Österreich, Frankreich, Spanien und den Niederlanden sind sie blau.", { also: "IT SE DK FI RS GR CZ SK TR BA ME MK XK AL BG LT RO CY LI UA RU BY EE LV PL PT HU GB IE", memo: "Schweizer Autobahn: grün wie die Wiese daneben.", src: [EU] }),
+  s("red-number", "LT LV EE FI", "Blaue Wegweiser, Strassennummer auf rotem Feld", "Typisch für das Baltikum und Finnland: blauer Wegweiser, die Nummer der Hauptstrasse steht weiss auf Rot. Die Schrift trennt sie: ė, į, ų in Litauen, ā, ē, ģ in Lettland, õ, ä und viele doppelte Buchstaben in Estland, ä, ö und lange Wörter in Finnland.", { also: "PL NL CZ SK RO HU LU BG BY UA TR DK BE GB IE SE FR ES", src: [EU] }),
+  s("bilingual-fi", "FI", "Jeder Ort steht doppelt: Finnisch und Schwedisch", "An der Küste stehen beide Sprachen untereinander, zum Beispiel «Keskusta» und «Centrum». Im Landesinneren steht nur Finnisch.", { also: "AX SE", src: wp("Road_signs_in_Finland"), conf: "high" }),
+  s("red-dk", "DK", "Weisse Schilder mit roter Schrift und rotem Rand", "Dänische Wegweiser zu Orten in der Nähe sind weiss mit roter Schrift. Das hat sonst kaum ein Land.", { also: "FO GL", memo: "Rot und weiss wie die dänische Flagge.", src: [EU, ...wp("Road_signs_in_Denmark")] }),
+  s("bilingual-ie", "IE", "Schrägschrift oben, Englisch darunter", "Irische Schilder zeigen den Namen zuerst auf Irisch in Schrägschrift und darunter auf Englisch in Grossbuchstaben. In Nordirland fehlt das meistens.", { also: "GB", memo: "Schräg und doppelt: Irland, nicht Nordirland.", src: wp("Road_signs_in_the_Republic_of_Ireland"), conf: "high" }),
+  s("kmh-ie", "IE", "Tempotafel mit «km/h» in einem Land mit Linksverkehr", "Irland schreibt «km/h» unter die Zahl. Grossbritannien rechnet in Meilen, dort steht nur die Zahl, und auf dem Land sind es 30, 40 oder 60.", { also: "MX PE EC CL AR CO BO UY PA CR GT TR TN PR DO PY BR", memo: "km/h und Linksverkehr: Irland.", src: wp("Road_signs_in_the_Republic_of_Ireland", "Road_speed_limits_in_the_Republic_of_Ireland"), conf: "high" }),
+  s("gb-number", "GB", "Strassennummer gelb auf grünem Feld", "Weisse Schilder zeigen Nebenstrassen, grüne die Hauptstrassen. Die Nummern der Hauptstrassen stehen gelb auf Grün, zum Beispiel A607.", { also: "IE GI IM JE ZA", src: [EU, ...wp("Road_signs_in_the_United_Kingdom")] }),
+  s("arrows-fr", "FR", "Stapel aus weissen und grünen Pfeiltafeln", "In Frankreich hängen viele schmale Pfeiltafeln übereinander an einem Mast. Grün führt zu wichtigen Städten, Weiss zu Orten in der Nähe.", { also: "MC RE MQ PM LU BE CH PT ES IT AD GR", src: [EU, ...wp("Road_signs_in_France")] }),
+  s("speed-us", "US", "«SPEED LIMIT» auf weissem Rechteck", "Tempotafel ohne roten Kreis. Die Zahlen sind Meilen und enden meist auf 5 oder 0. Kanada schreibt «MAXIMUM».", { also: "GU MP AS VI BM PR PH", src: wp("Road_signs_in_the_United_States"), conf: "high", memo: "Limit in den USA, Maximum in Kanada." }),
+  s("speed-ca", "CA", "«MAXIMUM» auf weissem Rechteck", "Sieht aus wie in den USA, oben steht aber «MAXIMUM» statt «SPEED LIMIT». Die Zahlen sind Kilometer, darum gibt es auch 70, 90 und 100.", { src: wp("Road_signs_in_Canada"), conf: "high", memo: "Limit in den USA, Maximum in Kanada." }),
+  s("speed-pr", "PR", "«VELOCIDAD MAXIMA» auf weissem Rechteck", "Schilder wie in den USA, aber auf Spanisch und in Meilen.", { also: "DO MX PA CR GT EC CO PE AR UY CL BO PY US", src: wp("Road_signs_in_Puerto_Rico", "Speed_limits_in_the_United_States") }),
+  s("interstate", "US", "Rot-blaues Wappen auf grünem Schild", "Das Wappen der Interstates gibt es nur in den USA. Die Nummer darin verrät sogar die Gegend.", { also: "PR", src: wp("Interstate_Highway_System"), conf: "high" }),
+  s("speed-au", "AU", "Roter Kreis auf weissem Rechteck", "Australien setzt den roten Kreis auf ein weisses Rechteck. In Neuseeland ist das Schild meist rund.", { also: "MX ZA BW NZ IE LS SZ NA PH ID MY PR", memo: "Australien rahmt ein, Neuseeland lässt rund.", src: wp("Road_signs_in_Australia") }),
+  s("speed-mx", "MX", "Kreis mit «km/h» auf weissem Quadrat", "Mexiko zeigt den roten Kreis auf einer weissen quadratischen Tafel, unter der Zahl steht «km/h».", { also: "IE GT CR PA PE EC CO DO BO PR", src: wp("Road_signs_in_Mexico") }),
+  s("speed-jp", "JP", "Blaue Zahl im roten Kreis", "Auf japanischen Tempotafeln ist die Zahl dunkelblau. Fast überall sonst ist sie schwarz.", { memo: "Blaue Zahl: Japan.", src: wp("Road_signs_in_Japan"), conf: "high" }),
+  s("green-tw", "TW", "Grüne Strassenschilder mit chinesischen Zeichen", "Weisse Zeichen auf Grün mit lateinischer Umschrift darunter. Japan benutzt für Orte blaue Schilder.", { also: "HK MO CN JP KR", src: wp("Road_signs_in_Taiwan") }),
+  s("green-za", "ZA", "Grünes Schild, Strassennummer in Gelb", "Südafrika schreibt auf grünen Wegweisern Nummern wie M62 oder N1 gelb. Dazu Linksverkehr und Orte auf Englisch und Afrikaans.", { also: "BW LS SZ NA GB IE", src: wp("Road_signs_in_South_Africa") }),
+];

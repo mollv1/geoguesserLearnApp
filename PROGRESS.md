@@ -1,14 +1,17 @@
 # PROGRESS
 
-**Stand (27.12.2026):** Phase 1 ist gebaut. Version 0.2.0 brachte nach Vales Test echte Fotos und Vergleichsländer, Version 0.3.0 das Car Meta, Version 0.4.0 Fotos von Pollern, Masten und Linien, das Vergrössern von Bildern und den Verzicht auf die Währung, Version 0.5.0 mehr Poller und Masten ausserhalb Europas. Vale testet, danach folgt Phase 2.
+**Stand (27.12.2026):** Phase 1 ist gebaut. Version 0.2.0 brachte nach Vales Test echte Fotos und Vergleichsländer, Version 0.3.0 das Car Meta, Version 0.4.0 Fotos von Pollern, Masten und Linien, das Vergrössern von Bildern und den Verzicht auf die Währung, Version 0.5.0 mehr Poller und Masten ausserhalb Europas, Version 0.6.0 Strassenbilder, Wegweiser, ähnliche Länder und den Tab «Regionen» (Teil von Phase 2). Vale testet.
 
 ## Was läuft
 
-- Weltkarte mit 135 Ländern und Gebieten, 622 Merkmale. Zahlen pro Land: [COVERAGE.md](COVERAGE.md)
+- Weltkarte mit 135 Ländern und Gebieten, 585 Merkmale. Zahlen pro Land: [COVERAGE.md](COVERAGE.md)
 - Lernen (zeigen, abfragen, wiederholen) und Quiz mit Punkten und Rekord, Fragetypen 1 bis 3
 - Lernen mit 1 bis 3 gewählten Ländern mischt bis zu 5 Merkmale ähnlicher Länder dazu, sonst wäre die Antwort immer gleich
-- 708 Fotos aus 75 Ländern (Mapillary und Wikimedia Commons), alle einzeln von Auge geprüft. Urheber und Lizenz erscheinen erst nach der Antwort, die ganze Liste steht in den Einstellungen
-- Car Meta: 41 Merkmale zum Google-Auto mit Zeichnungen aus Sicht der Kamera (Autofarbe, Dachträger, Spiegel, Antenne, Schnorchel, Zelt, Begleitauto, Kamerageneration)
+- 1733 Fotos aus 121 Ländern (Mapillary und Wikimedia Commons), alle von Auge geprüft. Urheber und Lizenz erscheinen erst nach der Antwort, die ganze Liste steht in den Einstellungen
+- Strassenbilder aus 121 Ländern mit Text, woran man das Land erkennt, dazu 18 Merkmale zu Wegweisern und Tempotafeln
+- 31 Gruppen ähnlicher Länder (zum Beispiel Indien, Nepal, Bangladesch) mit eigener Runde und Unterschieden nach Fehlern
+- Tab «Regionen»: 21 Länder, 336 Merkmale (Schrift, Landschaft, Masten, Strassennummern, Vorwahlen, Postleitzahlen). Antwort durch Antippen der Region, Auswahl der Region oder Auswahl des Merkmals (Fragetypen 4 und 5). Eigene Beherrschung pro Land, sie zählt nicht zur Weltkarte
+- Car Meta: 37 Merkmale in Worten, mit Link auf einen zufälligen Ort in Google Street View (Blick aufs Auto) und auf Beispielbilder bei Geometas
 - Jedes Bild lässt sich antippen und vergrössern (Finger, Doppeltipp, Tasten). Zurück schliesst zuerst das grosse Bild
 - Beherrschung pro Land und Kategorie, FSRS-7, automatische oder feste Stufe 1 bis 4, Verblassen
 - Filter nach Kontinent und Merkmal, Länderliste, Export und Import, hell und dunkel, Info-Seiten
@@ -20,6 +23,10 @@
 - Vale: Kennzeichen unscharf wie in GeoGuessr, nur Farbe, Form und Streifen abfragen.
 - Fotos liegen in `content/photos/`, Liste mit Urheber, Lizenz und Quelle in `content/photos.json`. Mapillary verlangt Logo und Link zum Bild. Street View ist nicht erlaubt zum Speichern, live höchstens später als Zusatz.
 - Vale: Währung entfernt, sie hilft beim Spielen nicht.
+- Vale (27.12.2026): Nur Merkmale, die Profis brauchen. Was die Schrift schon verrät (Stoppschild in Japan), fällt weg. Liste der stillgelegten IDs in `content/selection.ts`, sie bleiben reserviert.
+- Vale: Keine gezeichneten Autos und Kennzeichen. Kennzeichen und Taxis gibt es nur mit Foto, das Car Meta in Worten.
+- Vale: Kein eigener Google-Schlüssel, das ist zu aufwendig. Stattdessen offizielle Maps-Links ohne Schlüssel (`content/places.json` enthält die Orte). Google zeigt dort den Ortsnamen.
+- Regionen: `content/regions.ts` (Merkmale), `content/regions/*.json` (Flächen aus Natural Earth, erzeugt mit `scripts/region-shapes.py`). `alsoIn` zählt auf der Karte als richtig und steht nie in der Auswahl.
 - App-ID `io.github.mollv1.metamap`, nie ändern.
 - Karte: D3-geo auf Canvas, einmal projiziert. Kein MapLibre, weil es nur Flächen braucht.
 - Spielstand: JSON-Datei im App-Speicher mit Sicherungskopie statt SQLite. Der Stand ist klein und wird immer ganz geladen. Im Browser IndexedDB.
@@ -28,6 +35,10 @@
 - Nicht spielbar: Antarktis, Südgeorgien, BIOT, US-Aussengebiete, Akrotiri und Dekelia (`EXCLUDED` in `content/countries.ts`).
 
 ## Unsicher oder offen
+
+- **Regionen:** Vorwahlen, Postleitzahlen und Schriften haben Sicherheit `high`. Landschaft, Masten und Kennzeichen stützen sich auf Wikipedia und Community-Seiten (`medium`), Übergänge stehen in `alsoIn`. Es gibt dort noch keine Fotos.
+- Der Link zu Street View führt zu einem zufälligen Ort. Nicht jede Aufnahme im Land zeigt das Merkmal, und einzelne Orte können ohne Aufnahme sein. Aus der Bauumgebung ist Google Maps nicht erreichbar, darum ungetestet.
+- Die Texte zu den Strassenbildern stützen sich auf Community-Seiten. Für die Ukraine liefert Mapillary keine Bilder, darum fehlt dort das Strassenbild.
 
 - **Fotos decken noch nicht alles ab.** Ohne Foto sind Schriften, viele Kennzeichen, Poller in Irland, Grossbritannien und in einem Teil der Länder ausserhalb Europas (zum Beispiel Südkorea, Israel, Südafrika, Uruguay, Malaysia), dazu Masten in Indonesien, Nigeria, Israel, Uruguay, Ecuador, Südafrika, Eswatini und Puerto Rico. Dort zeigt die App eine Zeichnung.
 - **Poller und Masten ausserhalb Europas** stützen sich auf Community-Seiten (GeoMastr, Signlore, GeoCoach, Geometas, Metaspotter), Sicherheit `medium`. Weggelassen, weil nur eine Quelle sie nennt oder die Quellen sich widersprechen: Poller in Argentinien, Bolivien, Katar und Bhutan, bemalte Masten in Guatemala, Masten in Malaysia und in der Mongolei. Kommt eine Form auch anderswo vor, steht das Land in `alsoIn` und wird nie als falsche Antwort gezählt.
@@ -53,6 +64,7 @@ Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfs
 
 ## Nächste Schritte
 
-1. Vale testet Version 0.5.0.
-2. Weitere Fotos ergänzen, wo noch Zeichnungen stehen.
-3. Phase 2: Regionskarte und Fragetypen 4 und 5 für Japan, USA, Brasilien.
+1. Vale testet Version 0.6.0.
+2. Fotos für die Landschaften und Masten der Regionen suchen.
+3. Weitere Länder für die Regionen und mehr Merkmale, wo es erst Vorwahlen gibt (Neuseeland, Südkorea, Türkei).
+4. Rest von Phase 2 und Phase 3 nach dem Master-Prompt.

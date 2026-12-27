@@ -14964,5 +14964,635 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=896278684550187"
+ },
+ {
+  "file": "ml-sg-295761078764098.webp",
+  "clue": "sign:yellow",
+  "country": "DE",
+  "author": "barentz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=295761078764098"
+ },
+ {
+  "file": "ml-sg-1448169632201348.webp",
+  "clue": "sign:yellow",
+  "country": "DE",
+  "author": "saschahaberkorn",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1448169632201348"
+ },
+ {
+  "file": "ml-sg-153579590108244.webp",
+  "clue": "sign:yellow",
+  "country": "RS",
+  "author": "tavi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=153579590108244"
+ },
+ {
+  "file": "ml-sg-305731194462095.webp",
+  "clue": "sign:yellow",
+  "country": "RS",
+  "author": "aleksajov",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=305731194462095"
+ },
+ {
+  "file": "ml-sg-251345316744353.webp",
+  "clue": "sign:yellow",
+  "country": "SI",
+  "author": "urosja",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=251345316744353"
+ },
+ {
+  "file": "ml-sg-509405810408509.webp",
+  "clue": "sign:yellow",
+  "country": "SI",
+  "author": "jerneja",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=509405810408509"
+ },
+ {
+  "file": "ml-sg-922100111906851.webp",
+  "clue": "sign:yellow",
+  "country": "SI",
+  "author": "urosja",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=922100111906851"
+ },
+ {
+  "file": "ml-sg-982244519185912.webp",
+  "clue": "sign:yellow",
+  "country": "NO",
+  "author": "sigtill",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=982244519185912"
+ },
+ {
+  "file": "ml-sg-802817480610236.webp",
+  "clue": "sign:green-motorway",
+  "country": "CH",
+  "author": "kgvx",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=802817480610236"
+ },
+ {
+  "file": "ml-sg-192729272668295.webp",
+  "clue": "sign:green-motorway",
+  "country": "CH",
+  "author": "canadarunner",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=192729272668295"
+ },
+ {
+  "file": "ml-sg-2826146704303184.webp",
+  "clue": "sign:green-motorway",
+  "country": "HR",
+  "author": "mik007",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2826146704303184"
+ },
+ {
+  "file": "ml-sg-287365183043705.webp",
+  "clue": "sign:green-motorway",
+  "country": "HR",
+  "author": "hbogner",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=287365183043705"
+ },
+ {
+  "file": "ml-sg-335003747958103.webp",
+  "clue": "sign:green-motorway",
+  "country": "SI",
+  "author": "b166er",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=335003747958103"
+ },
+ {
+  "file": "ml-sg-214742583446239.webp",
+  "clue": "sign:red-number",
+  "country": "LT",
+  "author": "mariuskarotkis",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=214742583446239"
+ },
+ {
+  "file": "ml-sg-150254117007432.webp",
+  "clue": "sign:red-number",
+  "country": "LT",
+  "author": "fatty_by",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=150254117007432"
+ },
+ {
+  "file": "ml-sg-3127448097531645.webp",
+  "clue": "sign:red-number",
+  "country": "LV",
+  "author": "andris30",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3127448097531645"
+ },
+ {
+  "file": "ml-sg-312235903817700.webp",
+  "clue": "sign:red-number",
+  "country": "EE",
+  "author": "roadexplorer002",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=312235903817700"
+ },
+ {
+  "file": "ml-sg-764521817557334.webp",
+  "clue": "sign:red-number",
+  "country": "FI",
+  "author": "kino",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=764521817557334"
+ },
+ {
+  "file": "ml-sg-1706178829568648.webp",
+  "clue": "sign:bilingual-fi",
+  "country": "FI",
+  "author": "jslu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1706178829568648"
+ },
+ {
+  "file": "ml-sg-1861739557335819.webp",
+  "clue": "sign:bilingual-fi",
+  "country": "FI",
+  "author": "hereweg0",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1861739557335819"
+ },
+ {
+  "file": "ml-sg-919611395493659.webp",
+  "clue": "sign:red-dk",
+  "country": "DK",
+  "author": "peterleth",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=919611395493659"
+ },
+ {
+  "file": "ml-sg-500501971364536.webp",
+  "clue": "sign:bilingual-ie",
+  "country": "IE",
+  "author": "lineo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=500501971364536"
+ },
+ {
+  "file": "ml-sg-527948638589316.webp",
+  "clue": "sign:bilingual-ie",
+  "country": "IE",
+  "author": "debigc",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=527948638589316"
+ },
+ {
+  "file": "ml-sg-591105335207246.webp",
+  "clue": "sign:bilingual-ie",
+  "country": "IE",
+  "author": "noelb",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=591105335207246"
+ },
+ {
+  "file": "ml-sg-171212228225134.webp",
+  "clue": "sign:bilingual-ie",
+  "country": "IE",
+  "author": "imapthestigmatised",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=171212228225134"
+ },
+ {
+  "file": "ml-sg-1050409875486612.webp",
+  "clue": "sign:kmh-ie",
+  "country": "IE",
+  "author": "dave683",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1050409875486612"
+ },
+ {
+  "file": "ml-sg-1261581928669995.webp",
+  "clue": "sign:kmh-ie",
+  "country": "IE",
+  "author": "mackerski",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1261581928669995"
+ },
+ {
+  "file": "ml-sg-425677923051590.webp",
+  "clue": "sign:kmh-ie",
+  "country": "IE",
+  "author": "yannakis",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=425677923051590"
+ },
+ {
+  "file": "ml-sg-487881105852194.webp",
+  "clue": "sign:kmh-ie",
+  "country": "IE",
+  "author": "stephenjudge",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=487881105852194"
+ },
+ {
+  "file": "ml-sg-836392007256604.webp",
+  "clue": "sign:kmh-ie",
+  "country": "IE",
+  "author": "imapthestigmatised",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=836392007256604"
+ },
+ {
+  "file": "ml-sg-464320294825870.webp",
+  "clue": "sign:gb-number",
+  "country": "GB",
+  "author": "toby",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=464320294825870"
+ },
+ {
+  "file": "ml-sg-943537093072762.webp",
+  "clue": "sign:arrows-fr",
+  "country": "FR",
+  "author": "bernardvoyageur",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=943537093072762"
+ },
+ {
+  "file": "ml-sg-1382179092148296.webp",
+  "clue": "sign:arrows-fr",
+  "country": "FR",
+  "author": "mappy_sa",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1382179092148296"
+ },
+ {
+  "file": "ml-sg-491448002167261.webp",
+  "clue": "sign:arrows-fr",
+  "country": "FR",
+  "author": "sogefi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=491448002167261"
+ },
+ {
+  "file": "ml-sg-278102453949792.webp",
+  "clue": "sign:arrows-fr",
+  "country": "FR",
+  "author": "eric_s",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=278102453949792"
+ },
+ {
+  "file": "ml-sg-272644531222814.webp",
+  "clue": "sign:speed-us",
+  "country": "US",
+  "author": "drkludge",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=272644531222814"
+ },
+ {
+  "file": "ml-sg-804018290249365.webp",
+  "clue": "sign:speed-us",
+  "country": "US",
+  "author": "dreid13",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=804018290249365"
+ },
+ {
+  "file": "ml-sg-485989246057814.webp",
+  "clue": "sign:speed-us",
+  "country": "US",
+  "author": "lvl5",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=485989246057814"
+ },
+ {
+  "file": "ml-sg-317763056595910.webp",
+  "clue": "sign:speed-us",
+  "country": "US",
+  "author": "farlab",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=317763056595910"
+ },
+ {
+  "file": "ml-sg-210086437390148.webp",
+  "clue": "sign:speed-ca",
+  "country": "CA",
+  "author": "lvl5",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=210086437390148"
+ },
+ {
+  "file": "ml-sg-3782563555307263.webp",
+  "clue": "sign:speed-ca",
+  "country": "CA",
+  "author": "plan_c",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3782563555307263"
+ },
+ {
+  "file": "ml-sg-469768344112830.webp",
+  "clue": "sign:speed-ca",
+  "country": "CA",
+  "author": "lvl5",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=469768344112830"
+ },
+ {
+  "file": "ml-sg-481242129863411.webp",
+  "clue": "sign:speed-ca",
+  "country": "CA",
+  "author": "zerz57k1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=481242129863411"
+ },
+ {
+  "file": "ml-sg-687339942491979.webp",
+  "clue": "sign:speed-ca",
+  "country": "CA",
+  "author": "myusernameatmapillary",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=687339942491979"
+ },
+ {
+  "file": "ml-sg-808673153088274.webp",
+  "clue": "sign:speed-ca",
+  "country": "CA",
+  "author": "lvl5",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=808673153088274"
+ },
+ {
+  "file": "ml-sg-1583006413321393.webp",
+  "clue": "sign:speed-pr",
+  "country": "PR",
+  "author": "gabriel6754",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1583006413321393"
+ },
+ {
+  "file": "ml-sg-785255125755500.webp",
+  "clue": "sign:speed-pr",
+  "country": "PR",
+  "author": "liymil",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=785255125755500"
+ },
+ {
+  "file": "ml-sg-1581036232677255.webp",
+  "clue": "sign:speed-pr",
+  "country": "PR",
+  "author": "guyutetube",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1581036232677255"
+ },
+ {
+  "file": "ml-sg-494598788253203.webp",
+  "clue": "sign:speed-pr",
+  "country": "PR",
+  "author": "jmoliver",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=494598788253203"
+ },
+ {
+  "file": "ml-sg-301665331552236.webp",
+  "clue": "sign:interstate",
+  "country": "US",
+  "author": "jbthemilker",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=301665331552236"
+ },
+ {
+  "file": "ml-sg-1516612193576648.webp",
+  "clue": "sign:speed-au",
+  "country": "AU",
+  "author": "jlstudio",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1516612193576648"
+ },
+ {
+  "file": "ml-sg-469760557574601.webp",
+  "clue": "sign:speed-au",
+  "country": "AU",
+  "author": "maxim75",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=469760557574601"
+ },
+ {
+  "file": "ml-sg-492446598462298.webp",
+  "clue": "sign:speed-au",
+  "country": "AU",
+  "author": "ripram",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=492446598462298"
+ },
+ {
+  "file": "ml-sg-788789025397153.webp",
+  "clue": "sign:speed-au",
+  "country": "AU",
+  "author": "seb1204",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=788789025397153"
+ },
+ {
+  "file": "ml-sg-204783321461786.webp",
+  "clue": "sign:speed-au",
+  "country": "AU",
+  "author": "ozflor",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=204783321461786"
+ },
+ {
+  "file": "ml-sg-1234097891285844.webp",
+  "clue": "sign:speed-mx",
+  "country": "MX",
+  "author": "sheilaferniza",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1234097891285844"
+ },
+ {
+  "file": "ml-sg-1565681886964552.webp",
+  "clue": "sign:speed-mx",
+  "country": "MX",
+  "author": "kaart_1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1565681886964552"
+ },
+ {
+  "file": "ml-sg-295301532075432.webp",
+  "clue": "sign:speed-mx",
+  "country": "MX",
+  "author": "kaartcam",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=295301532075432"
+ },
+ {
+  "file": "ml-sg-758932291471982.webp",
+  "clue": "sign:speed-mx",
+  "country": "MX",
+  "author": "kaart_4",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=758932291471982"
+ },
+ {
+  "file": "ml-sg-1524715755498128.webp",
+  "clue": "sign:speed-jp",
+  "country": "JP",
+  "author": "aHS",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1524715755498128"
+ },
+ {
+  "file": "ml-sg-465335751439775.webp",
+  "clue": "sign:speed-jp",
+  "country": "JP",
+  "author": "tomasu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=465335751439775"
+ },
+ {
+  "file": "ml-sg-477376187039446.webp",
+  "clue": "sign:speed-jp",
+  "country": "JP",
+  "author": "drivephotograph",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=477376187039446"
+ },
+ {
+  "file": "ml-sg-154241570034149.webp",
+  "clue": "sign:speed-jp",
+  "country": "JP",
+  "author": "drivephotograph",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=154241570034149"
+ },
+ {
+  "file": "ml-sg-379097483415094.webp",
+  "clue": "sign:speed-jp",
+  "country": "JP",
+  "author": "janardy",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=379097483415094"
+ },
+ {
+  "file": "ml-sg-559395695027726.webp",
+  "clue": "sign:green-tw",
+  "country": "TW",
+  "author": "tgekk",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=559395695027726"
+ },
+ {
+  "file": "ml-sg-843404639915842.webp",
+  "clue": "sign:green-tw",
+  "country": "TW",
+  "author": "alllenwang",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=843404639915842"
+ },
+ {
+  "file": "ml-sg-1100501220443370.webp",
+  "clue": "sign:green-tw",
+  "country": "TW",
+  "author": "pty11111",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1100501220443370"
+ },
+ {
+  "file": "ml-sg-325147812340615.webp",
+  "clue": "sign:green-za",
+  "country": "ZA",
+  "author": "jopparn",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=325147812340615"
+ },
+ {
+  "file": "ml-sg-299031335174635.webp",
+  "clue": "sign:green-za",
+  "country": "ZA",
+  "author": "kaartcam",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=299031335174635"
+ },
+ {
+  "file": "ml-sg-1182054595642273.webp",
+  "clue": "sign:green-za",
+  "country": "ZA",
+  "author": "kingofafrica",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1182054595642273"
  }
 ]

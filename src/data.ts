@@ -3,6 +3,10 @@ import type { ClueRef } from "./engine/questions";
 import index from "./generated/index.json";
 import lookalikes from "./generated/lookalikes.json";
 import mapShapes from "./generated/map.json";
+import places from "./generated/places.json";
+import regions from "./generated/regions.json";
+import type { RegionClue } from "../content/regions";
+import type { Region } from "./engine/regions";
 
 export const VERSION: string = index.version;
 export const COVERAGE_SOURCE: string = index.coverageSource;
@@ -29,3 +33,22 @@ const files = import.meta.glob<{ default: Clue[] }>("./generated/countries/*.jso
 /** Vollständige Merkmale eines Landes, erst bei Bedarf geladen. */
 export const loadClues = async (code: string): Promise<Clue[]> => (await files[`./generated/countries/${code}.json`]()).default;
 export const loadClue = async (id: string): Promise<Clue> => (await loadClues(clueRef(id).countries[0])).find((c) => c.id === id)!;
+
+export type RegionCountry = { code: string; view?: [number, number, number, number]; regions: Region[] };
+export const REGION_COUNTRIES = regions.countries as unknown as RegionCountry[];
+const regionClueList = regions.clues as unknown as RegionClue[];
+const regionClueById = new Map(regionClueList.map((c) => [c.id, c]));
+export const regionCountry = (code: string): RegionCountry => REGION_COUNTRIES.find((c) => c.code === code)!;
+export const regionClues = (code: string): RegionClue[] => regionClueList.filter((c) => c.country === code);
+export const regionClue = (id: string): RegionClue => regionClueById.get(id)!;
+const regionFiles = import.meta.glob<{ default: Record<string, number[][][][]> }>("./generated/regions/*.json");
+export const loadRegionShapes = async (code: string) => (await regionFiles[`./generated/regions/${code}.json`]()).default;
+
+const placesByCountry = places as unknown as Record<string, [number, number][]>;
+/** Zufälliger Ort an einer Strasse in Google Street View, Blick aufs Auto oder in den Himmel. Offizieller Maps-Link, braucht keinen Schlüssel. */
+export const streetViewLink = (code: string, up: boolean): string | undefined => {
+  const all = placesByCountry[code];
+  if (!all?.length) return undefined;
+  const [lng, lat] = all[Math.floor(Math.random() * all.length)];
+  return `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lng}&heading=0&pitch=${up ? 60 : -60}&fov=90`;
+};

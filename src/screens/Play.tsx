@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Clue, Media } from "../../content/types";
-import { clueRef, CLUES, COUNTRIES, country, DATA, loadClue, lookalikesOf } from "../data";
+import { clueRef, CLUES, COUNTRIES, country, DATA, loadClue, lookalikesOf, streetViewLink } from "../data";
 import { applyAnswer } from "../engine/progress";
 import { isCorrect, tilesAsPhotos, type ClueRef, type Question } from "../engine/questions";
 import { points, SPEED_WINDOW_MS } from "../engine/score";
@@ -61,7 +61,16 @@ const useClue = (id: string | undefined) => {
   useEffect(() => { let on = true; setClue(null); if (id) void loadClue(id).then((c) => on && setClue(c)); return () => { on = false; }; }, [id]);
   return clue;
 };
+/** Freie Fotos vom Google-Auto gibt es nicht. Diese Seite zeigt zu jedem Land ein Bild. */
+const CAR_IMAGES = "https://geometas.com/metas/categories/google_car/";
 const others = (codes: string[], not: string) => { const n = codes.filter((c) => c !== not).map((c) => country(c).name); return n.length > 8 ? [...n.slice(0, 7), `${n.length - 7} weiteren`] : n; };
+
+/** Öffnet das echte Google-Auto. Jedes Antippen nimmt einen anderen Ort. */
+function CarLink({ code, clue, hint }: { code: string; clue: string; hint?: boolean }) {
+  const [url, setUrl] = useState(() => streetViewLink(code, clue === "car:rift"));
+  if (!url) return null;
+  return <p className="car-link"><a className="btn btn-alt" href={url} target="_blank" rel="noreferrer" onClick={() => setTimeout(() => setUrl(streetViewLink(code, clue === "car:rift")))}>{t.play.carLook}</a>{hint && <small>{t.play.carHint}</small>}</p>;
+}
 
 function Intro({ clueId, code, next }: { clueId: string; code: string; next: () => void }) {
   const clue = useClue(clueId), ref = clueRef(clueId), also = others(ref.countries, code);
@@ -76,6 +85,7 @@ function Intro({ clueId, code, next }: { clueId: string; code: string; next: () 
         <p>{clue?.explanation}</p>
         {clue?.mnemonic && <p className="memo"><b>{t.play.memo}:</b> {clue.mnemonic}</p>}
         {also.length > 0 && <p className="muted">{t.play.alsoIn} {listNames(also)}.</p>}
+        {ref.category === "car" && <CarLink code={code} clue={clueId} />}
         {photo && <PhotoCredit photo={photo} />}
         <button type="button" className="btn btn-main" onClick={next}>{t.play.introNext}</button>
       </section>
@@ -119,6 +129,7 @@ function Ask({ q, answer, next }: { q: Question; answer: (q: Question, given: st
         <>
           <div className={q.type === "map" ? `stage stage-small${given ? " is-gone" : ""}` : "stage"}><ClueMedia clue={ref} alt={t.play.image} photo={photo} /></div>
           <h1 className={`question${q.type === "map" && given ? " is-gone" : ""}`}>{title}</h1>
+          {ref.category === "car" && !given && <CarLink code={q.country} clue={q.clueId} hint />}
           {q.type === "map" ? (
             <div className="answer-map">
               <WorldMap paint={paint} focus={given ? q.country : "all"} onPick={given ? undefined : setMark} label={t.play.map} />
@@ -161,6 +172,7 @@ function Feedback({ q, given, ok, photo, next }: { q: Question; given: string; o
       {group && wrongCountry && <ul className="tell">{[q.country, wrongCountry].map((c) => <li key={c}><b>{country(c).name}:</b> {group.tell[c]}</li>)}</ul>}
       {clue?.mnemonic && <p className="memo"><b>{t.play.memo}:</b> {clue.mnemonic}</p>}
       {also.length > 0 && <p className="muted">{t.play.alsoIn} {listNames(also)}.</p>}
+      {ref.category === "car" && <><CarLink code={q.country} clue={q.clueId} /><p className="muted">{t.play.carVaries} <a href={CAR_IMAGES} target="_blank" rel="noreferrer">{t.play.carLink}</a></p></>}
       {photo && <PhotoCredit photo={photo} />}
       <button ref={button} type="button" className="btn btn-main" onClick={next}>{t.play.next}</button>
     </section>

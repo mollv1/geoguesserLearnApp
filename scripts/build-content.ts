@@ -10,7 +10,8 @@ import { createRequire } from "node:module";
 import { CHECKED_AT, COVERAGE_SOURCE, ROWS } from "../content/countries";
 import { LOOKALIKES } from "../content/lookalikes";
 import { SCENES } from "../content/pro";
-import { PHOTO_ONLY, RETIRED } from "../content/selection";
+import { SIGNS } from "../content/signs";
+import { PHOTO_ONLY, RETIRED, TEXT_ONLY } from "../content/selection";
 import type { Clue, Country, Media } from "../content/types";
 import { VISUAL } from "../content/visual";
 
@@ -46,14 +47,15 @@ const countries: Country[] = ROWS.map(([code, name, continent, coverage]) => {
 });
 
 const base = { scope: "country" as const, checkedAt: CHECKED_AT };
-/** Autos, Taxis und Kennzeichen gibt es nur als Foto. Länder ohne Foto gelten dann als «kommt dort auch vor». */
-const clues: Clue[] = [...SCENES, ...VISUAL].filter((v) => !RETIRED.has(v.id)).flatMap(({ svg, ...v }) => {
+/** Das Car Meta steht in Worten da. Taxis und Kennzeichen gibt es nur als Foto. Länder ohne Foto gelten dann als «kommt dort auch vor». */
+const clues: Clue[] = [...SCENES, ...SIGNS, ...VISUAL].filter((v) => !RETIRED.has(v.id)).flatMap(({ svg, ...v }) => {
+  if (TEXT_ONLY.has(v.category)) return [{ ...base, ...v, text: v.title, media: [] }];
   const photos = photosOf(v.id);
   if (!PHOTO_ONLY.has(v.category)) return [{ ...base, ...v, media: [...(svg ? [own(v.id, svg)] : []), ...photos] }];
   const seen = v.countries.filter((code) => photos.some((p) => p.country === code));
   return seen.length ? [{ ...base, ...v, countries: seen, alsoIn: [...v.alsoIn, ...v.countries.filter((code) => !seen.includes(code))], media: photos }] : [];
 });
-for (const p of PHOTOS) if (![...SCENES, ...VISUAL].some((c) => c.id === p.clue)) throw new Error(`Foto ${p.file}: Merkmal ${p.clue} fehlt`);
+for (const p of PHOTOS) if (![...SCENES, ...SIGNS, ...VISUAL].some((c) => c.id === p.clue)) throw new Error(`Foto ${p.file}: Merkmal ${p.clue} fehlt`);
 
 const group = (value: (r: (typeof ROWS)[number]) => string) => {
   const m = new Map<string, string[]>();
@@ -81,6 +83,7 @@ writeFileSync(`${OUT}/index.json`, JSON.stringify({ version, coverageSource: COV
 for (const c of countries) writeFileSync(`${OUT}/countries/${c.code}.json`, JSON.stringify(clues.filter((k) => k.countries.includes(c.code)), null, 1));
 
 writeFileSync(`${OUT}/lookalikes.json`, JSON.stringify(LOOKALIKES));
+writeFileSync(`${OUT}/places.json`, readFileSync("content/places.json", "utf8"));
 writeFileSync(`${OUT}/sources.json`, JSON.stringify([...new Set(clues.flatMap((c) => c.sources))].sort()));
 
 /* COVERAGE.md nachführen */
@@ -96,7 +99,7 @@ Automatisch erzeugt mit \`npm run content\`. Stand der Prüfung: ${CHECKED_AT}. 
 
 - ${countries.length} Länder und Gebiete, ${clues.length} Merkmale in ${CATS.length} Kategorien
 - «Grund» umfasst Vorwahl, Internet-Endung und Fahrseite. Die Spalte «Strasse» zählt alles andere.
-- Regionale Merkmale folgen ab Phase 2.
+- Merkmale für Regionen innerhalb eines Landes stehen in \`content/regions.ts\` und sind hier nicht mitgezählt.
 
 | Land | Street View | Merkmale | Strasse | Bilder | Strassenmerkmale |
 |---|---|---|---|---|---|

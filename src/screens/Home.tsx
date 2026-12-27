@@ -6,6 +6,7 @@ import { t } from "../i18n";
 import { WorldMap } from "../map/WorldMap";
 import { allMastery, BAND_COLOR, masteryPaint } from "../ui/colors";
 import { useApp } from "../ui/state";
+import { Tabs } from "../ui/Tabs";
 import { CountrySheet } from "./CountrySheet";
 
 const CONTINENTS = ["all", "europe", "asia", "africa", "north-america", "south-america", "oceania"] as const;
@@ -61,6 +62,7 @@ export function Home({ selected }: { selected?: string }) {
             <button type="button" className="link" onClick={() => go({ name: "list" })}>{t.home.list}</button>
             <button type="button" className="link" onClick={() => go({ name: "settings" })}>{t.home.settings}</button>
           </div>
+          <Tabs active="home" />
         </section>
       )}
     </main>

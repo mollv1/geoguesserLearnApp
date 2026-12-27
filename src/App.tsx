@@ -7,6 +7,8 @@ import { t } from "./i18n";
 import { Home } from "./screens/Home";
 import { List } from "./screens/List";
 import { Play } from "./screens/Play";
+import { RegionPlay } from "./screens/RegionPlay";
+import { RegionScreen, Regions } from "./screens/Regions";
 import { Credits, Formula, Settings } from "./screens/Settings";
 import { load, save } from "./storage/storage";
 import { AppContext, type Screen } from "./ui/state";
@@ -60,6 +62,9 @@ export function App() {
     <AppContext value={{ progress, update: change, go, back, play }}>
       {(screen.name === "home" || screen.name === "country") && <Home selected={screen.name === "country" ? screen.code : undefined} />}
       {screen.name === "play" && <Play key={screen.run} config={screen.config} />}
+      {screen.name === "regions" && <Regions />}
+      {screen.name === "region" && <RegionScreen key={screen.code} code={screen.code} />}
+      {screen.name === "region-play" && <RegionPlay key={screen.run} code={screen.code} mode={screen.mode} />}
       {screen.name === "list" && <List />}
       {screen.name === "settings" && <Settings />}
       {screen.name === "formula" && <Formula />}

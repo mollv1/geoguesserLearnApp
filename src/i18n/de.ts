@@ -18,10 +18,19 @@ export const de = {
     partial: "Street View gibt es hier nur an einzelnen Orten.", clues: "Merkmale", close: "Schliessen", points: "Punkte", duel: "Gegen ähnliche Länder", tell: "So unterscheidest du sie", fading: "Schon länger nicht geübt. Eine kurze Runde frischt es auf.",
   },
   play: {
+    carLook: "Auto in Street View ansehen", carHint: "Google zeigt dort den Ortsnamen.", carVaries: "Nicht jede Aufnahme im Land zeigt es.", carLink: "Beispielbilder auf Geometas",
     imageToCountry: "Welches Land ist das?", countryToImage: (c: string) => `Was gehört zu ${c}?`, map: "Tippe das Land auf der Karte an", intro: "Neu", introNext: "Verstanden", next: "Weiter",
     right: "Richtig", wrong: "Falsch", itWas: (c: string) => `Falsch, richtig ist ${c}`, confirm: "Antwort bestätigen", pickFirst: "Zuerst ein Land antippen", alsoIn: "Gilt auch für", memo: "Eselsbrücke", tell: "Unterschied",
     stop: "Runde beenden", progress: (a: number, b: number) => `Frage ${a} von ${b}`, toRecord: (n: number) => `Noch ${n} Punkte bis zum Rekord`, overRecord: "Neuer Rekord",
     image: "Bild zur Frage", photo: "Foto", zoom: "Bild vergrössern", zoomTitle: "Grosses Bild", zoomIn: "Näher heran", zoomOut: "Weiter weg", zoomClose: "Grosses Bild schliessen", option: (n: number) => `Bild ${n}`,
+  },
+  tabs: { home: "Länder", regions: "Regionen", label: "Bereich wählen" },
+  regions: {
+    title: "Regionen", intro: "Du kennst das Land schon? Hier lernst du, in welchem Teil du stehst.", clueCount: (n: number, r: number) => `${n} Merkmale, ${r} Regionen`,
+    categories: { script: "Schrift und Sprache", landscape: "Landschaft", object: "Masten und Kennzeichen", road: "Strassennummer", phone: "Vorwahl", postal: "Postleitzahl" },
+    mapLabel: (c: string) => `Karte der Regionen von ${c}. Alle Merkmale stehen auch in der Liste darunter.`, tapHint: "Tippe auf eine Region oder auf ein Merkmal in der Liste.", inRegion: (r: string) => `In ${r}`, all: "Alle zeigen", none: "Zu dieser Region gibt es noch kein Merkmal.", sometimes: "kommt vor",
+    tap: "Tippe eine Region an, zu der das passt", which: "Zu welcher Region passt das?", clue: (r: string) => `Was passt zu ${r}?`, several: "Mehrere Regionen sind richtig. Eine genügt.", pickFirst: "Zuerst eine Region antippen", confirm: (r: string) => `${r} bestätigen`,
+    also: "Kommt auch vor in", holds: "Gilt für", more: (n: number) => `${n} weitere`, alsoRight: "Stimmt auch, typisch ist es aber für die dunkelgrünen Regionen.", back: "Zu den Regionen",
   },
   result: {
     title: "Runde fertig", correct: (a: number, b: number) => `${a} von ${b} richtig`, record: "Neuer Rekord!", again: "Nochmals", toMap: "Zur Karte", points: "Punkte",
