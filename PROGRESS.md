@@ -1,11 +1,13 @@
 # PROGRESS
 
-**Stand (27.12.2026):** Phase 1 ist gebaut, Version 0.1.0. Vale testet, danach folgt Phase 2.
+**Stand (27.12.2026):** Phase 1 ist gebaut. Version 0.2.0 bringt nach Vales Test echte Fotos und Vergleichsländer. Vale testet, danach folgt Phase 2.
 
 ## Was läuft
 
 - Weltkarte mit 135 Ländern und Gebieten, 652 Merkmale. Zahlen pro Land: [COVERAGE.md](COVERAGE.md)
 - Lernen (zeigen, abfragen, wiederholen) und Quiz mit Punkten und Rekord, Fragetypen 1 bis 3
+- Lernen mit 1 bis 3 gewählten Ländern mischt bis zu 5 Merkmale ähnlicher Länder dazu, sonst wäre die Antwort immer gleich
+- 417 Fotos aus 63 Ländern (Mapillary und Wikimedia Commons), alle einzeln von Auge geprüft. Urheber und Lizenz erscheinen erst nach der Antwort, die ganze Liste steht in den Einstellungen
 - Beherrschung pro Land und Kategorie, FSRS-7, automatische oder feste Stufe 1 bis 4, Verblassen
 - Filter nach Kontinent und Merkmal, Länderliste, Export und Import, hell und dunkel, Info-Seiten
 - GitHub Actions: Prüfung mit Emulator-Test, Webseite, signiertes APK
@@ -13,6 +15,8 @@
 ## Entscheidungen
 
 - Vale: Name «MetaMap», App vorerst nur für ihn, später vielleicht für Freunde. Computer mit Linux. **Alle GeoGuessr-Länder schon in Phase 1** statt nur 10.
+- Vale: Kennzeichen unscharf wie in GeoGuessr, nur Farbe, Form und Streifen abfragen.
+- Fotos liegen in `content/photos/`, Liste mit Urheber, Lizenz und Quelle in `content/photos.json`. Mapillary verlangt Logo und Link zum Bild. Street View ist nicht erlaubt zum Speichern, live höchstens später als Zusatz.
 - App-ID `io.github.mollv1.metamap`, nie ändern.
 - Karte: D3-geo auf Canvas, einmal projiziert. Kein MapLibre, weil es nur Flächen braucht.
 - Spielstand: JSON-Datei im App-Speicher mit Sicherungskopie statt SQLite. Der Stand ist klein und wird immer ganz geladen. Im Browser IndexedDB.
@@ -22,8 +26,8 @@
 
 ## Unsicher oder offen
 
-- **Fotos fehlen noch.** Alle Bilder sind eigene Zeichnungen oder Flaggen. Wikimedia liefert automatisch nur Vorschaubilder über `thumb.wikimedia.org`, dieser Zugriff muss in der Umgebung erlaubt werden.
-- **Die Zeichnungen beruhen auf Beschreibungen, nicht auf einem Bildvergleich.** Form und Proportion der Poller sind vereinfacht.
+- **Fotos decken noch nicht alles ab.** Es gibt sie für Stoppschilder, Warnschilder, Zebrastreifen-Schilder, Kurventafeln, einige Kennzeichen und Taxis. Poller, Strommasten, Strassenlinien und Schriften sind noch Zeichnungen, deren Form vereinfacht ist.
+- Der Fotovergleich hat zwei Fehler gezeigt: Warnschilder in Nordmazedonien sind auf den Fotos weiss statt gelb, Stoppschilder im Irak zeigen nur «STOP». Beide Länder werden dafür nicht mehr abgefragt, gelten aber auch nicht als falsche Antwort.
 - Strassenmerkmale stützen sich meist auf eine Community-Quelle (Plonk It) und haben Sicherheit `medium`. Grunddaten und Schriften haben `high`.
 - Plonk It verbietet automatisches Auslesen in `robots.txt`. Künftig nur noch einzelne Seiten von Hand prüfen, keine Massenabfragen und keine Bilder.
 - Seiten zu Rumänien, Mongolei, Belgien, Vietnam, Georgien, Kosovo, Bosnien, Ruanda, Paraguay und Libanon fehlten in der Community-Quelle. Diese Länder haben darum weniger Strassenmerkmale.
@@ -42,6 +46,6 @@ Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfs
 
 ## Nächste Schritte
 
-1. Vale legt den Signaturschlüssel an ([INSTALL.md](INSTALL.md)) und testet Phase 1.
-2. Fotos von Wikimedia ergänzen, Zeichnungen damit abgleichen.
+1. Vale testet Version 0.2.0.
+2. Fotos für Poller, Masten, Linien und Schriften ergänzen.
 3. Phase 2: Regionskarte und Fragetypen 4 und 5 für Japan, USA, Brasilien.

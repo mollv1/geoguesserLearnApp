@@ -86,7 +86,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .record { text-align: center; font-size: .9rem; font-weight: 600; color: var(--muted); }
 .stage { flex: 1 1 0; min-height: 90px; padding: 8px 16px; }
 .stage-pair { display: grid; grid-template-columns: 3fr 1fr; gap: 10px; } .stage-pair .media { min-width: 0; min-height: 0; }
-.credit { font-size: .75rem; color: var(--muted, inherit); } .credit a { color: inherit; }
+.credit { font-size: .75rem; color: var(--muted, inherit); } .credit a { color: inherit; } .mly { display: inline-block; margin-left: 8px; padding: 2px 6px; border-radius: 4px; background: #212b36; vertical-align: middle; } .mly img { display: block; height: 12px; }
 .stage-small { flex: 0 0 24%; }
 .stage-grid { display: flex; flex-direction: column; justify-content: center; gap: 14px; overflow-y: auto; padding-bottom: calc(16px + var(--bottom)); }
 .question { font-size: 1.3rem; line-height: 1.25; text-align: center; padding: 4px 16px 10px; }
@@ -144,8 +144,8 @@ button { cursor: pointer; touch-action: manipulation; }
 @media (orientation: landscape) and (max-height: 620px) {
   .home { flex-direction: row; } .dock, .sheet { width: 340px; max-height: none; align-content: center; overflow-y: auto; border-top: 0; } .sheet, .sheet.is-open { max-height: none; align-content: start; }
   .home-top { right: 340px; }
-  .play { max-width: none; } .play:not(.result) { display: grid; grid-template: auto auto auto 1fr / 1fr 1fr; } .play-head, .record { grid-column: 1 / -1; } .stage { grid-row: 3 / -1; min-height: 0; overflow: hidden; } .stage-grid { grid-column: 1 / -1; overflow-y: auto; } .tiles { grid-template-columns: repeat(4, 1fr); }
-  .answers { overflow-y: auto; } .feedback { max-height: 100%; padding-block: 10px; gap: 6px; } .feedback .compare .media { height: 64px; } .panel.intro { max-height: none; grid-row: 3 / -1; align-content: center; } .result { flex-direction: row; } .result-body { width: 380px; align-content: center; overflow-y: auto; border-top: 0; }
+  .play { max-width: none; } .play:not(.result) { display: grid; grid-template: auto auto auto 1fr / 1fr 1fr; } .play-head, .record { grid-column: 1 / -1; } .stage { grid-area: 3 / 1 / -1 / 2; min-height: 0; overflow: hidden; } .play > .question { grid-area: 3 / 2; } .answers, .answer-map { grid-area: 4 / 2; } .stage-grid { grid-column: 1 / -1; overflow-y: auto; } .tiles { grid-template-columns: repeat(4, 1fr); }
+  .answers { overflow-y: auto; } .feedback.is-docked { grid-area: 3 / 1 / -1 / 2; max-height: none; } .feedback { max-height: 100%; padding-block: 10px; gap: 6px; } .feedback .compare .media { height: 64px; } .panel.intro { max-height: none; grid-row: 3 / -1; align-content: center; } .result { flex-direction: row; } .result-body { width: 380px; align-content: center; overflow-y: auto; border-top: 0; }
 }
 @media (min-width: 800px) and (min-height: 621px) { .dock > *, .sheet > * { width: 100%; max-width: 720px; margin-inline: auto; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
