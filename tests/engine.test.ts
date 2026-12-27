@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Clue, Country } from "../content/types";
 import { accuracy, autoLevel, band, cardKey, cardMastery, countryMastery } from "../src/engine/mastery";
 import { applyAnswer, emptyProgress, ImportError, parseProgress, topConfusion, type CardState } from "../src/engine/progress";
-import { appliesTo, buildQuestion, categoryIndex, isCorrect, isSafeDistractor, type ClueRef, type Level, type Question } from "../src/engine/questions";
+import { appliesTo, buildQuestion, categoryIndex, isCorrect, isSafeDistractor, photosFrom, tilesAsPhotos, type ClueRef, type Level, type Question } from "../src/engine/questions";
 import { points } from "../src/engine/score";
 import { planSession, requeue, ROUND, scoreKey } from "../src/engine/session";
 import { newCard, retrievability, review } from "../src/engine/srs";
@@ -136,6 +136,21 @@ describe("Antwort verbuchen", () => {
   });
 });
 
+describe("Fotos", () => {
+  const photo = (country: string) => ({ src: "x", kind: "photo" as const, author: "A", license: "CC0", source: "https://c", country });
+  it("zeigt nur Fotos aus dem gefragten Land", () => {
+    const c = { media: [photo("CH"), photo("LI")] };
+    expect(photosFrom(c, "CH")).toHaveLength(1);
+    expect(photosFrom(c, "DE")).toHaveLength(0);
+  });
+  it("mischt bei Auswahlbildern nie Fotos und Zeichnungen", () => {
+    const a = { media: [photo("CH")] }, none = { media: [] };
+    expect(tilesAsPhotos([a, a], a, "CH")).toBe(true);
+    expect(tilesAsPhotos([a, none], a, "CH")).toBe(false);
+    expect(tilesAsPhotos([a, a], a, "LI")).toBe(false);
+  });
+});
+
 describe("Runde", () => {
   const data = { countries, clues };
   it("stellt jedes neue Merkmal zuerst vor", () => {
@@ -153,6 +168,20 @@ describe("Runde", () => {
   it("liefert für jedes Land eine spielbare Runde", () => {
     for (const c of countries) for (const mode of ["learn", "quiz"] as const)
       expect(planSession({ mode, countries: [c.code] }, data, emptyProgress(), NOW, seeded(7)).filter((s) => s.kind === "question").length, `${c.code} ${mode}`).toBeGreaterThanOrEqual(3);
+  });
+  it("mischt bei einem einzelnen Land andere Länder als richtige Antwort dazu", () => {
+    for (const mode of ["learn", "quiz"] as const) for (let seed = 1; seed <= 20; seed++) {
+      const qs = planSession({ mode, countries: ["BR"] }, data, emptyProgress(), NOW, seeded(seed)).flatMap((s) => (s.kind === "question" ? [s.question] : []));
+      const named = qs.filter((q) => q.type === "image-to-country"), foreign = named.filter((q) => q.answer !== "BR");
+      expect(foreign.length, `${mode} ${seed}`).toBeGreaterThanOrEqual(4);
+      expect(qs.some((q) => q.country === "BR")).toBe(true);
+      expect(foreign.every((q) => q.options.includes("BR"))).toBe(true);
+    }
+  });
+  it("mischt bei grosser Auswahl nichts dazu", () => {
+    const some = countries.slice(0, 12).map((c) => c.code);
+    const steps = planSession({ mode: "quiz", countries: some }, data, emptyProgress(), NOW, seeded(3));
+    expect(steps.every((s) => s.kind === "question" && some.includes(s.question.country))).toBe(true);
   });
   it("stellt Fehler in derselben Runde nochmals", () => {
     const p = emptyProgress(), steps = planSession({ mode: "quiz", countries: ["FR"] }, data, p, NOW, seeded(8)), first = steps[0];
@@ -186,6 +215,10 @@ describe("Prüfskript", () => {
     expect(check({ countries: ["ZZ"] })).toContain("unbekannter Ländercode");
     expect(check({ media: [{ src: "media/fehlt.svg", kind: "svg", author: "A", license: "B", source: "https://c" }] })).toContain("Bild fehlt");
     expect(check({ media: [{ src: "icon.svg", kind: "svg", author: "A", license: "", source: "https://c" }] })).toContain("ohne Lizenz");
+    const photo = { src: "icon.svg", kind: "photo" as const, author: "A", license: "CC BY-SA 4.0", source: "https://c", country: "CH" };
+    expect(check({ media: [photo] })).toBe("");
+    expect(check({ media: [{ ...photo, country: "FR" }] })).toContain("falschem Land");
+    expect(check({ media: [{ ...photo, license: "All rights reserved" }] })).toContain("Lizenz nicht erlaubt");
     expect(validateContent(countries, [good], ["a", "a"]).join()).toContain("ID doppelt");
   });
 });

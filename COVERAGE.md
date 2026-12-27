@@ -68,7 +68,7 @@ Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdec
 | Indien | voll | 6 | 1 | 1 | Devanagari |
 | Indonesien | voll | 7 | 2 | 3 | Eckig, schwarz-weiss gestreift; Schwarz mit weisser Schrift |
 | Irak | teilweise | 7 | 2 | 2 | قف; Arabische Schrift |
-| Israel | voll | 10 | 5 | 5 | Gelb mit blauem Streifen links; Weisse Pfeile auf Schwarz; Weisse Hand ohne Text; Gelb am Rand, weiss in der Mitte; Hebräische Schrift |
+| Israel | voll | 10 | 5 | 8 | Gelb mit blauem Streifen links; Weisse Pfeile auf Schwarz; Weisse Hand ohne Text; Gelb am Rand, weiss in der Mitte; Hebräische Schrift |
 | Japan | voll | 11 | 6 | 5 | Schlanker Pfosten mit rundem Reflektor; Kurz, weiss mit grüner Schrift; Gelbe Raute; Rotes Dreieck mit 止まれ; Kamera auffallend tief; Japanische Silbenschrift |
 | Jordanien | voll | 10 | 5 | 5 | Grüner Streifen links; Rote Pfeile auf Weiss; قف; Gelb am Rand, weiss in der Mitte; Arabische Schrift |
 | Kasachstan | voll | 6 | 1 | 1 | Kasachische Buchstaben |
@@ -81,13 +81,13 @@ Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdec
 | Nepal | voll | 8 | 3 | 3 | Schwarz-weiss mit rotem Kopf; Rotes Schild; Devanagari |
 | Oman | voll | 10 | 5 | 5 | Ganz gelb, ohne Streifen; قف; Gelb am Rand, weiss in der Mitte; Weiss mit orangen Seiten; Arabische Schrift |
 | Pakistan | teilweise | 6 | 1 | 2 | Grüner Streifen links |
-| Palästina | voll | 7 | 2 | 2 | Weisse Hand ohne Text; Arabische Schrift |
+| Palästina | voll | 7 | 2 | 5 | Weisse Hand ohne Text; Arabische Schrift |
 | Philippinen | voll | 6 | 1 | 2 | Hoher, eckiger gelber Stein |
 | Katar | voll | 8 | 3 | 3 | Weinroter Streifen links; قف; Arabische Schrift |
 | Singapur | voll | 6 | 1 | 2 | Schwarz mit weisser Schrift |
 | Südkorea | voll | 9 | 4 | 4 | Rotes Dreieck, gelb gefüllt; 정지 und STOP; Gelb-schwarze Streifen, nicht bis zum Boden; Koreanische Schrift |
 | Sri Lanka | voll | 9 | 4 | 3 | Kurz und breit, schwarzer Fuss; Vorne weiss, hinten gelb; Blau-weiss-rote Flecken am Auto; Singhalesische Schrift |
-| Taiwan | voll | 12 | 7 | 7 | Mehrere runde Reflektoren auf Schwarz; Schwarze Pfeile auf Gelb; Nur 停; Doppelte gelbe Mittellinie; Rote Randlinie; Gelb-schwarze Streifen bis zum Boden; Traditionelle chinesische Zeichen |
+| Taiwan | voll | 12 | 7 | 9 | Mehrere runde Reflektoren auf Schwarz; Schwarze Pfeile auf Gelb; Nur 停; Doppelte gelbe Mittellinie; Rote Randlinie; Gelb-schwarze Streifen bis zum Boden; Traditionelle chinesische Zeichen |
 | Thailand | voll | 8 | 3 | 3 | Eckig, schwarz-weiss gestreift; Thailändische Schrift; Thailändische Schrift |
 | Türkei | voll | 9 | 4 | 4 | Schlicht weiss, roter Reflektor vorne; Lang und weiss, links ein blauer Streifen; DUR; Türkische Zeichen |
 | Vereinigte Arabische Emirate | voll | 8 | 3 | 3 | قف; Gelb am Rand, weiss in der Mitte; Arabische Schrift |
@@ -114,26 +114,26 @@ Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdec
 | Kanada | voll | 7 | 2 | 3 | Gelbe Raute; Holzmast mit Transformator-Tonne |
 | Costa Rica | voll | 10 | 5 | 4 | Weiss mit blauer Schrift, ohne Streifen; ALTO; Rotes Taxi; Grosser weisser Pick-up, gut sichtbar; Spanische Zeichen |
 | Curaçao | voll | 6 | 1 | 1 | Schwarzes Auto mit Dachträger |
-| Dominikanische Republik | voll | 9 | 4 | 3 | Kurz, oben blassgelb; PARE; Zwei Stangen mit dicken schwarzen Streifen; Spanische Zeichen |
+| Dominikanische Republik | voll | 9 | 4 | 21 | Kurz, oben blassgelb; PARE; Zwei Stangen mit dicken schwarzen Streifen; Spanische Zeichen |
 | Grönland | voll | 5 | 0 | 1 | – |
 | Guatemala | voll | 7 | 2 | 2 | ALTO; Spanische Zeichen |
 | Martinique | teilweise | 5 | 0 | 1 | – |
 | Mexiko | voll | 10 | 5 | 5 | Kleiner weisser Zylinder, schwarzer Fuss; Gelbe Raute; ALTO; Achteckiger Betonmast; Spanische Zeichen |
 | Panama | voll | 9 | 4 | 4 | Kurz, türkiser Balken oben; ALTO; Gelb mit Schachbrettstreifen; Spanische Zeichen |
-| Puerto Rico | voll | 7 | 2 | 2 | PARE; Spanische Zeichen |
+| Puerto Rico | voll | 7 | 2 | 20 | PARE; Spanische Zeichen |
 | Saint-Pierre und Miquelon | teilweise | 5 | 0 | 1 | – |
 | USA | voll | 9 | 4 | 5 | Gelbe Raute; STOP; Doppelte gelbe Mittellinie; Holzmast mit Transformator-Tonne |
 | Amerikanische Jungferninseln | voll | 5 | 0 | 1 | – |
-| Argentinien | voll | 9 | 4 | 4 | Blauer Balken oben; Rote Pfeile auf Weiss; PARE; Spanische Zeichen |
-| Bolivien | voll | 8 | 3 | 3 | Weiss mit blauer Schrift, ohne Streifen; PARE; Spanische Zeichen |
-| Brasilien | voll | 11 | 6 | 6 | Blauer Balken oben; Gelbe Pfeile auf Schwarz; PARE; Doppelte gelbe Mittellinie; Unten Leiter, oben kleine Löcher; Portugiesische Zeichen |
-| Chile | voll | 9 | 4 | 4 | Gelb-oranger Reflektor vorne; Schwarze Pfeile auf Gelb; PARE; Spanische Zeichen |
-| Kolumbien | voll | 9 | 4 | 4 | Ganz gelb, ohne Streifen; PARE; Achteckiger Betonmast; Spanische Zeichen |
-| Ecuador | voll | 8 | 3 | 3 | Rund mit zwei roten Streifen; PARE; Spanische Zeichen |
+| Argentinien | voll | 9 | 4 | 22 | Blauer Balken oben; Rote Pfeile auf Weiss; PARE; Spanische Zeichen |
+| Bolivien | voll | 8 | 3 | 21 | Weiss mit blauer Schrift, ohne Streifen; PARE; Spanische Zeichen |
+| Brasilien | voll | 11 | 6 | 24 | Blauer Balken oben; Gelbe Pfeile auf Schwarz; PARE; Doppelte gelbe Mittellinie; Unten Leiter, oben kleine Löcher; Portugiesische Zeichen |
+| Chile | voll | 9 | 4 | 22 | Gelb-oranger Reflektor vorne; Schwarze Pfeile auf Gelb; PARE; Spanische Zeichen |
+| Kolumbien | voll | 9 | 4 | 22 | Ganz gelb, ohne Streifen; PARE; Achteckiger Betonmast; Spanische Zeichen |
+| Ecuador | voll | 8 | 3 | 21 | Rund mit zwei roten Streifen; PARE; Spanische Zeichen |
 | Falklandinseln | teilweise | 5 | 0 | 1 | – |
-| Paraguay | teilweise | 8 | 3 | 3 | PARE; Unten Leiter, oben kleine Löcher; Spanische Zeichen |
-| Peru | voll | 8 | 3 | 3 | Betonkeil in Rot oder Gelb; PARE; Spanische Zeichen |
-| Uruguay | voll | 10 | 5 | 5 | Ganz weiss mit schwarzer Schrift; Schwarze Pfeile auf Gelb; PARE; Zwei gelbe Linien, dazwischen weiss gestrichelt; Spanische Zeichen |
+| Paraguay | teilweise | 8 | 3 | 21 | PARE; Unten Leiter, oben kleine Löcher; Spanische Zeichen |
+| Peru | voll | 8 | 3 | 21 | Betonkeil in Rot oder Gelb; PARE; Spanische Zeichen |
+| Uruguay | voll | 10 | 5 | 23 | Ganz weiss mit schwarzer Schrift; Schwarze Pfeile auf Gelb; PARE; Zwei gelbe Linien, dazwischen weiss gestrichelt; Spanische Zeichen |
 | Amerikanisch-Samoa | voll | 5 | 0 | 1 | – |
 | Australien | voll | 8 | 3 | 4 | Schlicht weiss, roter Reflektor vorne; Schwarze Pfeile auf Gelb; Gelbe Raute |
 | Weihnachtsinsel | voll | 8 | 3 | 3 | Schlicht weiss, roter Reflektor vorne; Ganz gelb, ohne Streifen; Silberner Pick-up mit sichtbarer Ladefläche |

@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Clue } from "../../content/types";
+import type { Clue, Media } from "../../content/types";
 import { clueRef, CLUES, COUNTRIES, country, DATA, loadClue } from "../data";
 import { applyAnswer } from "../engine/progress";
-import { isCorrect, type Question } from "../engine/questions";
+import { isCorrect, tilesAsPhotos, type Question } from "../engine/questions";
 import { points, SPEED_WINDOW_MS } from "../engine/score";
 import { planSession, requeue, scoreKey, type SessionConfig, type Step } from "../engine/session";
 import { listNames, t } from "../i18n";
 import { WorldMap, type Paint } from "../map/WorldMap";
-import { ClueMedia } from "../ui/ClueMedia";
+import { ClueMedia, PhotoCredit, pickPhoto } from "../ui/ClueMedia";
 import { feedback } from "../ui/feedback";
 import { useApp } from "../ui/state";
 import { Result } from "./Result";
@@ -64,9 +64,10 @@ const others = (codes: string[], not: string) => { const n = codes.filter((c) =>
 
 function Intro({ clueId, code, next }: { clueId: string; code: string; next: () => void }) {
   const clue = useClue(clueId), ref = clueRef(clueId), also = others(ref.countries, code);
+  const [seed] = useState(Math.random), photo = pickPhoto(ref, code, seed);
   return (
     <>
-      <div className="stage"><ClueMedia clue={ref} alt={ref.title} /></div>
+      <div className={photo ? "stage stage-pair" : "stage"}><ClueMedia clue={ref} alt={ref.title} photo={photo} />{photo && <ClueMedia clue={ref} alt="" small />}</div>
       <section className="panel intro">
         <p className="tag">{t.play.intro}: {t.categories[ref.category]}</p>
         <h1 className="town">{country(code).name}</h1>
@@ -74,6 +75,7 @@ function Intro({ clueId, code, next }: { clueId: string; code: string; next: () 
         <p>{clue?.explanation}</p>
         {clue?.mnemonic && <p className="memo"><b>{t.play.memo}:</b> {clue.mnemonic}</p>}
         {also.length > 0 && <p className="muted">{t.play.alsoIn} {listNames(also)}.</p>}
+        {photo && <PhotoCredit photo={photo} />}
         <button type="button" className="btn btn-main" onClick={next}>{t.play.introNext}</button>
       </section>
     </>
@@ -86,6 +88,11 @@ function Ask({ q, answer, next }: { q: Question; answer: (q: Question, given: st
   const [mark, setMark] = useState<string | null>(null);
   const shown = useRef(performance.now());
   const ref = clueRef(q.clueId);
+  const [seed] = useState(Math.random);
+  const tiles = q.type === "country-to-image";
+  const withPhotos = tiles && tilesAsPhotos(q.options.map(clueRef), ref, q.country);
+  const photoOf = (o: string): Media | undefined => (withPhotos ? pickPhoto(clueRef(o), o === q.clueId ? q.country : undefined, seed) : undefined);
+  const photo = tiles ? photoOf(q.clueId) : pickPhoto(ref, q.country, seed);
   const give = (code: string) => { if (given) return; setOk(answer(q, code, performance.now() - shown.current)); setGiven(code); };
 
   const paint = useMemo(() => new Map<string, Paint>(COUNTRIES.map((c) => {
@@ -104,12 +111,12 @@ function Ask({ q, answer, next }: { q: Question; answer: (q: Question, given: st
         <div className="stage stage-grid">
           <h1 className="question">{title}</h1>
           <div className="tiles">{q.options.map((o, i) => (
-            <button key={o} type="button" className={`tile${state(o)}`} disabled={!!given} aria-label={clueRef(o).media.length ? t.play.option(i + 1) : undefined} onClick={() => give(o)}><ClueMedia clue={clueRef(o)} alt="" small /></button>
+            <button key={o} type="button" className={`tile${state(o)}`} disabled={!!given} aria-label={clueRef(o).media.length ? t.play.option(i + 1) : undefined} onClick={() => give(o)}><ClueMedia clue={clueRef(o)} alt="" small photo={photoOf(o)} /></button>
           ))}</div>
         </div>
       ) : (
         <>
-          <div className={q.type === "map" ? `stage stage-small${given ? " is-gone" : ""}` : "stage"}><ClueMedia clue={ref} alt={t.play.image} /></div>
+          <div className={q.type === "map" ? `stage stage-small${given ? " is-gone" : ""}` : "stage"}><ClueMedia clue={ref} alt={t.play.image} photo={photo} /></div>
           <h1 className={`question${q.type === "map" && given ? " is-gone" : ""}`}>{title}</h1>
           {q.type === "map" ? (
             <div className="answer-map">
@@ -121,12 +128,12 @@ function Ask({ q, answer, next }: { q: Question; answer: (q: Question, given: st
           )}
         </>
       )}
-      {given && <Feedback q={q} given={given} ok={ok} next={next} />}
+      {given && <Feedback q={q} given={given} ok={ok} photo={photo} next={next} />}
     </>
   );
 }
 
-function Feedback({ q, given, ok, next }: { q: Question; given: string; ok: boolean; next: () => void }) {
+function Feedback({ q, given, ok, photo, next }: { q: Question; given: string; ok: boolean; photo?: Media; next: () => void }) {
   const clue = useClue(q.clueId), ref = clueRef(q.clueId);
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => { button.current?.focus({ preventScroll: true }); }, []);
@@ -148,6 +155,7 @@ function Feedback({ q, given, ok, next }: { q: Question; given: string; ok: bool
       )}
       {clue?.mnemonic && <p className="memo"><b>{t.play.memo}:</b> {clue.mnemonic}</p>}
       {also.length > 0 && <p className="muted">{t.play.alsoIn} {listNames(also)}.</p>}
+      {photo && <PhotoCredit photo={photo} />}
       <button ref={button} type="button" className="btn btn-main" onClick={next}>{t.play.next}</button>
     </section>
   );

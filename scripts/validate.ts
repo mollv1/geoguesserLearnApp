@@ -19,6 +19,10 @@ export function validateContent(countries: Country[], clues: Clue[], ids: string
     if (!c.media.length && !c.text) e("weder Bild noch Text");
     for (const m of c.media) {
       if (!m.license || !m.author || !m.source) e("Bild ohne Lizenz, Urheber oder Quelle");
+      if (m.kind === "photo") {
+        if (!m.country || !c.countries.includes(m.country)) e(`Foto aus falschem Land: ${m.source}`);
+        if (!/^(CC BY(-SA)? \d|CC0|Gemeinfrei)/i.test(m.license)) e(`Lizenz nicht erlaubt: ${m.license}`);
+      }
       if (!existsSync(mediaRoot + m.src)) e(`Bild fehlt: ${m.src}`);
     }
   }

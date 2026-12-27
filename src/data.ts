@@ -16,6 +16,8 @@ export const country = (code: string): Country => countryByCode.get(code)!;
 export const clueRef = (id: string): ClueRef => clueById.get(id)!;
 export const CATEGORIES = [...new Set(CLUES.map((c) => c.category))] as Category[];
 
+export const PHOTOS = CLUES.flatMap((c) => c.media.filter((m) => m.kind === "photo"));
+
 const files = import.meta.glob<{ default: Clue[] }>("./generated/countries/*.json");
 /** Vollständige Merkmale eines Landes, erst bei Bedarf geladen. */
 export const loadClues = async (code: string): Promise<Clue[]> => (await files[`./generated/countries/${code}.json`]()).default;
