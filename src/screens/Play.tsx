@@ -7,7 +7,8 @@ import { points, SPEED_WINDOW_MS } from "../engine/score";
 import { planSession, requeue, scoreKey, type SessionConfig, type Step } from "../engine/session";
 import { listNames, t } from "../i18n";
 import { WorldMap, type Paint } from "../map/WorldMap";
-import { ClueMedia, PhotoCredit, pickPhoto } from "../ui/ClueMedia";
+import { ClueMedia, imageOf, PhotoCredit, pickPhoto } from "../ui/ClueMedia";
+import { Zoom } from "../ui/Zoom";
 import { feedback } from "../ui/feedback";
 import { useApp } from "../ui/state";
 import { Result } from "./Result";
@@ -111,7 +112,7 @@ function Ask({ q, answer, next }: { q: Question; answer: (q: Question, given: st
         <div className="stage stage-grid">
           <h1 className="question">{title}</h1>
           <div className="tiles">{q.options.map((o, i) => (
-            <button key={o} type="button" className={`tile${state(o)}`} disabled={!!given} aria-label={clueRef(o).media.length ? t.play.option(i + 1) : undefined} onClick={() => give(o)}><ClueMedia clue={clueRef(o)} alt="" small photo={photoOf(o)} /></button>
+            <div key={o} className="tile-box"><button type="button" className={`tile${state(o)}`} disabled={!!given} aria-label={clueRef(o).media.length ? t.play.option(i + 1) : undefined} onClick={() => give(o)}><ClueMedia clue={clueRef(o)} alt="" small plain photo={photoOf(o)} /></button>{imageOf(clueRef(o)) && <Zoom src={imageOf(clueRef(o), photoOf(o))!.src} alt={t.play.option(i + 1)} />}</div>
           ))}</div>
         </div>
       ) : (
