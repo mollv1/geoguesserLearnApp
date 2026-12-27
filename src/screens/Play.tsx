@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Clue, Media } from "../../content/types";
-import { clueRef, CLUES, COUNTRIES, country, DATA, loadClue } from "../data";
+import { clueRef, CLUES, COUNTRIES, country, DATA, loadClue, lookalikesOf, streetViewLink } from "../data";
 import { applyAnswer } from "../engine/progress";
-import { isCorrect, tilesAsPhotos, type Question } from "../engine/questions";
+import { isCorrect, tilesAsPhotos, type ClueRef, type Question } from "../engine/questions";
 import { points, SPEED_WINDOW_MS } from "../engine/score";
 import { planSession, requeue, scoreKey, type SessionConfig, type Step } from "../engine/session";
 import { listNames, t } from "../i18n";
@@ -37,7 +37,7 @@ export function Play({ config }: { config: SessionConfig }) {
     update(() => next);
     setScore(s); setAsked(asked + 1);
     if (ok) setRight(right + 1);
-    else if (config.mode === "learn" && steps.length < 30) setSteps(requeue(steps, at, q, DATA, next, now, Math.random));
+    else if (config.mode === "learn" && steps.length < 30) setSteps(requeue(steps, at, q, DATA, next, now, Math.random, config.duel ? config.countries : undefined));
     return ok;
   };
   const left = best - score;
@@ -61,21 +61,31 @@ const useClue = (id: string | undefined) => {
   useEffect(() => { let on = true; setClue(null); if (id) void loadClue(id).then((c) => on && setClue(c)); return () => { on = false; }; }, [id]);
   return clue;
 };
+/** Freie Fotos vom Google-Auto gibt es nicht. Diese Seite zeigt zu jedem Land ein Bild. */
+const CAR_IMAGES = "https://geometas.com/metas/categories/google_car/";
 const others = (codes: string[], not: string) => { const n = codes.filter((c) => c !== not).map((c) => country(c).name); return n.length > 8 ? [...n.slice(0, 7), `${n.length - 7} weiteren`] : n; };
+
+/** Öffnet das echte Google-Auto. Jedes Antippen nimmt einen anderen Ort. */
+function CarLink({ code, clue, hint }: { code: string; clue: string; hint?: boolean }) {
+  const [url, setUrl] = useState(() => streetViewLink(code, clue === "car:rift"));
+  if (!url) return null;
+  return <p className="car-link"><a className="btn btn-alt" href={url} target="_blank" rel="noreferrer" onClick={() => setTimeout(() => setUrl(streetViewLink(code, clue === "car:rift")))}>{t.play.carLook}</a>{hint && <small>{t.play.carHint}</small>}</p>;
+}
 
 function Intro({ clueId, code, next }: { clueId: string; code: string; next: () => void }) {
   const clue = useClue(clueId), ref = clueRef(clueId), also = others(ref.countries, code);
-  const [seed] = useState(Math.random), photo = pickPhoto(ref, code, seed);
+  const [seed] = useState(Math.random), photo = pickPhoto(ref, code, seed), drawing = photo && ref.media.some((m) => m.kind === "svg");
   return (
     <>
-      <div className={photo ? "stage stage-pair" : "stage"}><ClueMedia clue={ref} alt={ref.title} photo={photo} />{photo && <ClueMedia clue={ref} alt="" small />}</div>
+      <div className={drawing ? "stage stage-pair" : "stage"}><ClueMedia clue={ref} alt={ref.title} photo={photo} />{drawing && <ClueMedia clue={ref} alt="" small />}</div>
       <section className="panel intro">
         <p className="tag">{t.play.intro}: {t.categories[ref.category]}</p>
         <h1 className="town">{country(code).name}</h1>
-        {ref.category !== "flag" && <h2>{ref.title}</h2>}
+        {<h2>{ref.title}</h2>}
         <p>{clue?.explanation}</p>
         {clue?.mnemonic && <p className="memo"><b>{t.play.memo}:</b> {clue.mnemonic}</p>}
         {also.length > 0 && <p className="muted">{t.play.alsoIn} {listNames(also)}.</p>}
+        {ref.category === "car" && <CarLink code={code} clue={clueId} />}
         {photo && <PhotoCredit photo={photo} />}
         <button type="button" className="btn btn-main" onClick={next}>{t.play.introNext}</button>
       </section>
@@ -89,7 +99,7 @@ function Ask({ q, answer, next }: { q: Question; answer: (q: Question, given: st
   const [mark, setMark] = useState<string | null>(null);
   const shown = useRef(performance.now());
   const ref = clueRef(q.clueId);
-  const [seed] = useState(Math.random);
+  const seed = q.shot;
   const tiles = q.type === "country-to-image";
   const withPhotos = tiles && tilesAsPhotos(q.options.map(clueRef), ref, q.country);
   const photoOf = (o: string): Media | undefined => (withPhotos ? pickPhoto(clueRef(o), o === q.clueId ? q.country : undefined, seed) : undefined);
@@ -119,6 +129,7 @@ function Ask({ q, answer, next }: { q: Question; answer: (q: Question, given: st
         <>
           <div className={q.type === "map" ? `stage stage-small${given ? " is-gone" : ""}` : "stage"}><ClueMedia clue={ref} alt={t.play.image} photo={photo} /></div>
           <h1 className={`question${q.type === "map" && given ? " is-gone" : ""}`}>{title}</h1>
+          {ref.category === "car" && !given && <CarLink code={q.country} clue={q.clueId} hint />}
           {q.type === "map" ? (
             <div className="answer-map">
               <WorldMap paint={paint} focus={given ? q.country : "all"} onPick={given ? undefined : setMark} label={t.play.map} />
@@ -134,6 +145,9 @@ function Ask({ q, answer, next }: { q: Question; answer: (q: Question, given: st
   );
 }
 
+/** Bild für den Vergleich: Zeichnung, falls vorhanden, sonst ein Foto aus dem richtigen Land. */
+const compared = (clue: ClueRef, code: string, shown?: Media) => (clue.media.some((m) => m.kind === "svg") ? undefined : shown ?? pickPhoto(clue, code, 0));
+
 function Feedback({ q, given, ok, photo, next }: { q: Question; given: string; ok: boolean; photo?: Media; next: () => void }) {
   const clue = useClue(q.clueId), ref = clueRef(q.clueId);
   const button = useRef<HTMLButtonElement>(null);
@@ -143,19 +157,22 @@ function Feedback({ q, given, ok, photo, next }: { q: Question; given: string; o
   const wrongId = ok ? undefined : q.type === "country-to-image" ? given : CLUES.find((c) => c.category === ref.category && c.countries.includes(given))?.id;
   const wrongClue = useClue(wrongId);
   const also = others(ref.countries, q.country);
+  const group = wrongCountry ? lookalikesOf(q.country, wrongCountry) : undefined;
   return (
     <section className={`panel feedback ${ok ? "is-ok" : "is-bad"}${q.type === "map" ? " is-docked" : ""}`} aria-live="assertive">
       <h2>{ok ? `✓ ${t.play.right}` : q.type === "country-to-image" ? `✗ ${t.play.wrong}` : `✗ ${t.play.itWas(country(q.country).name)}`}</h2>
-      {ref.category !== "flag" && <p><b>{ref.title}</b></p>}
+      {<p><b>{ref.title}</b></p>}
       <p>{clue?.explanation}</p>
       {!ok && wrongId && wrongCountry && (
         <div className="compare">
-          <figure><ClueMedia clue={ref} alt={ref.title} small /><figcaption>{country(q.country).name}</figcaption></figure>
-          <figure><ClueMedia clue={clueRef(wrongId)} alt={clueRef(wrongId).title} small /><figcaption>{country(wrongCountry).name}{wrongClue && ref.category !== "flag" ? `: ${wrongClue.title}` : ""}</figcaption></figure>
+          <figure><ClueMedia clue={ref} alt={ref.title} small photo={compared(ref, q.country, photo)} /><figcaption>{country(q.country).name}</figcaption></figure>
+          <figure><ClueMedia clue={clueRef(wrongId)} alt={clueRef(wrongId).title} small photo={compared(clueRef(wrongId), wrongCountry)} /><figcaption>{country(wrongCountry).name}{wrongClue ? `: ${wrongClue.title}` : ""}</figcaption></figure>
         </div>
       )}
+      {group && wrongCountry && <ul className="tell">{[q.country, wrongCountry].map((c) => <li key={c}><b>{country(c).name}:</b> {group.tell[c]}</li>)}</ul>}
       {clue?.mnemonic && <p className="memo"><b>{t.play.memo}:</b> {clue.mnemonic}</p>}
       {also.length > 0 && <p className="muted">{t.play.alsoIn} {listNames(also)}.</p>}
+      {ref.category === "car" && <><CarLink code={q.country} clue={q.clueId} /><p className="muted">{t.play.carVaries} <a href={CAR_IMAGES} target="_blank" rel="noreferrer">{t.play.carLink}</a></p></>}
       {photo && <PhotoCredit photo={photo} />}
       <button ref={button} type="button" className="btn btn-main" onClick={next}>{t.play.next}</button>
     </section>

@@ -14,40 +14,54 @@ type Props = {
   onPick?: (code: string) => void;
   label: string;
   redraw?: unknown;
+  /** Statt der Länder die Regionen eines Landes, mit den Nachbarn als Hintergrund. */
+  layer?: Layer;
 };
 
 const SIZE = 1000;
 const projection = geoMercator().scale(SIZE / (2 * Math.PI)).translate([SIZE / 2, SIZE / 2]);
 const toPath = geoPath(projection);
-type Shape = { code: string; path: Path2D; area: number; box: [[number, number], [number, number]]; main: [[number, number], [number, number]] };
+export type Shape = { code: string; path: Path2D; area: number; box: [[number, number], [number, number]]; main: [[number, number], [number, number]] };
+
+type Box = [number, number, number, number];
+type Layer = { shapes: Shape[]; points: Map<string, [number, number]>; back: Shape[]; /** Ausschnitt für «ganzes Land». */ view: Box };
 
 /** Alle Flächen werden einmal projiziert. Beim Verschieben und Zoomen ändert sich nur die Transformation. */
-let cached: Shape[] | undefined;
-function shapes(): Shape[] {
-  return (cached ??= Object.entries(SHAPES).map(([code, polys]) => {
+const project = (polygons: Record<string, number[][][][]>): Shape[] =>
+  Object.entries(polygons).map(([code, polys]) => {
     const geo = { type: "MultiPolygon" as const, coordinates: polys };
     const box = toPath.bounds(geo);
     let main = box, area = 0;
     for (const p of polys) { const one = { type: "Polygon" as const, coordinates: p }, a = Math.abs(toPath.area(one)); if (a > area) { area = a; main = toPath.bounds(one); } }
     return { code, path: new Path2D(toPath(geo) ?? ""), area, box, main };
-  }));
+  });
+let cached: Shape[] | undefined;
+const shapes = () => (cached ??= project(SHAPES));
+
+/** Karte der Regionen eines Landes. view: [West, Nord, Ost, Süd], falls das ganze Land zu klein erscheinen würde. */
+export function regionLayer(country: string, polygons: Record<string, number[][][][]>, centers: { code: string; center: [number, number] }[], view?: Box): Layer {
+  const own = project(polygons), back = shapes().filter((s) => s.code !== country);
+  const a = view && projection([view[0], view[1]])!, b = view && projection([view[2], view[3]])!;
+  const box: Box = a && b ? [a[0], a[1], b[0], b[1]] : [Math.min(...own.map((s) => s.box[0][0])), Math.min(...own.map((s) => s.box[0][1])), Math.max(...own.map((s) => s.box[1][0])), Math.max(...own.map((s) => s.box[1][1]))];
+  return { shapes: own, back, view: box, points: new Map(centers.map((c) => [c.code, projection(c.center) as [number, number]])) };
 }
 const TOP = projection([0, 78])![1], BOTTOM = projection([0, -57])![1];
-const points = new Map(COUNTRIES.map((c) => [c.code, projection(c.center) as [number, number]]));
+const countryPoints = new Map(COUNTRIES.map((c) => [c.code, projection(c.center) as [number, number]]));
 const VIEWS: Record<Continent, [number, number, number, number]> = {
   europe: [-24, 66, 42, 35], asia: [32, 53, 146, -9], africa: [-19, 37, 52, -35], "north-america": [-128, 58, -58, 7], "south-america": [-83, 13, -34, -55], oceania: [112, -4, 180, -48],
 };
 
-export function WorldMap({ paint, focus = "all", onPick, label, redraw }: Props) {
+export function WorldMap({ paint, focus = "all", onPick, label, redraw, layer }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const api = useRef<{ draw: () => void; fly: (f: string, animate: boolean) => void; by: (k: number) => void }>(null);
   const latest = useRef({ paint, onPick });
   latest.current = { paint, onPick };
-  const all = useMemo(shapes, []);
+  const all = useMemo(() => layer?.shapes ?? shapes(), [layer]);
 
   useEffect(() => {
     const canvas = ref.current!, ctx = canvas.getContext("2d")!;
     let w = 0, h = 0, dpr = 1, tf: ZoomTransform = zoomIdentity, frame = 0, minK = 1;
+    const points = layer?.points ?? countryPoints;
     const shapeOf = new Map(all.map((s) => [s.code, s]));
     /** Kleine Länder bekommen einen Punkt, solange ihre Fläche zu klein zum Antippen ist. */
     const isDot = (code: string) => { const s = shapeOf.get(code); return !s || Math.sqrt(s.area) * tf.k < 9; };
@@ -60,6 +74,7 @@ export function WorldMap({ paint, focus = "all", onPick, label, redraw }: Props)
       ctx.setTransform(dpr * tf.k, 0, 0, dpr * tf.k, dpr * tf.x, dpr * tf.y);
       const x0 = -tf.x / tf.k, y0 = -tf.y / tf.k, x1 = x0 + w / tf.k, y1 = y0 + h / tf.k;
       const seen = all.filter((s) => s.box[1][0] > x0 && s.box[0][0] < x1 && s.box[1][1] > y0 && s.box[0][1] < y1);
+      if (layer) { ctx.globalAlpha = 0.75; ctx.fillStyle = v("--land-off"); for (const s of layer.back) if (s.box[1][0] > x0 && s.box[0][0] < x1 && s.box[1][1] > y0 && s.box[0][1] < y1) ctx.fill(s.path); ctx.globalAlpha = 1; }
       ctx.lineJoin = "round"; ctx.strokeStyle = v("--border"); ctx.lineWidth = 0.7 / tf.k;
       for (const s of seen) {
         const p = latest.current.paint.get(s.code);
@@ -96,11 +111,11 @@ export function WorldMap({ paint, focus = "all", onPick, label, redraw }: Props)
     const sel = select(canvas).call(z).on("dblclick.zoom", null);
 
     const fit = (x0: number, y0: number, x1: number, y1: number, pad = 0.94) => {
-      const k = Math.max(minK, Math.min((w * pad) / (x1 - x0), (h * pad) / (y1 - y0), minK * 60));
+      const k = Math.max(minK, Math.min((w * pad) / (x1 - x0), (h * pad) / (y1 - y0), minK * (layer ? 400 : 60)));
       return zoomIdentity.translate(w / 2 - (k * (x0 + x1)) / 2, h / 2 - (k * (y0 + y1)) / 2).scale(k);
     };
     const target = (f: string): ZoomTransform => {
-      if (f === "all") return fit(0, TOP, SIZE, BOTTOM, 1);
+      if (f === "all") return layer ? fit(...layer.view) : fit(0, TOP, SIZE, BOTTOM, 1);
       if (f in VIEWS) { const [a, b, c, d] = VIEWS[f as Continent], p = projection([a, b])!, q = projection([c, d])!; return fit(p[0], p[1], q[0], q[1], 1); }
       const s = shapeOf.get(f), p = points.get(f);
       if (s && Math.sqrt(s.area) > 1.5) { const mx = (s.main[1][0] - s.main[0][0]) * 0.9 + 6, my = (s.main[1][1] - s.main[0][1]) * 0.9 + 6; return fit(s.main[0][0] - mx, s.main[0][1] - my, s.main[1][0] + mx, s.main[1][1] + my); }
@@ -122,7 +137,7 @@ export function WorldMap({ paint, focus = "all", onPick, label, redraw }: Props)
       w = r.width; h = r.height; dpr = Math.min(3, devicePixelRatio || 1);
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       minK = Math.min(w / SIZE, h / (BOTTOM - TOP));
-      z.scaleExtent([minK, minK * 80]).translateExtent([[-60, TOP - 40], [SIZE + 60, BOTTOM + 40]]);
+      z.scaleExtent([minK, minK * (layer ? 600 : 80)]).translateExtent([[-60, TOP - 40], [SIZE + 60, BOTTOM + 40]]);
       if (mid && flying) fly(flying, false); else if (mid) sel.call(z.translateTo, mid[0], mid[1]); else { first = false; fly(focusRef.current, false); }
       paintNow();
     });
@@ -145,7 +160,7 @@ export function WorldMap({ paint, focus = "all", onPick, label, redraw }: Props)
     api.current = { draw, fly, by: (k) => { if (calm.matches) sel.call(z.scaleBy, k); else sel.transition().duration(200).call(z.scaleBy, k); } };
     void document.fonts?.ready.then(draw);
     return () => { resize.disconnect(); cancelAnimationFrame(frame); canvas.removeEventListener("click", click); sel.on(".zoom", null); };
-  }, [all]);
+  }, [all, layer]);
 
   const focusRef = useRef<string>(focus);
   const mounted = useRef(false);

@@ -1,8 +1,9 @@
 import { createContext, useContext } from "react";
 import type { Progress } from "../engine/progress";
+import type { RegionMode } from "../engine/regions";
 import type { SessionConfig } from "../engine/session";
 
-export type Screen = { name: "home" } | { name: "list" } | { name: "country"; code: string } | { name: "play"; config: SessionConfig; run: number } | { name: "settings" } | { name: "formula" } | { name: "credits" };
+export type Screen = { name: "home" } | { name: "list" } | { name: "country"; code: string } | { name: "play"; config: SessionConfig; run: number } | { name: "regions" } | { name: "region"; code: string } | { name: "region-play"; code: string; mode: RegionMode; run: number } | { name: "settings" } | { name: "formula" } | { name: "credits" };
 export type AppState = {
   progress: Progress;
   update: (change: (p: Progress) => Progress) => void;

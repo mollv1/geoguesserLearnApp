@@ -16,4 +16,4 @@ npm run dev     # im Browser
 npm run check   # Inhalte prüfen, bauen, testen
 ```
 
-Merkmale stehen in `content/visual.ts`, Länder und Grunddaten in `content/countries.ts`, die Zeichnungen in `content/draw.ts`.
+Merkmale stehen in `content/visual.ts`, `content/pro.ts` (Strassenbilder) und `content/signs.ts` (Wegweiser), Regionen in `content/regions.ts`, Länder und Grunddaten in `content/countries.ts`, die Zeichnungen in `content/draw.ts`.

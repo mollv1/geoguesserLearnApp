@@ -1,8 +1,8 @@
 /** Datenmodell der Inhalte. Ausgangspunkt: Kapitel 7 im Master-Prompt. */
 export type Category =
-  | "bollard" | "plate" | "chevron" | "crossing-sign" | "warning-sign" | "stop-sign"
+  | "scene" | "sign" | "bollard" | "plate" | "chevron" | "crossing-sign" | "warning-sign" | "stop-sign"
   | "road-line" | "pole" | "car" | "taxi" | "script" | "street-word"
-  | "tld" | "phone-code" | "side" | "flag";
+  | "tld" | "phone-code" | "side";
 
 export type Confidence = "high" | "medium" | "unverified";
 
@@ -48,9 +48,11 @@ export type Country = {
   /** Mittelpunkt [Länge, Breite] für Punkt-Marker und Kartenflug. */
   center: [number, number];
   neighbours: string[];
+  /** Länder, die zum Verwechseln ähnlich aussehen (content/lookalikes.ts). */
+  similar: string[];
 };
 
 export type Continent = "europe" | "asia" | "africa" | "north-america" | "south-america" | "oceania";
 
 /** Kategorien, bei denen für jedes Land bekannt ist, was gilt. */
-export const COMPLETE_CATEGORIES: Category[] = ["tld", "phone-code", "side", "flag"];
+export const COMPLETE_CATEGORIES: Category[] = ["tld", "phone-code", "side"];

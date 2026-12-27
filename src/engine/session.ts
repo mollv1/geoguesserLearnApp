@@ -1,11 +1,11 @@
-import type { Category, Country } from "../../content/types";
+import { COMPLETE_CATEGORIES, type Category, type Country } from "../../content/types";
 import { autoLevel, cardKey } from "./mastery";
 import type { CardState, Progress } from "./progress";
 import { buildQuestion, categoryIndex, isSafeDistractor, pickType, shuffle, type ClueRef, type Level, type Question, type Random } from "./questions";
 import { isDue } from "./srs";
 
 export type Mode = "learn" | "quiz";
-export type SessionConfig = { mode: Mode; countries: string[]; category?: Category };
+export type SessionConfig = { mode: Mode; countries: string[]; category?: Category; /** Nur diese Länder gegeneinander, auf hoher Stufe und ohne reine Textmerkmale. */ duel?: boolean };
 export type Step = { kind: "intro"; country: string; clueId: string } | { kind: "question"; question: Question };
 
 export const ROUND = 10;
@@ -15,7 +15,7 @@ const MIX_UP_TO = 3;
 const MIXED_IN = 5;
 
 type Data = { countries: Country[]; clues: ClueRef[] };
-type Card = { country: string; clue: ClueRef; card?: CardState; /** Gewähltes Land, mit dem verglichen wird. */ versus?: string; versusUsed?: boolean };
+type Card = { country: string; clue: ClueRef; card?: CardState; /** Gewähltes Land, mit dem verglichen wird. */ versus?: string; versusUsed?: boolean; /** Wiederholung mit einem anderen Foto. */ shot?: number };
 
 /** Merkmale ähnlicher Länder zum Vergleich: gleiche Kategorie, anderes Land, nie auch im gewählten Land gültig. */
 function comparisons(own: Card[], chosen: string[], data: Data, p: Progress, random: Random): Card[] {
@@ -30,7 +30,7 @@ function comparisons(own: Card[], chosen: string[], data: Data, p: Progress, ran
         if (!c || chosen.includes(code)) continue;
         const card = p.cards[cardKey(code, k.id)];
         const confused = p.confusions[`${country}>${code}`] || p.confusions[`${code}>${country}`];
-        const w = (confused ? 5 : 0) + (home.neighbours.includes(code) ? 3 : 0) + (c.continent === home.continent ? 2 : 0) + (card ? 1.5 : 0) + (c.coverage === "full" ? 1 : 0) + random();
+        const w = (confused ? 5 : 0) + (home.similar.includes(code) ? 6 : 0) + (home.neighbours.includes(code) ? 3 : 0) + (c.continent === home.continent ? 2 : 0) + (card ? 1.5 : 0) + (c.coverage === "full" ? 1 : 0) + random();
         options.push({ x: { country: code, clue: k, card, versus: country }, w });
       }
     }
@@ -40,14 +40,29 @@ function comparisons(own: Card[], chosen: string[], data: Data, p: Progress, ran
   return out;
 }
 
+/** Füllt eine kurze Runde auf: Merkmale mit mehreren Fotos kommen mit einem anderen Bild nochmals dran. */
+function repeatPhotos(cards: Card[], size: number, random: Random): Card[] {
+  const photos = (x: Card) => x.clue.media.filter((m) => m.kind === "photo" && m.country === x.country).length;
+  const rich = cards.filter((x) => photos(x) > 1), out = [...cards];
+  if (!rich.length) return out;
+  const start = new Map(rich.map((x) => [x, random()]));
+  for (let i = 0; out.length < size && i < size * 2; i++) {
+    const x = rich[i % rich.length], round = Math.floor(i / rich.length) + 1;
+    if (round >= photos(x)) continue;
+    out.push({ ...x, shot: (start.get(x)! + round / photos(x)) % 1 });
+  }
+  rich.forEach((x) => { out[out.indexOf(x)] = { ...x, shot: start.get(x)! }; });
+  return out;
+}
+
 /** Stellt eine Runde zusammen. Lernen: Fälliges zuerst, dann Neues mit kurzer Einführung. Quiz: gemischt aus allem. */
 export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Date, random: Random): Step[] {
   const pool: Card[] = cfg.countries.flatMap((country) => data.clues
-    .filter((c) => c.countries.includes(country) && (!cfg.category || c.category === cfg.category) && c.confidence !== "unverified")
+    .filter((c) => c.countries.includes(country) && (!cfg.category || c.category === cfg.category) && (!cfg.duel || !COMPLETE_CATEGORIES.includes(c.category)) && c.confidence !== "unverified")
     .map((clue) => ({ country, clue, card: p.cards[cardKey(country, clue.id)] })));
   const mixed = shuffle(pool, random);
   const useful = (a: Card, b: Card) => b.clue.usefulness - a.clue.usefulness || a.clue.difficulty - b.clue.difficulty;
-  const mix = cfg.countries.length <= MIX_UP_TO;
+  const mix = !cfg.duel && cfg.countries.length <= MIX_UP_TO;
   const size = mix ? ROUND - MIXED_IN : ROUND, fresher = mix ? 3 : NEW_PER_ROUND;
   let picked: Card[];
   if (cfg.mode === "learn") {
@@ -64,6 +79,7 @@ export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Da
   if (mix) {
     const own: Card[] = [], seen = new Set<string>();
     for (const x of picked) if (own.length < size && !seen.has(x.clue.id)) { seen.add(x.clue.id); own.push(x); }
+    own.splice(0, own.length, ...repeatPhotos(own, size, random));
     const other = comparisons(own, cfg.countries, data, p, random);
     // Paarweise, damit das Vergleichsland gleich neben dem gewählten eingeführt wird.
     picked = own.flatMap((x) => {
@@ -73,17 +89,20 @@ export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Da
     });
   }
 
+  if (!mix) picked = repeatPhotos(picked, ROUND, random);
+
   const steps: Step[] = [];
   const intros: Step[] = [];
   const usedClues = new Set<string>();
   let count = 0;
   for (const x of picked) {
     if (count >= ROUND) break;
-    if (usedClues.has(x.clue.id) && picked.length > ROUND) continue;
-    const q = questionFor(x.country, x.clue, cfg.mode, data, p, now, random, x.versus, mix && !cfg.countries.includes(x.country));
+    const again = usedClues.has(x.clue.id);
+    if (again && picked.length > ROUND && x.shot === undefined) continue;
+    const q = questionFor(x.country, x.clue, cfg.mode, data, p, now, random, x.versus, mix && !cfg.countries.includes(x.country), cfg.duel ? cfg.countries : undefined, x.shot);
     if (!q) continue;
     usedClues.add(x.clue.id); count++;
-    if (cfg.mode === "learn" && !x.card) intros.push({ kind: "intro", country: x.country, clueId: x.clue.id }, { kind: "question", question: q });
+    if (cfg.mode === "learn" && !x.card && !again) intros.push({ kind: "intro", country: x.country, clueId: x.clue.id }, { kind: "question", question: q });
     else steps.push({ kind: "question", question: q });
   }
   if (mix) steps.splice(0, steps.length, ...shuffle(steps, random));
@@ -97,27 +116,27 @@ export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Da
   return [...out, ...steps];
 }
 
-export function questionFor(country: string, clue: ClueRef, mode: Mode, data: Data, p: Progress, now: Date, random: Random, include?: string, nameIt = false): Question | null {
-  const level: Level = p.settings.level || Math.max(autoLevel(p.cards[cardKey(country, clue.id)], now), mode === "quiz" || include ? 2 : 1) as Level;
+export function questionFor(country: string, clue: ClueRef, mode: Mode, data: Data, p: Progress, now: Date, random: Random, include?: string, nameIt = false, only?: string[], shot?: number): Question | null {
+  const level: Level = p.settings.level || Math.max(autoLevel(p.cards[cardKey(country, clue.id)], now), only ? 3 : mode === "quiz" || include ? 2 : 1) as Level;
   const confusedWith = Object.entries(p.confusions).filter(([k]) => k.startsWith(`${country}>`) || k.endsWith(`>${country}`)).map(([k]) => k.replace(country, "").replace(">", ""));
-  const picked = pickType(level, p.settings.mapQuestions, random);
+  const picked = pickType(level, p.settings.mapQuestions && !only, random);
   // Vergleichsländer fragen nach dem Land, sonst verriete schon die Frage, worum es geht.
   const first = nameIt && picked === "country-to-image" ? "image-to-country" : picked;
   for (const type of [first, "image-to-country", "country-to-image"] as const) {
-    const q = buildQuestion({ type, clue, country, level, ...data, confusedWith, include, random });
+    const q = buildQuestion({ type, clue, country, level, ...data, confusedWith, include, only, shot, random });
     if (q) return q;
   }
   return p.settings.mapQuestions ? buildQuestion({ type: "map", clue, country, level, ...data, random }) : null;
 }
 
 /** Falsch beantwortete Fragen kommen in derselben Runde einmal neu gemischt zurück. */
-export function requeue(steps: Step[], at: number, q: Question, data: Data, p: Progress, now: Date, random: Random): Step[] {
+export function requeue(steps: Step[], at: number, q: Question, data: Data, p: Progress, now: Date, random: Random, only?: string[]): Step[] {
   const clue = data.clues.find((c) => c.id === q.clueId);
-  const again = clue && questionFor(q.country, clue, "learn", data, p, now, random);
+  const again = clue && questionFor(q.country, clue, "learn", data, p, now, random, undefined, false, only);
   if (!again) return steps;
   const pos = Math.min(steps.length, at + 4);
   return [...steps.slice(0, pos), { kind: "question", question: again }, ...steps.slice(pos)];
 }
 
 /** Schlüssel für den Highscore: gleiche Auswahl, gleicher Rekord. */
-export const scoreKey = (cfg: SessionConfig) => `${cfg.mode}:${cfg.category ?? "all"}:${[...cfg.countries].sort().join("")}`;
+export const scoreKey = (cfg: SessionConfig) => `${cfg.duel ? "duel" : cfg.mode}:${cfg.category ?? "all"}:${[...cfg.countries].sort().join("")}`;

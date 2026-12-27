@@ -7,6 +7,8 @@ import { appliesTo, buildQuestion, categoryIndex, isCorrect, isSafeDistractor, p
 import { points } from "../src/engine/score";
 import { planSession, requeue, ROUND, scoreKey } from "../src/engine/session";
 import { newCard, retrievability, review } from "../src/engine/srs";
+import type { RegionClue } from "../content/regions";
+import { applyRegionAnswer, holdsIn, isRegionCorrect, planRegions, regionMastery, regionQuestion, REGION_ROUND, type Region } from "../src/engine/regions";
 import { isNewer } from "../src/ui/update";
 import { validateContent } from "../scripts/validate";
 
@@ -64,7 +66,7 @@ describe("Falschantworten", () => {
     expect(q.options.some((o) => ["DE", "CZ", "SK", "UA", "LT", "BY", "RU"].includes(o))).toBe(true);
   });
   it("lässt bei Kartenfragen jedes zutreffende Land gelten", () => {
-    const q: Question = { type: "map", clueId: "stop-sign:alto", country: "MX", level: 4, options: [], answer: "MX" };
+    const q: Question = { type: "map", clueId: "stop-sign:alto", country: "MX", level: 4, options: [], answer: "MX", shot: 0 };
     expect(isCorrect(q, "GT", clue("stop-sign:alto"))).toBe(true);
     expect(isCorrect(q, "BR", clue("stop-sign:alto"))).toBe(false);
   });
@@ -116,7 +118,7 @@ describe("Beherrschung", () => {
 });
 
 describe("Antwort verbuchen", () => {
-  const q: Question = { type: "image-to-country", clueId: "tld:.pl", country: "PL", level: 2, options: ["PL", "CZ", "SK", "DE"], answer: "PL" };
+  const q: Question = { type: "image-to-country", clueId: "tld:.pl", country: "PL", level: 2, options: ["PL", "CZ", "SK", "DE"], answer: "PL", shot: 0 };
   it("zählt eine Verwechslung bei beiden Ländern", () => {
     let p = emptyProgress();
     p.cards[cardKey("CZ", "tld:.cz")] = card(Array(4).fill([true, 2, 4]));
@@ -161,9 +163,9 @@ describe("Runde", () => {
   });
   it("nimmt fällige Karten zuerst", () => {
     let p = emptyProgress();
-    p = applyAnswer(p, { type: "image-to-country", clueId: "flag:PL", country: "PL", level: 1, options: ["PL", "BR", "JP"], answer: "PL" }, "PL", true, false, clues, NOW);
+    p = applyAnswer(p, { type: "image-to-country", clueId: "tld:.pl", country: "PL", level: 1, options: ["PL", "BR", "JP"], answer: "PL", shot: 0 }, "PL", true, false, clues, NOW);
     const steps = planSession({ mode: "learn", countries: ["PL"] }, data, p, later(60), seeded(6));
-    expect(steps.some((s) => s.kind === "question" && s.question.clueId === "flag:PL")).toBe(true);
+    expect(steps.some((s) => s.kind === "question" && s.question.clueId === "tld:.pl")).toBe(true);
   });
   it("liefert für jedes Land eine spielbare Runde", () => {
     for (const c of countries) for (const mode of ["learn", "quiz"] as const)
@@ -194,7 +196,7 @@ describe("Runde", () => {
 
 describe("Spielstand", () => {
   it("übersteht Speichern und Laden", () => {
-    const p = applyAnswer(emptyProgress(), { type: "map", clueId: "flag:JP", country: "JP", level: 4, options: [], answer: "JP" }, "JP", true, true, clues, NOW);
+    const p = applyAnswer(emptyProgress(), { type: "map", clueId: "tld:.jp", country: "JP", level: 4, options: [], answer: "JP", shot: 0 }, "JP", true, true, clues, NOW);
     expect(parseProgress(JSON.stringify(p))).toEqual(p);
   });
   it("ergänzt fehlende Felder älterer Stände", () => {
@@ -227,4 +229,75 @@ it("vergleicht Versionen", () => {
   expect(isNewer("v0.10.0", "0.9.3")).toBe(true);
   expect(isNewer("0.1.0", "0.1.0")).toBe(false);
   expect(isNewer("0.1.0", "0.2.0")).toBe(false);
+});
+
+describe("Auswahl nach dem Vorbild der Profis", () => {
+  const rounds = (cfg: Parameters<typeof planSession>[0], seeds = 20) => Array.from({ length: seeds }, (_, i) => planSession(cfg, { countries, clues }, emptyProgress(), NOW, seeded(i + 1)).flatMap((s) => (s.kind === "question" ? [s.question] : [])));
+  it("fragt nichts ab, was die Schrift schon verrät", () => {
+    for (const id of ["stop-sign:jp", "stop-sign:th", "stop-sign:stop", "plate:eu"]) expect(clue(id)).toBeUndefined();
+    expect(clues.some((c) => (c.category as string) === "flag")).toBe(false);
+  });
+  it("zeigt Autos, Taxis und Kennzeichen nie als Zeichnung", () => {
+    for (const c of clues.filter((x) => ["plate", "taxi", "car"].includes(x.category))) expect(c.media.every((m) => m.kind === "photo"), c.id).toBe(true);
+  });
+  it("stellt Indien, Nepal und Bangladesch einander gegenüber", () => {
+    const qs = rounds({ mode: "quiz", countries: ["IN"], category: "scene" }).flat().filter((q) => q.type === "image-to-country");
+    expect(qs.length).toBeGreaterThan(40);
+    for (const q of qs) expect(q.options.filter((o) => ["IN", "NP", "BD", "LK", "PK", "BT"].includes(o)).length, q.options.join()).toBeGreaterThanOrEqual(3);
+  });
+  it("lässt beim Duell nur ähnliche Länder und keine reinen Textmerkmale zu", () => {
+    const group = ["IN", "NP", "BD", "LK", "PK", "BT"];
+    for (const qs of rounds({ mode: "learn", duel: true, countries: group })) {
+      expect(qs.length).toBeGreaterThanOrEqual(8);
+      for (const q of qs) {
+        expect(["tld", "phone-code", "side"]).not.toContain(clue(q.clueId).category);
+        if (q.type === "image-to-country" && clue(q.clueId).category === "scene") expect(q.options.every((o) => group.includes(o))).toBe(true);
+      }
+    }
+  });
+  it("wiederholt ein Strassenbild in einer Runde nur mit einem anderen Foto", () => {
+    for (const qs of rounds({ mode: "quiz", countries: ["IN"], category: "scene" })) {
+      const shown = qs.filter((q) => q.clueId === "scene:in").map((q) => { const all = photosFrom(clue(q.clueId), q.country); return all[Math.floor(q.shot * all.length)].src; });
+      expect(new Set(shown).size).toBe(shown.length);
+    }
+  });
+});
+
+describe("Regionen", () => {
+  const data = JSON.parse(readFileSync("src/generated/regions.json", "utf8")) as { countries: { code: string; regions: Region[] }[]; clues: RegionClue[] };
+  const of = (code: string) => ({ clues: data.clues.filter((c) => c.country === code), regions: data.countries.find((c) => c.code === code)!.regions });
+
+  it("hat in jeder Auswahl genau eine richtige Antwort", () => {
+    const random = seeded(7);
+    for (const c of data.clues) for (const type of ["region", "clue"] as const) for (const level of [1, 3] as const) for (let i = 0; i < 5; i++) {
+      const { clues: own, regions } = of(c.country), q = regionQuestion(type, c, own, regions, level, random);
+      if (!q) continue;
+      expect(new Set(q.options).size).toBe(4);
+      expect(q.options.filter((o) => isRegionCorrect(q, o, own))).toEqual([type === "region" ? q.region : c.id]);
+    }
+  });
+
+  it("nimmt auf der Karte jede Region an, in der das Merkmal vorkommt", () => {
+    const { clues: own, regions } = of("IN"), c = own.find((x) => x.id === "region:IN:script:bn")!;
+    const q = regionQuestion("tap", c, own, regions, 1, seeded(2))!;
+    for (const r of regions) expect(isRegionCorrect(q, r.code, own)).toBe(holdsIn(c, r.code));
+    expect(isRegionCorrect(q, "IN-TN", own)).toBe(false);
+  });
+
+  it("plant für jedes Land Runden mit Einführung vor der ersten Frage", () => {
+    for (const { code } of data.countries) {
+      const { clues: own, regions } = of(code), seen = new Set<string>(), p = emptyProgress();
+      const learn = planRegions("learn", own, regions, p, NOW, seeded(3)), quiz = planRegions("quiz", own, regions, p, NOW, seeded(4));
+      for (const s of learn) if (s.kind === "intro") seen.add(s.clueId); else expect(seen.has(s.question.clueId)).toBe(true);
+      expect(learn.filter((s) => s.kind === "question").length).toBeGreaterThanOrEqual(5);
+      expect(quiz.length).toBe(Math.min(REGION_ROUND, own.length));
+    }
+  });
+
+  it("verbucht Antworten, ohne die Beherrschung des Landes zu verändern", () => {
+    const { clues: own, regions } = of("BR"), q = regionQuestion("tap", own[0], own, regions, 2, seeded(5))!;
+    const p = applyRegionAnswer(emptyProgress(), q, "BR", true, false, regions.length, NOW);
+    expect(regionMastery(own, p, NOW).learned).toBe(1);
+    expect(countryMastery("BR", clues, p, NOW)).toEqual(countryMastery("BR", clues, emptyProgress(), NOW));
+  });
 });

@@ -9,14 +9,14 @@ export const pickPhoto = (clue: ClueRef, country: string | undefined, seed: numb
   return all[Math.floor(seed * all.length)];
 };
 
-/** Das Bild, das ein Merkmal zeigt: Foto oder Zeichnung. */
-export const imageOf = (clue: ClueRef, photo?: Media) => photo ?? clue.media.find((m) => m.kind === "svg");
+/** Das Bild, das ein Merkmal zeigt: Foto oder Zeichnung. Manche Merkmale haben nur Fotos. */
+export const imageOf = (clue: ClueRef, photo?: Media) => photo ?? clue.media.find((m) => m.kind === "svg") ?? clue.media[0];
 
 /** Zeigt ein Merkmal: Foto, Zeichnung oder grosser Text. alt verrät nie die Lösung. plain: Bild ohne Vergrössern, zum Beispiel in einer Antwort. */
 export function ClueMedia({ clue, alt, small, photo, plain }: { clue: ClueRef; alt: string; small?: boolean; photo?: Media; plain?: boolean }) {
   const image = imageOf(clue, photo);
   if (image) {
-    const img = <img className={clue.category === "flag" ? "media media-flag" : "media"} src={image.src} alt={alt} draggable={false} />;
+    const img = <img className={clue.category === "scene" ? "media media-scene" : "media"} src={image.src} alt={alt} draggable={false} />;
     return plain ? img : <Zoom src={image.src} alt={alt}>{img}</Zoom>;
   }
   const long = (clue.text?.length ?? 0) > 16;

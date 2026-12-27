@@ -14,6 +14,8 @@ export type Question = {
   /** Ländercodes oder Merkmal-IDs. Leer bei Kartenfragen. */
   options: string[];
   answer: string;
+  /** 0 bis 1: welches Foto gezeigt wird. Bei Wiederholungen kommt so ein anderes Bild. */
+  shot: number;
 };
 
 const OPTION_COUNT: Record<Level, number> = { 1: 3, 2: 4, 3: 5, 4: 6 };
@@ -53,10 +55,10 @@ export function categoryIndex(clues: ClueRef[]): Map<string, Set<string>> {
   return m;
 }
 
-type BuildInput = { type: QuestionType; clue: ClueRef; country: string; level: Level; countries: Country[]; clues: ClueRef[]; confusedWith?: string[]; /** Land, das als Antwort zur Wahl stehen soll, sofern es sicher falsch ist. */ include?: string; random: Random };
+type BuildInput = { type: QuestionType; clue: ClueRef; country: string; level: Level; countries: Country[]; clues: ClueRef[]; confusedWith?: string[]; /** Land, das als Antwort zur Wahl stehen soll, sofern es sicher falsch ist. */ include?: string; /** Nur diese Länder als falsche Antworten, wenn genug davon sicher falsch sind. */ only?: string[]; shot?: number; random: Random };
 
 export function buildQuestion(q: BuildInput): Question | null {
-  const base = { type: q.type, clueId: q.clue.id, country: q.country, level: q.level };
+  const base = { type: q.type, clueId: q.clue.id, country: q.country, level: q.level, shot: q.shot ?? q.random() };
   if (q.type === "map") return { ...base, options: [], answer: q.country };
   const wanted = OPTION_COUNT[q.level] - 1;
   const home = q.countries.find((c) => c.code === q.country);
@@ -65,19 +67,23 @@ export function buildQuestion(q: BuildInput): Question | null {
   if (q.type === "image-to-country") {
     const known = categoryIndex(q.clues);
     const safe = shuffle(q.countries.filter((c) => isSafeDistractor(q.clue, c.code, known)), q.random);
-    const closeness = (c: Country) => (q.confusedWith?.includes(c.code) ? 4 : 0) + (home.neighbours.includes(c.code) ? 2 : 0) + (c.continent === home.continent ? 1 : 0);
+    const closeness = (c: Country) => (home.similar.includes(c.code) ? 5 : 0) + (q.confusedWith?.includes(c.code) ? 4 : 0) + (home.neighbours.includes(c.code) ? 2 : 0) + (c.continent === home.continent ? 1 : 0);
+    /** Stufe 2: ähnliche und verwechselte Länder zuerst, dann der gleiche Kontinent, sonst zufällig. */
+    const step = (c: Country) => (closeness(c) >= 4 ? 2 : Math.min(1, closeness(c)));
     const main = (c: Country) => (c.coverage === "full" ? 0 : 1);
     const ranked = safe.sort((a, b) =>
       q.level === 1 ? main(a) - main(b) || Math.min(1, closeness(a)) - Math.min(1, closeness(b))
-        : q.level === 2 ? Math.min(1, closeness(b)) - Math.min(1, closeness(a)) || main(a) - main(b)
+        : q.level === 2 ? step(b) - step(a) || main(a) - main(b)
           : closeness(b) - closeness(a) || main(a) - main(b));
-    const wrong = [...ranked.filter((c) => c.code === q.include), ...ranked.filter((c) => c.code !== q.include)].slice(0, wanted).map((c) => c.code);
+    const rivals = ranked.filter((c) => q.only?.includes(c.code));
+    const from = rivals.length >= 2 ? rivals : ranked;
+    const wrong = [...from.filter((c) => c.code === q.include), ...from.filter((c) => c.code !== q.include)].slice(0, wanted).map((c) => c.code);
     if (wrong.length < 2) return null;
     return { ...base, options: shuffle([q.country, ...wrong], q.random), answer: q.country };
   }
 
   const others = shuffle(q.clues.filter((k) => k.category === q.clue.category && k.id !== q.clue.id && !appliesTo(k, q.country)), q.random);
-  const near = (k: ClueRef) => (k.countries.some((c) => home.neighbours.includes(c)) ? 2 : 0) + (k.countries.some((c) => q.countries.find((x) => x.code === c)?.continent === home.continent) ? 1 : 0);
+  const near = (k: ClueRef) => (k.countries.some((c) => home.similar.includes(c) || q.only?.includes(c)) ? 4 : 0) + (k.countries.some((c) => home.neighbours.includes(c)) ? 2 : 0) + (k.countries.some((c) => q.countries.find((x) => x.code === c)?.continent === home.continent) ? 1 : 0);
   if (q.level >= 2) others.sort((a, b) => near(b) - near(a));
   const wrong = others.slice(0, Math.min(wanted, 3)).map((k) => k.id);
   if (wrong.length < 2) return null;
