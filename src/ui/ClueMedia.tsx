@@ -24,6 +24,12 @@ export function ClueMedia({ clue, alt, small, photo, plain, marked }: { clue: Cl
   return <div className={`media media-text cat-${clue.category}${small ? " is-small" : ""}${long ? " is-long" : ""}`}><span>{clue.text}</span></div>;
 }
 
+/** Erklärung zum Bild: zuerst, was auf genau diesem Foto zu sehen ist, dann, was im ganzen Land typisch ist. */
+export function Explanation({ text, photo }: { text?: string; photo?: Media }) {
+  if (!photo?.shows) return <p>{text}</p>;
+  return <><p className="shows"><b>{t.play.shows}:</b> {photo.shows}.</p><p><b>{t.play.typical}:</b> {text}</p></>;
+}
+
 /** Bildnachweis, erst nach der Antwort zeigen. */
 export function PhotoCredit({ photo }: { photo: Media }) {
   return <p className="credit">{t.play.photo}: <a href={photo.source} target="_blank" rel="noreferrer">{photo.author}</a>, {photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a> : photo.license}{photo.source.includes("mapillary.com") && <a href={photo.source} target="_blank" rel="noreferrer" className="mly"><img src="mapillary.svg" alt="Mapillary" /></a>}</p>;

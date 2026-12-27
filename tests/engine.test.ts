@@ -240,6 +240,10 @@ describe("Auswahl nach dem Vorbild der Profis", () => {
   it("zeigt Taxis und Kennzeichen nie als Zeichnung", () => {
     for (const c of clues.filter((x) => ["plate", "taxi"].includes(x.category))) expect(c.media.every((m) => m.kind === "photo"), c.id).toBe(true);
   });
+  it("sagt bei jedem Strassenbild, was darauf zu sehen ist", () => {
+    const scenes = clues.filter((x) => x.category === "scene");
+    for (const c of scenes) { expect(c.media.length, c.id).toBeGreaterThanOrEqual(4); for (const m of c.media) expect(m.shows, `${c.id} ${m.source}`).toBeTruthy(); }
+  });
   it("zeigt jedes Car Meta als Zeichnung, dazu eine Fassung mit markiertem Merkmal", () => {
     const cars = clues.filter((x) => x.category === "car"), pictures = cars.map((c) => c.media.find((m) => m.kind === "svg"));
     expect(cars.length).toBeGreaterThan(30);

@@ -98,7 +98,7 @@ const oceania: Scene[] = [
 
 const europe: Scene[] = [
   ["DE", "Rote Ziegeldächer, dichte Leitpfosten, gelbe Ortstafeln", "Sauber verputzte Häuser mit steilen roten Dächern. Gelbe Ortstafeln und gelbe Wegweiser, sehr viele Leitpfosten, kaum Freileitungen in Orten. Radwege oft mit rotem Pflaster."],
-  ["AT", "Alpenhäuser mit Holzbalkon, schwarze Pfostenköpfe", "Sieht aus wie Bayern, aber Ortstafeln sind weiss mit blauem Rand und Leitpfosten haben einen schwarzen Kopf mit rotem Reflektor.."],
+  ["AT", "Alpenhäuser mit Holzbalkon, schwarze Pfostenköpfe", "Sieht aus wie Bayern, aber Ortstafeln sind weiss mit blauem Rand und Leitpfosten haben einen schwarzen Kopf mit rotem Reflektor."],
   ["CH", "Gelbe Zebrastreifen, Berge, kurze Kennzeichen", "Fussgängerstreifen und Velostreifen sind gelb. Ortstafeln weiss auf Blau, sehr gepflegte Strassen, Häuser mit Fensterläden. Keine blauen EU-Streifen an den Kennzeichen."],
   ["LI", "Wie die Schweiz, aber schwarze Kennzeichen", "Nur ein kurzes Stück Rheintal mit Bergen auf beiden Seiten. Strassen und Schilder wie in der Schweiz, die Kennzeichen sind aber schwarz mit weisser Schrift."],
   ["FR", "Platanen, graue Fensterläden, Betonmasten", "Steinhäuser mit Fensterläden aus Holz, in Dörfern kaum Vorgärten. Vier- oder fünfstellige D-Strassen auf gelben Schildern, weisse Ortstafeln mit rotem Rand, Betonmasten in Leiterform."],

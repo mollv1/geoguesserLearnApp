@@ -26,6 +26,7 @@
 - Vale: Währung entfernt, sie hilft beim Spielen nicht.
 - Vale (27.12.2026): Nur Merkmale, die Profis brauchen. Was die Schrift schon verrät (Stoppschild in Japan), fällt weg. Liste der stillgelegten IDs in `content/selection.ts`, sie bleiben reserviert.
 - Vale: Kennzeichen und Taxis gibt es nur mit Foto. Das Car Meta war in 0.6.0 bis 0.8.0 in Worten mit Link, seit 0.9.0 wieder gezeichnet, dafür ohne Link (Vales Wunsch).
+- Vale: Fotos müssen zeigen, was der Text sagt. In 0.9.0 sind alle Strassenbilder einzeln angesehen: 354 unpassende entfernt, 39 neue dazu, jedes hat in `content/photos.json` unter `shows` eine eigene Beschreibung. Neue Strassenbilder brauchen dieses Feld, sonst bricht der Bau ab.
 - Vale: Kein eigener Google-Schlüssel, das ist zu aufwendig. Stattdessen offizielle Maps-Links ohne Schlüssel (`content/places.json` enthält die Orte). Google zeigt dort den Ortsnamen.
 - Regionen: `content/regions.ts` (Merkmale), `content/regions/*.json` (Flächen aus Natural Earth, erzeugt mit `scripts/region-shapes.py`). `alsoIn` zählt auf der Karte als richtig und steht nie in der Auswahl.
 - Merkmale der Profis für Regionen: `content/regions-pro.ts`, Fotos in `content/region-photos/` mit Liste `content/region-photos.json`. Die Region jedes Fotos ist aus den Koordinaten berechnet. Eine Frage mit Foto fragt immer nach der Region, aus der es stammt.

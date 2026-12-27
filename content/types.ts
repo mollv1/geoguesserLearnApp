@@ -17,6 +17,8 @@ export type Media = {
   /** Nur Fotos: Aufnahmeland. Ein Foto wird nur für dieses Land gezeigt. */
   country?: string;
   licenseUrl?: string;
+  /** Nur Strassenbilder: was auf genau diesem Foto zu sehen ist. Erst nach der Antwort zeigen. */
+  shows?: string;
 };
 
 export type Clue = {

@@ -29,7 +29,7 @@ const saveSvg = (key: string, content: string): string => {
 };
 const own = (key: string, content: string): Media => ({ src: saveSvg(key, content), kind: "svg", author: "MetaMap", license: "Eigene Zeichnung", source: "https://github.com/mollv1/geoguesserlearnapp" });
 
-type Photo = { file: string; clue: string; country: string; author: string; license: string; licenseUrl?: string; source: string };
+type Photo = { file: string; clue: string; country: string; author: string; license: string; licenseUrl?: string; source: string; shows?: string };
 const PHOTOS: Photo[] = JSON.parse(readFileSync("content/photos.json", "utf8"));
 /** Fotos aus content/photos, auch mit neutralem Namen. */
 const photosOf = (clue: string): Media[] => PHOTOS.filter((p) => p.clue === clue).map(({ file, clue: _c, ...p }) => {
@@ -54,7 +54,10 @@ const clues: Clue[] = [...SCENES, ...SIGNS, ...VISUAL].filter((v) => !RETIRED.ha
   const seen = v.countries.filter((code) => photos.some((p) => p.country === code));
   return seen.length ? [{ ...base, ...v, countries: seen, alsoIn: [...v.alsoIn, ...v.countries.filter((code) => !seen.includes(code))], media: photos }] : [];
 });
-for (const p of PHOTOS) if (![...SCENES, ...SIGNS, ...VISUAL].some((c) => c.id === p.clue)) throw new Error(`Foto ${p.file}: Merkmal ${p.clue} fehlt`);
+for (const p of PHOTOS) {
+  if (![...SCENES, ...SIGNS, ...VISUAL].some((c) => c.id === p.clue)) throw new Error(`Foto ${p.file}: Merkmal ${p.clue} fehlt`);
+  if (p.clue.startsWith("scene:") && !p.shows) throw new Error(`Foto ${p.file}: Es fehlt, was darauf zu sehen ist`);
+}
 
 const group = (value: (r: (typeof ROWS)[number]) => string) => {
   const m = new Map<string, string[]>();

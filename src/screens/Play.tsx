@@ -7,7 +7,7 @@ import { points, SPEED_WINDOW_MS } from "../engine/score";
 import { planSession, requeue, scoreKey, type SessionConfig, type Step } from "../engine/session";
 import { listNames, t } from "../i18n";
 import { WorldMap, type Paint } from "../map/WorldMap";
-import { ClueMedia, imageOf, PhotoCredit, pickPhoto } from "../ui/ClueMedia";
+import { ClueMedia, Explanation, imageOf, PhotoCredit, pickPhoto } from "../ui/ClueMedia";
 import { Zoom } from "../ui/Zoom";
 import { feedback } from "../ui/feedback";
 import { useApp } from "../ui/state";
@@ -73,7 +73,7 @@ function Intro({ clueId, code, next }: { clueId: string; code: string; next: () 
         <p className="tag">{t.play.intro}: {t.categories[ref.category]}</p>
         <h1 className="town">{country(code).name}</h1>
         {<h2>{ref.title}</h2>}
-        <p>{clue?.explanation}</p>
+        <Explanation text={clue?.explanation} photo={photo} />
         {clue?.mnemonic && <p className="memo"><b>{t.play.memo}:</b> {clue.mnemonic}</p>}
         {also.length > 0 && <p className="muted">{t.play.alsoIn} {listNames(also)}.</p>}
         {ref.category === "car" && <p className="muted">{t.play.carVaries}</p>}
@@ -152,7 +152,7 @@ function Feedback({ q, given, ok, photo, next }: { q: Question; given: string; o
     <section className={`panel feedback ${ok ? "is-ok" : "is-bad"}${q.type === "map" ? " is-docked" : ""}`} aria-live="assertive">
       <h2>{ok ? `✓ ${t.play.right}` : q.type === "country-to-image" ? `✗ ${t.play.wrong}` : `✗ ${t.play.itWas(country(q.country).name)}`}</h2>
       {<p><b>{ref.title}</b></p>}
-      <p>{clue?.explanation}</p>
+      <Explanation text={clue?.explanation} photo={photo} />
       {!ok && wrongId && wrongCountry && (
         <div className="compare">
           <figure><ClueMedia clue={ref} alt={ref.title} small marked photo={compared(ref, q.country, photo)} /><figcaption>{country(q.country).name}</figcaption></figure>

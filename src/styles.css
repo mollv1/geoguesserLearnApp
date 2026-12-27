@@ -94,6 +94,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .tile-box { position: relative; min-width: 0; } .tile-box .tile { width: 100%; }
 .stage { flex: 1 1 0; min-height: 90px; padding: 8px 16px; }
 .stage-pair { display: grid; grid-template-columns: 3fr 1fr; gap: 10px; } .stage-pair .media { min-width: 0; min-height: 0; }
+.shows { padding: 8px 12px; border-left: 4px solid #ffc81f; background: rgb(255 200 31 / 16%); }
 .credit { font-size: .75rem; color: var(--muted, inherit); } .credit a { color: inherit; } .mly { display: inline-block; margin-left: 8px; padding: 2px 6px; border-radius: 4px; background: #212b36; vertical-align: middle; } .mly img { display: block; height: 12px; }
 .stage-small { flex: 0 0 24%; }
 .stage-grid { display: flex; flex-direction: column; justify-content: center; gap: 14px; overflow-y: auto; padding-bottom: calc(16px + var(--bottom)); }
