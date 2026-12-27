@@ -6,7 +6,7 @@ import { isCorrect, type ClueRef, type Question } from "../engine/questions";
 import { points, SPEED_WINDOW_MS } from "../engine/score";
 import { planSession, requeue, scoreKey, type SessionConfig, type Step } from "../engine/session";
 import { listNames, t } from "../i18n";
-import { WorldMap, type Paint } from "../map/WorldMap";
+import { CHOICE, OFF, PICKED, WorldMap, type Paint } from "../map/WorldMap";
 import { ClueMedia, Examples, Explanation, moreExamples, PhotoCredit, pickPhoto } from "../ui/ClueMedia";
 import { feedback } from "../ui/feedback";
 import { useApp } from "../ui/state";
@@ -102,8 +102,8 @@ function Ask({ q, answer, next }: { q: Question; answer: (q: Question, given: st
       if (ref.countries.includes(c.code)) return [c.code, { fill: "#2f9a50", ring: c.code === q.country ? "#14532a" : undefined }];
       if (c.code === given) return [c.code, { fill: ok ? "#2f9a50" : "#d5493a", ring: ok ? "#14532a" : "#7c1f16" }];
     }
-    return [c.code, c.code === mark ? { fill: "#ffc81f", ring: "#0a4fa3" } : { fill: "#a9b2b3" }];
-  })), [given, mark, ok, q.country, ref]);
+    return [c.code, c.code === mark ? PICKED : given ? { fill: "#a9b2b3" } : !q.options.length || q.options.includes(c.code) ? CHOICE : OFF];
+  })), [given, mark, ok, q, ref]);
 
   const title = q.type === "map" ? t.play.map : t.play.imageToCountry;
   const state = (o: string) => (!given ? "" : o === q.answer ? " is-right" : o === given ? " is-wrong" : " is-off");
@@ -111,9 +111,10 @@ function Ask({ q, answer, next }: { q: Question; answer: (q: Question, given: st
     <>
           <div className={q.type === "map" ? `stage stage-small${given ? " is-gone" : ""}` : "stage"}><ClueMedia clue={ref} alt={t.play.image} photo={photo} marked={!!given} /></div>
           <h1 className={`question${q.type === "map" && given ? " is-gone" : ""}`}>{title}</h1>
+          {q.type === "map" && !given && q.options.length > 0 && <p className="choices"><i style={{ background: CHOICE.fill }} />{t.play.choices(q.options.length)}</p>}
           {q.type === "map" ? (
             <div className="answer-map">
-              <WorldMap paint={paint} focus={given ? q.country : "all"} onPick={given ? undefined : setMark} label={t.play.map} />
+              <WorldMap paint={paint} focus={given ? q.country : "all"} onPick={given ? undefined : (c) => { if (!q.options.length || q.options.includes(c)) setMark(c); }} label={t.play.map} />
               {!given && <button type="button" className="btn btn-main" disabled={!mark} onClick={() => mark && give(mark)}>{mark ? t.play.confirm : t.play.pickFirst}</button>}
             </div>
           ) : (

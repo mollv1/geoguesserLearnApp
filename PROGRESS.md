@@ -41,6 +41,7 @@
 - Nicht spielbar: Antarktis, Südgeorgien, BIOT, US-Aussengebiete, Akrotiri und Dekelia (`EXCLUDED` in `content/countries.ts`).
 
 - Vale: Man muss immer ein Land oder eine Region wählen. Seit 0.11.0 gibt es darum keine Fragen «Was gehört zu …?» mit Merkmalen als Antwort mehr (Fragetyp 2 im Master-Prompt).
+- Vale: Die Schwierigkeit grenzt die Regionen ein. Auf der Karte stehen je nach Stufe 4, bis 8, bis 16 oder alle Regionen zur Wahl (`mapChoices`), bei Ländern auf Stufe 3 noch 12. Die Stufe wählt man direkt beim Land.
 
 ## Unsicher oder offen
 

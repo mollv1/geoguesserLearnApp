@@ -7,7 +7,7 @@ import { isDue, newCard, review } from "./srs";
 export type Region = { code: string; name: string; center: [number, number] };
 export type RegionQuestionType = "tap" | "region";
 /** Die Antwort ist immer eine Region. tap: auf der Karte, region: aus einer Liste. */
-export type RegionQuestion = { type: RegionQuestionType; clueId: string; region: string; options: string[]; level: Level; /** Bild zur Frage. region ist dann der Ort der Aufnahme. */ photo?: string };
+export type RegionQuestion = { type: RegionQuestionType; clueId: string; region: string; /** Regionen zur Wahl. Bei tap leer, wenn die ganze Karte zur Wahl steht. */ options: string[]; level: Level; /** Bild zur Frage. region ist dann der Ort der Aufnahme. */ photo?: string };
 export type RegionStep = { kind: "intro"; clueId: string } | { kind: "question"; question: RegionQuestion };
 export type RegionMode = "learn" | "quiz";
 
@@ -29,22 +29,27 @@ const numbersInQuiz = (clues: RegionClue[]) => (PHONE_COUNTRIES.includes(clues[0
 
 const distance = (a: Region, b: Region) => Math.hypot((a.center[0] - b.center[0]) * Math.cos((a.center[1] * Math.PI) / 180), a.center[1] - b.center[1]);
 
-/** Vier Auswahlen mit genau einer richtigen, oder null, wenn es zu wenige sichere falsche gibt. */
+/** So viele Regionen stehen auf der Karte zur Wahl: leicht 4, mittel bis 8, schwer bis 16, Profi alle. */
+export const mapChoices = (level: Level, total: number) => Math.min(total, Math.max(4, [0, 4, Math.min(8, Math.ceil(total / 2)), Math.min(16, Math.ceil(total * 0.75)), total][level]));
+
+/** Genau eine richtige Antwort und lauter sichere falsche. Aus der Liste sind es vier, auf der Karte je nach Stufe mehr. Null, wenn es zu wenige sichere falsche gibt. */
 export function regionQuestion(type: RegionQuestionType, clue: RegionClue, regions: Region[], level: Level, random: Random): RegionQuestion | null {
   const shot = clue.photos?.[Math.floor(random() * clue.photos.length)];
   const region = shot?.region ?? clue.regions[Math.floor(random() * clue.regions.length)];
   const base = { type, clueId: clue.id, region, level, ...(shot && { photo: shot.src }) };
-  if (type === "tap") return { ...base, options: [] };
+  if (type === "tap" && level === 4) return { ...base, options: [] };
   const home = regions.find((r) => r.code === region)!;
   const safe = shuffle(regions.filter((r) => !holdsIn(clue, r.code)), random);
   // Ab Stufe 3 stehen Regionen aus der Nähe zur Wahl.
-  const wrong = (level >= 3 ? safe.sort((a, b) => distance(home, a) - distance(home, b)).slice(0, 6) : safe).slice(0, 6);
-  return wrong.length < 3 ? null : { ...base, options: shuffle([region, ...shuffle(wrong, random).slice(0, 3).map((r) => r.code)], random) };
+  const count = type === "tap" ? mapChoices(level, regions.length) - 1 : 3;
+  const wrong = level >= 3 ? shuffle(safe.sort((a, b) => distance(home, a) - distance(home, b)).slice(0, Math.max(6, Math.ceil(count * 1.3))), random) : safe;
+  if (wrong.length < 3) return type === "tap" ? { ...base, options: [] } : null;
+  return { ...base, options: shuffle([region, ...wrong.slice(0, count).map((r) => r.code)], random) };
 }
 
 export function regionQuestionFor(clue: RegionClue, regions: Region[], p: Progress, now: Date, random: Random, mode: RegionMode): RegionQuestion {
-  const level = Math.max(p.settings.level || autoLevel(p.cards[cardKey(clue.country, clue.id)], now), mode === "quiz" ? 2 : 1) as Level;
-  const tapAt = [0, 0.35, 0.55, 0.75, 0.85][level];
+  const level = p.settings.level || Math.max(autoLevel(p.cards[cardKey(clue.country, clue.id)], now), mode === "quiz" ? 2 : 1) as Level;
+  const tapAt = [0, 0.5, 0.6, 0.75, 0.85][level];
   const first: RegionQuestionType = p.settings.mapQuestions && random() < tapAt ? "tap" : "region";
   return regionQuestion(first, clue, regions, level, random) ?? regionQuestion("tap", clue, regions, level, random)!;
 }
@@ -73,7 +78,7 @@ export function planRegions(mode: RegionMode, clues: RegionClue[], regions: Regi
 
 export function applyRegionAnswer(p: Progress, q: RegionQuestion, country: string, ok: boolean, fast: boolean, regionCount: number, now: Date): Progress {
   const key = cardKey(country, q.clueId), old: CardState = p.cards[key] ?? { srs: newCard(now), history: [] };
-  const entry = { ok, level: q.level, options: q.type === "tap" ? regionCount : q.options.length };
+  const entry = { ok, level: q.level, options: q.options.length || regionCount };
   return { ...p, cards: { ...p.cards, [key]: { srs: review(old.srs, ok, fast, now), history: [...old.history, entry].slice(-HISTORY) } } };
 }
 

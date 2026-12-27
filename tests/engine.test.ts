@@ -8,7 +8,7 @@ import { points } from "../src/engine/score";
 import { planSession, requeue, ROUND, scoreKey } from "../src/engine/session";
 import { newCard, retrievability, review } from "../src/engine/srs";
 import type { RegionClue } from "../content/region-clue";
-import { applyRegionAnswer, holdsIn, isRegionCorrect, planRegions, regionMastery, regionQuestion, REGION_ROUND, type Region } from "../src/engine/regions";
+import { applyRegionAnswer, holdsIn, isRegionCorrect, mapChoices, planRegions, regionMastery, regionQuestion, REGION_ROUND, type Region } from "../src/engine/regions";
 import { isNewer } from "../src/ui/update";
 import { validateContent } from "../scripts/validate";
 
@@ -323,6 +323,14 @@ describe("Regionen", () => {
 
   it("hat zu jeder Landschaft ein Foto oder eine Zeichnung", () => {
     expect(data.clues.filter((c) => c.category === "landscape" && !c.photos && !c.drawing).map((c) => c.id)).toEqual([]);
+  });
+
+  it("grenzt die Auswahl auf der Karte je nach Stufe ein", () => {
+    const random = seeded(4), sizes = (code: string) => { const { clues: own, regions } = of(code); return ([1, 2, 3, 4] as const).map((l) => { const q = regionQuestion("tap", own[0], regions, l, random)!; expect(q.options.length === 0 || q.options.includes(q.region)).toBe(true); return q.options.length; }); };
+    expect([1, 2, 3, 4].map((l) => mapChoices(l as Level, 47))).toEqual([4, 8, 16, 47]);
+    expect([1, 2, 3, 4].map((l) => mapChoices(l as Level, 9))).toEqual([4, 5, 7, 9]);
+    expect(sizes("JP")).toEqual([4, 8, 16, 0]);
+    for (const c of data.clues) for (const l of [1, 2, 3] as const) { const { clues: own, regions } = of(c.country), q = regionQuestion("tap", c, regions, l, random)!; if (q.options.length) expect(q.options.filter((o) => isRegionCorrect(q, o, own))).toEqual([q.region]); }
   });
 
   it("nimmt auf der Karte jede Region an, in der das Merkmal vorkommt", () => {

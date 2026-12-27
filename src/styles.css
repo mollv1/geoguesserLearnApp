@@ -179,3 +179,6 @@ button { cursor: pointer; touch-action: manipulation; }
 .region-tag { text-align: center; padding: 0 16px; }
 .region-result { margin: auto 0; border-top: 0; }
 .intro .media-text, .feedback .media-text { width: 100%; height: auto; }
+.levels { display: grid; gap: 6px; } .levels .seg { width: 100%; } .levels .seg button { flex: 1; min-width: 0; padding: 0 2px; font-size: .92rem; } .levels p { font-size: .88rem; }
+.setting-wide { flex-direction: column; align-items: stretch; }
+.choices { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px 8px; font-size: .92rem; } .choices i { width: 14px; height: 14px; border-radius: 4px; }

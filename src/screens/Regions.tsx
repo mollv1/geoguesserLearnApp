@@ -9,6 +9,7 @@ import { BAND_COLOR } from "../ui/colors";
 import { useApp } from "../ui/state";
 import { Zoom } from "../ui/Zoom";
 import { Examples } from "../ui/ClueMedia";
+import { LevelPicker } from "../ui/LevelPicker";
 import { Tabs } from "../ui/Tabs";
 
 export const bandColor = (percent: number, learned: number) => BAND_COLOR[band(percent, learned) as keyof typeof BAND_COLOR];
@@ -90,6 +91,7 @@ export function RegionScreen({ code }: { code: string }) {
           <button type="button" className="btn btn-main" onClick={() => play("learn")}>{t.country.learn}</button>
           <button type="button" className="btn btn-alt" onClick={() => play("quiz")}>{t.country.quiz}</button>
         </div>
+        <LevelPicker />
         {region ? <div className="region-head"><h2>{t.regions.inRegion(home.regions.find((r) => r.code === region)!.name)}</h2><button type="button" className="link" onClick={() => setRegion(undefined)}>{t.regions.all}</button></div> : <p className="muted">{t.regions.tapHint}</p>}
         {!groups.length && <p>{t.regions.none}</p>}
         {groups.map((g) => (

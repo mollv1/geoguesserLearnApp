@@ -8,6 +8,8 @@ import { COUNTRIES, SHAPES } from "../data";
 import { t } from "../i18n";
 
 export type Paint = { fill: string; alpha?: number; label?: string; ring?: string };
+/** Farben einer Kartenfrage: steht zur Wahl, gewählt, steht nicht zur Wahl. */
+export const CHOICE: Paint = { fill: "#6f9fd0" }, PICKED: Paint = { fill: "#ffc81f", ring: "#0a4fa3" }, OFF: Paint = { fill: "#a9b2b3", alpha: 0.35 };
 type Props = {
   paint: Map<string, Paint>;
   focus?: Continent | "all" | string;

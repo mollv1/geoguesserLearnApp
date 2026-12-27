@@ -24,7 +24,7 @@ const push = (card: CardState, entry: CardState["history"][number]): CardState["
 /** Verbucht eine Antwort. given ist ein Ländercode. */
 export function applyAnswer(p: Progress, q: Question, given: string, ok: boolean, fast: boolean, clues: ClueRef[], now: Date): Progress {
   const key = cardKey(q.country, q.clueId), old = p.cards[key] ?? { srs: newCard(now), history: [] };
-  const options = q.type === "map" ? 20 : q.options.length;
+  const options = q.options.length || 20;
   const cards = { ...p.cards, [key]: { srs: review(old.srs, ok, fast, now), history: push(old, { ok, level: q.level, options }) } };
   const confusions = { ...p.confusions };
   if (!ok) {

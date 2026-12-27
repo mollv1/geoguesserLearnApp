@@ -8,6 +8,7 @@ import { scoreKey } from "../engine/session";
 import { t } from "../i18n";
 import { ClueMedia, Examples, Explanation, pickPhoto } from "../ui/ClueMedia";
 import { BAND_COLOR } from "../ui/colors";
+import { LevelPicker } from "../ui/LevelPicker";
 import { useApp } from "../ui/state";
 
 export function CountrySheet({ country, category, mastery }: { country: Country; category?: Category; mastery: CountryMastery }) {
@@ -39,6 +40,7 @@ export function CountrySheet({ country, category, mastery }: { country: Country;
         <button type="button" className="btn btn-main" onClick={() => play({ mode: "learn", countries: [country.code], category })}>{t.country.learn}</button>
         <button type="button" className="btn btn-alt" onClick={() => play(quiz)}>{t.country.quiz}</button>
       </div>
+      <LevelPicker />
       {group && <button type="button" className="btn btn-alt btn-duel" onClick={() => play({ mode: "learn", duel: true, countries: Object.keys(group.tell), category })}>{t.country.duel}</button>}
       <dl className="facts">
         <div><dt>{t.country.weakest}</dt><dd>{weakest ? t.categories[weakest.category] : t.country.none}</dd></div>

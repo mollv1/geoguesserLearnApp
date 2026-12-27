@@ -20,9 +20,13 @@ export const de = {
   play: {
     carVaries: "Zeichnung mit erfundener Landschaft. Nicht jede Aufnahme im Land zeigt das Merkmal.",
     imageToCountry: "Welches Land ist das?", map: "Tippe das Land auf der Karte an", intro: "Neu", introNext: "Verstanden", next: "Weiter",
-    right: "Richtig", wrong: "Falsch", itWas: (c: string) => `Falsch, richtig ist ${c}`, confirm: "Antwort bestätigen", pickFirst: "Zuerst ein Land antippen", alsoIn: "Gilt auch für", memo: "Eselsbrücke", tell: "Unterschied",
+    right: "Richtig", wrong: "Falsch", itWas: (c: string) => `Falsch, richtig ist ${c}`, confirm: "Antwort bestätigen", choices: (n: number) => `Zur Wahl: ${n} blaue Gebiete`, pickFirst: "Zuerst ein Land antippen", alsoIn: "Gilt auch für", memo: "Eselsbrücke", tell: "Unterschied",
     stop: "Runde beenden", progress: (a: number, b: number) => `Frage ${a} von ${b}`, toRecord: (n: number) => `Noch ${n} Punkte bis zum Rekord`, overRecord: "Neuer Rekord",
     image: "Bild zur Frage", photo: "Foto", examples: "Weitere Beispiele", shows: "Auf diesem Foto", typical: "Typisch im Land", zoom: "Bild vergrössern", zoomTitle: "Grosses Bild", zoomIn: "Näher heran", zoomOut: "Weiter weg", zoomClose: "Grosses Bild schliessen",
+  },
+  levels: {
+    names: ["Auto", "Leicht", "Mittel", "Schwer", "Profi"],
+    hint: ["Wird schwieriger, je besser du ein Merkmal kennst.", "Wenig Auswahl, auf der Karte nur 4 Regionen.", "Auf der Karte bis zu 8 Regionen, bei Ländern sind ähnliche dabei.", "Auf der Karte bis zu 16 Regionen oder 12 Länder, viele davon in der Nähe.", "Die ganze Karte steht zur Wahl."],
   },
   tabs: { home: "Länder", regions: "Regionen", label: "Bereich wählen" },
   regions: {
@@ -41,7 +45,7 @@ export const de = {
     empty: "Zu dieser Auswahl gibt es keine Fragen.",
   },
   settings: {
-    title: "Einstellungen", theme: "Darstellung", themes: { system: "Wie Handy", light: "Hell", dark: "Dunkel" }, level: "Schwierigkeit", levelAuto: "Auto", sound: "Ton", vibration: "Vibration",
+    title: "Einstellungen", theme: "Darstellung", themes: { system: "Wie Handy", light: "Hell", dark: "Dunkel" }, level: "Schwierigkeit", sound: "Ton", vibration: "Vibration",
     percentages: "Prozentzahlen auf der Karte", percentagesHint: "Hilft, wenn Farben schwer zu unterscheiden sind.", mapQuestions: "Kartenfragen", mapQuestionsHint: "Aus, wenn du mit Vorlesefunktion spielst.",
     partial: "Länder mit Teilabdeckung mischen", partialHint: "Betrifft «Weiter lernen» und Quiz über mehrere Länder.", updateCheck: "Nach neuer Version suchen", updateCheckHint: "Fragt beim Start GitHub. Installiert wird nichts automatisch.",
     data: "Spielstand", export: "Exportieren", import: "Importieren", imported: "Spielstand importiert.", reset: "Zurücksetzen", resetConfirm: "Wirklich alles löschen?", cancel: "Abbrechen",

@@ -132,7 +132,7 @@ export function questionFor(country: string, clue: ClueRef, mode: Mode, data: Da
     const q = buildQuestion({ type, clue, country, level, ...data, confusedWith, include, only, shot, random });
     if (q) return q;
   }
-  return p.settings.mapQuestions ? buildQuestion({ type: "map", clue, country, level, ...data, random }) : null;
+  return p.settings.mapQuestions ? buildQuestion({ type: "map", clue, country, level: 4, ...data, random }) : null;
 }
 
 /** Falsch beantwortete Fragen kommen in derselben Runde einmal neu gemischt zurück. */

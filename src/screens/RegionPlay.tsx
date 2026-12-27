@@ -3,7 +3,7 @@ import { country, regionClue, regionClues, regionCountry } from "../data";
 import { applyRegionAnswer, isRegionCorrect, planRegions, regionMastery, regionQuestionFor, regionScoreKey, type RegionMode, type RegionQuestion, type RegionStep } from "../engine/regions";
 import { points, SPEED_WINDOW_MS } from "../engine/score";
 import { t } from "../i18n";
-import { WorldMap, type Paint } from "../map/WorldMap";
+import { CHOICE, OFF, PICKED, WorldMap, type Paint } from "../map/WorldMap";
 import { Examples, PhotoCredit } from "../ui/ClueMedia";
 import { feedback } from "../ui/feedback";
 import { useApp } from "../ui/state";
@@ -104,10 +104,10 @@ function Ask({ code, q, layer, answer, next }: { code: string; q: RegionQuestion
   useEffect(() => { if (given) button.current?.focus({ preventScroll: true }); }, [given]);
   const paint = useMemo(() => {
     if (given) return cluePaint(code, clue, { [given]: ok ? "#14532a" : "#7c1f16" });
-    return new Map<string, Paint>(regions.map((r) => [r.code, r.code === mark ? { fill: "#ffc81f", ring: "#0a4fa3" } : { fill: "#a9b2b3" }]));
+    return new Map<string, Paint>(regions.map((r) => [r.code, r.code === mark ? PICKED : !q.options.length || q.options.includes(r.code) ? CHOICE : OFF]));
   }, [given, mark, ok, code, clue, q, regions]);
   const photo = clue.photos?.find((p) => p.src === q.photo) ?? (given ? clue.photos?.[0] : undefined);
-  const map = layer && <WorldMap layer={layer} paint={paint} focus="all" onPick={given || q.type !== "tap" ? undefined : setMark} label={q.type === "tap" ? t.regions.tap : t.regions.mapLabel(country(code).name)} />;
+  const map = layer && <WorldMap layer={layer} paint={paint} focus="all" onPick={given || q.type !== "tap" ? undefined : (r) => { if (!q.options.length || q.options.includes(r)) setMark(r); }} label={q.type === "tap" ? t.regions.tap : t.regions.mapLabel(country(code).name)} />;
   const typical = q.type !== "tap" || !given || clue.regions.includes(given);
 
   if (given) return (
@@ -133,6 +133,7 @@ function Ask({ code, q, layer, answer, next }: { code: string; q: RegionQuestion
       <div className={q.type === "tap" ? "stage stage-small" : "stage"}><RegionMedia clue={clue} src={q.photo} alt={t.play.image} /></div>
       <p className="tag region-tag">{t.regions.categories[clue.category]}{clue.category === "phone" || clue.category === "postal" || clue.category === "script" ? "" : `: ${clue.title}`}</p>
       <h1 className="question">{q.type === "tap" ? t.regions.tap : t.regions.which}</h1>
+      {q.type === "tap" && q.options.length > 0 && <p className="choices"><i style={{ background: CHOICE.fill }} />{t.play.choices(q.options.length)}</p>}
       {q.type === "tap" ? (
         <div className="answer-map">
           {map}

@@ -12,13 +12,15 @@ export type Question = {
   clueId: string;
   country: string;
   level: Level;
-  /** Ländercodes. Leer bei Kartenfragen. */
+  /** Ländercodes. Leer, wenn die ganze Karte zur Wahl steht. */
   options: string[];
   answer: string;
   /** 0 bis 1: welches Foto gezeigt wird. Bei Wiederholungen kommt so ein anderes Bild. */
   shot: number;
 };
 
+/** So viele Länder stehen auf Stufe 3 auf der Karte zur Wahl. Auf Stufe 4 sind es alle. */
+const MAP_CHOICES = 12;
 const OPTION_COUNT: Record<Level, number> = { 1: 3, 2: 4, 3: 5, 4: 6 };
 
 export const shuffle = <T,>(items: T[], random: Random): T[] => {
@@ -56,8 +58,8 @@ type BuildInput = { type: QuestionType; clue: ClueRef; country: string; level: L
 
 export function buildQuestion(q: BuildInput): Question | null {
   const base = { type: q.type, clueId: q.clue.id, country: q.country, level: q.level, shot: q.shot ?? q.random() };
-  if (q.type === "map") return { ...base, options: [], answer: q.country };
-  const wanted = OPTION_COUNT[q.level] - 1;
+  if (q.type === "map" && q.level === 4) return { ...base, options: [], answer: q.country };
+  const wanted = (q.type === "map" ? MAP_CHOICES : OPTION_COUNT[q.level]) - 1;
   const home = q.countries.find((c) => c.code === q.country);
   if (!home) return null;
 
