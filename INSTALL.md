@@ -17,6 +17,17 @@ Google führt 2027 weltweit eine [Entwickler-Verifizierung](https://developer.an
 
 Willst du die App mit Freunden teilen, gibt es bei Google ein kostenloses Konto mit begrenzter Verteilung.
 
+## iPhone und iPad (Web-App)
+
+Die Web-App braucht kein Konto und keinen App Store.
+
+1. Öffne in Safari https://mollv1.github.io/geoguesserLearnApp/.
+2. Tippe auf «Teilen» (Viereck mit Pfeil nach oben, in neueren Versionen im Menü mit den drei Punkten) und dann auf «Zum Home-Bildschirm».
+3. Öffne MetaMap ab jetzt über das Symbol. Erst dort lernen: Die App auf dem Home-Bildschirm hat einen eigenen Spielstand, getrennt von Safari.
+4. Für unterwegs: Einstellungen › Web-App › «Alle Bilder laden».
+
+**Aktualisieren:** MetaMap lädt eine neue Version im Hintergrund und wechselt beim nächsten Start darauf. Vibration gibt es auf dem iPhone nicht. Löschst du das Symbol, ist der Spielstand weg, exportiere ihn vorher.
+
 ## Signaturschlüssel (einmalig, am Linux-Computer)
 
 Android nimmt Updates nur an, wenn sie mit demselben Schlüssel signiert sind wie die installierte Version. **Verlierst du den Schlüssel, lässt sich die App nicht mehr aktualisieren.** Du müsstest sie dann deinstallieren und neu beginnen.

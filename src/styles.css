@@ -65,7 +65,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .bars li { display: grid; grid-template-columns: 9.2rem 1fr 3rem; align-items: center; gap: 8px; font-size: .95rem; }
 .bars b { text-align: right; font-variant-numeric: tabular-nums; }
 .bar { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
-.bar i { display: block; height: 100%; }
+.bar-wide { display: block; } .bar i { display: block; height: 100%; }
 .clues { display: grid; gap: 14px; }
 .clues li { display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: start; }
 .clues h2 { font-size: 1rem; line-height: 1.25; }

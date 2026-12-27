@@ -49,6 +49,13 @@ export const de = {
     importReplace: "Der Import ersetzt deinen jetzigen Spielstand.", about: "Über die App", formula: "So wird Beherrschung berechnet", credits: "Bildnachweise und Quellen", version: "Version", back: "Zurück",
     saveFail: "Der Spielstand konnte nicht gespeichert werden. Exportiere ihn zur Sicherheit.",
   },
+  webapp: {
+    title: "Web-App", apple: "Auf den Home-Bildschirm: Tippe in Safari auf «Teilen» (Viereck mit Pfeil nach oben, in neueren Versionen im Menü mit den drei Punkten) und dann auf «Zum Home-Bildschirm». Mach das, bevor du lernst: Die App auf dem Home-Bildschirm hat einen eigenen Spielstand.",
+    other: "Du kannst MetaMap im Menü des Browsers mit «Installieren» oder «Zum Startbildschirm» wie eine App ablegen.",
+    hint: (mb: number) => `Ohne Netz spielen: Lade alle Bilder auf dein Gerät, etwa ${mb} MB. Am besten im WLAN.`, load: "Alle Bilder laden", progress: (a: number, b: number) => `${a} von ${b} Bildern geladen`,
+    ready: "Alle Bilder sind auf dem Gerät. MetaMap läuft auch ohne Netz.", failed: "Das Laden wurde unterbrochen. Prüfe die Verbindung und tippe nochmals auf «Alle Bilder laden», es geht dort weiter.",
+    install: "MetaMap als App: Leg es auf den Home-Bildschirm, bevor du lernst.", how: "So geht es", later: "Später",
+  },
   update: { available: (v: string) => `Version ${v} ist da.`, open: "Ansehen", later: "Später" },
   formula: {
     intro: "Jedes Merkmal eines Landes hat einen Wert von 0 bis 100 %. Er besteht aus drei Teilen:",
