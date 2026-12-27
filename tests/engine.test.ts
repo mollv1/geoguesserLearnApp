@@ -307,6 +307,17 @@ describe("Regionen", () => {
     }
   });
 
+  it("fragt in Brasilien und Russland mehr Vorwahlen, zuerst die grobe erste Ziffer", () => {
+    for (const code of ["BR", "RU"]) {
+      const { clues: own, regions } = of(code), phones = own.filter((c) => c.category === "phone");
+      const quiz = planRegions("quiz", own, regions, emptyProgress(), NOW, seeded(6));
+      expect(quiz.filter((s) => s.kind === "question" && own.find((c) => c.id === s.question.clueId)!.category === "phone")).toHaveLength(4);
+      const intros = planRegions("learn", phones, regions, emptyProgress(), NOW, seeded(6)).flatMap((s) => (s.kind === "intro" ? [phones.find((c) => c.id === s.clueId)!.text] : []));
+      expect(intros.filter((x) => x!.includes("x")).length).toBeGreaterThanOrEqual(3);
+    }
+    expect(of("BR").clues.filter((c) => /^\(\d\d\)$/.test(c.text ?? ""))).toHaveLength(67);
+  });
+
   it("nimmt auf der Karte jede Region an, in der das Merkmal vorkommt", () => {
     const { clues: own, regions } = of("IN"), c = own.find((x) => x.id === "region:IN:script:bn")!;
     const q = regionQuestion("tap", c, own, regions, 1, seeded(2))!;
