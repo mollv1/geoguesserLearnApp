@@ -65,7 +65,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .bars li { display: grid; grid-template-columns: 9.2rem 1fr 3rem; align-items: center; gap: 8px; font-size: .95rem; }
 .bars b { text-align: right; font-variant-numeric: tabular-nums; }
 .bar { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
-.bar i { display: block; height: 100%; }
+.bar-wide { display: block; } .bar i { display: block; height: 100%; }
 .clues { display: grid; gap: 14px; }
 .clues li { display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: start; }
 .clues h2 { font-size: 1rem; line-height: 1.25; }
@@ -94,6 +94,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .tile-box { position: relative; min-width: 0; } .tile-box .tile { width: 100%; }
 .stage { flex: 1 1 0; min-height: 90px; padding: 8px 16px; }
 .stage-pair { display: grid; grid-template-columns: 3fr 1fr; gap: 10px; } .stage-pair .media { min-width: 0; min-height: 0; }
+.shows { padding: 8px 12px; border-left: 4px solid #ffc81f; background: rgb(255 200 31 / 16%); }
 .credit { font-size: .75rem; color: var(--muted, inherit); } .credit a { color: inherit; } .mly { display: inline-block; margin-left: 8px; padding: 2px 6px; border-radius: 4px; background: #212b36; vertical-align: middle; } .mly img { display: block; height: 12px; }
 .stage-small { flex: 0 0 24%; }
 .stage-grid { display: flex; flex-direction: column; justify-content: center; gap: 14px; overflow-y: auto; padding-bottom: calc(16px + var(--bottom)); }
@@ -181,4 +182,3 @@ button { cursor: pointer; touch-action: manipulation; }
 .region-result { margin: auto 0; border-top: 0; }
 .tile .media-text { box-shadow: none; min-height: 0; background: none; }
 .intro .media-text, .feedback .media-text { width: 100%; height: auto; }
-.car-link { display: grid; gap: 4px; justify-items: center; padding: 0 16px 10px; } .car-link .btn { display: grid; place-items: center; min-height: 48px; font-size: 1rem; text-decoration: none; color: inherit; } .panel .car-link { padding: 0; width: 100%; } .panel a { color: inherit; }

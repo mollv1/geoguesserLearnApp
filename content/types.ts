@@ -8,6 +8,8 @@ export type Confidence = "high" | "medium" | "unverified";
 
 export type Media = {
   src: string;
+  /** Nur Zeichnungen: dasselbe Bild mit markiertem Merkmal. Erst nach der Antwort zeigen. */
+  marked?: string;
   kind: "svg" | "photo";
   author: string;
   license: string;
@@ -15,6 +17,8 @@ export type Media = {
   /** Nur Fotos: Aufnahmeland. Ein Foto wird nur für dieses Land gezeigt. */
   country?: string;
   licenseUrl?: string;
+  /** Nur Strassenbilder: was auf genau diesem Foto zu sehen ist. Erst nach der Antwort zeigen. */
+  shows?: string;
 };
 
 export type Clue = {

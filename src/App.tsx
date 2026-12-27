@@ -12,19 +12,23 @@ import { RegionScreen, Regions } from "./screens/Regions";
 import { Credits, Formula, Settings } from "./screens/Settings";
 import { load, save } from "./storage/storage";
 import { AppContext, type Screen } from "./ui/state";
+import { isApple, isInstalled } from "./ui/webapp";
 import { newerVersion, RELEASES } from "./ui/update";
 
 const HOME: Screen = { name: "home" };
 const native = Capacitor.isNativePlatform();
+const HINT = "metamap-install-hint";
 
 export function App() {
   const [progress, setProgress] = useState<Progress | null>(null);
   const [screen, setScreen] = useState<Screen>(HOME);
   const [failed, setFailed] = useState(false);
   const [update, setUpdate] = useState<string | null>(null);
+  const [hint, setHint] = useState(() => !native && isApple && !isInstalled() && !localStorage.getItem(HINT));
+  const closeHint = () => { localStorage.setItem(HINT, "1"); setHint(false); };
   const current = useRef<Progress | null>(null);
 
-  useEffect(() => { void load().then((p) => { current.current = p; setProgress(p); if (p.settings.updateCheck) void newerVersion().then(setUpdate); }); }, []);
+  useEffect(() => { void load().then((p) => { current.current = p; setProgress(p); if (native && p.settings.updateCheck) void newerVersion().then(setUpdate); }); }, []);
 
   // Jede Ansicht ist ein Eintrag im Verlauf. So funktionieren Zurück-Taste und Zurück-Geste überall gleich.
   useEffect(() => {
@@ -71,6 +75,7 @@ export function App() {
       {screen.name === "credits" && <Credits />}
       {failed && <p className="toast" role="alert">{t.settings.saveFail}</p>}
       {update && screen.name === "home" && <div className="toast" role="status"><span>{t.update.available(update)}</span><a href={RELEASES} target="_blank" rel="noreferrer">{t.update.open}</a><button type="button" className="link" onClick={() => setUpdate(null)}>{t.update.later}</button></div>}
+      {hint && screen.name === "home" && <div className="toast" role="status"><span>{t.webapp.install}</span><button type="button" className="link" onClick={() => { closeHint(); go({ name: "settings" }); }}>{t.webapp.how}</button><button type="button" className="link" onClick={closeHint}>{t.webapp.later}</button></div>}
     </AppContext>
   );
 }

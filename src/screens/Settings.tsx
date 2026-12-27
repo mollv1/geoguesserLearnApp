@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { COVERAGE_SOURCE, PHOTOS, VERSION } from "../data";
 import { emptyProgress, ImportError, parseProgress, type Settings as S } from "../engine/progress";
 import type { Level } from "../engine/questions";
@@ -7,10 +7,37 @@ import { exportProgress } from "../storage/storage";
 import { PhotoCredit } from "../ui/ClueMedia";
 import { Page } from "../ui/Page";
 import { useApp } from "../ui/state";
+import { canStoreOffline, canVibrate, isApple, isInstalled, isWeb, offlineState, storeOffline } from "../ui/webapp";
 import srcs from "../generated/sources.json";
 
 function Toggle({ label, hint, value, set }: { label: string; hint?: string; value: boolean; set: (v: boolean) => void }) {
   return <label className="setting"><span>{label}{hint && <small>{hint}</small>}</span><input type="checkbox" role="switch" checked={value} onChange={(e) => set(e.target.checked)} /></label>;
+}
+
+/** Nur im Browser: Anleitung für den Home-Bildschirm und alle Bilder für unterwegs laden. */
+function WebApp() {
+  const w = t.webapp;
+  const [state, setState] = useState<{ total: number; missing: number; megabytes: number } | null>(null);
+  const [running, setRunning] = useState(false), [failed, setFailed] = useState(false);
+  useEffect(() => { void offlineState().then(setState, () => undefined); }, []);
+  const start = async () => {
+    setRunning(true); setFailed(false);
+    try { await storeOffline((done, total) => setState((s) => ({ megabytes: s?.megabytes ?? 0, total, missing: total - done }))); }
+    catch { setFailed(true); }
+    setRunning(false);
+  };
+  return (
+    <section>
+      <h2>{w.title}</h2>
+      {!isInstalled() && <p className="note">{isApple ? w.apple : w.other}</p>}
+      {state && (state.missing === 0 ? <p>{w.ready}</p> : <>
+        <p className="muted">{w.hint(state.megabytes)}</p>
+        {running ? <><span className="bar bar-wide"><i style={{ width: `${(1 - state.missing / state.total) * 100}%`, background: "var(--blue)" }} /></span><p role="status">{w.progress(state.total - state.missing, state.total)}</p></>
+          : <div className="row-btns"><button type="button" className="btn btn-alt" onClick={() => void start()}>{w.load}</button></div>}
+      </>)}
+      {failed && <p role="alert">{w.failed}</p>}
+    </section>
+  );
 }
 
 export function Settings() {
@@ -31,12 +58,13 @@ export function Settings() {
         <div className="setting"><span>{x.theme}</span><div className="seg">{(["system", "light", "dark"] as const).map((v) => <button key={v} type="button" aria-pressed={s.theme === v} onClick={() => set({ theme: v })}>{x.themes[v]}</button>)}</div></div>
         <div className="setting"><span>{x.level}</span><div className="seg">{([0, 1, 2, 3, 4] as const).map((v) => <button key={v} type="button" aria-pressed={s.level === v} onClick={() => set({ level: v as 0 | Level })}>{v || x.levelAuto}</button>)}</div></div>
         <Toggle label={x.sound} value={s.sound} set={(sound) => set({ sound })} />
-        <Toggle label={x.vibration} value={s.vibration} set={(vibration) => set({ vibration })} />
+        {canVibrate && <Toggle label={x.vibration} value={s.vibration} set={(vibration) => set({ vibration })} />}
         <Toggle label={x.percentages} hint={x.percentagesHint} value={s.percentages} set={(percentages) => set({ percentages })} />
         <Toggle label={x.mapQuestions} hint={x.mapQuestionsHint} value={s.mapQuestions} set={(mapQuestions) => set({ mapQuestions })} />
         <Toggle label={x.partial} hint={x.partialHint} value={s.partial} set={(partial) => set({ partial })} />
-        <Toggle label={x.updateCheck} hint={x.updateCheckHint} value={s.updateCheck} set={(updateCheck) => set({ updateCheck })} />
+        {!isWeb && <Toggle label={x.updateCheck} hint={x.updateCheckHint} value={s.updateCheck} set={(updateCheck) => set({ updateCheck })} />}
       </section>
+      {canStoreOffline && <WebApp />}
       <section>
         <h2>{x.data}</h2>
         <p className="muted">{x.importReplace}</p>

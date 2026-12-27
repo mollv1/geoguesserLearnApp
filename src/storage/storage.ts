@@ -57,6 +57,12 @@ export async function exportProgress(p: Progress): Promise<void> {
     await Share.share({ title: name, files: [uri] });
     return;
   }
+  // Auf dem iPhone öffnet das den Teilen-Dialog, dort geht «In Dateien sichern».
+  const file = new File([data], name, { type: "application/json" });
+  if (navigator.maxTouchPoints > 0 && navigator.canShare?.({ files: [file] })) {
+    await navigator.share({ files: [file] });
+    return;
+  }
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([data], { type: "application/json" }));
   a.download = name;

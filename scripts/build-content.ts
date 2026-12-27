@@ -11,7 +11,7 @@ import { CHECKED_AT, COVERAGE_SOURCE, ROWS } from "../content/countries";
 import { LOOKALIKES } from "../content/lookalikes";
 import { SCENES } from "../content/pro";
 import { SIGNS } from "../content/signs";
-import { PHOTO_ONLY, RETIRED, TEXT_ONLY } from "../content/selection";
+import { PHOTO_ONLY, RETIRED } from "../content/selection";
 import type { Clue, Country, Media } from "../content/types";
 import { VISUAL } from "../content/visual";
 
@@ -29,7 +29,7 @@ const saveSvg = (key: string, content: string): string => {
 };
 const own = (key: string, content: string): Media => ({ src: saveSvg(key, content), kind: "svg", author: "MetaMap", license: "Eigene Zeichnung", source: "https://github.com/mollv1/geoguesserlearnapp" });
 
-type Photo = { file: string; clue: string; country: string; author: string; license: string; licenseUrl?: string; source: string };
+type Photo = { file: string; clue: string; country: string; author: string; license: string; licenseUrl?: string; source: string; shows?: string };
 const PHOTOS: Photo[] = JSON.parse(readFileSync("content/photos.json", "utf8"));
 /** Fotos aus content/photos, auch mit neutralem Namen. */
 const photosOf = (clue: string): Media[] => PHOTOS.filter((p) => p.clue === clue).map(({ file, clue: _c, ...p }) => {
@@ -47,15 +47,17 @@ const countries: Country[] = ROWS.map(([code, name, continent, coverage]) => {
 });
 
 const base = { scope: "country" as const, checkedAt: CHECKED_AT };
-/** Das Car Meta steht in Worten da. Taxis und Kennzeichen gibt es nur als Foto. Länder ohne Foto gelten dann als «kommt dort auch vor». */
-const clues: Clue[] = [...SCENES, ...SIGNS, ...VISUAL].filter((v) => !RETIRED.has(v.id)).flatMap(({ svg, ...v }) => {
-  if (TEXT_ONLY.has(v.category)) return [{ ...base, ...v, text: v.title, media: [] }];
+/** Vom Aufnahmefahrzeug gibt es keine freien Fotos, darum Zeichnungen. Taxis und Kennzeichen gibt es nur als Foto. Länder ohne Foto gelten dann als «kommt dort auch vor». */
+const clues: Clue[] = [...SCENES, ...SIGNS, ...VISUAL].filter((v) => !RETIRED.has(v.id)).flatMap(({ svg, marked, ...v }) => {
   const photos = photosOf(v.id);
-  if (!PHOTO_ONLY.has(v.category)) return [{ ...base, ...v, media: [...(svg ? [own(v.id, svg)] : []), ...photos] }];
+  if (!PHOTO_ONLY.has(v.category)) return [{ ...base, ...v, media: [...(svg ? [{ ...own(v.id, svg), ...(marked && { marked: saveSvg(`${v.id}:marked`, marked) }) }] : []), ...photos] }];
   const seen = v.countries.filter((code) => photos.some((p) => p.country === code));
   return seen.length ? [{ ...base, ...v, countries: seen, alsoIn: [...v.alsoIn, ...v.countries.filter((code) => !seen.includes(code))], media: photos }] : [];
 });
-for (const p of PHOTOS) if (![...SCENES, ...SIGNS, ...VISUAL].some((c) => c.id === p.clue)) throw new Error(`Foto ${p.file}: Merkmal ${p.clue} fehlt`);
+for (const p of PHOTOS) {
+  if (![...SCENES, ...SIGNS, ...VISUAL].some((c) => c.id === p.clue)) throw new Error(`Foto ${p.file}: Merkmal ${p.clue} fehlt`);
+  if (p.clue.startsWith("scene:") && !p.shows) throw new Error(`Foto ${p.file}: Es fehlt, was darauf zu sehen ist`);
+}
 
 const group = (value: (r: (typeof ROWS)[number]) => string) => {
   const m = new Map<string, string[]>();
@@ -83,7 +85,6 @@ writeFileSync(`${OUT}/index.json`, JSON.stringify({ version, coverageSource: COV
 for (const c of countries) writeFileSync(`${OUT}/countries/${c.code}.json`, JSON.stringify(clues.filter((k) => k.countries.includes(c.code)), null, 1));
 
 writeFileSync(`${OUT}/lookalikes.json`, JSON.stringify(LOOKALIKES));
-writeFileSync(`${OUT}/places.json`, readFileSync("content/places.json", "utf8"));
 writeFileSync(`${OUT}/sources.json`, JSON.stringify([...new Set(clues.flatMap((c) => c.sources))].sort()));
 
 /* COVERAGE.md nachführen */

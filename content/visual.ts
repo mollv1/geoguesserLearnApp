@@ -1,4 +1,5 @@
-import { C, drawBollard, drawCar, drawChevron, drawCrossing, drawPlate, drawPole, drawRoad, drawStop, drawTaxi, drawWarning } from "./draw";
+import { C, drawBollard, drawChevron, drawCrossing, drawPlate, drawPole, drawRoad, drawStop, drawTaxi, drawWarning } from "./draw";
+import { drawCar, type CarSpec } from "./draw-car";
 import type { Category, Clue } from "./types";
 
 const { INK, SIGN_RED: RED, SIGN_BLUE: BLUE, SIGN_YELLOW: YELLOW, WHITE } = C;
@@ -8,13 +9,13 @@ const EU = "#1746a2", ORANGE = "#f07f13", SOFT = "#d7dcdd";
 const pk = (...slugs: string[]) => slugs.map((s) => `https://www.plonkit.net/${s}`);
 const wp = (...pages: string[]) => pages.map((p) => `https://en.wikipedia.org/wiki/${p}`);
 
-export type VisualClue = Omit<Pick<Clue, "id" | "countries" | "alsoIn" | "category" | "title" | "explanation" | "mnemonic" | "difficulty" | "usefulness" | "text" | "sources" | "confidence">, "mnemonic"> & { mnemonic?: string; svg?: string };
+export type VisualClue = Omit<Pick<Clue, "id" | "countries" | "alsoIn" | "category" | "title" | "explanation" | "mnemonic" | "difficulty" | "usefulness" | "text" | "sources" | "confidence">, "mnemonic"> & { mnemonic?: string; svg?: string; marked?: string };
 
 const list = (s: string) => (s.trim() ? s.trim().split(/\s+/) : []);
-type Opt = { svg?: string; text?: string; also?: string; memo?: string; d?: Clue["difficulty"]; u?: Clue["usefulness"]; src: string[]; conf?: Clue["confidence"] };
+type Opt = { svg?: string; marked?: string; text?: string; also?: string; memo?: string; d?: Clue["difficulty"]; u?: Clue["usefulness"]; src: string[]; conf?: Clue["confidence"] };
 const c = (category: Category, id: string, countries: string, title: string, explanation: string, o: Opt): VisualClue => ({
   id: `${category}:${id}`, category, countries: list(countries), alsoIn: list(o.also ?? "").filter((x) => !list(countries).includes(x)), title, explanation, mnemonic: o.memo,
-  difficulty: o.d ?? 2, usefulness: o.u ?? 2, svg: o.svg, text: o.text, sources: o.src, confidence: o.conf ?? "medium",
+  difficulty: o.d ?? 2, usefulness: o.u ?? 2, svg: o.svg, marked: o.marked, text: o.text, sources: o.src, confidence: o.conf ?? "medium",
 });
 
 /* ================= Poller ================= */
@@ -339,7 +340,12 @@ const GEN4 = "AR AU AT BD BE BA BR BG CA CL CO HR CY CZ EE FO FI GE GR HK HU IS 
 const GEN2 = "AD AU BE BR CA CZ DK FI FR GR HK HU IE IT JP LU MX MC NL NZ NO PL PT RO RU SM SG SI ZA KR ES SE CH TW GB US AX";
 const BAD = "AT BD BG KH HR CY CZ DK EC EE FI FR GR IN IT LV LT NG PL PT RO ES LK SE GB US VN BT ID PK";
 
-const car = (id: string, countries: string, title: string, expl: string, spec: Parameters<typeof drawCar>[0], o: Omit<Opt, "svg">) => c("car", id, countries, title, expl, { ...o, svg: drawCar(spec) });
+/** Sagt, wohin man im Spiel schauen muss. */
+const lookAt = (s: CarSpec) => s.follow || s.part === "trunk" || s.part === "tray" ? "So findest du es: nach hinten drehen und nach unten schauen."
+  : s.extra === "low" || s.extra === "gen2" || s.extra === "blurry" || s.extra === "rift" ? ""
+  : s.body && !s.antenna ? "So findest du es: in Fahrtrichtung nach unten schauen."
+  : "So findest du es: nach unten schauen und dich einmal drehen, bis die Antenne auftaucht.";
+const car = (id: string, countries: string, title: string, expl: string, spec: CarSpec, o: Omit<Opt, "svg" | "marked">) => c("car", id, countries, title, `${expl} ${lookAt(spec)}`.trim(), { ...o, ...drawCar(spec) });
 const cars: VisualClue[] = [
   // Eindeutige oder fast eindeutige Fahrzeuge
   car("snorkel", "KE", "Schnorchel vorne rechts", "Ein schwarzer Schnorchel ragt vorne rechts am Pick-up hoch. In Kenia ist er fast überall zu sehen, in der Mongolei nur bei einem Teil der Aufnahmen.",
@@ -358,12 +364,6 @@ const cars: VisualClue[] = [
     { body: "#b5232a", part: "trunk", antenna: { x: 58, len: 116, w: 5 } }, { also: "RU SK BG LV LT SE BE IT AU VI NG IS CR", u: 3, d: 1, src: [...pk("ukraine", "bulgaria"), GM, GC] }),
   car("tricolore", "LK", "Blau, weiss und rot vorne am Auto", "Durch die Verpixelung schimmert die Front blau, weiss und rot, fast wie die französische Flagge.",
     { body: SILVER, extra: "tricolore" }, { also: "IS", u: 3, src: [...pk("sri-lanka"), GM, GC, GS] }),
-  car("mg-ox", "MG", "Ein Ochse zieht die Kamera", "In Madagaskar gibt es Aufnahmen vom Ochsenkarren, vom Boot und zu Fuss.",
-    { extra: "ox" }, { u: 1, d: 1, src: [GM] }),
-  car("vn-moto", "VN", "Motorrad mit Helm im Bild", "Schaust du nach unten, siehst du einen Helm oder ein unscharfes Motorrad statt eines Autos.",
-    { extra: "helmet" }, { also: "ID IN KH TH LA PH BD LK NP PK TW MY", u: 2, src: [GM] }),
-  car("za-camo", "ZA", "Auto mit Tarnmuster", "Im Krüger-Nationalpark fuhr ein Auto mit Tarnmuster. Im Rest von Südafrika kommt es nicht vor.",
-    { body: "#8b8a5e", extra: "camouflage" }, { u: 1, d: 3, src: [GS] }),
 
   // Dachträger
   car("bars", "KG", "Vier Stangen und eckige Spiegel", "Silbernes Auto mit vier sichtbaren Stangen des Dachträgers und eckigen Seitenspiegeln.",
@@ -400,8 +400,6 @@ const cars: VisualClue[] = [
     { body: SILVER, snorkel: { cap: true } }, { also: "CX KE MN", d: 3, src: [GC] }),
   car("as-truck", "AS", "Dunkle Ladefläche", "Schwarzer oder dunkelblauer Pick-up, die Ladefläche ist gut zu sehen.",
     { body: "#222a35", part: "tray" }, { also: "NA EC SN FO TR PY CX BM VI", u: 2, src: [GM, GC] }),
-  car("vi-truck", "VI", "Rote Ladefläche", "Auf der südlichen Insel St. Croix fuhr ein roter Pick-up, im Norden ein weisser.",
-    { body: "#b5232a", part: "tray" }, { also: "UA NG IS AS CR", u: 2, src: [GM, GC] }),
 
   // Heck und Front
   car("white-trunk", "BO PE CL BW ZA LS SZ", "Weisses Heck mit rotem Bremslicht", "Beim Blick nach hinten siehst du ein weisses Heck mit schmalem rotem Bremslicht. Häufig in Südamerika und im südlichen Afrika.",
@@ -409,13 +407,13 @@ const cars: VisualClue[] = [
   car("black-trunk", "AR UY JO", "Schwarzes Auto", "Ein schwarzes Auto, oft wie ein dunkler Schatten sichtbar. In den Emiraten ist das Auto weiss, in Jordanien schwarz.",
     { body: BLACK, part: "trunk", extra: "brakelight" }, { also: "PE KR ID MY PH TN BM CW FO SN PY CO RU UA NA EC RW TR JP CL BR AS GH TW TH", u: 3, src: [GM, GC] }),
   car("bm-front", "BM", "Schwarze Front mit etwas Gelb in den Spiegeln", "Schwarze Front, in den Spiegeln sind gelbe Teile zu erkennen. Dazu pastellfarbene Häuser mit weissen Dächern.",
-    { body: BLACK, mirrors: { fill: "#e3b52a" } }, { also: "CW AR UY FO JO", d: 3, src: [GC, GM] }),
+    { body: BLACK, mirrors: { fill: "#23282b", accent: "#e3b52a" } }, { also: "CW AR UY FO JO", d: 3, src: [GC, GM] }),
   car("blue", "DE GB NO DK FR IT SI HR", "Blauer Schimmer unter dir", "Neuere Aufnahmen in Europa stammen oft von einem blauen Auto. Am Rand des verpixelten Flecks schimmert es blau.",
-    { body: "#4d7fb5", part: "trunk" }, { also: GEN4, u: 2, d: 1, src: [GM, GS, "https://geotips.net/europe/"] }),
+    { body: "#2f74c4", part: "trunk", extra: "shimmer" }, { also: GEN4, u: 2, d: 1, src: [GM, GS, "https://geotips.net/europe/"] }),
 
   // Antennen
   car("stubby", "CO EC BR MX", "Kurze, dicke Antenne", "Eine kurze, dicke Stummelantenne am Heck. Typisch für Lateinamerika.",
-    { antenna: { x: 50, len: 46, w: 13 } }, { also: "US NZ KH ID CA AU PR PE BO AR UY CL CR PA GT DO TH PH MY VN ZA", u: 3, src: [GM, GC, GS] }),
+    { part: "trunk", antenna: { x: 50, len: 46, w: 13 } }, { also: "US NZ KH ID CA AU PR PE BO AR UY CL CR PA GT DO TH PH MY VN ZA", u: 3, src: [GM, GC, GS] }),
   car("tape-antenna", "CZ SK HU RO BG", "Antenne mit Klebeband", "Um die dünne Antenne ist Klebeband gewickelt. Häufig in Ostmitteleuropa, oft bei Winteraufnahmen.",
     { antenna: { x: 57, len: 112, w: 5, tape: true } }, { also: "RU UA LT LV EE PL HR SI AL ME MK RS FI SE TR GR AT DE FR", u: 2, src: [GS, "https://geotips.net/europe/"] }),
   car("gi-antenna", "GI", "Lange Antenne mit silberner Spitze", "Diese Antenne gibt es sonst nur in Teilen Spaniens.",

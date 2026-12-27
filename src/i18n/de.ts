@@ -18,11 +18,11 @@ export const de = {
     partial: "Street View gibt es hier nur an einzelnen Orten.", clues: "Merkmale", close: "Schliessen", points: "Punkte", duel: "Gegen ähnliche Länder", tell: "So unterscheidest du sie", fading: "Schon länger nicht geübt. Eine kurze Runde frischt es auf.",
   },
   play: {
-    carLook: "Auto in Street View ansehen", carHint: "Google zeigt dort den Ortsnamen.", carVaries: "Nicht jede Aufnahme im Land zeigt es.", carLink: "Beispielbilder auf Geometas",
+    carVaries: "Zeichnung mit erfundener Landschaft. Nicht jede Aufnahme im Land zeigt das Merkmal.",
     imageToCountry: "Welches Land ist das?", countryToImage: (c: string) => `Was gehört zu ${c}?`, map: "Tippe das Land auf der Karte an", intro: "Neu", introNext: "Verstanden", next: "Weiter",
     right: "Richtig", wrong: "Falsch", itWas: (c: string) => `Falsch, richtig ist ${c}`, confirm: "Antwort bestätigen", pickFirst: "Zuerst ein Land antippen", alsoIn: "Gilt auch für", memo: "Eselsbrücke", tell: "Unterschied",
     stop: "Runde beenden", progress: (a: number, b: number) => `Frage ${a} von ${b}`, toRecord: (n: number) => `Noch ${n} Punkte bis zum Rekord`, overRecord: "Neuer Rekord",
-    image: "Bild zur Frage", photo: "Foto", zoom: "Bild vergrössern", zoomTitle: "Grosses Bild", zoomIn: "Näher heran", zoomOut: "Weiter weg", zoomClose: "Grosses Bild schliessen", option: (n: number) => `Bild ${n}`,
+    image: "Bild zur Frage", photo: "Foto", shows: "Auf diesem Foto", typical: "Typisch im Land", zoom: "Bild vergrössern", zoomTitle: "Grosses Bild", zoomIn: "Näher heran", zoomOut: "Weiter weg", zoomClose: "Grosses Bild schliessen", option: (n: number) => `Bild ${n}`,
   },
   tabs: { home: "Länder", regions: "Regionen", label: "Bereich wählen" },
   regions: {
@@ -48,6 +48,13 @@ export const de = {
     importFail: { "not-json": "Die Datei ist kein Spielstand. Wähle eine JSON-Datei, die du aus MetaMap exportiert hast.", "not-metamap": "Die Datei enthält keinen MetaMap-Spielstand.", "too-new": "Der Spielstand stammt aus einer neueren Version. Aktualisiere zuerst die App.", other: "Die Datei liess sich nicht lesen." },
     importReplace: "Der Import ersetzt deinen jetzigen Spielstand.", about: "Über die App", formula: "So wird Beherrschung berechnet", credits: "Bildnachweise und Quellen", version: "Version", back: "Zurück",
     saveFail: "Der Spielstand konnte nicht gespeichert werden. Exportiere ihn zur Sicherheit.",
+  },
+  webapp: {
+    title: "Web-App", apple: "Auf den Home-Bildschirm: Tippe in Safari auf «Teilen» (Viereck mit Pfeil nach oben, in neueren Versionen im Menü mit den drei Punkten) und dann auf «Zum Home-Bildschirm». Mach das, bevor du lernst: Die App auf dem Home-Bildschirm hat einen eigenen Spielstand.",
+    other: "Du kannst MetaMap im Menü des Browsers mit «Installieren» oder «Zum Startbildschirm» wie eine App ablegen.",
+    hint: (mb: number) => `Ohne Netz spielen: Lade alle Bilder auf dein Gerät, etwa ${mb} MB. Am besten im WLAN.`, load: "Alle Bilder laden", progress: (a: number, b: number) => `${a} von ${b} Bildern geladen`,
+    ready: "Alle Bilder sind auf dem Gerät. MetaMap läuft auch ohne Netz.", failed: "Das Laden wurde unterbrochen. Prüfe die Verbindung und tippe nochmals auf «Alle Bilder laden», es geht dort weiter.",
+    install: "MetaMap als App: Leg es auf den Home-Bildschirm, bevor du lernst.", how: "So geht es", later: "Später",
   },
   update: { available: (v: string) => `Version ${v} ist da.`, open: "Ansehen", later: "Später" },
   formula: {
