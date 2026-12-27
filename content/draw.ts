@@ -1,0 +1,179 @@
+/** Eigene SVG-Zeichnungen. Jede Funktion liefert ein vollständiges SVG als Text. */
+
+const INK = "#1c2226", SIGN_RED = "#c4161c", SIGN_BLUE = "#0a4fa3", SIGN_YELLOW = "#ffc81f", WHITE = "#f8f8f4", GREY = "#b9bfc2";
+
+const svg = (w: number, h: number, body: string, bg = "#dfe5e2") =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="${bg}"/>${body}</svg>`;
+
+/* ---------- Kennzeichen ---------- */
+export type PlateSpec = {
+  bg: string; fg?: string; border?: string;
+  left?: string | [string, string]; right?: string; top?: string; bottom?: string;
+  dot?: string; short?: boolean; emblem?: string[]; blocks?: number;
+};
+/** Zeichnet ein Kennzeichen so, wie es verpixelt aussieht: Farben und Streifen, keine echten Zeichen. */
+function plate(p: PlateSpec, x: number, y: number, w: number): string {
+  const h = p.short ? w * 0.5 : w * 0.215, fg = p.fg ?? INK;
+  const id = `c${Math.round(x)}-${Math.round(y)}`;
+  let b = `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/></clipPath><g clip-path="url(#${id})">`;
+  b += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${p.bg}"/>`;
+  const s = p.short ? w * 0.12 : w * 0.085;
+  if (Array.isArray(p.left)) b += `<rect x="${x}" y="${y}" width="${s}" height="${h / 2}" fill="${p.left[0]}"/><rect x="${x}" y="${y + h / 2}" width="${s}" height="${h / 2}" fill="${p.left[1]}"/>`;
+  else if (p.left) b += `<rect x="${x}" y="${y}" width="${s}" height="${h}" fill="${p.left}"/>`;
+  if (p.right) b += `<rect x="${x + w - s}" y="${y}" width="${s}" height="${h}" fill="${p.right}"/>`;
+  if (p.top) b += `<rect x="${x}" y="${y}" width="${w}" height="${h * 0.24}" fill="${p.top}"/>`;
+  if (p.bottom) b += `<rect x="${x}" y="${y + h * 0.62}" width="${w}" height="${h * 0.38}" fill="${p.bottom}"/>`;
+  let from = x + (p.left ? s : 0) + w * 0.05;
+  const to = x + w - (p.right ? s : 0) - w * 0.05;
+  if (p.dot) { b += `<circle cx="${from + h * 0.22}" cy="${y + h / 2}" r="${h * 0.24}" fill="${p.dot}"/>`; from += h * 0.6; }
+  const n = p.blocks ?? 6, cy = y + h * (p.top ? 0.38 : p.bottom ? 0.14 : p.short ? 0.28 : 0.22), ch = h * (p.bottom ? 0.44 : p.top ? 0.48 : p.short ? 0.44 : 0.56);
+  const em = p.emblem ?? [];
+  const a = from + (em[0] ? w * 0.09 : 0), z = to - (em[1] ? w * 0.09 : 0), step = (z - a) / n;
+  if (em[0]) b += `<rect x="${from}" y="${cy + ch * 0.15}" width="${w * 0.06}" height="${ch * 0.7}" rx="2" fill="${em[0]}"/>`;
+  if (em[1]) b += `<rect x="${to - w * 0.06}" y="${cy + ch * 0.15}" width="${w * 0.06}" height="${ch * 0.7}" rx="2" fill="${em[1]}"/>`;
+  for (let i = 0; i < n; i++) b += `<rect x="${a + i * step + step * 0.14}" y="${cy}" width="${step * 0.72}" height="${ch}" rx="3" fill="${fg}" opacity="${i % 2 ? 0.72 : 0.86}"/>`;
+  return b + `</g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="none" stroke="${p.border ?? "#2b3236"}" stroke-width="2.5"/>`;
+}
+export function drawPlate(front: PlateSpec, rear?: PlateSpec): string {
+  const label = (t: string, y: number) => `<text x="200" y="${y}" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#5b666b">${t}</text>`;
+  const fw = front.short ? 190 : 320, fh = front.short ? 95 : 69;
+  if (!rear) return svg(400, 300, plate(front, 200 - fw / 2, 150 - fh / 2, fw));
+  const rw = rear.short ? 190 : 320;
+  return svg(400, 300, label("vorne", 36) + plate(front, 200 - fw / 2, 46, fw) + label("hinten", 176) + plate(rear, 200 - rw / 2, 186, rw));
+}
+
+/* ---------- Poller ---------- */
+export type BollardShape = "wedge" | "slant" | "round" | "point" | "stick" | "baton" | "cone" | "block" | "low" | "square-point";
+export type Mark = { y: number; h: number; fill: string; w?: number; x?: number; skew?: number; kind?: "band" | "rect" | "circle" };
+export type BollardSpec = { shape: BollardShape; body?: string; marks: Mark[]; back?: Mark[] };
+
+function bollard(spec: BollardSpec, marks: Mark[], cx: number, id: string): string {
+  const base = 268;
+  const S: Record<BollardShape, [w: number, top: number, path: (l: number, r: number, t: number) => string]> = {
+    wedge: [58, 40, (l, r, t) => `M${l},${base}V${t + 14}L${r - 6},${t}Q${r},${t} ${r},${t + 6}V${base}Z`],
+    slant: [58, 40, (l, r, t) => `M${l},${base}V${t + 26}L${r},${t}V${base}Z`],
+    round: [52, 40, (l, r, t) => `M${l},${base}V${t + 22}Q${l},${t} ${cx},${t}Q${r},${t} ${r},${t + 22}V${base}Z`],
+    point: [54, 34, (l, r, t) => `M${l},${base}V${t + 30}Q${l + 6},${t + 6} ${cx},${t}Q${r - 6},${t + 6} ${r},${t + 30}V${base}Z`],
+    stick: [22, 40, (l, r, t) => `M${l},${base}V${t}H${r}V${base}Z`],
+    baton: [36, 40, (l, r, t) => `M${l},${base}V${t + 16}Q${l},${t} ${cx},${t}Q${r},${t} ${r},${t + 16}V${base}Z`],
+    cone: [104, 110, (l, r, t) => `M${l},${base}L${cx - 18},${t}H${cx + 18}L${r},${base}Z`],
+    block: [62, 60, (l, r, t) => `M${l},${base}V${t}H${r}V${base}Z`],
+    low: [92, 150, (l, r, t) => `M${l},${base}L${l + 14},${t + 10}Q${l + 16},${t} ${l + 26},${t}H${r - 26}Q${r - 16},${t} ${r - 14},${t + 10}L${r},${base}Z`],
+    "square-point": [56, 44, (l, r, t) => `M${l},${base}V${t + 26}L${cx},${t}L${r},${t + 26}V${base}Z`],
+  };
+  const [w, t, path] = S[spec.shape], l = cx - w / 2, r = cx + w / 2, d = path(l, r, t), H = base - t;
+  let b = `<ellipse cx="${cx}" cy="${base}" rx="${w * 0.85}" ry="9" fill="#8d9a86" opacity=".6"/><clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})"><path d="${d}" fill="${spec.body ?? WHITE}"/>`;
+  for (const m of marks) {
+    const y = t + m.y * H, h = m.h * H;
+    if (m.kind === "circle") b += `<circle cx="${cx + (m.x ?? 0) * w}" cy="${y}" r="${h}" fill="${m.fill}" stroke="#0003"/>`;
+    else if (m.kind === "rect") { const rw = (m.w ?? 0.36) * w; b += `<rect x="${cx + (m.x ?? 0) * w - rw / 2}" y="${y}" width="${rw}" height="${h}" rx="2" fill="${m.fill}" stroke="#0002"/>`; }
+    else { const k = (m.skew ?? 0) * w; b += `<path d="M${l - 2},${y + k}L${r + 2},${y - k}V${y + h - k}L${l - 2},${y + h + k}Z" fill="${m.fill}"/>`; }
+  }
+  return b + `<rect x="${r - w * 0.2}" y="${t}" width="${w * 0.2}" height="${H}" fill="#000" opacity=".08"/></g><path d="${d}" fill="none" stroke="#39444a" stroke-width="2.5"/>`;
+}
+export function drawBollard(s: BollardSpec): string {
+  const ground = `<rect y="262" width="400" height="38" fill="#a9b79b"/>`;
+  if (!s.back) return svg(400, 300, ground + bollard(s, s.marks, 200, "f"));
+  const lab = (x: number, t: string) => `<text x="${x}" y="292" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#344038">${t}</text>`;
+  return svg(400, 300, ground + bollard(s, s.marks, 130, "f") + bollard(s, s.back, 270, "r") + lab(130, "vorne") + lab(270, "hinten"));
+}
+
+/* ---------- Kurvenpfeile ---------- */
+export function drawChevron(arrow: string, bg: string): string {
+  const c = (x: number) => `<path d="M${x},84H${x + 40}L${x + 88},150L${x + 40},216H${x}L${x + 48},150Z" fill="${arrow}"/>`;
+  return svg(400, 300, `<rect x="98" y="230" width="8" height="70" fill="#8b9498"/><rect x="294" y="230" width="8" height="70" fill="#8b9498"/><rect x="52" y="66" width="296" height="168" rx="8" fill="${bg}" stroke="#39444a" stroke-width="2.5"/>${c(74)}${c(156)}${c(238)}`);
+}
+
+/* ---------- Schilder ---------- */
+const person = `<g stroke="${INK}" stroke-width="9" stroke-linecap="round" fill="none"><circle cx="198" cy="112" r="9" fill="${INK}" stroke="none"/><path d="M196,128L190,164"/><path d="M194,134L176,150M196,134L214,148"/><path d="M190,164L174,194M190,164L208,178L212,196"/></g>`;
+/** Fussgängerstreifen-Schild. vertical = Anzahl senkrechter Streifen, horizontal = waagrechte Linien. */
+export function drawCrossing(o: { vertical?: number; horizontal?: number; tall?: boolean; yellow?: boolean }): string {
+  const y0 = o.tall ? 14 : 34, h = o.tall ? 268 : 232;
+  let s = "";
+  if (o.vertical) {
+    const n = o.vertical, a = 116, z = 284, step = (z - a) / (n * 2 - 1);
+    for (let i = 0; i < n; i++) {
+      const x1 = a + i * 2 * step, x2 = x1 + step, lean = (x: number) => 200 + (x - 200) * 0.82;
+      s += `<path d="M${x1},224L${lean(x1)},200H${lean(x2)}L${x2},224Z" fill="${INK}"/>`;
+    }
+  }
+  for (let i = 0; i < (o.horizontal ?? 0); i++) s += `<rect x="${118 + i * 4}" y="${216 - i * 14}" width="${164 - i * 8}" height="6" fill="${INK}"/>`;
+  const inner = o.yellow ? "#ffe45c" : WHITE;
+  return svg(400, 300, `<rect x="84" y="${y0}" width="232" height="${h}" rx="12" fill="${SIGN_BLUE}" stroke="#f8f8f4" stroke-width="5"/><path d="M200,62L304,234H96Z" fill="${inner}" transform="translate(0,-2)"/>${person}${s}`);
+}
+export function drawWarning(kind: "diamond" | "triangle-white" | "triangle-yellow"): string {
+  const curve = `<path d="M196,212V176Q196,160 208,150T206,118" fill="none" stroke="${INK}" stroke-width="13"/><path d="M188,122L206,92L222,120Z" fill="${INK}"/>`;
+  if (kind === "diamond") return svg(400, 300, `<rect x="196" y="230" width="8" height="70" fill="#8b9498"/><rect x="112" y="62" width="176" height="176" rx="12" fill="${SIGN_YELLOW}" stroke="${INK}" stroke-width="6" transform="rotate(45 200 150)"/>${curve}`);
+  return svg(400, 300, `<rect x="196" y="240" width="8" height="60" fill="#8b9498"/><path d="M200,30L334,250H66Z" fill="${kind === "triangle-white" ? WHITE : SIGN_YELLOW}" stroke="${SIGN_RED}" stroke-width="24" stroke-linejoin="round"/>${curve}`);
+}
+export function drawStop(lines: string[], o: { shape?: "octagon" | "triangle"; ink?: string; hand?: boolean } = {}): string {
+  const ink = o.ink ?? WHITE;
+  const octo = (r: number) => Array.from({ length: 8 }, (_, i) => { const a = Math.PI / 8 + (i * Math.PI) / 4; return `${200 + r * Math.cos(a)},${150 + r * Math.sin(a)}`; }).join(" ");
+  const shape = o.shape === "triangle"
+    ? `<path d="M52,42H348L200,284Z" fill="${WHITE}" stroke="${WHITE}" stroke-width="14" stroke-linejoin="round"/><path d="M62,48H338L200,272Z" fill="${SIGN_RED}" stroke="${SIGN_RED}" stroke-width="10" stroke-linejoin="round"/>`
+    : `<polygon points="${octo(136)}" fill="${ink}"/><polygon points="${octo(125)}" fill="${SIGN_RED}"/>`;
+  const long = Math.max(0, ...lines.map((l) => l.length));
+  const size = lines.length > 1 ? 50 : long > 6 ? 40 : long > 4 ? 60 : 74, cy = o.shape === "triangle" ? 112 : 150;
+  const text = lines.map((l, i) => `<text x="200" y="${cy + size * 0.36 + (i - (lines.length - 1) / 2) * size * 1.12}" font-family="Overpass, 'Noto Sans', sans-serif" font-weight="800" font-size="${i && lines.length > 1 ? size * 0.8 : size}" text-anchor="middle" fill="${ink}">${l}</text>`).join("");
+  const hand = o.hand ? `<g fill="${WHITE}"><rect x="164" y="148" width="72" height="72" rx="20"/><rect x="164" y="98" width="15" height="70" rx="7.5"/><rect x="183" y="84" width="15" height="84" rx="7.5"/><rect x="202" y="86" width="15" height="84" rx="7.5"/><rect x="221" y="100" width="15" height="70" rx="7.5"/><rect x="236" y="146" width="16" height="54" rx="8" transform="rotate(28 236 190)"/></g>` : "";
+  return svg(400, 300, shape + text + hand);
+}
+
+/* ---------- Strassenlinien ---------- */
+export type LineSpec = { x: number; color: string; dash?: "none" | "long" | "short" | "square"; w?: number };
+/** x von -1 (linker Rand) bis 1 (rechter Rand), perspektivisch gezeichnet. */
+export function drawRoad(lines: LineSpec[]): string {
+  const P = (x: number, t: number): [number, number] => { const half = 16 + 170 * t; return [200 + x * half, 92 + 208 * t]; };
+  let b = `<rect width="400" height="92" fill="#c9dbe4"/><rect y="92" width="400" height="208" fill="#9fb087"/><path d="M182,92H218L388,300H12Z" fill="#6b7175"/>`;
+  for (const l of lines) {
+    const w = l.w ?? 0.028;
+    const seg = (a: number, z: number) => { const [x1, y1] = P(l.x - w, a), [x2] = P(l.x + w, a), [x3, y3] = P(l.x + w, z), [x4] = P(l.x - w, z); return `<path d="M${x1.toFixed(1)},${y1.toFixed(1)}H${x2.toFixed(1)}L${x3.toFixed(1)},${y3.toFixed(1)}H${x4.toFixed(1)}Z" fill="${l.color}"/>`; };
+    if (!l.dash || l.dash === "none") { b += seg(0.02, 1); continue; }
+    const [n, fill] = l.dash === "long" ? [9, 0.6] : l.dash === "short" ? [16, 0.5] : [30, 0.45];
+    const depth = (u: number) => u ** 2.1;
+    for (let i = 1; i < n; i++) b += seg(depth(i / n), depth((i + fill) / n));
+  }
+  return svg(400, 300, b);
+}
+
+/* ---------- Strommasten ---------- */
+export function drawPole(kind: "holes" | "ladder" | "ladder-plate" | "octagon" | "harp" | "stripes-full" | "stripes-band" | "bands" | "can-transformer"): string {
+  const g = `<rect width="400" height="250" fill="#d3e0e6"/><rect y="250" width="400" height="50" fill="#a9b79b"/>`;
+  const wires = (y: number) => `<path d="M0,${y + 6}Q100,${y + 16} 200,${y}T400,${y + 6}" stroke="#2b3236" stroke-width="1.6" fill="none"/>`;
+  const conc = "#b4b2a9", wood = "#7a5a3d";
+  const shaft = (c: string, a = 13, z = 19) => `<path d="M${200 - a},22L${200 - z},276H${200 + z}L${200 + a},22Z" fill="${c}" stroke="#4a4f50" stroke-width="2"/>`;
+  const arm = `<rect x="138" y="40" width="124" height="8" fill="#5d666a"/>${[144, 200, 256].map((x) => `<rect x="${x - 4}" y="26" width="8" height="15" rx="3" fill="#7b4a35"/>`).join("")}`;
+  let b = "";
+  if (kind === "holes") { b = shaft(conc, 14, 24); for (let i = 0; i < 9; i++) b += `<rect x="${194 - i * 0.5}" y="${62 + i * 21}" width="${12 + i}" height="13" rx="6" fill="#d3e0e6" stroke="#6c6c64"/>`; b += arm; }
+  if (kind === "ladder" || kind === "ladder-plate") {
+    b = shaft(conc, 14, 26);
+    const from = kind === "ladder" ? 5 : 0;
+    for (let i = from; i < 11; i++) { const y = 56 + i * 19, w = 8 + i * 0.8; b += `<rect x="${200 - w}" y="${y}" width="${w * 2}" height="13" fill="#85837b"/>`; }
+    if (kind === "ladder") for (let i = 0; i < 6; i++) b += `<circle cx="200" cy="${64 + i * 15}" r="3" fill="#4a4f50"/>`;
+    else b += `<rect x="191" y="184" width="18" height="12" fill="${SIGN_BLUE}" stroke="#fff"/>`;
+    b += arm;
+  }
+  if (kind === "octagon") b = `${shaft(conc, 14, 23)}<path d="M193,22L189,276M207,22L211,276" stroke="#8b897f" stroke-width="2.5"/><path d="M193,22L186,276H177L186,22Z" fill="#000" opacity=".12"/>${arm}`;
+  if (kind === "harp") b = `${shaft("#4f3524", 10, 15)}<g fill="none" stroke="#5d666a" stroke-width="5"><path d="M210,34H250V130H210"/></g>${[40, 62, 84, 106, 126].map((y) => `<rect x="250" y="${y - 5}" width="16" height="10" rx="4" fill="#e9e6da" stroke="#5d666a"/>`).join("")}`;
+  const stripes = (y1: number, y2: number) => { let s = `<clipPath id="st"><path d="M179,${y1}H221V${y2}H179Z"/></clipPath><g clip-path="url(#st)"><rect x="176" y="${y1}" width="50" height="${y2 - y1}" fill="${INK}"/>`; for (let y = y1 - 60; y < y2 + 40; y += 24) s += `<path d="M176,${y + 40}L226,${y}V${y + 12}L176,${y + 52}Z" fill="${SIGN_YELLOW}"/>`; return s + `</g>`; };
+  if (kind === "stripes-full") b = shaft(conc, 15, 21) + stripes(170, 277) + arm;
+  if (kind === "stripes-band") b = shaft(conc, 15, 21) + stripes(158, 218) + arm;
+  if (kind === "bands") { b = shaft("#8f8d86", 14, 20); for (let i = 0; i < 5; i++) b += `<rect x="180" y="${176 + i * 16}" width="40" height="16" fill="${i % 2 ? SIGN_YELLOW : INK}"/>`; b += arm; }
+  if (kind === "can-transformer") b = `${shaft(wood, 11, 15)}${arm}<rect x="216" y="76" width="46" height="66" rx="8" fill="#9aa3a6" stroke="#4a4f50" stroke-width="2"/><rect x="224" y="64" width="7" height="13" fill="#7b4a35"/><rect x="246" y="64" width="7" height="13" fill="#7b4a35"/><rect x="209" y="92" width="8" height="8" fill="#4a4f50"/>`;
+  return svg(400, 300, g + wires(34) + b);
+}
+
+/* ---------- Taxis ---------- */
+export function drawTaxi(o: { body: string; fender?: string; roof?: string; check?: boolean }): string {
+  const f = o.fender ?? o.body;
+  let b = `<rect y="222" width="400" height="78" fill="#8c9296"/><path d="M52,198Q54,160 98,152L142,108Q150,100 164,100H248Q262,100 272,110L304,150Q346,156 350,184V206H52Z" fill="${o.body}" stroke="#39444a" stroke-width="3"/>`;
+  b += `<path d="M52,206Q52,162 98,152H128V206Z" fill="${f}"/><path d="M290,206V148L304,150Q346,156 350,184V206Z" fill="${f}"/>`;
+  if (o.roof) b += `<path d="M150,102Q156,98 164,98H248Q258,98 266,104L268,110H146Z" fill="${o.roof}" stroke="#39444a" stroke-width="2"/>`;
+  b += `<path d="M150,150L172,116H204V150ZM212,150V116H246Q254,116 260,124L280,150Z" fill="#40525c"/>`;
+  if (o.check) for (let i = 0; i < 19; i++) b += `<rect x="${62 + i * 15}" y="${i % 2 ? 176 : 169}" width="15" height="7" fill="${INK}"/>`;
+  b += `<rect x="186" y="84" width="46" height="16" rx="4" fill="#fff" stroke="#39444a" stroke-width="2"/><text x="209" y="96" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="${INK}">TAXI</text>`;
+  for (const x of [112, 292]) b += `<circle cx="${x}" cy="208" r="27" fill="#22282b"/><circle cx="${x}" cy="208" r="13" fill="#aeb5b8"/>`;
+  return svg(400, 300, b);
+}
+
+export const C = { INK, SIGN_RED, SIGN_BLUE, SIGN_YELLOW, WHITE, GREY };

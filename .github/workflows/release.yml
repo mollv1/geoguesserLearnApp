@@ -1,0 +1,76 @@
+name: Veröffentlichen
+# Läuft nach jedem Merge. Ein neues APK entsteht nur, wenn die Version in package.json neu ist.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: release
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    permissions: { contents: read, pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run check
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: dist }
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  apk:
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: version
+        name: Ist diese Version neu?
+        run: |
+          v="$(jq -r .version package.json)"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          if gh release view "v$v" >/dev/null 2>&1; then echo "new=false" >> "$GITHUB_OUTPUT"; echo "Version $v ist schon veröffentlicht."; else echo "new=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Signaturschlüssel bereitstellen
+        if: steps.version.outputs.new == 'true'
+        env:
+          KEY: ${{ secrets.METAMAP_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.METAMAP_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEY" ] || [ -z "$PASSWORD" ]; then
+            echo "::error::Die Secrets METAMAP_KEYSTORE_BASE64 und METAMAP_KEYSTORE_PASSWORD fehlen. Anleitung: INSTALL.md, Abschnitt «Signaturschlüssel»."
+            exit 1
+          fi
+          umask 077
+          printf '%s' "$KEY" | base64 -d > "$RUNNER_TEMP/metamap.p12"
+      - uses: actions/setup-node@v5
+        if: steps.version.outputs.new == 'true'
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v5
+        if: steps.version.outputs.new == 'true'
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - name: APK bauen
+        if: steps.version.outputs.new == 'true'
+        env:
+          METAMAP_KEYSTORE: ${{ runner.temp }}/metamap.p12
+          METAMAP_KEYSTORE_PASSWORD: ${{ secrets.METAMAP_KEYSTORE_PASSWORD }}
+        run: |
+          npm ci
+          npm run android:sync
+          npm test
+          (cd android && ./gradlew --no-daemon assembleRelease)
+          cp android/app/build/outputs/apk/release/app-release.apk "MetaMap-${{ steps.version.outputs.version }}.apk"
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify "MetaMap-${{ steps.version.outputs.version }}.apk"
+      - name: Release anlegen
+        if: steps.version.outputs.new == 'true'
+        run: gh release create "v${{ steps.version.outputs.version }}" "MetaMap-${{ steps.version.outputs.version }}.apk" --target "$GITHUB_SHA" --title "MetaMap ${{ steps.version.outputs.version }}" --notes "Installation und Update - siehe INSTALL.md im Repository."
+      - name: Schlüssel löschen
+        if: always()
+        run: rm -f "$RUNNER_TEMP/metamap.p12"
