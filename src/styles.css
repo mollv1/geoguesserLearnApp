@@ -118,7 +118,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .is-gone { display: none; }
 .is-ok h2 { color: var(--ok); } .is-bad h2 { color: var(--bad); }
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.compare .media { height: 96px; } .compare .media-text { min-height: 0; }
+.compare .zoom { height: auto; } .compare .media { height: 96px; } .compare .media-text { min-height: 0; }
 .compare figcaption { font-size: .88rem; font-weight: 600; text-align: center; padding-top: 4px; line-height: 1.25; }
 @keyframes up { from { transform: translateY(24px); opacity: 0; } }
 

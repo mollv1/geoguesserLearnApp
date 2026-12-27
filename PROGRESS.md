@@ -1,13 +1,13 @@
 # PROGRESS
 
-**Stand (27.12.2026):** Phase 1 ist gebaut. Version 0.2.0 brachte nach Vales Test echte Fotos und Vergleichsländer, Version 0.3.0 das Car Meta, Version 0.4.0 Fotos von Pollern, Masten und Linien, das Vergrössern von Bildern und den Verzicht auf die Währung. Vale testet, danach folgt Phase 2.
+**Stand (27.12.2026):** Phase 1 ist gebaut. Version 0.2.0 brachte nach Vales Test echte Fotos und Vergleichsländer, Version 0.3.0 das Car Meta, Version 0.4.0 Fotos von Pollern, Masten und Linien, das Vergrössern von Bildern und den Verzicht auf die Währung, Version 0.5.0 mehr Poller und Masten ausserhalb Europas. Vale testet, danach folgt Phase 2.
 
 ## Was läuft
 
-- Weltkarte mit 135 Ländern und Gebieten, 589 Merkmale. Zahlen pro Land: [COVERAGE.md](COVERAGE.md)
+- Weltkarte mit 135 Ländern und Gebieten, 622 Merkmale. Zahlen pro Land: [COVERAGE.md](COVERAGE.md)
 - Lernen (zeigen, abfragen, wiederholen) und Quiz mit Punkten und Rekord, Fragetypen 1 bis 3
 - Lernen mit 1 bis 3 gewählten Ländern mischt bis zu 5 Merkmale ähnlicher Länder dazu, sonst wäre die Antwort immer gleich
-- 602 Fotos aus 70 Ländern (Mapillary und Wikimedia Commons), alle einzeln von Auge geprüft. Urheber und Lizenz erscheinen erst nach der Antwort, die ganze Liste steht in den Einstellungen
+- 708 Fotos aus 75 Ländern (Mapillary und Wikimedia Commons), alle einzeln von Auge geprüft. Urheber und Lizenz erscheinen erst nach der Antwort, die ganze Liste steht in den Einstellungen
 - Car Meta: 41 Merkmale zum Google-Auto mit Zeichnungen aus Sicht der Kamera (Autofarbe, Dachträger, Spiegel, Antenne, Schnorchel, Zelt, Begleitauto, Kamerageneration)
 - Jedes Bild lässt sich antippen und vergrössern (Finger, Doppeltipp, Tasten). Zurück schliesst zuerst das grosse Bild
 - Beherrschung pro Land und Kategorie, FSRS-7, automatische oder feste Stufe 1 bis 4, Verblassen
@@ -29,7 +29,9 @@
 
 ## Unsicher oder offen
 
-- **Fotos decken noch nicht alles ab.** Ohne Foto sind Schriften, viele Kennzeichen, Poller ausserhalb Europas (zum Beispiel Japan, Thailand, Peru), Irland und Grossbritannien, dazu Masten in Mexiko, Griechenland und Nordamerika.
+- **Fotos decken noch nicht alles ab.** Ohne Foto sind Schriften, viele Kennzeichen, Poller in Irland, Grossbritannien und in einem Teil der Länder ausserhalb Europas (zum Beispiel Südkorea, Israel, Südafrika, Uruguay, Malaysia), dazu Masten in Indonesien, Nigeria, Israel, Uruguay, Ecuador, Südafrika, Eswatini und Puerto Rico. Dort zeigt die App eine Zeichnung.
+- **Poller und Masten ausserhalb Europas** stützen sich auf Community-Seiten (GeoMastr, Signlore, GeoCoach, Geometas, Metaspotter), Sicherheit `medium`. Weggelassen, weil nur eine Quelle sie nennt oder die Quellen sich widersprechen: Poller in Argentinien, Bolivien, Katar und Bhutan, bemalte Masten in Guatemala, Masten in Malaysia und in der Mongolei. Kommt eine Form auch anderswo vor, steht das Land in `alsoIn` und wird nie als falsche Antwort gezählt.
+- In Ecuador zeigen die Fotos ein breites rotes Feld statt zwei Ringe, in Kasachstan ein schräges schwarzes Feld statt eines schwarzen Kopfs. Beide Texte sind angepasst.
 - Das Aufnahmeland der neuen Fotos ist über die Koordinaten geprüft. Vier ältere Fotos lagen knapp jenseits der Grenze (Narwa, Ostjerusalem) und sind entfernt.
 - Der Fotovergleich hat zwei Fehler gezeigt: Warnschilder in Nordmazedonien sind auf den Fotos weiss statt gelb, Stoppschilder im Irak zeigen nur «STOP». Beide Länder werden dafür nicht mehr abgefragt, gelten aber auch nicht als falsche Antwort.
 - **Car Meta stützt sich nur auf Community-Quellen** (Geometas, GeoCoach, GeoSolver, GeoHints, Plonk It). Google fährt laufend neu, ein Land kann also mehrere Autos haben. Mehrdeutige Merkmale haben darum lange `alsoIn`-Listen. Weggelassen, weil nur eine Quelle sie nennt oder die Quellen sich widersprechen: Türkei und Paraguay (Pick-up-Farbe), Ruanda, Panama (Antenne), Kasachstan (Schraubenantenne), Serbien und Nordmazedonien (fehlende Antenne).
@@ -51,6 +53,6 @@ Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfs
 
 ## Nächste Schritte
 
-1. Vale testet Version 0.4.0.
-2. Weitere Fotos ergänzen, vor allem ausserhalb Europas.
+1. Vale testet Version 0.5.0.
+2. Weitere Fotos ergänzen, wo noch Zeichnungen stehen.
 3. Phase 2: Regionskarte und Fragetypen 4 und 5 für Japan, USA, Brasilien.
