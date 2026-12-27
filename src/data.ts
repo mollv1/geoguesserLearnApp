@@ -3,7 +3,6 @@ import type { ClueRef } from "./engine/questions";
 import index from "./generated/index.json";
 import lookalikes from "./generated/lookalikes.json";
 import mapShapes from "./generated/map.json";
-import places from "./generated/places.json";
 import regions from "./generated/regions.json";
 import type { RegionClue } from "../content/region-clue";
 import type { Region } from "./engine/regions";
@@ -43,12 +42,3 @@ export const regionClues = (code: string): RegionClue[] => regionClueList.filter
 export const regionClue = (id: string): RegionClue => regionClueById.get(id)!;
 const regionFiles = import.meta.glob<{ default: Record<string, number[][][][]> }>("./generated/regions/*.json");
 export const loadRegionShapes = async (code: string) => (await regionFiles[`./generated/regions/${code}.json`]()).default;
-
-const placesByCountry = places as unknown as Record<string, [number, number][]>;
-/** Zufälliger Ort an einer Strasse in Google Street View, Blick aufs Auto oder in den Himmel. Offizieller Maps-Link, braucht keinen Schlüssel. */
-export const streetViewLink = (code: string, up: boolean): string | undefined => {
-  const all = placesByCountry[code];
-  if (!all?.length) return undefined;
-  const [lng, lat] = all[Math.floor(Math.random() * all.length)];
-  return `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lng}&heading=0&pitch=${up ? 60 : -60}&fov=90`;
-};

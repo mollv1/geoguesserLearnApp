@@ -12,7 +12,7 @@
 - 31 Gruppen ähnlicher Länder (zum Beispiel Indien, Nepal, Bangladesch) mit eigener Runde und Unterschieden nach Fehlern
 - Tab «Regionen»: 21 Länder, 640 Merkmale (Masten und Plaketten, Schrift, Pflanzen und Erde, Häuser, Strassenschilder, Vorwahlen, Postleitzahlen), 78 Fotos bei 47 Merkmalen. Antwort durch Antippen der Region, Auswahl der Region oder Auswahl des Merkmals (Fragetypen 4 und 5). Eigene Beherrschung pro Land, sie zählt nicht zur Weltkarte
 - Reihenfolge der Profis: Neues kommt in Stufen (Schrift, Linksverkehr, dann Poller, Masten, Linien, dann Strassenbild und Schilder, zuletzt Vorwahl und Internet-Endung). In den Regionen kommen Schrift und Masten zuerst, im Quiz höchstens zwei Zahlenfragen pro Runde. Brasilien (67 Vorwahlen) und Russland (alle dreistelligen) haben bis zu vier, weil Vorwahlen dort am meisten bringen
-- Car Meta: 37 Merkmale in Worten, mit Link auf einen zufälligen Ort in Google Street View (Blick aufs Auto) und auf Beispielbilder bei Geometas
+- Car Meta: 37 Merkmale mit eigenen Zeichnungen im Street-View-Blick und Beschreibung. Nach der Antwort ist das Merkmal gelb eingekreist (`content/draw-car.ts`)
 - Jedes Bild lässt sich antippen und vergrössern (Finger, Doppeltipp, Tasten). Zurück schliesst zuerst das grosse Bild
 - Beherrschung pro Land und Kategorie, FSRS-7, automatische oder feste Stufe 1 bis 4, Verblassen
 - Filter nach Kontinent und Merkmal, Länderliste, Export und Import, hell und dunkel, Info-Seiten
@@ -25,7 +25,7 @@
 - Fotos liegen in `content/photos/`, Liste mit Urheber, Lizenz und Quelle in `content/photos.json`. Mapillary verlangt Logo und Link zum Bild. Street View ist nicht erlaubt zum Speichern, live höchstens später als Zusatz.
 - Vale: Währung entfernt, sie hilft beim Spielen nicht.
 - Vale (27.12.2026): Nur Merkmale, die Profis brauchen. Was die Schrift schon verrät (Stoppschild in Japan), fällt weg. Liste der stillgelegten IDs in `content/selection.ts`, sie bleiben reserviert.
-- Vale: Keine gezeichneten Autos und Kennzeichen. Kennzeichen und Taxis gibt es nur mit Foto, das Car Meta in Worten.
+- Vale: Kennzeichen und Taxis gibt es nur mit Foto. Das Car Meta war in 0.6.0 bis 0.8.0 in Worten mit Link, seit 0.9.0 wieder gezeichnet, dafür ohne Link (Vales Wunsch).
 - Vale: Kein eigener Google-Schlüssel, das ist zu aufwendig. Stattdessen offizielle Maps-Links ohne Schlüssel (`content/places.json` enthält die Orte). Google zeigt dort den Ortsnamen.
 - Regionen: `content/regions.ts` (Merkmale), `content/regions/*.json` (Flächen aus Natural Earth, erzeugt mit `scripts/region-shapes.py`). `alsoIn` zählt auf der Karte als richtig und steht nie in der Auswahl.
 - Merkmale der Profis für Regionen: `content/regions-pro.ts`, Fotos in `content/region-photos/` mit Liste `content/region-photos.json`. Die Region jedes Fotos ist aus den Koordinaten berechnet. Eine Frage mit Foto fragt immer nach der Region, aus der es stammt.
@@ -43,7 +43,7 @@
 - **Mastplaketten in Japan:** Beschreibungen aus dem japanischen GeoGuessr-Wiki, geopinning.space und Geometas. Fotos gibt es für Hokkaidō, Tōhoku, Tepco, Chūbu, Kansai, die Schrift ist darauf oft klein. Für Hokuriku, Chūgoku, Shikoku, Kyūshū und Okinawa fehlt ein eindeutiges Foto. Für Shizuoka und Fukui gelten je zwei Stromfirmen.
 - **Russland:** Masten und Poller nach Region fehlen, weil keine gelesene Quelle sie mit Regionen belegt. Landschaften haben Sicherheit `medium`, nur Dagestan hat Fotos.
 - Wo eine Pflanze auch noch wächst (`alsoIn`), ist grosszügig geschätzt, damit keine Antwort zu Unrecht als falsch gilt.
-- Der Link zu Street View führt zu einem zufälligen Ort. Nicht jede Aufnahme im Land zeigt das Merkmal, und einzelne Orte können ohne Aufnahme sein. Aus der Bauumgebung ist Google Maps nicht erreichbar, darum ungetestet.
+- Die Zeichnungen zum Car Meta sind nach den Beschreibungen der Quellen gemacht, nicht nach Bildern abgezeichnet. Landschaft, genaue Autoform, die Lage der Antennen und die Farben des Gepäcks sind frei gewählt. Nicht jede Aufnahme im Land zeigt das Merkmal.
 - Die Texte zu den Strassenbildern stützen sich auf Community-Seiten. Für die Ukraine liefert Mapillary keine Bilder, darum fehlt dort das Strassenbild.
 
 - **Fotos decken noch nicht alles ab.** Ohne Foto sind Schriften, viele Kennzeichen, Poller in Irland, Grossbritannien und in einem Teil der Länder ausserhalb Europas (zum Beispiel Südkorea, Israel, Südafrika, Uruguay, Malaysia), dazu Masten in Indonesien, Nigeria, Israel, Uruguay, Ecuador, Südafrika, Eswatini und Puerto Rico. Dort zeigt die App eine Zeichnung.
@@ -70,7 +70,7 @@ Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfs
 
 ## Nächste Schritte
 
-1. Vale testet Version 0.8.0.
+1. Vale testet Version 0.9.0.
 2. Fotos für die restlichen Regionen, vor allem Mastköpfe in Japan, Indien und Brasilien.
 3. Weitere Länder für die Regionen und mehr Merkmale, wo es erst Vorwahlen gibt (Südkorea, Neuseeland).
 4. Rest von Phase 2 und Phase 3 nach dem Master-Prompt.

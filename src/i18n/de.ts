@@ -18,7 +18,7 @@ export const de = {
     partial: "Street View gibt es hier nur an einzelnen Orten.", clues: "Merkmale", close: "Schliessen", points: "Punkte", duel: "Gegen ähnliche Länder", tell: "So unterscheidest du sie", fading: "Schon länger nicht geübt. Eine kurze Runde frischt es auf.",
   },
   play: {
-    carLook: "Auto in Street View ansehen", carHint: "Google zeigt dort den Ortsnamen.", carVaries: "Nicht jede Aufnahme im Land zeigt es.", carLink: "Beispielbilder auf Geometas",
+    carVaries: "Zeichnung mit erfundener Landschaft. Nicht jede Aufnahme im Land zeigt das Merkmal.",
     imageToCountry: "Welches Land ist das?", countryToImage: (c: string) => `Was gehört zu ${c}?`, map: "Tippe das Land auf der Karte an", intro: "Neu", introNext: "Verstanden", next: "Weiter",
     right: "Richtig", wrong: "Falsch", itWas: (c: string) => `Falsch, richtig ist ${c}`, confirm: "Antwort bestätigen", pickFirst: "Zuerst ein Land antippen", alsoIn: "Gilt auch für", memo: "Eselsbrücke", tell: "Unterschied",
     stop: "Runde beenden", progress: (a: number, b: number) => `Frage ${a} von ${b}`, toRecord: (n: number) => `Noch ${n} Punkte bis zum Rekord`, overRecord: "Neuer Rekord",

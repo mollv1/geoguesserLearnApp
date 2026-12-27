@@ -237,8 +237,13 @@ describe("Auswahl nach dem Vorbild der Profis", () => {
     for (const id of ["stop-sign:jp", "stop-sign:th", "stop-sign:stop", "plate:eu"]) expect(clue(id)).toBeUndefined();
     expect(clues.some((c) => (c.category as string) === "flag")).toBe(false);
   });
-  it("zeigt Autos, Taxis und Kennzeichen nie als Zeichnung", () => {
-    for (const c of clues.filter((x) => ["plate", "taxi", "car"].includes(x.category))) expect(c.media.every((m) => m.kind === "photo"), c.id).toBe(true);
+  it("zeigt Taxis und Kennzeichen nie als Zeichnung", () => {
+    for (const c of clues.filter((x) => ["plate", "taxi"].includes(x.category))) expect(c.media.every((m) => m.kind === "photo"), c.id).toBe(true);
+  });
+  it("zeigt jedes Car Meta als Zeichnung, dazu eine Fassung mit markiertem Merkmal", () => {
+    const cars = clues.filter((x) => x.category === "car"), pictures = cars.map((c) => c.media.find((m) => m.kind === "svg"));
+    expect(cars.length).toBeGreaterThan(30);
+    for (const [i, m] of pictures.entries()) { expect(m?.src, cars[i].id).toBeTruthy(); expect(m?.marked, cars[i].id).toBeTruthy(); expect(m?.marked).not.toBe(m?.src); }
   });
   it("stellt Indien, Nepal und Bangladesch einander gegenüber", () => {
     const qs = rounds({ mode: "quiz", countries: ["IN"], category: "scene" }).flat().filter((q) => q.type === "image-to-country");

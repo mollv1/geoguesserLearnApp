@@ -52,7 +52,7 @@ export function CountrySheet({ country, category, mastery }: { country: Country;
       {group && <section className="tells"><h2>{t.country.tell}</h2><ul className="tell">{Object.entries(group.tell).map(([c, text]) => <li key={c}><b>{byCode(c).name}:</b> {text}</li>)}</ul></section>}
       <button type="button" className="link" aria-expanded={open} onClick={() => setOpen(!open)}>{t.country.clues} ({mine.length})</button>
       {open && <ul className="clues">{mine.map((c) => (
-        <li key={c.id}><ClueMedia clue={clueRef(c.id)} alt={c.title} small photo={pickPhoto(clueRef(c.id), country.code, 0)} /><div><h2>{c.title}</h2><p className="muted">{t.categories[c.category]}</p><p>{c.explanation}</p></div></li>
+        <li key={c.id}><ClueMedia clue={clueRef(c.id)} alt={c.title} small marked photo={pickPhoto(clueRef(c.id), country.code, 0)} /><div><h2>{c.title}</h2><p className="muted">{t.categories[c.category]}</p><p>{c.explanation}</p></div></li>
       ))}</ul>}
     </section>
   );

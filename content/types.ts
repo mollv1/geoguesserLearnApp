@@ -8,6 +8,8 @@ export type Confidence = "high" | "medium" | "unverified";
 
 export type Media = {
   src: string;
+  /** Nur Zeichnungen: dasselbe Bild mit markiertem Merkmal. Erst nach der Antwort zeigen. */
+  marked?: string;
   kind: "svg" | "photo";
   author: string;
   license: string;

@@ -181,4 +181,3 @@ button { cursor: pointer; touch-action: manipulation; }
 .region-result { margin: auto 0; border-top: 0; }
 .tile .media-text { box-shadow: none; min-height: 0; background: none; }
 .intro .media-text, .feedback .media-text { width: 100%; height: auto; }
-.car-link { display: grid; gap: 4px; justify-items: center; padding: 0 16px 10px; } .car-link .btn { display: grid; place-items: center; min-height: 48px; font-size: 1rem; text-decoration: none; color: inherit; } .panel .car-link { padding: 0; width: 100%; } .panel a { color: inherit; }

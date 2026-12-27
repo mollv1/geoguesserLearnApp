@@ -2,8 +2,6 @@ import type { Category } from "./types";
 
 /** Diese Kategorien werden nur mit echten Fotos gezeigt, nie als Zeichnung. */
 export const PHOTO_ONLY = new Set<Category>(["plate", "taxi"]);
-/** Vom Google-Auto gibt es keine freien Fotos. Diese Merkmale stehen in Worten da, mit Link zu Bildern im Netz. */
-export const TEXT_ONLY = new Set<Category>(["car"]);
 
 /**
  * Stillgelegte Merkmale: Sie helfen beim Spielen nicht und werden nicht mehr gelernt.
