@@ -11,6 +11,7 @@
 - Strassenbilder aus 121 Ländern mit Text, woran man das Land erkennt, dazu 18 Merkmale zu Wegweisern und Tempotafeln
 - 31 Gruppen ähnlicher Länder (zum Beispiel Indien, Nepal, Bangladesch) mit eigener Runde und Unterschieden nach Fehlern
 - Tab «Regionen»: 21 Länder, 701 Merkmale (Masten und Plaketten, Schrift, Pflanzen und Erde, Häuser, Strassenschilder, Vorwahlen), 331 Fotos und 232 Zeichnungen. Antwort durch Antippen der Region, Auswahl der Region oder Auswahl des Merkmals (Fragetypen 4 und 5). Eigene Beherrschung pro Land, sie zählt nicht zur Weltkarte
+- Themen «Regionen» (80 Länder) und «Städte» (73 Länder, 2285 Städte): Name lesen, Gebiet auf der Karte antippen. Eigene Beherrschung und eigener Rekord pro Thema
 - Reihenfolge der Profis: Neues kommt in Stufen (Schrift, Linksverkehr, dann Poller, Masten, Linien, dann Strassenbild und Schilder, zuletzt Internet-Endung). In den Regionen kommen Schrift und Masten zuerst, im Quiz höchstens zwei Zahlenfragen pro Runde. Brasilien (67 Vorwahlen) und Russland (alle dreistelligen) haben bis zu vier, weil Vorwahlen dort am meisten bringen
 - Car Meta: 37 Merkmale mit eigenen Zeichnungen im Street-View-Blick und Beschreibung. Nach der Antwort ist das Merkmal gelb eingekreist (`content/draw-car.ts`)
 - Web-App für iPhone, iPad und Browser: Symbol, Vollbild, offline (`scripts/web-app.ts`, `src/ui/webapp.ts`). Auf einem echten iPhone noch nicht getestet, nur in Chromium mit iPhone-Grösse.
@@ -33,6 +34,8 @@
 - Regionen: `content/regions.ts` (Merkmale), `content/regions/*.json` (Flächen aus Natural Earth, erzeugt mit `scripts/region-shapes.py`). `alsoIn` zählt auf der Karte als richtig und steht nie in der Auswahl.
 - Merkmale der Profis für Regionen: `content/regions-pro.ts`, Fotos in `content/region-photos/` mit Liste `content/region-photos.json`. Die Region jedes Fotos ist aus den Koordinaten berechnet. Eine Frage mit Foto fragt immer nach der Region, aus der es stammt.
 - Vorwahlen Brasilien und Russland, Sprachen der Republiken und Fernstrassen: `content/regions-codes.ts`.
+- Vale (29.12.2026): Bundesstaaten und Städte lernen, in möglichst vielen Ländern. Flächen von 59 weiteren Ländern aus `scripts/region-shapes.py` (Liste `MORE`), Städte aus `scripts/cities.py` nach `content/cities.json`. Eine Stadt kommt nur hinein, wenn der Umriss (Natural Earth) und der Verwaltungscode (GeoNames) dieselbe Region ergeben. Städte, die wie ihre Region heissen, fehlen, weil die Antwort sonst dasteht. Gibt es den Namen in einer anderen Region nochmals, zählt auch diese als richtig. IDs: `region:XX:city:GeoNames-Nummer`.
+- Liegen die Gebiete zur Wahl sehr dicht (Russland), zeigt die Karte in der Frage nur ihre Umgebung, nach der Antwort wieder das ganze Land.
 - App-ID `io.github.mollv1.metamap`, nie ändern.
 - Karte: D3-geo auf Canvas, einmal projiziert. Kein MapLibre, weil es nur Flächen braucht.
 - Spielstand: JSON-Datei im App-Speicher mit Sicherungskopie statt SQLite. Der Stand ist klein und wird immer ganz geladen. Im Browser IndexedDB.
@@ -59,6 +62,7 @@
 - **Lücken in 14 Ländern (0.14.0):** Neu sind Merkmale für Belgien, Bhutan, Hongkong, Kenia, die Philippinen, Ruanda und Singapur sowie drei Masttypen für Regionen in Indien. Der Kilometerstein (Bhutan), der Mast (Belgien), die Linien (Ruanda) und die indischen Masten stützen sich auf Community-Seiten, die Zeichnungen auf deren Beschreibung. Ohne neues Merkmal blieben Ghana, Uganda, Bosnien, Nordmazedonien, Georgien und Kosovo, weil die gelesenen Quellen nichts Eindeutiges nennen.
 - **Kennzeichen warten auf Fotos:** Für Hongkong, Kenia und Uganda (vorne weiss, hinten gelb), Bhutan (rot), Singapur (schwarz) und Belgien (rote Schrift) ist der Text in `content/visual.ts` fertig. Es fehlt nur je ein freies Foto.
 
+- **Regionen und Städte (0.15.0):** Ohne Karte bleiben Länder, deren Gebiete in Natural Earth veraltet oder zu klein sind, zum Beispiel Ghana, Kenia, Vietnam, Nepal, Kasachstan, Uganda, der Libanon und der Westbalkan ausser Albanien, Kroatien und Slowenien. Neuere Teilungen fehlen: Mymensingh (Bangladesch), Tboung Khmum (Kambodscha) und Panamá Oeste stehen beim alten Gebiet, Xaisomboun (Laos) fehlt. Grossbritannien, Ungarn, die Philippinen, Lettland und Slowenien sind in grössere Gebiete zusammengefasst. Ohne Städte: Bhutan, Eswatini, Lesotho, Senegal, Sri Lanka, Taiwan und die Emirate, dort heissen fast alle bekannten Städte wie ihre Region. Einwohnerzahlen bestimmen nur die Reihenfolge und sind bei GeoNames teilweise ungenau. Landesschrift gibt es nur für Städte, die Natural Earth kennt.
 - **Namen auf Schildern** (`content/region-signs.ts`) stammen aus Natural Earth. Von Hand ergänzt sind die Landesnamen in lateinischer Schrift, von Hand berichtigt Bangkok und zwei weitere Provinzen in Thailand sowie die Region Altai. Diese Handarbeit ist noch nicht mit einer zweiten Quelle verglichen, weil Wikipedia am 27.12.2026 alle Anfragen drosselte. Südkoreas Provinzen Gangwon und Jeollabuk heissen offiziell inzwischen anders, die App zeigt die älteren Namen.
 - **Moskau:** In Natural Earth sind die Codes von Stadt und Umland vertauscht. Seit 0.11.0 ist das in `content/regions/RU.json` und in `scripts/region-shapes.py` berichtigt.
 
@@ -99,7 +103,7 @@ Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfs
 
 ## Nächste Schritte
 
-1. Vale testet Version 0.14.0.
+1. Vale testet Version 0.15.0.
 2. Fotos statt Zeichnungen für die restlichen Regionen, vor allem Mastköpfe in Japan, Indien und Brasilien und US-Kennzeichen. Bei Wikimedia nur über Kategorien und mit etwa einer Anfrage pro Minute.
 3. Weitere Länder für die Regionen und mehr Merkmale, wo es erst Vorwahlen gibt (Südkorea, Neuseeland).
 4. Rest von Phase 2 und Phase 3 nach dem Master-Prompt.

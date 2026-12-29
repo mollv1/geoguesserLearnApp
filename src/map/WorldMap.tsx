@@ -19,7 +19,10 @@ type Props = {
   redraw?: unknown;
   /** Statt der Länder die Regionen eines Landes, mit den Nachbarn als Hintergrund. */
   layer?: Layer;
+  /** Orte als Punkt mit Namen. */
+  marks?: Mark[];
 };
+export type Mark = { at: [number, number]; name?: string };
 
 const SIZE = 1000;
 const projection = geoMercator().scale(SIZE / (2 * Math.PI)).translate([SIZE / 2, SIZE / 2]);
@@ -56,11 +59,11 @@ const VIEWS: Record<Continent, [number, number, number, number]> = {
   europe: [-24, 66, 42, 35], asia: [32, 53, 146, -9], africa: [-19, 37, 52, -35], "north-america": [-128, 58, -58, 7], "south-america": [-83, 13, -34, -55], oceania: [112, -4, 180, -48],
 };
 
-export function WorldMap({ paint, focus = "all", onPick, label, redraw, layer }: Props) {
+export function WorldMap({ paint, focus = "all", onPick, label, redraw, layer, marks }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const api = useRef<{ draw: () => void; fly: (f: string, animate: boolean) => void; by: (k: number) => void }>(null);
-  const latest = useRef({ paint, onPick });
-  latest.current = { paint, onPick };
+  const latest = useRef({ paint, onPick, marks });
+  latest.current = { paint, onPick, marks };
   const all = useMemo(() => layer?.shapes ?? shapes(), [layer]);
 
   useEffect(() => {
@@ -111,6 +114,14 @@ export function WorldMap({ paint, focus = "all", onPick, label, redraw, layer }:
           }
         }
       }
+      for (const m of latest.current.marks ?? []) {
+        const [px, py] = projection(m.at)!, x = px * tf.k + tf.x, y = py * tf.k + tf.y;
+        ctx.beginPath(); ctx.arc(x, y, m.name ? 6 : 3.5, 0, 7); ctx.fillStyle = m.name ? "#c92a2a" : ink; ctx.fill(); ctx.strokeStyle = "#fff"; ctx.lineWidth = m.name ? 2.5 : 1.2; ctx.stroke();
+        if (!m.name) continue;
+        ctx.font = "700 14px 'Overpass Variable', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        const half = ctx.measureText(m.name).width / 2 + 4, cx = Math.min(w - half, Math.max(half, x)), cy = y < 30 ? y + 18 : y - 16;
+        ctx.lineWidth = 4; ctx.strokeStyle = v("--paper"); ctx.strokeText(m.name, cx, cy); ctx.fillStyle = ink; ctx.fillText(m.name, cx, cy);
+      }
     };
     const draw = () => { frame ||= requestAnimationFrame(paintNow); };
     const z = zoom<HTMLCanvasElement, unknown>().clickDistance(6).on("start", (e: { sourceEvent: unknown }) => { if (e.sourceEvent) shown = null; }).on("zoom", (e: { transform: ZoomTransform }) => { tf = e.transform; draw(); });
@@ -126,6 +137,14 @@ export function WorldMap({ paint, focus = "all", onPick, label, redraw, layer }:
         const boxes = f.slice(1).split("+").flatMap((c) => [...(shapeOf.get(c)?.main ?? []), ...(points.has(c) ? [points.get(c)!] : [])]);
         if (!boxes.length) return target("all");
         const pad = layer ? 0 : 8, xs = boxes.map((b) => b[0]), ys = boxes.map((b) => b[1]), [x0, y0, x1, y1] = layer?.view ?? [Infinity, Infinity, -Infinity, -Infinity];
+        if (layer) {
+          // Liegen die Gebiete so dicht, dass man sie nicht einzeln antippen kann, zeigt die Karte nur ihre Umgebung.
+          const at = f.slice(1).split("+").flatMap((c) => (points.has(c) ? [points.get(c)!] : [])), k = fit(...layer.view).k;
+          if (at.some((a, i) => at.some((b, j) => j > i && (a[0] !== b[0] || a[1] !== b[1]) && Math.hypot(a[0] - b[0], a[1] - b[1]) * k < 26))) {
+            const l = Math.min(...xs), r = Math.max(...xs), o = Math.min(...ys), u = Math.max(...ys), mx = Math.max((r - l) * 0.35, ((x1 - x0) * 0.18 - (r - l)) / 2), my = Math.max((u - o) * 0.35, ((y1 - y0) * 0.18 - (u - o)) / 2);
+            return fit(l - mx, o - my, r + mx, u + my);
+          }
+        }
         return fit(Math.min(x0, ...xs) - pad, Math.min(y0, ...ys) - pad, Math.max(x1, ...xs) + pad, Math.max(y1, ...ys) + pad);
       }
       if (f in VIEWS) { const [a, b, c, d] = VIEWS[f as Continent], p = projection([a, b])!, q = projection([c, d])!; return fit(p[0], p[1], q[0], q[1], 1); }
@@ -178,7 +197,7 @@ export function WorldMap({ paint, focus = "all", onPick, label, redraw, layer }:
   const focusRef = useRef<string>(focus);
   const mounted = useRef(false);
   useEffect(() => { focusRef.current = focus; if (mounted.current) api.current?.fly(focus, true); mounted.current = true; }, [focus]);
-  useEffect(() => { api.current?.draw(); }, [paint, redraw]);
+  useEffect(() => { api.current?.draw(); }, [paint, redraw, marks]);
 
   return (
     <div className="map">

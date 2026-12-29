@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { country, regionClue, placeClues, regionClues, regionCountry } from "../data";
+import { country, regionClue, regionClues, regionCountry } from "../data";
 import { applyRegionAnswer, isRegionCorrect, planRegions, regionMastery, regionQuestionFor, regionScoreKey, type RegionMode, type RegionQuestion, type RegionStep, type RegionTopic } from "../engine/regions";
 import { points, SPEED_WINDOW_MS } from "../engine/score";
 import { t } from "../i18n";
@@ -8,14 +8,14 @@ import { Examples, PhotoCredit } from "../ui/ClueMedia";
 import { NameButtons } from "../ui/NameButtons";
 import { feedback } from "../ui/feedback";
 import { useApp } from "../ui/state";
-import { bandColor, cluePaint, PlaceFacts, regionImage, RegionMedia, regionName, RegionText, useRegionLayer, Where } from "./Regions";
+import { bandColor, CityFacts, cityMark, cluePaint, PlaceFacts, regionImage, RegionMedia, regionName, RegionText, useRegionLayer, Where } from "./Regions";
 
 type Layer = ReturnType<typeof useRegionLayer>;
 const MAX_STEPS = 24;
 
 export function RegionPlay({ code, mode, topic = "clues" }: { code: string; mode: RegionMode; topic?: RegionTopic }) {
   const { progress, update, back, go } = useApp();
-  const clues = useMemo(() => (topic === "places" ? placeClues(code) : regionClues(code)), [code, topic]), regions = regionCountry(code).regions, layer = useRegionLayer(code);
+  const clues = useMemo(() => regionClues(code, topic), [code, topic]), regions = regionCountry(code).regions, layer = useRegionLayer(code);
   const start = useRef(progress);
   const [steps, setSteps] = useState<RegionStep[]>(() => planRegions(mode, clues, regions, progress, new Date(), Math.random));
   const [at, setAt] = useState(0);
@@ -33,7 +33,7 @@ export function RegionPlay({ code, mode, topic = "clues" }: { code: string; mode
           <h1>{record ? t.result.record : t.result.title}</h1>
           {mode === "quiz" && <p className={`big${record ? " is-record" : ""}`}><b>{score}</b> {t.result.points}</p>}
           <p>{t.result.correct(right, asked)}</p>
-          <ul className="changes"><li><i style={{ background: bandColor(to.percent, to.learned) }} /><span>{topic === "places" ? t.regions.topics.places : t.regions.title}: {country(code).name}</span><b>{from.percent}% → {to.percent}%</b></li></ul>
+          <ul className="changes"><li><i style={{ background: bandColor(to.percent, to.learned) }} /><span>{topic === "clues" ? t.regions.title : t.regions.topics[topic]}: {country(code).name}</span><b>{from.percent}% → {to.percent}%</b></li></ul>
           <div className="dock-main">
             <button type="button" className="btn btn-main" onClick={() => go({ name: "region-play", code, mode, topic, run: Date.now() }, true)}>{t.result.again}</button>
             <button type="button" className="btn btn-alt" onClick={back}>{t.regions.back}</button>
@@ -74,16 +74,16 @@ export function RegionPlay({ code, mode, topic = "clues" }: { code: string; mode
 }
 
 function Intro({ code, clueId, layer, next }: { code: string; clueId: string; layer: Layer; next: () => void }) {
-  const clue = regionClue(clueId), paint = useMemo(() => cluePaint(code, clue), [code, clue]);
+  const clue = regionClue(clueId), paint = useMemo(() => cluePaint(code, clue), [code, clue]), marks = useMemo(() => (clue.at ? [cityMark(clue)] : undefined), [clue]);
   return (
     <>
-      <div className="region-stage">{layer && <WorldMap layer={layer} paint={paint} focus={showing(clue.regions)} label={clue.title} />}</div>
+      <div className="region-stage">{layer && <WorldMap layer={layer} paint={paint} marks={marks} focus={showing(clue.regions)} label={clue.title} />}</div>
       <section className="panel intro">
         <p className="tag">{t.play.intro}: {t.regions.categories[clue.category]}</p>
         <h2>{clue.title}</h2>
         {(regionImage(clue) || clue.category === "script") && <RegionMedia clue={clue} alt={clue.title} small />}
         {clue.photos?.[0].shows && <p className="shows"><b>{t.play.shows}:</b> {clue.photos[0].shows}.</p>}
-        {clue.category === "place" ? <PlaceFacts code={code} region={clue.regions[0]} /> : <><p>{clue.explanation}</p><Where clue={clue} /></>}
+        {clue.category === "city" ? <CityFacts clue={clue} /> : clue.category === "place" ? <PlaceFacts code={code} region={clue.regions[0]} /> : <><p>{clue.explanation}</p><Where clue={clue} /></>}
         {clue.mnemonic && <p className="memo"><b>{t.play.memo}:</b> {clue.mnemonic}</p>}
         {clue.photos && <PhotoCredit photo={clue.photos[0]} />}
         <Examples title={t.play.examples} alt={clue.title} items={clue.photos?.slice(1) ?? []} place={(p) => regionName(code, p.region)} />
@@ -99,7 +99,8 @@ function Ask({ code, q, layer, answer, next }: { code: string; q: RegionQuestion
   const [mark, setMark] = useState<string | null>(null);
   const shown = useRef(performance.now()), button = useRef<HTMLButtonElement>(null);
   const clue = regionClue(q.clueId), regions = regionCountry(code).regions;
-  const place = clue.category === "place";
+  const place = clue.category === "place", city = clue.category === "city";
+  const marks = useMemo(() => (given && clue.at ? [cityMark(clue)] : undefined), [given, clue]);
   const name = (r: string) => regions.find((x) => x.code === r)!.name;
   const give = (x: string) => { if (given) return; setOk(answer(q, x, performance.now() - shown.current)); setGiven(x); };
   useEffect(() => { if (given) button.current?.focus({ preventScroll: true }); }, [given]);
@@ -110,7 +111,7 @@ function Ask({ code, q, layer, answer, next }: { code: string; q: RegionQuestion
   const photo = clue.photos?.find((p) => p.src === q.photo) ?? (given ? clue.photos?.[0] : undefined);
   // Die Antwort oder alle Gebiete zur Wahl müssen im Bild sein.
   const inView = given ? [q.region, given] : q.options;
-  const map = layer && <WorldMap layer={layer} paint={paint} focus={showing(inView)} onPick={given ? undefined : (r) => { if (!q.options.length || q.options.includes(r)) setMark(r); }} label={t.regions.tap} />;
+  const map = layer && <WorldMap layer={layer} paint={paint} marks={marks} focus={showing(inView)} onPick={given ? undefined : (r) => { if (!q.options.length || q.options.includes(r)) setMark(r); }} label={t.regions.tap} />;
   const typical = !given || clue.regions.includes(given);
 
   if (given) return (
@@ -118,11 +119,11 @@ function Ask({ code, q, layer, answer, next }: { code: string; q: RegionQuestion
       <div className="region-stage">{map}</div>
       <section className={`panel feedback is-docked ${ok ? "is-ok" : "is-bad"}`} aria-live="assertive">
         <h2>{ok ? `✓ ${t.play.right}` : `✗ ${t.play.wrong}`}{!ok ? `, ${name(given)}` : ""}</h2>
-        {!typical && ok && <p>{t.regions.alsoRight}</p>}
+        {!typical && ok && !city && <p>{t.regions.alsoRight}</p>}
         <p><b>{clue.title}</b></p>
         {photo || clue.drawing ? <RegionMedia clue={clue} src={photo?.src} alt={clue.title} /> : clue.category === "script" && <RegionText clue={clue} small />}
         {photo?.shows && <p className="shows"><b>{t.play.shows}:</b> {photo.shows}.</p>}
-        {place ? <PlaceFacts code={code} region={q.region} /> : <><p>{clue.explanation}</p><Where clue={clue} /></>}
+        {city ? <CityFacts clue={clue} /> : place ? <PlaceFacts code={code} region={q.region} /> : <><p>{clue.explanation}</p><Where clue={clue} /></>}
         {clue.mnemonic && <p className="memo"><b>{t.play.memo}:</b> {clue.mnemonic}</p>}
         {photo && <PhotoCredit photo={photo} />}
         <Examples title={t.play.examples} alt={clue.title} items={clue.photos?.filter((p) => p !== photo) ?? []} place={(p) => regionName(code, p.region)} />
@@ -133,8 +134,8 @@ function Ask({ code, q, layer, answer, next }: { code: string; q: RegionQuestion
   return (
     <>
       {q.show ? <div className="stage stage-small stage-sign"><div className={`media media-text${q.show.text.length > 14 ? " is-long" : ""}`}><span lang="und">{q.show.text}</span>{q.show.name && <small>{q.show.name}</small>}</div></div> : <div className="stage stage-small"><RegionMedia clue={clue} src={q.photo} alt={t.play.image} /></div>}
-      {!place && <p className="tag region-tag">{t.regions.categories[clue.category]}{clue.category === "phone" || clue.category === "script" ? "" : `: ${clue.title}`}</p>}
-      <h1 className="question">{place ? t.regions.where : t.regions.tap}</h1>
+      {!place && !city && <p className="tag region-tag">{t.regions.categories[clue.category]}{clue.category === "phone" || clue.category === "script" ? "" : `: ${clue.title}`}</p>}
+      <h1 className="question">{city ? t.regions.cityWhere : place ? t.regions.where : t.regions.tap}</h1>
       {q.options.length > 0 && <p className="choices"><i style={{ background: CHOICE.fill }} />{t.play.choices(q.options.length)}</p>}
       <div className="answer-map">
         {map}

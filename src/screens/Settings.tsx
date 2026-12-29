@@ -95,7 +95,7 @@ export function Credits() {
   return (
     <Page title={t.settings.credits}>
       <section className="prose"><p>{c.drawings}</p>
-        <ul><li><a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">{c.map}</a></li><li><a href="https://github.com/mledoze/countries" target="_blank" rel="noreferrer">{c.data}</a></li><li>{c.fonts}</li></ul>
+        <ul><li><a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">{c.map}</a></li><li><a href="https://github.com/mledoze/countries" target="_blank" rel="noreferrer">{c.data}</a></li><li><a href="https://www.geonames.org/" target="_blank" rel="noreferrer">{c.cities}</a></li><li>{c.fonts}</li></ul>
         <p>{c.disclaimer}</p><h2>{c.photos}</h2><p>{c.photosNote}</p>{PHOTOS.map((m) => <PhotoCredit key={m.src} photo={m} />)}<h2>{c.sources}</h2>
         <ul className="sources">{[COVERAGE_SOURCE, ...srcs].map((s) => <li key={s}><a href={s} target="_blank" rel="noreferrer">{decodeURIComponent(s.replace("https://", ""))}</a></li>)}</ul>
       </section>
