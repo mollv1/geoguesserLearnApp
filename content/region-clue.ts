@@ -1,7 +1,7 @@
 import type { Media } from "./types";
 
 /** Bauform der Merkmale, die ein Land in Regionen aufteilen. */
-export type RegionCategory = "pole" | "script" | "landscape" | "object" | "road" | "phone" | "place";
+export type RegionCategory = "pole" | "script" | "landscape" | "object" | "road" | "phone" | "place" | "city";
 /** Foto aus der Region, aus content/region-photos.json. */
 export type RegionPhoto = Media & { region: string };
 export type RegionClue = {
@@ -9,6 +9,8 @@ export type RegionClue = {
   /** Grosser Text, zum Beispiel eine Vorwahl oder ein Schriftbeispiel. */
   text?: string;
   regions: string[]; alsoIn: string[]; explanation: string; mnemonic?: string; sources: string[]; confidence: "high" | "medium";
+  /** Nur Städte: Länge und Breite. */
+  at?: [number, number];
   /** Setzt scripts/build-regions.ts ein. */
   photos?: RegionPhoto[];
   /** Eigene Zeichnung aus content/draw-region.ts, wo es kein gutes Foto gibt. */

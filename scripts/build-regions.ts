@@ -5,10 +5,10 @@ import { REGION_DRAWINGS } from "../content/draw-region";
 import { REGION_SHORT, REGION_SIGNS } from "../content/region-signs";
 import { REGION_CLUES, REGION_NAMES, REGION_VIEW } from "../content/regions";
 import type { RegionPhoto } from "../content/region-clue";
-import { holdsIn, regionQuestion, type Region } from "../src/engine/regions";
+import { cityClue, holdsIn, regionQuestion, type City, type Region } from "../src/engine/regions";
 
 const OUT = "src/generated";
-type Shape = { code: string; name: string; polys: [number, number][][][] };
+type Shape = { code: string; name: string; /** Name auf Schildern. */ sign?: string; polys: [number, number][][][] };
 rmSync(`${OUT}/regions`, { recursive: true, force: true });
 mkdirSync(`${OUT}/regions`, { recursive: true });
 const errors: string[] = [], ids = new Set<string>();
@@ -23,7 +23,7 @@ for (const file of readdirSync("content/regions").sort()) {
   const near = (i: number) => shapes.flatMap((s, j) => (i !== j && [...border[i]].filter((x) => border[j].has(x)).length > 1 ? [s.code] : []));
   const regions = shapes.map((s, i): Region => {
     const ring = s.polys.map((p) => p[0]).sort((a, b) => area(b) - area(a))[0], xs = ring.map((p) => p[0]), ys = ring.map((p) => p[1]);
-    const name = REGION_NAMES[s.code] ?? clean(s.name), sign = REGION_SIGNS[s.code];
+    const name = REGION_NAMES[s.code] ?? clean(s.name), sign = REGION_SIGNS[s.code] ?? s.sign;
     return { code: s.code, name, ...(sign && sign !== name && { sign }), ...(REGION_SHORT[code] && { short: s.code.slice(3) }), near: near(i), center: [+((Math.min(...xs) + Math.max(...xs)) / 2).toFixed(2), +((Math.min(...ys) + Math.max(...ys)) / 2).toFixed(2)] };
   });
   const names = regions.map((r) => r.name), signs = regions.map((r) => r.sign ?? r.name);
@@ -33,6 +33,21 @@ for (const file of readdirSync("content/regions").sort()) {
   countries.push({ code, view: REGION_VIEW[code], regions });
   writeFileSync(`${OUT}/regions/${code}.json`, JSON.stringify(Object.fromEntries(shapes.map((s) => [s.code, s.polys]))));
 }
+/** Städte aus scripts/cities.py. */
+const cities = JSON.parse(readFileSync("content/cities.json", "utf8")) as Record<string, City[]>;
+for (const [code, list] of Object.entries(cities)) {
+  const home = countries.find((c) => c.code === code);
+  for (const c of list) {
+    const e = (m: string) => errors.push(`Stadt ${c.name} (${code} ${c.id}): ${m}`), id = cityClue(code, c).id;
+    if (ids.has(id)) e("doppelt"); ids.add(id);
+    for (const x of [c.region, ...(c.also ?? [])]) if (!home?.regions.some((r) => r.code === x)) e(`unbekannte Region ${x}`);
+    if (c.also?.includes(c.region)) e("Region doppelt");
+    if (/ß/.test(c.de ?? "")) e("ß im Namen");
+    const own = home?.regions.find((r) => r.code === c.region);
+    if (own && [own.name, own.sign].some((n) => n && [c.name, c.de, c.sign].includes(n))) e("heisst wie die Region");
+  }
+}
+writeFileSync(`${OUT}/cities.json`, JSON.stringify(cities));
 /** Fotos mit neutralem Dateinamen, damit er nichts verrät. */
 type Source = Omit<RegionPhoto, "src" | "kind"> & { file: string; clue: string };
 const PHOTOS = JSON.parse(readFileSync("content/region-photos.json", "utf8")) as Source[];
@@ -66,10 +81,9 @@ for (const c of clues) {
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 for (const h of countries) {
   const own = clues.filter((c) => c.country === h.code);
-  if (!own.length) throw new Error(`${h.code}: keine Merkmale`);
   for (const c of own) if (!regionQuestion(c, h.regions, 1, Math.random).options.length) console.warn(`${c.id}: nur mit der ganzen Karte möglich`);
 }
 const sources = JSON.parse(readFileSync(`${OUT}/sources.json`, "utf8")) as string[];
 writeFileSync(`${OUT}/sources.json`, JSON.stringify([...new Set([...sources, ...clues.flatMap((c) => c.sources)])].sort()));
 writeFileSync(`${OUT}/regions.json`, JSON.stringify({ countries, clues }));
-console.log(`${REGION_CLUES.length} Merkmale für Regionen in ${countries.length} Ländern, ${PHOTOS.length} Fotos, ${Object.keys(REGION_DRAWINGS).length} Zeichnungen`);
+console.log(`${REGION_CLUES.length} Merkmale für Regionen, ${countries.length} Länder, ${Object.values(cities).flat().length} Städte, ${PHOTOS.length} Fotos, ${Object.keys(REGION_DRAWINGS).length} Zeichnungen`);

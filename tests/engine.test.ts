@@ -8,7 +8,7 @@ import { points } from "../src/engine/score";
 import { planSession, requeue, ROUND, scoreKey } from "../src/engine/session";
 import { newCard, retrievability, review } from "../src/engine/srs";
 import type { RegionClue } from "../content/region-clue";
-import { applyRegionAnswer, holdsIn, isRegionCorrect, mapChoices, placeClue, planRegions, regionMastery, regionQuestion, REGION_ROUND, type Region } from "../src/engine/regions";
+import { applyRegionAnswer, cityClue, holdsIn, isRegionCorrect, mapChoices, placeClue, planRegions, regionMastery, regionQuestion, REGION_ROUND, type City, type Region } from "../src/engine/regions";
 import { isNewer } from "../src/ui/update";
 import { validateContent } from "../scripts/validate";
 
@@ -359,7 +359,7 @@ describe("Regionen", () => {
       for (const level of [0, 1, 2, 3, 4] as const) for (const mode of ["learn", "quiz"] as const) {
         const p = { ...emptyProgress(), settings: { ...emptyProgress().settings, level } }, steps = planRegions(mode, places, regions, p, NOW, seeded(6));
         const asked = steps.flatMap((s) => (s.kind === "question" ? [s.question] : []));
-        expect(asked.length).toBeGreaterThanOrEqual(8);
+        expect(asked.length).toBeGreaterThanOrEqual(Math.min(8, regions.length));
         for (const q of asked) {
           const home = regions.find((r) => r.code === q.region)!;
           expect(q.options.length ? q.options.filter((o) => isRegionCorrect(q, o, places)) : [q.region]).toEqual([q.region]);
@@ -375,6 +375,25 @@ describe("Regionen", () => {
     for (const { regions: all } of data.countries) for (const r of all) for (const x of r.near) expect(all.find((y) => y.code === x)!.near).toContain(r.code);
   });
 
+  it("fragt zu jeder Stadt nach ihrer Region und gibt den Namen der Region nie preis", () => {
+    const cities = JSON.parse(readFileSync("src/generated/cities.json", "utf8")) as Record<string, City[]>, random = seeded(12);
+    expect(Object.keys(cities).length).toBeGreaterThan(60);
+    const sf = cities.US.find((c) => c.name === "San Francisco")!;
+    expect(sf.region).toBe("US-CA");
+    for (const [code, list] of Object.entries(cities)) {
+      const { regions } = of(code), all = list.map((c) => cityClue(code, c));
+      expect(list.length).toBeGreaterThanOrEqual(8);
+      for (const c of all) for (const level of [1, 2, 3, 4] as const) {
+        const q = regionQuestion(c, regions, level, random);
+        expect(q.region).toBe(c.regions[0]);
+        expect(q.show!.text).not.toBe(regions.find((r) => r.code === q.region)!.name);
+        expect(q.options.length ? q.options.filter((o) => isRegionCorrect(q, o, all)) : [q.region]).toEqual([q.region]);
+      }
+      const learn = planRegions("learn", all, regions, emptyProgress(), NOW, seeded(3)), intros = learn.flatMap((s) => (s.kind === "intro" ? [s.clueId] : []));
+      expect(intros).toEqual(all.slice(0, 4).map((c) => c.id));
+    }
+  });
+
   it("nimmt auf der Karte jede Region an, in der das Merkmal vorkommt", () => {
     const { clues: own, regions } = of("IN"), c = own.find((x) => x.id === "region:IN:script:bn")!;
     const q = regionQuestion(c, regions, 1, seeded(2))!;
@@ -385,6 +404,7 @@ describe("Regionen", () => {
   it("plant für jedes Land Runden mit Einführung vor der ersten Frage", () => {
     for (const { code } of data.countries) {
       const { clues: own, regions } = of(code), seen = new Set<string>(), p = emptyProgress();
+      if (!own.length) continue; // nur Lage und Städte
       const learn = planRegions("learn", own, regions, p, NOW, seeded(3)), quiz = planRegions("quiz", own, regions, p, NOW, seeded(4));
       for (const s of learn) if (s.kind === "intro") seen.add(s.clueId); else expect(seen.has(s.question.clueId)).toBe(true);
       expect(learn.filter((s) => s.kind === "question").length).toBeGreaterThanOrEqual(5);

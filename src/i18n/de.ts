@@ -30,13 +30,16 @@ export const de = {
   },
   tabs: { home: "Länder", regions: "Regionen", label: "Bereich wählen" },
   regions: {
-    title: "Regionen", intro: "Du kennst das Land schon? Hier lernst du, in welchem Teil du stehst.", clueCount: (n: number, r: number) => `${n} Merkmale, ${r} Regionen`,
+    title: "Regionen", intros: { clues: "Du kennst das Land schon? An diesen Merkmalen erkennst du, in welchem Teil du stehst.", places: "Du liest den Namen eines Bundesstaats, Kantons oder einer Provinz und tippst das Gebiet auf der Karte an.", cities: "Du liest den Namen einer Stadt und tippst an, in welcher Region sie liegt." },
+    clueCount: { clues: (n: number, r: number) => `${n} Merkmale, ${r} Regionen`, places: (n: number) => `${n} Regionen`, cities: (n: number, r: number) => `${n} Städte, ${r} Regionen` }, search: "Land suchen", noCountry: "Kein Land mit diesem Namen.",
     pro: { title: "So gehen Profis vor", steps: [
       ["Schrift und Fahrseite:", "Sie schliessen in einer Sekunde die meisten Länder aus."], ["Poller, Masten und Linien:", "Sie stehen an fast jeder Strasse und verraten das Land am sichersten."], ["Pflanzen, Erde und Häuser:", "Damit findest du den Teil des Landes."],
       ["Plaketten und Mastköpfe:", "In Japan, Indien und Brasilien zeigen sie das Gebiet der Stromfirma."], ["Strassenschilder:", "Nummern und Schilderformen grenzen die Region ein."], ["Vorwahl:", "Fast eindeutig. In Brasilien und Russland lohnt es sich, sie auswendig zu lernen."]] },
-    categories: { script: "Schrift und Sprache", pole: "Masten und Plaketten", landscape: "Landschaft und Pflanzen", object: "Häuser, Strasse und Fahrzeuge", road: "Strassennummer", phone: "Vorwahl", place: "Lage" },
-    topics: { clues: "Merkmale", places: "Lage auf der Karte" }, topicLabel: "Was lernen?", placesHint: "Du liest einen Namen auf einem Schild. Wo liegt diese Region?", placesLearned: (a: number, b: number) => `${a} von ${b} Regionen gelernt`,
+    categories: { script: "Schrift und Sprache", pole: "Masten und Plaketten", landscape: "Landschaft und Pflanzen", object: "Häuser, Strasse und Fahrzeuge", road: "Strassennummer", phone: "Vorwahl", place: "Lage", city: "Stadt" },
+    topics: { clues: "Merkmale", places: "Regionen", cities: "Städte" }, topicLabel: "Was lernen?", placesHint: "Du liest einen Namen auf einem Schild. Wo liegt diese Region?", placesLearned: (a: number, b: number) => `${a} von ${b} Regionen gelernt`,
     where: "Wo liegt diese Region?", placesList: "Alle Regionen",
+    cityWhere: "In welcher Region liegt diese Stadt?", citiesHint: "Du liest eine Stadt auf einem Schild. In welcher Region liegt sie? Städte, die gleich heissen wie ihre Region, fehlen hier.", citiesLearned: (a: number, b: number) => `${a} von ${b} Städten gelernt`, citiesList: "Alle Städte, die grössten zuerst", noCity: "In dieser Region gibt es keine Stadt zum Lernen.",
+    lies: (c: string, r: string) => `${c} liegt in der Region ${r}.`, sameName: "Gleichnamige Orte gibt es auch in",
     sign: "Auf Schildern", short: { code: "Kürzel", number: "Nummer", plate: "Kennzeichen beginnt mit" }, near: "Nachbarn",
     mapLabel: (c: string) => `Karte der Regionen von ${c}. Alle Merkmale stehen auch in der Liste darunter.`, tapHint: "Tippe auf eine Region oder auf ein Merkmal in der Liste.", inRegion: (r: string) => `In ${r}`, all: "Alle zeigen", none: "Zu dieser Region gibt es noch kein Merkmal.", sometimes: "kommt vor",
     tap: "Tippe eine Region an, zu der das passt", several: "Mehrere Regionen sind richtig. Eine genügt.", pickFirst: "Zuerst eine Region antippen", confirm: (r: string) => `${r} bestätigen`,
@@ -71,6 +74,6 @@ export const de = {
     country: "Der Wert eines Landes ist der Durchschnitt aller Merkmale. Merkmale, die du im Spiel oft siehst, zählen bis zu dreimal so viel. 100 % gibt es nur, wenn jede Kategorie mindestens 85 % hat.",
     confusion: "Verwechselst du zwei Länder, zählt der Fehler bei beiden.", fade: "Übst du ein Land lange nicht, sinkt die Erinnerung und das Land verblasst auf der Karte.",
   },
-  credits: { drawings: "Alle Zeichnungen von Pollern, Schildern, Linien und Masten sind eigene Arbeiten für MetaMap.", map: "Karte: Natural Earth, gemeinfrei.", data: "Länderdaten: mledoze/countries, Open Database License.", fonts: "Schrift: Overpass, SIL Open Font License.", photos: "Fotos", photosNote: "Fotos sind verkleinert und teilweise zugeschnitten. Es gilt jeweils die genannte Lizenz. Viele Merkmale der Regionen stützen sich auf geopinning.space von nanja (CC BY 4.0), in eigenen Worten.", sources: "Quellen der Merkmale", disclaimer: "MetaMap ist ein privates Lernprojekt und steht in keiner Verbindung zu GeoGuessr oder Google." },
+  credits: { drawings: "Alle Zeichnungen von Pollern, Schildern, Linien und Masten sind eigene Arbeiten für MetaMap.", map: "Karte: Natural Earth, gemeinfrei.", cities: "Städte: GeoNames (geonames.org), CC BY 4.0, über das Paket all-the-cities. Namen teilweise aus Natural Earth.", data: "Länderdaten: mledoze/countries, Open Database License.", fonts: "Schrift: Overpass, SIL Open Font License.", photos: "Fotos", photosNote: "Fotos sind verkleinert und teilweise zugeschnitten. Es gilt jeweils die genannte Lizenz. Viele Merkmale der Regionen stützen sich auf geopinning.space von nanja (CC BY 4.0), in eigenen Worten.", sources: "Quellen der Merkmale", disclaimer: "MetaMap ist ein privates Lernprojekt und steht in keiner Verbindung zu GeoGuessr oder Google." },
 };
 export type Texts = typeof de;
