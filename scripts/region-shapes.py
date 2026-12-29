@@ -9,7 +9,7 @@ Ohne Codes entstehen alle Länder neu. Die zweite Gruppe (MORE) gibt es seit 0.1
 import collections, json, os, re, sys
 import shapefile
 from shapely import coverage_simplify
-from shapely.geometry import MultiPolygon, box, shape
+from shapely.geometry import MultiPolygon, Polygon, box, shape
 from shapely.ops import unary_union
 
 SRC, OUT = sys.argv[1], sys.argv[2]
@@ -73,11 +73,21 @@ os.makedirs(OUT, exist_ok=True)
 for cc, regions in lands.items():
     codes = sorted(regions); shapes = [unary_union(regions[c]) for c in codes]
     x0, y0, x1, y1 = unary_union(shapes).bounds; tol = max(y1 - y0, min(x1 - x0, 60)) / 700
+    digits = 3 if tol < 0.02 else 2; simple = [sorted(g.geoms if isinstance(g, MultiPolygon) else [g], key=lambda p: -p.area) for g in coverage_simplify(shapes, tol)]
+    mains = [p[0].representative_point() for p in simple]
+    def ring(r, clockwise):
+        pts = []
+        for x, y in r.coords:
+            q = [round(x, digits), round(y, digits)]
+            if not pts or q != pts[-1]: pts.append(q)
+        return pts[::1 if r.is_ccw != clockwise else -1]
+    # Löcher bleiben, wenn darin ein anderes Gebiet liegt (Appenzell in St. Gallen), sonst deckt das äussere es zu.
+    hole = lambda r: Polygon(r).area > tol * tol * 12 or any(Polygon(r).contains(m) for m in mains)
     rows = []
-    for code, geo in zip(codes, coverage_simplify(shapes, tol)):
-        parts = sorted(geo.geoms if isinstance(geo, MultiPolygon) else [geo], key=lambda p: -p.area)
+    for code, parts in zip(codes, simple):
         parts = [p for i, p in enumerate(parts) if i == 0 or p.area > tol * tol * 12][:40]
-        rows.append({"code": code, "name": names[code], **({"sign": signs[code]} if code in signs else {}), "polys": [[[[round(x, 2), round(y, 2)] for x, y in p.exterior.coords][::-1 if p.exterior.is_ccw else 1]] for p in parts]})
+        polys = [[ring(p.exterior, True)] + [ring(r, False) for r in p.interiors if hole(r)] for p in parts]
+        rows.append({"code": code, "name": names[code], **({"sign": signs[code]} if code in signs else {}), "polys": [[r for r in p if len(r) > 3] for p in polys]})
     path = f"{OUT}/{cc}.json"
     json.dump(rows, open(path, "w"), ensure_ascii=False, separators=(",", ":"))
     print(cc, len(rows), os.path.getsize(path) // 1024, "KB", ", ".join(f"{r['code']}={r['name']}" for r in rows) if len(rows) < 60 else "")

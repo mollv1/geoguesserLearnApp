@@ -70,12 +70,13 @@ for file in sorted(glob.glob(os.path.join(REGIONS, "*.json"))):
     sure = []
     for r in rows:
         if r["admin"] not in home:
-            if r["in"] > 0.04 or len(plain(r["name"])) > 3 and plain(r["name"]) in plain(regions[r["r"]]["name"]): sure.append(r)
+            if r["in"] > 0.04 or r["f"] == "PPLC" and r["in"] > 0 or len(plain(r["name"])) > 3 and plain(r["name"]) in plain(regions[r["r"]]["name"]): sure.append(r)
         # An Küsten und Flüssen ist der Umriss zu grob. Dann gilt der Code, sofern seine Region gleich daneben liegt.
         elif geos[home[r["admin"]]].distance(r["p"]) < 0.12: r["r"] = home[r["admin"]]; sure.append(r)
     same = collections.defaultdict(set); spots = collections.Counter()
     for r in rows: same[plain(r["name"])].add(home.get(r["admin"], r["r"])); spots[plain(r["name"])] += 1
-    sure.sort(key=lambda r: -r["pop"])
+    # Hauptstädte und kreisfreie Städte (Taipeh, Stadt Chiayi) gehen dem Vorort daneben vor.
+    sure.sort(key=lambda r: (not (cc == "TW" and r["f"] == "PPLC" or "stadt " + r["name"].lower() == regions[r["r"]]["name"].lower()), -r["pop"]))
     xs = [b for g in geos for b in (g.bounds[0], g.bounds[2])]; ys = [b for g in geos for b in (g.bounds[1], g.bounds[3])]
     gap = min(0.5, max(0.06, math.hypot(max(ys) - min(ys), min(60, max(xs) - min(xs))) / 60))
     def far(a, others, d): return all(math.hypot((a["x"] - b["x"]) * math.cos(math.radians(a["y"])), a["y"] - b["y"]) > d for b in others)

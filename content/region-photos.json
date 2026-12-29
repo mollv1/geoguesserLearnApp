@@ -3352,5 +3352,105 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Agave_field_in_Jalisco,_Mexico.jpg",
   "shows": "Blaugrüne Agaven in Reihen auf rotbrauner Erde, von oben"
+ },
+ {
+  "file": "r-bd7c882b7d.webp",
+  "clue": "region:TR:landscape:banana",
+  "region": "TR-33",
+  "author": "Dosseman",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Anamur_Banana_cultivation_7360.jpg",
+  "shows": "Grosse Bananenstauden unter einem Gewächshausdach"
+ },
+ {
+  "file": "r-2907ac0790.webp",
+  "clue": "region:TR:landscape:banana",
+  "region": "TR-07",
+  "author": "User:Şifazade The original uploader was Şifazade at Turkish Wikipedia .",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Banana_tree_in_Alanya.jpg",
+  "shows": "Bananenstaude mit grossem Fruchtstand"
+ },
+ {
+  "file": "r-1b121b201e.webp",
+  "clue": "region:NZ:landscape:vines",
+  "region": "NZ-MBH",
+  "author": "Phillip Capper from Wellington, New Zealand",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Autumn_in_the_Awatere_Valley.jpg",
+  "shows": "Rebreihen vor kahlen Hügeln und verschneiten Bergen"
+ },
+ {
+  "file": "r-67312787a2.webp",
+  "clue": "region:NZ:landscape:vines",
+  "region": "NZ-MBH",
+  "author": "Olivier Lemoine ( https://Photo-Terroir.fr )",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Marlborough_vineyard_nets.JPG",
+  "shows": "Rebreihen, eine davon mit weissem Vogelnetz abgedeckt"
+ },
+ {
+  "file": "r-c05bfdb841.webp",
+  "clue": "region:NZ:landscape:vines",
+  "region": "NZ-MBH",
+  "author": "DXR",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Marlborough_Vineyards_as_seen_from_New_Zealand_State_Highway_1_100121_1.jpg",
+  "shows": "Grüne Rebfläche zwischen goldgelben Grashügeln"
+ },
+ {
+  "file": "r-c23d952f3f.webp",
+  "clue": "region:NZ:landscape:vines",
+  "region": "NZ-MBH",
+  "author": "Matt Boulton",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cloudy_Bay_Vineyard.jpg",
+  "shows": "Weg zwischen zwei hohen Rebreihen"
+ },
+ {
+  "file": "r-18a22f2ddd.webp",
+  "clue": "region:TR:landscape:apricot",
+  "region": "TR-44",
+  "author": "Zeynel Cebeci",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Apricot_orchards,_Malatya_2018-09-29_02.jpg",
+  "shows": "Aprikosenbäume in Reihen an einem trockenen Hang"
+ },
+ {
+  "file": "r-2f5002e9e4.webp",
+  "clue": "region:TR:landscape:apricot",
+  "region": "TR-44",
+  "author": "PWVDG",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Malatya_apricot_trees.jpg",
+  "shows": "Weiss blühende Aprikosenbäume auf grüner Wiese"
+ },
+ {
+  "file": "r-e0066a330c.webp",
+  "clue": "region:NZ:landscape:maize",
+  "region": "NZ-NTL",
+  "author": "Sgroey",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Maize_waipu.jpg",
+  "shows": "Hohes Maisfeld hinter einem Drahtzaun"
+ },
+ {
+  "file": "r-e648ed12c9.webp",
+  "clue": "region:US:landscape:cotton",
+  "region": "US-TX",
+  "author": "Zorin09",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Oil_andrewsTX.JPG",
+  "shows": "Endloses Baumwollfeld auf roter Erde, mit einer Ölpumpe"
  }
 ]
