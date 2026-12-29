@@ -94,6 +94,23 @@
 - **Zeichnungen für Regionen** (0.10.0) sind nach den Beschreibungen der Quellen gemacht, nicht nach einem Foto. Nummern und Namen auf gezeichneten Mastschildern sind Beispiele, die genaue Form kann abweichen.
 - **Fotosuche für 0.12.0:** rund 1140 Bilder aus 47 Gegenden angesehen, 33 für Regionen (davon 14 Schilder von US-Autobahnen) und 5 für Länder aufgenommen. Ohne brauchbares Foto blieben unter anderem Lavendel, Termitenhügel, Baumwolle, Kühltürme, Hórreos, Haselsträucher und Toraja-Häuser.
 
+## Prüfliste Richtigkeit
+
+Vale (29.12.2026): Die App laufend auf Richtigkeit prüfen und immer wieder Fotos ergänzen. Es läuft dafür ein täglicher Durchgang.
+
+**29.12.2026, erster Durchgang:** alle Länder-Merkmale (449) und die Regionen-Merkmale (Vorwahlen, Autobahnen, Strassennummern, Schriften, Landschaften, Masten, Objekte) einmal durchgelesen. Das war eine Durchsicht mit eigenem Wissen, kein Abgleich jedes Eintrags mit einer zweiten Quelle.
+
+- Berichtigt: Strassenschilder im Umriss des Staates (North Carolina, Washington und Nebraska gehören nicht dazu), Street View in Paraguay (seit 23.11.2025 im ganzen Land, nicht nur an wenigen Orten), die Vulkane Popocatépetl und Iztaccíhuatl (beide können Schnee tragen), zu strenge Aussagen «nur in …» bei Pollern, Kurvenpfeilen, «PARE», den Kanaren und der Mojave-Wüste.
+- Mit zweiter Quelle geprüft: Städte und Umrisse (Natural Earth gegen GeoNames), Schilder der US-Bundesstaaten im Umriss und im Kreis (brilliantmaps.com), Paraguay (La Nación).
+
+**Noch mit zweiter Quelle zu prüfen, in dieser Reihenfolge:**
+
+1. Masten, Poller und Kennzeichen der Regionen (Sicherheit `medium`)
+2. Landschaften der Regionen: Asien, Amerika, Europa, Ozeanien und Afrika
+3. Poller, Masten, Pfeile und Linien der Länder
+4. Car Meta
+5. Namen auf Schildern (`content/region-signs.ts`)
+
 ## Phasen
 
 Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfskript, Karte, 10 Länder, Fragetypen 1 bis 3, Beherrschung und Highscore, Speicherung, signiertes APK.

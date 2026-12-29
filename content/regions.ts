@@ -38,10 +38,10 @@ const india: RegionClue[] = [
 ];
 
 const usRoads: [string, string, string][] = [
-  ["I-5", "CA OR WA", "Westküste von Mexiko bis Kanada"], ["I-10", "CA AZ NM TX LA MS AL FL", "ganz im Süden, von Los Angeles bis Florida"], ["I-15", "CA NV AZ UT ID MT", "von Südkalifornien über Las Vegas und Salt Lake City nach Montana"],
+  ["I-5", "CA OR WA", "an der Westküste von Mexiko bis Kanada"], ["I-10", "CA AZ NM TX LA MS AL FL", "ganz im Süden, von Los Angeles bis Florida"], ["I-15", "CA NV AZ UT ID MT", "von Südkalifornien über Las Vegas und Salt Lake City nach Montana"],
   ["I-25", "NM CO WY", "am Ostrand der Rocky Mountains"], ["I-35", "TX OK KS MO IA MN", "in der Mitte, von Texas bis Minnesota"], ["I-40", "CA AZ NM TX OK AR TN NC", "von Kalifornien bis North Carolina"],
   ["I-70", "UT CO KS MO IL IN OH WV PA MD", "in der Mitte, von Utah bis Maryland"], ["I-75", "FL GA TN KY OH MI", "von Florida bis Michigan"], ["I-80", "CA NV UT WY NE IA IL IN OH PA NJ", "von San Francisco bis New Jersey"],
-  ["I-90", "WA ID MT WY SD MN WI IL IN OH PA NY MA", "ganz im Norden, von Seattle bis Boston"], ["I-95", "FL GA SC NC VA MD DE PA NJ NY CT RI MA NH ME", "Ostküste von Florida bis Maine"]];
+  ["I-90", "WA ID MT WY SD MN WI IL IN OH PA NY MA", "ganz im Norden, von Seattle bis Boston"], ["I-95", "FL GA SC NC VA MD DE PA NJ NY CT RI MA NH ME", "an der Ostküste von Florida bis Maine"]];
 const usa: RegionClue[] = [
   ...usRoads.map(([n, s, where]) => r("US", "road", n, `Autobahn ${n}`, s, `Die ${n} verläuft ${where}. Gerade Nummern führen von West nach Ost, ungerade von Süd nach Nord. Kleine Nummern liegen im Westen und Süden.`, { text: n, src: [wp("List_of_Interstate_Highways")], conf: "high" })),
   r("US", "object", "no-front", "Autos ohne Kennzeichen vorne", "AL AK AR AZ DE FL GA IN KS KY LA MI MS NC NM OH OK PA SC TN WV", "In diesen Staaten braucht es vorne kein Kennzeichen. Das ist einer der schnellsten Hinweise: Der ganze Südosten gehört dazu, Texas und Kalifornien nicht.", { text: "Vorne kein Kennzeichen", also: "UT NV NE CT IA MT WY MA CA TX", memo: "Der Südosten zeigt vorne nichts.", src: [wp("Vehicle_registration_plates_of_the_United_States"), "https://jalopnik.com/1957728/states-no-front-license-plate-requirement/"] }),
@@ -188,7 +188,7 @@ const thailand: RegionClue[] = [
 
 const chile: RegionClue[] = [
   ...phones("CL", wp("Telephone_numbers_in_Chile"), [["2", "RM", "Santiago"], ["32", "VS", "Valparaíso"], ["41", "BI", "Concepción", "NB"], ["45", "AR", "Temuco in La Araucanía"], ["51", "CO", "La Serena"], ["55", "AN", "Antofagasta"], ["58", "AP", "Arica"], ["61", "MA", "Punta Arenas"], ["65", "LL", "Puerto Montt", "AI"], ["71", "ML", "Talca"], ["72", "LI", "Rancagua"]]),
-  r("CL", "landscape", "atacama", "Wüste ganz ohne Pflanzen", "AN TA AP AT", "Der Norden ist die trockenste Wüste der Welt.", { text: "Atacama", also: "CO", src: [GT("south-america")], conf: "high" }),
+  r("CL", "landscape", "atacama", "Wüste ganz ohne Pflanzen", "AN TA AP AT", "Der Norden gehört zu den trockensten Gegenden der Welt.", { text: "Atacama", also: "CO", src: [GT("south-america")], conf: "high" }),
   r("CL", "landscape", "vines", "Reben, Obst und trockene Hügel", "RM LI ML VS", "Mittelchile hat ein Klima wie am Mittelmeer.", { text: "Reben und Obst", also: "CO NB BI", src: [GT("south-america")] }),
   r("CL", "landscape", "south", "Grüne Weiden, Regen und Vulkane mit Schnee", "LL LR AR", "Der kleine Süden erinnert an die Voralpen, mit Holzhäusern aus Schindeln.", { text: "Seen und Vulkane", also: "AI BI", src: [GT("south-america")] }),
   r("CL", "road", "yellow", "Gelbe Mittellinie", "MA AI", "In Chile ist die Mittellinie meist weiss. Gelb ist sie vor allem ganz im Süden.", { text: "Gelbe Mittellinie", also: "LL LR AR", src: [GT("south-america")] }),
