@@ -12,7 +12,7 @@ type Row = [code: string, name: string, continent: Continent, coverage: Coverage
 const e = "europe", a = "asia", f = "africa", n = "north-america", s = "south-america", o = "oceania";
 const F = "full", P = "partial";
 
-export const ROWS: Row[] = [
+const ALL: Row[] = [
   ["AL", "Albanien", e, F, ".al", "R"],
   ["AD", "Andorra", e, F, ".ad", "R"],
   ["AT", "Österreich", e, F, ".at", "R"],
@@ -140,7 +140,7 @@ export const ROWS: Row[] = [
   ["CO", "Kolumbien", s, F, ".co", "R"],
   ["EC", "Ecuador", s, F, ".ec", "R"],
   ["FK", "Falklandinseln", s, P, ".fk", "L"],
-  ["PY", "Paraguay", s, P, ".py", "R"],
+  ["PY", "Paraguay", s, F, ".py", "R"],
   ["PE", "Peru", s, F, ".pe", "R"],
   ["UY", "Uruguay", s, F, ".uy", "R"],
 
@@ -154,6 +154,16 @@ export const ROWS: Row[] = [
   ["PN", "Pitcairninseln", o, F, ".pn", "L"],
   ["VU", "Vanuatu", o, P, ".vu", "R"],
 ];
+
+/**
+ * Nur einzelne Trekker-Aufnahmen, keine Strassen. Auf Vales Wunsch seit 0.16.0 nicht mehr in der App.
+ * Zwei Quellen stimmen überein: Tabelle in Wikipedia und https://geohints.com/meta/cameraGens (geprüft am 29.12.2026).
+ * Die Merkmale bleiben in content/, damit ein Land mit neuer Abdeckung sofort wieder dabei sein kann.
+ */
+export const UNCOVERED = ["AF", "BY", "CN", "EG", "FK", "IQ", "ML", "MQ", "PN", "TZ", "VU"];
+export const ROWS: Row[] = ALL.filter((r) => !UNCOVERED.includes(r[0]));
+/** Entfernt Länder ohne Abdeckung aus einer Liste. */
+export const covered = (codes: string[]) => codes.filter((c) => !UNCOVERED.includes(c));
 
 /** Länder, die ganz oder zum grössten Teil südlich des südlichen Wendekreises liegen oder dort fast alle Strassen haben. */
 export const SUN_NORTH = "NZ UY LS SZ ZA AR CL AU PN FK".split(" ");
