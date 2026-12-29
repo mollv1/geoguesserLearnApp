@@ -57,7 +57,7 @@ function repeatPhotos(cards: Card[], size: number, random: Random): Card[] {
 
 /**
  * In dieser Folge lesen Profis ein Bild: zuerst Schrift und Fahrseite, dann Poller, Masten und Linien, dann das Strassenbild.
- * Neues wird in vier Stufen eingeführt, Vorwahl und Internet-Endung zuletzt.
+ * Neues wird in vier Stufen eingeführt, Internet-Endung zuletzt.
  */
 const PRO_STEPS: Category[][] = [["script", "side", "sun"], ["bollard", "pole", "road-line", "car", "chevron"], ["scene", "plate", "sign", "crossing-sign", "warning-sign", "stop-sign", "taxi", "street-word"]];
 /** Rechtsverkehr gilt fast überall und hilft kaum. Er kommt darum erst am Schluss. */

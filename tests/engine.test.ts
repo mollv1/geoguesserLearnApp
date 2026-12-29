@@ -41,16 +41,12 @@ describe("Falschantworten", () => {
     expect(isSafeDistractor(clue("bollard:is"), "PL", known)).toBe(true);
     expect(isSafeDistractor(clue("bollard:it"), "AT", known)).toBe(false);
   });
-  it("behandelt die Vorwahl +1 nicht als falsch für Puerto Rico", () => {
-    expect(appliesTo(clue("phone-code:+1"), "PR")).toBe(true);
-    expect(appliesTo(clue("phone-code:+1-787"), "US")).toBe(true);
-    expect(appliesTo(clue("phone-code:+1"), "GB")).toBe(false);
-  });
   it("bietet auf jeder Stufe ähnliche Länder an", () => {
     const get = (id: string, country: string, level: Level) => buildQuestion({ clue: clue(id), country, level, countries, clues, random: seeded(3) })!.options.filter((o) => o !== country);
     expect(get("tld:.pl", "PL", 1).sort()).toEqual(["CZ", "HU", "SK"]);
     for (const c of countries) {
-      const kin = new Set([...c.similar, ...c.related]), t = clues.find((x) => ["tld", "phone-code"].includes(x.category) && x.countries.includes(c.code))!;
+      const kin = new Set([...c.similar, ...c.related]), t = clues.find((x) => x.category === "tld" && x.countries.includes(c.code));
+      if (!t) continue;
       expect(kin.size, c.code).toBeGreaterThanOrEqual(3);
       for (const x of kin) expect(countries.some((y) => y.code === x), x).toBe(true);
       const easy = get(t.id, c.code, 1);
@@ -178,10 +174,14 @@ describe("Runde", () => {
       expect(foreign.every((q) => q.options.includes("BR"))).toBe(true);
     }
   });
-  it("fragt Vorwahl und Internet-Endung nur auf Wunsch oder wenn es sonst fast nichts gibt", () => {
-    const kinds = (code: string, category?: "phone-code") => new Set(planSession({ mode: "quiz", countries: [code], category }, data, emptyProgress(), NOW, seeded(4)).flatMap((s) => (s.kind === "question" ? [clues.find((c) => c.id === s.question.clueId)!.category] : [])));
-    for (const code of ["BR", "CH", "JP"]) { expect(kinds(code).has("tld")).toBe(false); expect(kinds(code).has("phone-code")).toBe(false); }
-    expect(kinds("CH", "phone-code").has("phone-code")).toBe(true);
+  it("enthält weder Landesvorwahlen noch Postleitzahlen", () => {
+    const regions = JSON.parse(readFileSync("src/generated/regions.json", "utf8")).clues as { category: string }[];
+    expect([...clues, ...regions].filter((c) => ["phone-code", "postal"].includes(c.category))).toEqual([]);
+  });
+  it("fragt die Internet-Endung nur auf Wunsch oder wenn es sonst fast nichts gibt", () => {
+    const kinds = (code: string, category?: "tld") => new Set(planSession({ mode: "quiz", countries: [code], category }, data, emptyProgress(), NOW, seeded(4)).flatMap((s) => (s.kind === "question" ? [clues.find((c) => c.id === s.question.clueId)!.category] : [])));
+    for (const code of ["BR", "CH", "JP"]) { expect(kinds(code).has("tld")).toBe(false); }
+    expect(kinds("CH", "tld").has("tld")).toBe(true);
     for (const c of countries) expect(planSession({ mode: "learn", countries: [c.code] }, data, emptyProgress(), NOW, seeded(5)).length, c.code).toBeGreaterThan(3);
   });
   it("kennt den Sonnenstand jedes Landes", () => {
@@ -271,7 +271,7 @@ describe("Auswahl nach dem Vorbild der Profis", () => {
     for (const qs of rounds({ mode: "learn", duel: true, countries: group })) {
       expect(qs.length).toBeGreaterThanOrEqual(8);
       for (const q of qs) {
-        expect(["tld", "phone-code", "side"]).not.toContain(clue(q.clueId).category);
+        expect(["tld", "side"]).not.toContain(clue(q.clueId).category);
         if (clue(q.clueId).category === "scene") expect(q.options.every((o) => group.includes(o))).toBe(true);
       }
     }
@@ -290,7 +290,7 @@ describe("Reihenfolge der Profis", () => {
       const steps = planSession({ mode: "learn", countries: [code] }, index, emptyProgress(), NOW, seeded(3));
       const intros = steps.flatMap((s) => (s.kind === "intro" && s.country === code ? [s.clueId] : []));
       expect(intros.length).toBeGreaterThan(0);
-      expect(intros.filter((id) => /^(tld|phone-code):/.test(id))).toEqual([]);
+      expect(intros.filter((id) => /^tld:/.test(id))).toEqual([]);
     }
   });
 });
@@ -325,7 +325,7 @@ describe("Regionen", () => {
     for (let n = 1; n < 20; n++) {
       const quiz = planRegions("quiz", own, regions, emptyProgress(), NOW, seeded(n));
       expect(quiz).toHaveLength(REGION_ROUND);
-      expect(quiz.filter((s) => s.kind === "question" && ["phone", "postal"].includes(category(s.question.clueId))).length).toBeLessThanOrEqual(2);
+      expect(quiz.filter((s) => s.kind === "question" && category(s.question.clueId) === "phone").length).toBeLessThanOrEqual(2);
     }
   });
 

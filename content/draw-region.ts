@@ -77,7 +77,33 @@ const car = (rightHand: boolean) => file(rect(0, 0, 400, 300, "#cfdadd") + rect(
 const PINK_SOIL = "#b8593a", BLACK_SOIL = "#3b332e", SAND = "#e2cfa0";
 const mandarin = fruit("#f08a1d"), apple = fruit("#cf2b2b"), apricot = fruit("#f3a53a");
 
+
+/* ---------- Strassennummern und zweisprachige Schilder ---------- */
+/** Staatsstrasse in Brasilien: weisses Fünfeck, oben das Kürzel, darunter die Nummer. */
+const pentagon = (state: string) => shield(path("M200,30L306,92L284,236H116L94,92Z", WHITE, `stroke="${INK}" stroke-width="7" stroke-linejoin="round"`) + num(state, 112, 46) + num("123", 200, 88));
+/** Regionalstrasse in Spanien: Nummer auf orangem Feld, darunter das Ziel. */
+const regional = (t: string) => shield(rect(60, 48, 280, 170, WHITE, `rx="12" stroke="${INK}" stroke-width="5"`) + rect(100, 70, 200, 66, "#ee8a2e", `rx="6" stroke="${INK}" stroke-width="3"`) + num(t, 121, 52) + path("M84,178L112,158V170H150V186H112V198Z", INK) + rect(170, 164, 130, 10, INK, 'opacity=".75"') + rect(170, 184, 90, 10, INK, 'opacity=".75"'));
+/** Fernstrasse in Thailand: weisses Feld mit dem Vogelwesen Garuda über der Nummer. */
+const garuda = path("M200,60l9,9-4,8q22,-15 48,-12-8,9-16,9 4,5-4,8 2,5-8,7-8,5-14,2l5,13h-32l5,-13q-6,3-14,-2-10,-2-8,-7-8,-3-4,-8-8,0-16,-9 26,-3 48,12l-4,-8Z", INK);
+const thai = (t: string) => shield(rect(108, 42, 184, 192, WHITE, `rx="16" stroke="${INK}" stroke-width="6"`) + garuda + num(t, 194, 74));
+/** Fernstrasse in Russland: weisse Schrift im blauen Feld mit weissem Rahmen. */
+const russian = (t: string) => shield(rect(70, 70, 260, 140, "#1d57a5", 'rx="12"') + rect(82, 82, 236, 116, "none", `rx="7" stroke="${WHITE}" stroke-width="6"`) + num(t, 167, 74, WHITE));
+/** Schild in zwei Sprachen. Die Zeile, die den Ort verraten würde, ist nur angedeutet. */
+const bilingual = (t: string, fill: string = WHITE, ink: string = INK) => shield(rect(36, 58, 328, 160, fill, `rx="12" stroke="${ink}" stroke-width="5"`) + rect(110, 84, 180, 22, ink, 'rx="6" opacity=".35"') + `<text x="200" y="178" font-family="Overpass,'Noto Sans',sans-serif" font-weight="700" font-size="${n(Math.min(64, 440 / t.length))}" text-anchor="middle" fill="${ink}">${t}</text>`);
+const each = (list: string, key: (x: string) => string, draw: (x: string) => string) => Object.fromEntries(list.split(" ").map((x) => [key(x), draw(x)]));
+const ROAD_SIGNS: Record<string, string> = {
+  ...each("SP MG PR SC RS BA GO MT MS PE CE PI MA PA TO RO PB RN ES AL SE", (x) => `BR:road:${x}`, pentagon),
+  ...each("CV EX CL CM M AS LR C", (x) => `ES:road:${x}`, (x) => regional(`${x}-123`)), "ES:road:TFGC": regional("TF-123"),
+  ...each("1 2 3 4", (x) => `TH:road:n${x}`, (x) => thai(`${x}012`)),
+  ...each("М-1 М-2 М-3 М-4 М-5 М-7 М-8 М-9 М-10 М-12 Р-21 Р-22 Р-176 Р-217 Р-254 Р-255 Р-256 Р-257 Р-258 Р-297 Р-504 А-360 А-370", (x) => `RU:road:${x.replace("М", "M").replace("Р", "R").replace("А", "A")}`, russian),
+  "RU:script:tt": bilingual("Казан шәһәре"), "RU:script:ba": bilingual("Өфө ҡалаһы"), "RU:script:kv": bilingual("Коми му"), "RU:script:udm": bilingual("Ижкар"), "RU:script:bua": bilingual("Улаан-Үдэ"),
+  "RU:script:sah": bilingual("Дьокуускай"), "RU:script:os": bilingual("Дзæуджыхъæу"), "RU:script:palochka": bilingual("Соьлжа-ГӀала"), "RU:script:krl": bilingual("Petroskoi"),
+  "IN:script:or": bilingual("ଓଡ଼ିଶା", "#1f7a4a", WHITE), "IN:script:pa": bilingual("ਪੰਜਾਬ", "#1f7a4a", WHITE), "IN:script:bn": bilingual("পশ্চিমবঙ্গ", "#1f7a4a", WHITE), "IN:script:as": bilingual("অসম", "#1f7a4a", WHITE),
+  "MY:script:jawi": bilingual("جالن", "#1d57a5", WHITE),
+};
+
 export const REGION_DRAWINGS: Record<string, string> = {
+  ...ROAD_SIGNS,
   /* Indien */
   "IN:object:holes": drawPole("holes"),
   "IN:object:ladder": file(ground() + line("M0,58Q200,40 400,58", "#2b3236", 1.6) + times(8, (i) => rect(180, 66 + i * 26, 40, 9, "#9a988f", 'stroke="#4a4f50"')) + [172, 214].map((x) => rect(x, 20, 14, 256, CONCRETE, 'stroke="#4a4f50" stroke-width="2"')).join("") + arm()),

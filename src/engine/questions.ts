@@ -51,12 +51,12 @@ export function categoryIndex(clues: ClueRef[]): Map<string, Set<string>> {
   return m;
 }
 
-/** Vorwahl und Internet-Endung fragt eine normale Runde nur ab, wenn es zum Land sonst fast nichts gibt. Einzeln wählen kann man sie immer. */
+/** Die Internet-Endung fragt eine normale Runde nur ab, wenn es zum Land sonst fast nichts gibt. Einzeln wählen kann man sie immer. */
 export function inLessons(clue: ClueRef, country: string, clues: ClueRef[]): boolean {
   if (!EXTRA_CATEGORIES.includes(clue.category)) return true;
   let n = 0;
   for (const c of clues) if (!COMPLETE_CATEGORIES.includes(c.category) && c.countries.includes(country)) n++;
-  return n < (clue.category === "tld" ? 3 : 1);
+  return n < 3;
 }
 
 type BuildInput = { clue: ClueRef; country: string; level: Level; countries: Country[]; clues: ClueRef[]; confusedWith?: string[]; /** Land, das als Antwort zur Wahl stehen soll, sofern es sicher falsch ist. */ include?: string; /** Nur diese Länder als falsche Antworten, wenn genug davon sicher falsch sind. */ only?: string[]; shot?: number; random: Random };

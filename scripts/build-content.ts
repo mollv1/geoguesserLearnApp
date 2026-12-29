@@ -71,13 +71,7 @@ const names = (codes: string[]) => codes.map((c) => ROWS.find((r) => r[0] === c)
 for (const [tld, codes] of group((r) => r[4]))
   clues.push({ ...base, id: `tld:${tld}`, category: "tld", countries: codes, alsoIn: tld === ".no" ? ["SJ"] : [], title: tld, text: tld, explanation: `Die Internet-Endung ${tld} gehört zu ${names(codes)}. Achte auf Werbung, Lieferwagen und Ladenschilder.`, difficulty: 2, usefulness: 2, media: [], sources: ["https://en.wikipedia.org/wiki/Country_code_top-level_domain", DATA], confidence: "high" });
 
-const phones = group((r) => r[5]);
-for (const [code, codes] of phones) {
-  // Längere Vorwahlen mit gleichem Anfang (z. B. +1 und +1 787) sind nie eine falsche Antwort.
-  const also = [...phones].filter(([other]) => other !== code && (other.startsWith(`${code} `) || code.startsWith(`${other} `))).flatMap(([, c]) => c);
-  clues.push({ ...base, id: `phone-code:${code.replace(/\s/g, "-")}`, category: "phone-code", countries: codes, alsoIn: also, title: code, text: code, explanation: `${code} ist die Vorwahl von ${names(codes)}.`, difficulty: 3, usefulness: 1, media: [], sources: ["https://en.wikipedia.org/wiki/List_of_telephone_country_codes", DATA], confidence: "high" });
-}
-for (const [side, codes] of group((r) => r[6])) {
+for (const [side, codes] of group((r) => r[5])) {
   const left = side === "L";
   clues.push({ ...base, id: `side:${left ? "left" : "right"}`, category: "side", countries: codes, alsoIn: [], title: left ? "Linksverkehr" : "Rechtsverkehr", text: left ? "Linksverkehr" : "Rechtsverkehr", explanation: left ? "Hier fährt man links. Prüfe es an geparkten Autos, Schildern und der Fahrspur der Kamera." : "Hier fährt man rechts.", difficulty: 2, usefulness: left ? 2 : 1, media: [], sources: ["https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic"], confidence: "high" });
 }
@@ -102,7 +96,7 @@ writeFileSync("COVERAGE.md", `# COVERAGE
 Automatisch erzeugt mit \`npm run content\`. Stand der Prüfung: ${CHECKED_AT}. Abdeckung laut [Wikipedia](${COVERAGE_SOURCE}).
 
 - ${countries.length} Länder und Gebiete, ${clues.length} Merkmale in ${CATS.length} Kategorien
-- «Grund» umfasst Vorwahl, Internet-Endung, Fahrseite und Sonnenstand. Die Spalte «Strasse» zählt alles andere.
+- «Grund» umfasst Internet-Endung, Fahrseite und Sonnenstand. Die Spalte «Strasse» zählt alles andere.
 - Merkmale für Regionen innerhalb eines Landes stehen in \`content/regions.ts\` und sind hier nicht mitgezählt.
 
 | Land | Street View | Merkmale | Strasse | Bilder | Strassenmerkmale |
