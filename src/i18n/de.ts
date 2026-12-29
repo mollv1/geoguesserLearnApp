@@ -20,7 +20,7 @@ export const de = {
   play: {
     carVaries: "Zeichnung mit erfundener Landschaft. Nicht jede Aufnahme im Land zeigt das Merkmal.",
     map: "Tippe das Land auf der Karte an", intro: "Neu", introNext: "Verstanden", next: "Weiter",
-    right: "Richtig", wrong: "Falsch", itWas: (c: string) => `Falsch, richtig ist ${c}`, choices: (n: number) => `Zur Wahl: ${n} blaue Gebiete`, confirmPlace: "Dieses Gebiet bestätigen", pickFirst: "Zuerst ein Land antippen", alsoIn: "Gilt auch für", memo: "Eselsbrücke", tell: "Unterschied",
+    right: "Richtig", wrong: "Falsch", itWas: (c: string) => `Falsch, richtig ist ${c}`, choices: (n: number) => `Zur Wahl: ${n} blaue Gebiete`, pickFirst: "Zuerst ein Land antippen", alsoIn: "Gilt auch für", memo: "Eselsbrücke", tell: "Unterschied",
     stop: "Runde beenden", progress: (a: number, b: number) => `Frage ${a} von ${b}`, toRecord: (n: number) => `Noch ${n} Punkte bis zum Rekord`, overRecord: "Neuer Rekord",
     image: "Bild zur Frage", photo: "Foto", examples: "Weitere Beispiele", shows: "Auf diesem Foto", typical: "Typisch im Land", zoom: "Bild vergrössern", zoomTitle: "Grosses Bild", zoomIn: "Näher heran", zoomOut: "Weiter weg", zoomClose: "Grosses Bild schliessen",
   },

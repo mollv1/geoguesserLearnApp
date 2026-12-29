@@ -10,7 +10,7 @@
 - 1733 Fotos aus 121 Ländern (Mapillary und Wikimedia Commons), alle von Auge geprüft. Urheber und Lizenz erscheinen erst nach der Antwort, die ganze Liste steht in den Einstellungen
 - Strassenbilder aus 121 Ländern mit Text, woran man das Land erkennt, dazu 18 Merkmale zu Wegweisern und Tempotafeln
 - 31 Gruppen ähnlicher Länder (zum Beispiel Indien, Nepal, Bangladesch) mit eigener Runde und Unterschieden nach Fehlern
-- Tab «Regionen»: 21 Länder, 701 Merkmale (Masten und Plaketten, Schrift, Pflanzen und Erde, Häuser, Strassenschilder, Vorwahlen), 331 Fotos und 232 Zeichnungen. Antwort durch Antippen der Region, Auswahl der Region oder Auswahl des Merkmals (Fragetypen 4 und 5). Eigene Beherrschung pro Land, sie zählt nicht zur Weltkarte
+- Tab «Regionen»: 21 Länder, 701 Merkmale (Masten und Plaketten, Schrift, Pflanzen und Erde, Häuser, Strassenschilder, Vorwahlen), 343 Fotos und 232 Zeichnungen. Antwort durch Antippen der Region, Auswahl der Region oder Auswahl des Merkmals (Fragetypen 4 und 5). Eigene Beherrschung pro Land, sie zählt nicht zur Weltkarte
 - Themen «Regionen» und «Städte» (je 78 Länder, 2640 Städte): Name lesen, Gebiet auf der Karte antippen. Eigene Beherrschung und eigener Rekord pro Thema
 - Reihenfolge der Profis: Neues kommt in Stufen (Schrift, Linksverkehr, dann Poller, Masten, Linien, dann Strassenbild und Schilder, zuletzt Internet-Endung). In den Regionen kommen Schrift und Masten zuerst, im Quiz höchstens zwei Zahlenfragen pro Runde. Brasilien (67 Vorwahlen) und Russland (alle dreistelligen) haben bis zu vier, weil Vorwahlen dort am meisten bringen
 - Car Meta: 37 Merkmale mit eigenen Zeichnungen im Street-View-Blick und Beschreibung. Nach der Antwort ist das Merkmal gelb eingekreist (`content/draw-car.ts`)
@@ -34,7 +34,7 @@
 - Regionen: `content/regions.ts` (Merkmale), `content/regions/*.json` (Flächen aus Natural Earth, erzeugt mit `scripts/region-shapes.py`). `alsoIn` zählt auf der Karte als richtig und steht nie in der Auswahl.
 - Merkmale der Profis für Regionen: `content/regions-pro.ts`, Fotos in `content/region-photos/` mit Liste `content/region-photos.json`. Die Region jedes Fotos ist aus den Koordinaten berechnet. Eine Frage mit Foto fragt immer nach der Region, aus der es stammt.
 - Vorwahlen Brasilien und Russland, Sprachen der Republiken und Fernstrassen: `content/regions-codes.ts`.
-- Vale (29.12.2026): Bundesstaaten und Städte lernen, in möglichst vielen Ländern. Flächen von 57 weiteren Ländern aus `scripts/region-shapes.py` (Liste `MORE`), Städte aus `scripts/cities.py` nach `content/cities.json`. Eine Stadt kommt nur hinein, wenn der Umriss (Natural Earth) und der Verwaltungscode (GeoNames) dieselbe Region ergeben. Städte, die wie ihre Region heissen (New York), sind auf Vales Wunsch dabei. Bei Lage und Städten nennt der Knopf zum Bestätigen den Namen des Gebiets nicht, sonst stünde die Antwort da. Gibt es den Namen in einer anderen Region nochmals, zählt auch diese als richtig. IDs: `region:XX:city:GeoNames-Nummer`.
+- Vale (29.12.2026): Bundesstaaten und Städte lernen, in möglichst vielen Ländern. Flächen von 57 weiteren Ländern aus `scripts/region-shapes.py` (Liste `MORE`), Städte aus `scripts/cities.py` nach `content/cities.json`. Eine Stadt kommt nur hinein, wenn der Umriss (Natural Earth) und der Verwaltungscode (GeoNames) dieselbe Region ergeben. Städte, die wie ihre Region heissen (New York), sind auf Vales Wunsch dabei. Bei allen Regionsfragen nennt der Knopf zum Bestätigen den Namen des Gebiets nicht, sonst stünde die Antwort da. Gibt es den Namen in einer anderen Region nochmals, zählt auch diese als richtig. IDs: `region:XX:city:GeoNames-Nummer`.
 - Vale (29.12.2026): Länder ohne GeoGuessr-Abdeckung kommen heraus. Entfernt sind elf Gebiete, für die Wikipedia und GeoHints nur Trekker-Aufnahmen nennen (`UNCOVERED` in `content/countries.ts`): Afghanistan, Ägypten, Belarus, China, Falklandinseln, Irak, Mali, Martinique, Pitcairninseln, Tansania und Vanuatu. Der Lernstand dazu bleibt gespeichert.
 - Liegen die Gebiete zur Wahl sehr dicht (Russland), zeigt die Karte in der Frage nur ihre Umgebung, nach der Antwort wieder das ganze Land.
 - App-ID `io.github.mollv1.metamap`, nie ändern.
@@ -104,7 +104,7 @@ Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfs
 
 ## Nächste Schritte
 
-1. Vale testet Version 0.16.0.
+1. Vale testet Version 0.16.1.
 2. Fotos statt Zeichnungen für die restlichen Regionen, vor allem Mastköpfe in Japan, Indien und Brasilien und US-Kennzeichen. Bei Wikimedia nur über Kategorien und mit etwa einer Anfrage pro Minute.
 3. Weitere Länder für die Regionen und mehr Merkmale, wo es erst Vorwahlen gibt (Südkorea, Neuseeland).
 4. Rest von Phase 2 und Phase 3 nach dem Master-Prompt.

@@ -140,7 +140,7 @@ function Ask({ code, q, layer, answer, next }: { code: string; q: RegionQuestion
       <div className="answer-map">
         {map}
         <NameButtons items={regions.filter((r) => !q.options.length || q.options.includes(r.code))} pick={setMark} />
-        <button type="button" className="btn btn-main" disabled={!mark} onClick={() => mark && give(mark)}>{mark ? place || city ? t.regions.confirmPlace : t.regions.confirm(name(mark)) : t.regions.pickFirst}</button>
+        <button type="button" className="btn btn-main" disabled={!mark} onClick={() => mark && give(mark)}>{mark ? t.regions.confirmPlace : t.regions.pickFirst}</button>
       </div>
     </>
   );
