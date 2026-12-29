@@ -6,7 +6,7 @@ export const de = {
     scene: "Strassenbild", sign: "Wegweiser und Schilder",
     bollard: "Poller", plate: "Kennzeichen", chevron: "Kurvenpfeile", "crossing-sign": "Fussgängerschild", "warning-sign": "Warnschild", "stop-sign": "Stoppschild",
     "road-line": "Strassenlinien", pole: "Strommasten", car: "Car Meta", taxi: "Taxis", script: "Schrift", "street-word": "Wort für Strasse",
-    tld: "Internet-Endung", "phone-code": "Vorwahl", side: "Fahrseite",
+    tld: "Internet-Endung", side: "Fahrseite", sun: "Sonnenstand",
   },
   home: {
     continue: "Weiter lernen", quiz: "Quiz", list: "Länderliste", settings: "Einstellungen", allCategories: "Alle Merkmale", categoryLabel: "Merkmal wählen",
@@ -26,15 +26,15 @@ export const de = {
   },
   levels: {
     names: ["Auto", "Leicht", "Mittel", "Schwer", "Profi"],
-    hint: ["Wird schwieriger, je besser du ein Merkmal kennst.", "Auf der Karte stehen nur 4 Gebiete zur Wahl.", "Auf der Karte stehen bis zu 8 Gebiete zur Wahl, bei Ländern sind ähnliche dabei.", "Auf der Karte bis zu 16 Regionen oder 12 Länder, viele davon in der Nähe.", "Die ganze Karte steht zur Wahl."],
+    hint: ["Wird schwieriger, je besser du ein Merkmal kennst.", "Auf der Karte stehen nur 4 Gebiete zur Wahl, bei Ländern lauter ähnliche.", "Auf der Karte stehen bis zu 8 Gebiete zur Wahl, bei Ländern lauter ähnliche.", "Auf der Karte stehen bis zu 16 Regionen oder 12 ähnliche Länder zur Wahl.", "Die ganze Karte steht zur Wahl."],
   },
   tabs: { home: "Länder", regions: "Regionen", label: "Bereich wählen" },
   regions: {
     title: "Regionen", intro: "Du kennst das Land schon? Hier lernst du, in welchem Teil du stehst.", clueCount: (n: number, r: number) => `${n} Merkmale, ${r} Regionen`,
     pro: { title: "So gehen Profis vor", steps: [
       ["Schrift und Fahrseite:", "Sie schliessen in einer Sekunde die meisten Länder aus."], ["Poller, Masten und Linien:", "Sie stehen an fast jeder Strasse und verraten das Land am sichersten."], ["Pflanzen, Erde und Häuser:", "Damit findest du den Teil des Landes."],
-      ["Plaketten und Mastköpfe:", "In Japan, Indien und Brasilien zeigen sie das Gebiet der Stromfirma."], ["Strassenschilder:", "Nummern und Schilderformen grenzen die Region ein."], ["Vorwahl und Postleitzahl:", "Fast eindeutig. In Brasilien und Russland lohnt es sich, sie auswendig zu lernen."]] },
-    categories: { script: "Schrift und Sprache", pole: "Masten und Plaketten", landscape: "Landschaft und Pflanzen", object: "Häuser und Fahrzeuge", road: "Strassennummer", phone: "Vorwahl", postal: "Postleitzahl", place: "Lage" },
+      ["Plaketten und Mastköpfe:", "In Japan, Indien und Brasilien zeigen sie das Gebiet der Stromfirma."], ["Strassenschilder:", "Nummern und Schilderformen grenzen die Region ein."], ["Vorwahl:", "Fast eindeutig. In Brasilien und Russland lohnt es sich, sie auswendig zu lernen."]] },
+    categories: { script: "Schrift und Sprache", pole: "Masten und Plaketten", landscape: "Landschaft und Pflanzen", object: "Häuser, Strasse und Fahrzeuge", road: "Strassennummer", phone: "Vorwahl", place: "Lage" },
     topics: { clues: "Merkmale", places: "Lage auf der Karte" }, topicLabel: "Was lernen?", placesHint: "Du liest einen Namen auf einem Schild. Wo liegt diese Region?", placesLearned: (a: number, b: number) => `${a} von ${b} Regionen gelernt`,
     where: "Wo liegt diese Region?", placesList: "Alle Regionen",
     sign: "Auf Schildern", short: { code: "Kürzel", number: "Nummer", plate: "Kennzeichen beginnt mit" }, near: "Nachbarn",

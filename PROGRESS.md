@@ -4,14 +4,14 @@
 
 ## Was läuft
 
-- Weltkarte mit 135 Ländern und Gebieten, 585 Merkmale. Zahlen pro Land: [COVERAGE.md](COVERAGE.md)
+- Weltkarte mit 135 Ländern und Gebieten, 460 Merkmale. Zahlen pro Land: [COVERAGE.md](COVERAGE.md)
 - Lernen (zeigen, abfragen, wiederholen) und Quiz mit Punkten und Rekord, Fragetypen 1 bis 3
 - Lernen mit 1 bis 3 gewählten Ländern mischt bis zu 5 Merkmale ähnlicher Länder dazu, sonst wäre die Antwort immer gleich
 - 1733 Fotos aus 121 Ländern (Mapillary und Wikimedia Commons), alle von Auge geprüft. Urheber und Lizenz erscheinen erst nach der Antwort, die ganze Liste steht in den Einstellungen
 - Strassenbilder aus 121 Ländern mit Text, woran man das Land erkennt, dazu 18 Merkmale zu Wegweisern und Tempotafeln
 - 31 Gruppen ähnlicher Länder (zum Beispiel Indien, Nepal, Bangladesch) mit eigener Runde und Unterschieden nach Fehlern
-- Tab «Regionen»: 21 Länder, 640 Merkmale (Masten und Plaketten, Schrift, Pflanzen und Erde, Häuser, Strassenschilder, Vorwahlen, Postleitzahlen), 78 Fotos bei 47 Merkmalen. Antwort durch Antippen der Region, Auswahl der Region oder Auswahl des Merkmals (Fragetypen 4 und 5). Eigene Beherrschung pro Land, sie zählt nicht zur Weltkarte
-- Reihenfolge der Profis: Neues kommt in Stufen (Schrift, Linksverkehr, dann Poller, Masten, Linien, dann Strassenbild und Schilder, zuletzt Vorwahl und Internet-Endung). In den Regionen kommen Schrift und Masten zuerst, im Quiz höchstens zwei Zahlenfragen pro Runde. Brasilien (67 Vorwahlen) und Russland (alle dreistelligen) haben bis zu vier, weil Vorwahlen dort am meisten bringen
+- Tab «Regionen»: 21 Länder, 698 Merkmale (Masten und Plaketten, Schrift, Pflanzen und Erde, Häuser, Strassenschilder, Vorwahlen), 331 Fotos und 229 Zeichnungen. Antwort durch Antippen der Region, Auswahl der Region oder Auswahl des Merkmals (Fragetypen 4 und 5). Eigene Beherrschung pro Land, sie zählt nicht zur Weltkarte
+- Reihenfolge der Profis: Neues kommt in Stufen (Schrift, Linksverkehr, dann Poller, Masten, Linien, dann Strassenbild und Schilder, zuletzt Internet-Endung). In den Regionen kommen Schrift und Masten zuerst, im Quiz höchstens zwei Zahlenfragen pro Runde. Brasilien (67 Vorwahlen) und Russland (alle dreistelligen) haben bis zu vier, weil Vorwahlen dort am meisten bringen
 - Car Meta: 37 Merkmale mit eigenen Zeichnungen im Street-View-Blick und Beschreibung. Nach der Antwort ist das Merkmal gelb eingekreist (`content/draw-car.ts`)
 - Web-App für iPhone, iPad und Browser: Symbol, Vollbild, offline (`scripts/web-app.ts`, `src/ui/webapp.ts`). Auf einem echten iPhone noch nicht getestet, nur in Chromium mit iPhone-Grösse.
 - Jedes Bild lässt sich antippen und vergrössern (Finger, Doppeltipp, Tasten). Zurück schliesst zuerst das grosse Bild
@@ -44,13 +44,20 @@
 - Vale: Geantwortet wird nur auf der Karte, bei Regionen und Ländern, nie über eine Liste mit Namen. Seit 0.12.0 gibt es darum nur noch einen Fragetyp, die Einstellung «Kartenfragen» entfällt. Für die Vorlesefunktion liegen die Namen unsichtbar als Tasten auf der Seite (`src/ui/NameButtons.tsx`).
 - Vale: Die Schwierigkeit grenzt die Regionen ein. Auf der Karte stehen je nach Stufe 4, bis 8, bis 16 oder alle Regionen zur Wahl (`mapChoices`), bei Ländern 4, 8, 12 oder alle. Die Stufe wählt man direkt beim Land.
 - Vale: Man soll wissen, wo eine Region liegt, wenn ihr Name irgendwo steht. Seit 0.11.0 hat jedes Land im Tab «Regionen» neben «Merkmale» auch «Lage auf der Karte»: Name lesen und Gebiet antippen. Ab Stufe 3 steht der Name nur noch so da wie auf Schildern (Japanisch, Koreanisch, Russisch, Thai) oder als Kürzel (USA, Kanada, Australien, Brasilien, Frankreich, Türkei). Neue Regionen kommen in Vierergruppen von Nachbarn. Eigene IDs `region:CC:place:XX` und eigener Rekord, damit der bisherige Stand gleich bleibt.
+- Vale: Auf jeder Stufe stehen ähnliche Länder zur Wahl, sonst ist es zu einfach. Seit 0.13.0 kommen zuerst die Doppelgänger aus `LOOKALIKES`, dann frühere Verwechslungen, dann weitere passende Länder aus `RELATED` (beides in `content/lookalikes.ts`). Die Stufe bestimmt nur noch die Zahl der Länder.
+- Vale: Lernen soll man, was Profis brauchen. Nachgelesen am 29.12.2026: Einstiegsguides (geomastr.com, geotips.net), Rainbolt bei WIRED und r/geoguessr nennen Fahrseite, Schrift, Poller, Masten, Linien, Kennzeichen, Car Meta und Sonnenstand. Landesvorwahl und Internet-Endung nennen sie nicht oder nur für Runden mit Herumfahren. Die Landesvorwahl ist weg, die Internet-Endung fehlt in normalen Runden und im Prozentwert (`EXTRA_CATEGORIES`), bleibt aber unter «Merkmal wählen». Länder fast ohne Strassenmerkmale behalten sie.
+- Vale (29.12.2026): Postleitzahlen und Landesvorwahlen sind ganz aus der App entfernt, auch unter «Merkmal wählen». Regionale Telefonvorwahlen bleiben, dort nutzen sie auch Profis. Alte Karten im Spielstand zu entfernten IDs übergeht die App.
+- Vale (29.12.2026): Den Regionen fehlten Bilder. Neu sind rund 100 Fotos (Mapillary, Wikimedia Commons) und 72 Zeichnungen von Strassennummern und zweisprachigen Ortstafeln. Bei den Ortstafeln ist der russische oder englische Name durch einen grauen Balken ersetzt, damit die Tafel die Lösung nicht verrät.
+- Neu seit 0.13.0: Merkmal «Sonne im Norden» (Südhalbkugel) und 52 Vorwahlen der US-Bundesstaaten im Tab «Regionen», abgeglichen mit Wikipedia und geomastr.com.
 
 ## Unsicher oder offen
 
+- **Sonnenstand:** Australien, Südafrika, Argentinien und Chile reichen im Norden über den Wendekreis hinaus. Dort steht die Mittagssonne einen kleinen Teil des Jahres im Süden.
+- **Ähnliche Länder (`RELATED`)** sind eine eigene Einteilung nach Landschaft, Schrift und Bauweise, ohne einzelne Quelle. Sie bestimmt nur, was zur Wahl steht, nie was richtig ist.
 - **Namen auf Schildern** (`content/region-signs.ts`) stammen aus Natural Earth. Von Hand ergänzt sind die Landesnamen in lateinischer Schrift, von Hand berichtigt Bangkok und zwei weitere Provinzen in Thailand sowie die Region Altai. Diese Handarbeit ist noch nicht mit einer zweiten Quelle verglichen, weil Wikipedia am 27.12.2026 alle Anfragen drosselte. Südkoreas Provinzen Gangwon und Jeollabuk heissen offiziell inzwischen anders, die App zeigt die älteren Namen.
 - **Moskau:** In Natural Earth sind die Codes von Stadt und Umland vertauscht. Seit 0.11.0 ist das in `content/regions/RU.json` und in `scripts/region-shapes.py` berichtigt.
 
-- **Regionen:** Vorwahlen, Postleitzahlen und Schriften haben Sicherheit `high`. Landschaft, Masten und Kennzeichen stützen sich auf Wikipedia und Community-Seiten (`medium`), Übergänge stehen in `alsoIn`. Fotos gibt es erst für einen Teil.
+- **Regionen:** Vorwahlen und Schriften haben Sicherheit `high`. Landschaft, Masten und Kennzeichen stützen sich auf Wikipedia und Community-Seiten (`medium`), Übergänge stehen in `alsoIn`. Ohne Bild sind nur noch die Telefonvorwahlen, drei Merkmale zu US-Kennzeichen (nur mit Foto erlaubt, keines gefunden) und Mari, wo weder ein Foto noch eine gesicherte Tafel vorliegt.
 - **Mastplaketten in Japan:** Beschreibungen aus dem japanischen GeoGuessr-Wiki, geopinning.space und Geometas. Fotos gibt es für Hokkaidō, Tōhoku, Tepco, Chūbu, Kansai, die Schrift ist darauf oft klein. Für Hokuriku, Chūgoku, Shikoku, Kyūshū und Okinawa fehlt ein eindeutiges Foto. Für Shizuoka und Fukui gelten je zwei Stromfirmen.
 - **Russland:** Masten und Poller nach Region fehlen, weil keine gelesene Quelle sie mit Regionen belegt. Landschaften haben Sicherheit `medium`, nur Dagestan hat Fotos.
 - Wo eine Pflanze auch noch wächst (`alsoIn`), ist grosszügig geschätzt, damit keine Antwort zu Unrecht als falsch gilt.
@@ -64,6 +71,9 @@
 - Der Fotovergleich hat zwei Fehler gezeigt: Warnschilder in Nordmazedonien sind auf den Fotos weiss statt gelb, Stoppschilder im Irak zeigen nur «STOP». Beide Länder werden dafür nicht mehr abgefragt, gelten aber auch nicht als falsche Antwort.
 - **Car Meta stützt sich nur auf Community-Quellen** (Geometas, GeoCoach, GeoSolver, GeoHints, Plonk It). Google fährt laufend neu, ein Land kann also mehrere Autos haben. Mehrdeutige Merkmale haben darum lange `alsoIn`-Listen. Weggelassen, weil nur eine Quelle sie nennt oder die Quellen sich widersprechen: Türkei und Paraguay (Pick-up-Farbe), Ruanda, Panama (Antenne), Kasachstan (Schraubenantenne), Serbien und Nordmazedonien (fehlende Antenne).
 - Strassenmerkmale stützen sich meist auf eine Community-Quelle (Plonk It) und haben Sicherheit `medium`. Grunddaten und Schriften haben `high`.
+- Vale (29.12.2026): Plonk It ist der Massstab dafür, welche Merkmale die App lehrt. Vale hat eine Zusammenfassung der Guides zu Südkorea, Neuseeland, Mexiko, Indonesien und der Türkei geschickt, laut eigener Angabe unvollständig. Daraus sind 51 Merkmale entstanden (`content/regions-guides.ts`), jedes auch bei geopinning.space, Geomastr, MetaGuessr oder Wikipedia nachgelesen. MetaGuessr ist teilweise wohl selbst von Plonk It abgeleitet, darum Sicherheit `medium`.
+- **Weggelassen aus der Liste:** Flachs in Southland und Hausnummern in Hampyeong (ein einzelner Kreis), Kopfsteinpflaster und Ziegelhäuser in Mexiko (zu viele Bundesstaaten), körniger Asphalt (kaum zu zeichnen), eichelförmige Isolatoren (Quellen nennen nur «Küstenstaaten»), einzelne Strassen und Autos (nur ein Ort), «Taxi bei Jagasatru auf Bali» (Lage zweifelhaft).
+- Offen: Für alle übrigen Länder fehlt der Abgleich mit Plonk It.
 - Plonk It verbietet automatisches Auslesen in `robots.txt`. Künftig nur noch einzelne Seiten von Hand prüfen, keine Massenabfragen und keine Bilder.
 - Seiten zu Rumänien, Mongolei, Belgien, Vietnam, Georgien, Kosovo, Bosnien, Ruanda, Paraguay und Libanon fehlten in der Community-Quelle. Diese Länder haben darum weniger Strassenmerkmale.
 - 19 Gebiete haben nur Grunddaten. Liste am Ende der Ausgabe von `npm run content`.
@@ -84,7 +94,7 @@ Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfs
 
 ## Nächste Schritte
 
-1. Vale testet Version 0.12.0.
-2. Fotos statt Zeichnungen für die restlichen Regionen, vor allem Mastköpfe in Japan, Indien und Brasilien. Wikimedia hat am 27.12.2026 alle Anfragen gedrosselt (HTTP 429), dort später nochmals suchen.
+1. Vale testet Version 0.13.0.
+2. Fotos statt Zeichnungen für die restlichen Regionen, vor allem Mastköpfe in Japan, Indien und Brasilien und US-Kennzeichen. Bei Wikimedia nur über Kategorien und mit etwa einer Anfrage pro Minute.
 3. Weitere Länder für die Regionen und mehr Merkmale, wo es erst Vorwahlen gibt (Südkorea, Neuseeland).
 4. Rest von Phase 2 und Phase 3 nach dem Master-Prompt.

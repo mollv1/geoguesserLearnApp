@@ -133,7 +133,7 @@ function Ask({ code, q, layer, answer, next }: { code: string; q: RegionQuestion
   return (
     <>
       {q.show ? <div className="stage stage-small stage-sign"><div className={`media media-text${q.show.text.length > 14 ? " is-long" : ""}`}><span lang="und">{q.show.text}</span>{q.show.name && <small>{q.show.name}</small>}</div></div> : <div className="stage stage-small"><RegionMedia clue={clue} src={q.photo} alt={t.play.image} /></div>}
-      {!place && <p className="tag region-tag">{t.regions.categories[clue.category]}{clue.category === "phone" || clue.category === "postal" || clue.category === "script" ? "" : `: ${clue.title}`}</p>}
+      {!place && <p className="tag region-tag">{t.regions.categories[clue.category]}{clue.category === "phone" || clue.category === "script" ? "" : `: ${clue.title}`}</p>}
       <h1 className="question">{place ? t.regions.where : t.regions.tap}</h1>
       {q.options.length > 0 && <p className="choices"><i style={{ background: CHOICE.fill }} />{t.play.choices(q.options.length)}</p>}
       <div className="answer-map">

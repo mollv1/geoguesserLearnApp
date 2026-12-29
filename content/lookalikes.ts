@@ -154,3 +154,39 @@ export const LOOKALIKES: Lookalikes[] = [
     BE: "rote Schrift am Kennzeichen, Betonplatten, Kabel am Haus",
     LU: "gelbe Kennzeichen, aber hügelig und Französisch" } },
 ];
+
+/**
+ * Weitere Länder, die auf den ersten Blick passen könnten: gleiche Landschaft, Schrift oder Bauweise.
+ * Sie füllen die Auswahl, wenn es zu wenige echte Doppelgänger gibt. Eigene Einteilung, keine Aussage über einzelne Merkmale.
+ */
+export const RELATED: string[] = [
+  "FR BE LU NL DE AT CH LI MC", // Westeuropa
+  "DE AT CZ SK PL HU SI HR", // Mitteleuropa
+  "RO BG RS HU SK UA HR MK", // Südosten
+  "EE LV LT PL BY RU UA FI", // Osten
+  "SE NO FI DK AX EE IS", // Norden
+  "ES PT IT FR GR HR MT CY AL ME SM MC AD GI", // Mittelmeer
+  "IS FO GL SJ NO PM FK", // kahler Norden und Inseln
+  "GB IE IM JE MT GI NZ", // britisch geprägt, Linksverkehr oder englische Schilder
+  "TR GE GR CY BG AL IQ", // Türkei und Nachbarn
+  "JO PS IL LB IQ EG TN TR OM AE QA", // Naher Osten und Nordafrika
+  "RU UA BY KZ KG MN GE", // Kyrillisch oder frühere Sowjetunion
+  "PK AF IQ KG IN OM", // trockenes Asien
+  "TH LA KH VN MY ID PH SG BD LK", // Südostasien
+  "CN HK MO TW JP KR", // Ostasien
+  "ZA BW LS SZ NA KE", // südliches Afrika
+  "KE UG TZ RW MG GH NG", // tropisches Afrika
+  "SN ML GH NG TN", // Westafrika und Sahel
+  "MG RE KE TZ ST", // Inseln um Afrika
+  "ST GH NG BR", // Portugiesisch und Golf von Guinea
+  "BR PY UY AR CO BO PE", // Südamerika
+  "CL PE BO AR EC CO", // Anden
+  "MX GT CR PA CO EC DO", // Spanisch in den Tropen
+  "BM CW DO PR MQ VI", // Karibik
+  "MQ RE FR", // Frankreich in Übersee
+  "US CA AU NZ PR BM", // Englisch und breite Strassen
+  "GU MP AS VI PR US", // US-Gebiete
+  "GU MP AS CX CC PN VU", // Pazifik und Indischer Ozean
+  "CX CC AU ID MY", // australische Inseln
+  "PN FK NZ AS VU", // abgelegene Inseln
+];

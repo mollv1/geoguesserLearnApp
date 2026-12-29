@@ -4,6 +4,7 @@
  */
 import { PRO_REGION_CLUES } from "./regions-pro";
 import { CODE_REGION_CLUES } from "./regions-codes";
+import { GUIDE_REGIONS } from "./regions-guides";
 import { r, wp, type RegionClue } from "./region-clue";
 
 const GT = (a: string) => `https://geotips.net/${a}/`;
@@ -13,8 +14,6 @@ const GEO = "https://geo-guide.vercel.app/countries/IND";
 /** Vorwahlen: erste Ziffern → Regionen. */
 const phones = (country: string, src: string, rows: [digits: string, regions: string, where: string, also?: string][]) =>
   rows.map(([d, regions, where, also]) => r(country, "phone", d.replace(/\D/g, ""), `Vorwahl ${d}`, regions, `Festnetznummern mit ${d} am Anfang gehören zu ${where}. Du findest sie auf Ladenschildern und Lieferwagen.`, { text: d, also, src: [src], conf: "high" }));
-const postal = (country: string, name: string, src: string, rows: [code: string, regions: string, where: string, also?: string][]) =>
-  rows.map(([d, regions, where, also]) => r(country, "postal", d.replace(/[^0-9A-Z]/gi, ""), `${name} ${d}`, regions, `${name} mit ${d.replace(/[….\s]+$/, "")} am Anfang: ${where}.`, { text: d, also, src: [src], conf: "high" }));
 
 const IN_SCRIPT = [wp("Languages_with_official_status_in_India"), DOC, GEO];
 const india: RegionClue[] = [
@@ -36,10 +35,6 @@ const india: RegionClue[] = [
   r("IN", "object", "kerala-yellow", "Gelbe Markierung an den Masten", "KL", "Viele Strommasten tragen ein gelbes Feld mit schwarzer Nummer.", { text: "Mast mit gelbem Feld", also: "TN KA", src: [GEO, DOC] }),
   r("IN", "landscape", "desert", "Trocken, sandig, kaum Bäume", "RJ", "Der Westen von Rajasthan ist Wüste mit Sand, Büschen und Kamelen.", { text: "Sand und Kamele", also: "GJ HR", src: [GT("asia"), GEO] }),
   r("IN", "landscape", "darksoil", "Sehr dunkle, fast schwarze Erde", "MH", "Der vulkanische Boden des Dekkan ist auffallend dunkel, am stärksten in Maharashtra.", { text: "Schwarze Erde", also: "MP GJ TG KA AP CT", src: [GEO, wp("Vertisol")] }),
-  ...postal("IN", "Postleitzahl", wp("Postal_Index_Number"), [
-    ["1xx xxx", "DL HR PB HP JK LA CH", "Nordwesten mit Delhi, Haryana, Punjab, Himachal Pradesh und Kaschmir"], ["2xx xxx", "UP UT", "Uttar Pradesh und Uttarakhand"], ["3xx xxx", "RJ GJ DH", "Rajasthan und Gujarat"],
-    ["4xx xxx", "MH MP CT GA", "Maharashtra, Madhya Pradesh, Chhattisgarh und Goa"], ["5xx xxx", "AP TG KA", "Andhra Pradesh, Telangana und Karnataka"], ["6xx xxx", "TN KL PY LD", "Tamil Nadu und Kerala"],
-    ["7xx xxx", "WB OR AS AR NL MN MZ TR ML SK AN", "Westbengalen, Odisha und der Nordosten"], ["8xx xxx", "BR JH", "Bihar und Jharkhand"]]),
 ];
 
 const usRoads: [string, string, string][] = [
@@ -55,10 +50,19 @@ const usa: RegionClue[] = [
   r("US", "landscape", "corn", "Mais bis zum Horizont, Strassen im Raster", "IA IL IN NE", "Der Maisgürtel: flach, schwarze Erde, Farmen mit Silos und Strassen genau nach Himmelsrichtung.", { text: "Mais und Silos", also: "OH MN WI SD MO KS MI ND KY PA", src: [wp("Corn_Belt")] }),
   r("US", "landscape", "redsoil", "Rote Erde und Kiefernwald", "GA AL SC NC MS", "Der Südosten hat rötliche Lehmböden unter dichten Kiefern.", { text: "Rote Erde, Kiefern", also: "VA TN AR LA TX OK FL MD KY", src: [wp("Ultisol"), GT("north-america")] }),
   r("US", "landscape", "conifer", "Riesige, dunkle Nadelbäume und Farne", "WA OR", "Westlich der Kaskaden ist es feucht und dicht bewaldet, oft mit Moos an den Stämmen.", { text: "Nasser Nadelwald", also: "CA AK ID MT", src: [wp("Pacific_temperate_rainforests"), GT("north-america")] }),
-  ...postal("US", "ZIP-Code", wp("ZIP_Code"), [
-    ["0xxxx", "CT MA ME NH NJ RI VT", "Neuengland und New Jersey", "NY"], ["1xxxx", "DE NY PA", "New York, Pennsylvania und Delaware"], ["2xxxx", "MD NC SC VA WV", "von Maryland bis South Carolina"], ["3xxxx", "AL FL GA MS TN", "Südosten mit Florida und Georgia"],
-    ["4xxxx", "IN KY MI OH", "Ohio, Michigan, Indiana und Kentucky"], ["5xxxx", "IA MN MT ND SD WI", "oberer Mittlerer Westen bis Montana"], ["6xxxx", "IL KS MO NE", "Illinois, Missouri, Kansas und Nebraska"], ["7xxxx", "AR LA OK TX", "Texas, Oklahoma, Arkansas und Louisiana"],
-    ["8xxxx", "AZ CO ID NM NV UT WY", "Rocky Mountains und Südwesten", "TX"], ["9xxxx", "AK CA HI OR WA", "Westküste, Alaska und Hawaii"]]),
+  // Drei Ziffern in Klammern auf fast jedem Firmenschild. Zuerst Staaten mit einer einzigen Vorwahl, dann je Staat die grösste Stadt.
+  ...phones("US", wp("List_of_North_American_Numbering_Plan_area_codes"), [
+    ["(207)", "ME", "Maine"], ["(603)", "NH", "New Hampshire"], ["(802)", "VT", "Vermont"], ["(401)", "RI", "Rhode Island"], ["(302)", "DE", "Delaware"],
+    ["(304)", "WV", "West Virginia"], ["(406)", "MT", "Montana"], ["(701)", "ND", "North Dakota"], ["(605)", "SD", "South Dakota"], ["(307)", "WY", "Wyoming"],
+    ["(907)", "AK", "Alaska"], ["(808)", "HI", "Hawaii"], ["(208)", "ID", "Idaho"], ["(505)", "NM", "New Mexico (Albuquerque)"], ["(501)", "AR", "Arkansas (Little Rock)"],
+    ["(212)", "NY", "New York (Manhattan)"], ["(617)", "MA", "Massachusetts (Boston)"], ["(215)", "PA", "Pennsylvania (Philadelphia)"], ["(305)", "FL", "Florida (Miami)"], ["(404)", "GA", "Georgia (Atlanta)"],
+    ["(713)", "TX", "Texas (Houston)"], ["(214)", "TX", "Texas (Dallas)"], ["(312)", "IL", "Illinois (Chicago)"], ["(313)", "MI", "Michigan (Detroit)"], ["(216)", "OH", "Ohio (Cleveland)"],
+    ["(612)", "MN", "Minnesota (Minneapolis)"], ["(303)", "CO", "Colorado (Denver)"], ["(801)", "UT", "Utah (Salt Lake City)"], ["(702)", "NV", "Nevada (Las Vegas)"], ["(602)", "AZ", "Arizona (Phoenix)"],
+    ["(213)", "CA", "Kalifornien (Los Angeles)"], ["(415)", "CA", "Kalifornien (San Francisco)"], ["(503)", "OR", "Oregon (Portland)"], ["(206)", "WA", "Washington (Seattle)"], ["(504)", "LA", "Louisiana (New Orleans)"],
+    ["(205)", "AL", "Alabama (Birmingham)"], ["(601)", "MS", "Mississippi (Jackson)"], ["(901)", "TN", "Tennessee (Memphis)"], ["(704)", "NC", "North Carolina (Charlotte)"], ["(803)", "SC", "South Carolina (Columbia)"],
+    ["(804)", "VA", "Virginia (Richmond)"], ["(301)", "MD", "Maryland (nördlich von Washington)"], ["(203)", "CT", "Connecticut (New Haven)"], ["(201)", "NJ", "New Jersey (Jersey City)"], ["(317)", "IN", "Indiana (Indianapolis)"],
+    ["(414)", "WI", "Wisconsin (Milwaukee)"], ["(515)", "IA", "Iowa (Des Moines)"], ["(314)", "MO", "Missouri (St. Louis)"], ["(913)", "KS", "Kansas (Kansas City)"], ["(402)", "NE", "Nebraska (Omaha)"],
+    ["(405)", "OK", "Oklahoma (Oklahoma City)"], ["(502)", "KY", "Kentucky (Louisville)"]]),
 ];
 
 const canada: RegionClue[] = [
@@ -68,12 +72,10 @@ const canada: RegionClue[] = [
   r("CA", "landscape", "prairie", "Flache Prärie ohne Bäume", "SK MB AB", "Endlose Getreidefelder, gerade Strassen und Getreidesilos.", { text: "Prärie", src: [GT("north-america"), wp("Canadian_Prairies")], also: "" }),
   r("CA", "landscape", "bc", "Hohe Berge und dichter Nadelwald", "BC", "British Columbia ist fast überall gebirgig und bewaldet.", { text: "Gebirge am Pazifik", also: "AB YT NT", src: [wp("Geography_of_British_Columbia")] }),
   ...phones("CA", wp("Telephone_numbers_in_Canada"), [["604", "BC", "British Columbia (Vancouver)"], ["250", "BC", "British Columbia"], ["403", "AB", "Alberta (Calgary)"], ["780", "AB", "Alberta (Edmonton)"], ["306", "SK", "Saskatchewan"], ["204", "MB", "Manitoba"], ["416", "ON", "Ontario (Toronto)"], ["613", "ON", "Ontario (Ottawa)"], ["705", "ON", "Ontario (Norden)"], ["514", "QC", "Québec (Montréal)"], ["418", "QC", "Québec (Osten)"], ["506", "NB", "New Brunswick"], ["902", "NS PE", "Nova Scotia und Prince Edward Island"], ["709", "NL", "Neufundland und Labrador"], ["867", "YT NT NU", "den drei Territorien im Norden"]]),
-  ...postal("CA", "Postleitzahl", wp("Postal_codes_in_Canada"), [["A1A", "NL", "Neufundland und Labrador"], ["B1B", "NS", "Nova Scotia"], ["C1C", "PE", "Prince Edward Island"], ["E1E", "NB", "New Brunswick"], ["G H J", "QC", "Québec"], ["K L M N P", "ON", "Ontario"], ["R1R", "MB", "Manitoba"], ["S1S", "SK", "Saskatchewan"], ["T1T", "AB", "Alberta"], ["V1V", "BC", "British Columbia"]]),
 ];
 
 const australia: RegionClue[] = [
   ...phones("AU", wp("Telephone_numbers_in_Australia"), [["(02)", "NSW ACT", "New South Wales und Canberra", "VIC"], ["(03)", "VIC TAS", "Victoria und Tasmanien", "NSW"], ["(07)", "QLD", "Queensland", "NSW"], ["(08)", "SA WA NT", "South Australia, Western Australia und dem Northern Territory", "NSW"]]),
-  ...postal("AU", "Postleitzahl", wp("Postcodes_in_Australia"), [["2xxx", "NSW ACT", "New South Wales und Canberra"], ["3xxx", "VIC", "Victoria"], ["4xxx", "QLD", "Queensland"], ["5xxx", "SA", "South Australia"], ["6xxx", "WA", "Western Australia"], ["7xxx", "TAS", "Tasmanien"], ["08xx", "NT", "Northern Territory"]]),
   r("AU", "object", "stobie", "Stobie-Mast aus Stahl und Beton", "SA", "Zwei Stahlträger mit Beton dazwischen. Steht fast nur in South Australia.", { text: "Stobie-Mast", also: "NT NSW", memo: "S wie Stobie, S wie South Australia.", src: [wp("Stobie_pole"), GT("oceania")], conf: "high" }),
   r("AU", "object", "metal", "Metallmasten mit Löchern", "NT", "Im Northern Territory und im Norden von Western Australia fressen Termiten Holz, darum stehen dort Metallmasten.", { text: "Mast aus Metall", also: "WA QLD", src: [GT("oceania")] }),
   r("AU", "object", "yellow-signposts", "Schilder an gelben Pfosten", "WA", "In Western Australia stehen Strassenschilder manchmal an gelben Pfosten.", { text: "Gelbe Schildpfosten", also: "NT", src: [GT("oceania")] }),
@@ -158,7 +160,6 @@ const france: RegionClue[] = [
 
 const germany: RegionClue[] = [
   ...phones("DE", wp("Telephone_numbers_in_Germany"), [["030", "BE", "Berlin", "BB"], ["040", "HH", "Hamburg", "SH NI"], ["089", "BY", "München"], ["02…", "NW", "dem Westen mit Köln und dem Ruhrgebiet", "RP HE NI"], ["03…", "BE BB SN ST TH MV", "Ostdeutschland und Berlin", "NI BY"], ["04…", "HH HB SH NI", "dem Norden an Nord- und Ostsee"], ["05…", "NI", "Niedersachsen und Umgebung", "NW HE ST TH"], ["06…", "HE RP SL", "Hessen, Rheinland-Pfalz und Saarland", "BW BY"], ["07…", "BW", "Baden-Württemberg", "BY RP"], ["09…", "BY", "Nord- und Ostbayern", "BW HE TH"]]),
-  ...postal("DE", "Postleitzahl", wp("Postal_codes_in_Germany"), [["0xxxx", "SN ST TH", "Sachsen, Sachsen-Anhalt und Thüringen", "BB"], ["1xxxx", "BE BB MV", "Berlin, Brandenburg und Mecklenburg-Vorpommern", "ST"], ["2xxxx", "HH SH NI HB", "der Norden", "MV"], ["3xxxx", "NI HE", "Hannover, Kassel und Umgebung", "ST NW TH"], ["4xxxx", "NW", "Ruhrgebiet, Düsseldorf und Münsterland", "NI"], ["5xxxx", "NW RP", "Köln, Bonn, Eifel und Mainz", "HE"], ["6xxxx", "HE RP SL BW", "Frankfurt, Saarland und Mannheim", "BY"], ["7xxxx", "BW", "Stuttgart, Karlsruhe und Freiburg", "RP BY"], ["8xxxx", "BY", "München und Südbayern", "BW"], ["9xxxx", "BY", "Nordbayern und Teile von Thüringen", "TH BW HE"]]),
   r("DE", "landscape", "brick", "Rote Backsteinhäuser, alles flach", "SH NI HB HH", "Im Norden sind Häuser oft aus rotem Backstein, manche mit Reetdach. Das Land ist flach und windig.", { text: "Backstein im Norden", also: "MV NW", src: [wp("Brick_Gothic")] }),
   r("DE", "landscape", "bavaria", "Holzbalkone mit Blumen, Zwiebeltürme", "BY", "Im Süden Bayerns: breite Häuser mit Holzbalkon, Kirchen mit Zwiebelturm, am Horizont die Alpen.", { text: "Zwiebelturm", also: "BW", src: [wp("Onion_dome")] }),
 ];
@@ -204,7 +205,7 @@ const korea = phones("KR", wp("Telephone_numbers_in_South_Korea"), [["02", "11",
 
 /** Diese älteren Merkmale zeigen Masten. Die ID behält den alten Namen, weil sie im Spielstand steht. */
 const POLES = new Set(["region:IN:object:holes", "region:IN:object:ladder", "region:IN:object:kerala-yellow", "region:AU:object:stobie", "region:AU:object:metal"]);
-export const REGION_CLUES: RegionClue[] = [...india, ...usa, ...canada, ...australia, ...japan, ...mexico, ...argentina, ...brazil, ...russia, ...indonesia, ...southAfrica, ...turkey, ...france, ...germany, ...italy, ...spain, ...thailand, ...chile, ...newZealand, ...malaysia, ...korea, ...PRO_REGION_CLUES, ...CODE_REGION_CLUES].map((c) => (POLES.has(c.id) ? { ...c, category: "pole" } : c));
+export const REGION_CLUES: RegionClue[] = [...india, ...usa, ...canada, ...australia, ...japan, ...mexico, ...argentina, ...brazil, ...russia, ...indonesia, ...southAfrica, ...turkey, ...france, ...germany, ...italy, ...spain, ...thailand, ...chile, ...newZealand, ...malaysia, ...korea, ...PRO_REGION_CLUES, ...GUIDE_REGIONS, ...CODE_REGION_CLUES].map((c) => (POLES.has(c.id) ? { ...c, category: "pole" } : c));
 
 /** Ausschnitt beim Öffnen [West, Nord, Ost, Süd], wo das ganze Land zu klein erscheinen würde. */
 export const REGION_VIEW: Record<string, [number, number, number, number]> = { US: [-126, 50, -66, 24], RU: [18, 72, 180, 42], CA: [-141, 62, -52, 41], ES: [-10, 44, 5, 35] };

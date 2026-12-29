@@ -119,7 +119,7 @@ const australia = rows("AU", [GP("oceania/australia")], [
 
 const nz = rows("NZ", [GP("oceania/new-zealand")], [
   ["landscape", "hedges", "Hohe, gerade geschnittene Hecken als Windschutz", "Hohe Windschutzhecken", "CAN", "STL OTA WKO BOP TKI", "In der flachen Ebene von Canterbury schützen lange Hecken die Felder vor dem Wind."],
-  ["landscape", "tussock", "Trockene, goldbraune Hügel fast ohne Bäume", "Goldbraune Hügel", "OTA", "CAN MBH STL", "Zentral-Otago ist die trockenste Gegend des Landes."],
+  ["landscape", "tussock", "Trockene, goldbraune Hügel fast ohne Bäume", "Goldbraune Hügel", "OTA", "CAN MBH STL HKB WGN GIS", "Zentral-Otago ist die trockenste Gegend des Landes. Goldgelbe Hügel gibt es auch in Hawke’s Bay auf der Nordinsel."],
   ["landscape", "kiwi", "Kiwi-Plantagen hinter hohen Hecken", "Kiwi-Plantagen", "BOP", "NTL AUK WKO GIS TAS NSN HKB", "Rund um Te Puke in der Bay of Plenty wachsen die meisten Kiwis."],
 ]);
 

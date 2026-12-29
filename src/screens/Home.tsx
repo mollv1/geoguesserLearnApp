@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { Category, Continent } from "../../content/types";
-import { CATEGORIES, COUNTRIES, country, isClue } from "../data";
+import { CATEGORIES, clueRef, CLUES, COUNTRIES, country, isClue } from "../data";
+import { inLessons } from "../engine/questions";
 import { isDue } from "../engine/srs";
 import { t } from "../i18n";
 import { WorldMap } from "../map/WorldMap";
@@ -31,7 +32,7 @@ export function Home({ selected }: { selected?: string }) {
   const best = (): string[] => {
     const now = new Date();
     const due = new Map<string, number>();
-    for (const [k, c] of Object.entries(progress.cards)) if (isDue(c.srs, now) && isClue(k.split("|")[1])) { const code = k.split("|")[0]; due.set(code, (due.get(code) ?? 0) + 1); }
+    for (const [k, c] of Object.entries(progress.cards)) if (isDue(c.srs, now) && isClue(k.split("|")[1]) && inLessons(clueRef(k.split("|")[1]), k.split("|")[0], CLUES)) { const code = k.split("|")[0]; due.set(code, (due.get(code) ?? 0) + 1); }
     const start = ["CH", "DE", "FR", "IT", "ES", "PL", "JP", "BR", "US", "AU"];
     const rank = (code: string) => { const m = mastery.get(code)!; return (due.get(code) ?? 0) * 20 + (m.learned ? 60 - m.percent / 2 : 0) + (start.includes(code) ? 25 : 0) + Math.min(12, m.total); };
     return inArea.map((c) => c.code).sort((a, b) => rank(b) - rank(a)).slice(0, 5);

@@ -1,5 +1,5 @@
 import type { Clue } from "../../content/types";
-import type { ClueRef, Level } from "./questions";
+import { inLessons, type ClueRef, type Level } from "./questions";
 import { retrievability } from "./srs";
 import type { CardState, Progress } from "./progress";
 
@@ -32,7 +32,7 @@ export function countryMastery(country: string, clues: ClueRef[], progress: Prog
   let sum = 0, weight = 0, learned = 0, total = 0, mem = 0;
   const cat = new Map<Clue["category"], [number, number]>();
   for (const c of clues) {
-    if (!c.countries.includes(country) || (category && c.category !== category)) continue;
+    if (!c.countries.includes(country) || (category ? c.category !== category : !inLessons(c, country, clues))) continue;
     const card = progress.cards[cardKey(country, c.id)], m = cardMastery(card, now);
     sum += m * c.usefulness; weight += c.usefulness; total++;
     if (card?.history.length) { learned++; mem += retrievability(card.srs, now); }

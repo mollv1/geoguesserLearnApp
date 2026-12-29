@@ -27,7 +27,7 @@ const split = (code: string, [x, y]: number[]): string => {
 };
 const features = (feature(topo, topo.objects.countries) as unknown as { features: { id?: string; properties: { name: string }; geometry: { type: string; coordinates: Poly | Poly[] } }[] }).features;
 for (const f of features) {
-  const code = f.properties.name === "Kosovo" ? "XK" : f.properties.name === "N. Cyprus" ? "CY" : f.properties.name === "Somaliland" ? "_other" : iso.get(f.id ?? "") ?? "_other";
+  const code = f.properties.name === "Kosovo" ? "XK" : f.properties.name === "N. Cyprus" ? "CY" : f.properties.name === "Somaliland" ? "_other" : (f.id && iso.get(f.id)) || "_other";
   if (code === "AQ") continue;
   const polys = (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates) as Poly[];
   for (const p of polys) { const c = split(code, p[0][0]); add(known.has(c) ? c : "_other", p); }

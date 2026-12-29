@@ -22,9 +22,9 @@ const HISTORY = 8;
 export const holdsIn = (c: RegionClue, region: string) => c.regions.includes(region) || c.alsoIn.includes(region);
 export const isRegionCorrect = (q: RegionQuestion, given: string, clues: RegionClue[]) => holdsIn(clues.find((c) => c.id === q.clueId)!, given);
 
-/** Reihenfolge der Profis: Schrift und Masten entscheiden am meisten, Vorwahl und Postleitzahl sieht man selten. */
-const RANK: Record<RegionClue["category"], number> = { script: 0, pole: 0, landscape: 1, object: 1, road: 1, phone: 2, postal: 2, place: 0 };
-export const isNumber = (c: RegionClue) => c.category === "phone" || c.category === "postal";
+/** Reihenfolge der Profis: Schrift und Masten entscheiden am meisten, Vorwahlen sieht man selten. */
+const RANK: Record<RegionClue["category"], number> = { script: 0, pole: 0, landscape: 1, object: 1, road: 1, phone: 2, place: 0 };
+export const isNumber = (c: RegionClue) => c.category === "phone";
 /** In Brasilien und Russland grenzen Vorwahlen die Region am besten ein. Zuerst kommt die grobe erste Ziffer wie (4x), dann die einzelnen Vorwahlen. */
 const PHONE_COUNTRIES = ["BR", "RU"];
 const rank = (c: RegionClue) => (c.category === "phone" && PHONE_COUNTRIES.includes(c.country) && c.text?.includes("x") ? 1 : RANK[c.category]);
