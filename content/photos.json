@@ -13460,5 +13460,435 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=643263567070327"
+ },
+ {
+  "file": "ml-256376809508823.webp",
+  "clue": "road-line:se-dash",
+  "country": "SE",
+  "author": "blajo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=256376809508823",
+  "shows": "Kurze Striche am rechten Rand, Lücken länger als die Striche"
+ },
+ {
+  "file": "ml-197253548706323.webp",
+  "clue": "road-line:se-dash",
+  "country": "SE",
+  "author": "blajo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=197253548706323",
+  "shows": "Kurze weisse Striche an beiden Rändern, weisse Mitte"
+ },
+ {
+  "file": "ml-991377465012811.webp",
+  "clue": "road-line:se-bars",
+  "country": "SE",
+  "author": "dracola",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=991377465012811",
+  "shows": "Randlinie rechts aus vielen schmalen Querbalken"
+ },
+ {
+  "file": "ml-369033531204997.webp",
+  "clue": "road-line:is-dash",
+  "country": "IS",
+  "author": "derzornigemarkus",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=369033531204997",
+  "shows": "Weisse gestrichelte Ränder, die Wiese beginnt direkt am Asphalt"
+ },
+ {
+  "file": "ml-186682776549551.webp",
+  "clue": "road-line:is-dash",
+  "country": "IS",
+  "author": "kjarrval",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=186682776549551",
+  "shows": "Gestrichelter Rand rechts, dahinter gleich Gras und Berge"
+ },
+ {
+  "file": "ml-1656122118695121.webp",
+  "clue": "road-line:narrow-dash",
+  "country": "NL",
+  "author": "thewizard",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1656122118695121",
+  "shows": "Beide Ränder gestrichelt, keine Linie in der Mitte"
+ },
+ {
+  "file": "ml-443851094794264.webp",
+  "clue": "road-line:ar-mixed",
+  "country": "UY",
+  "author": "andrcondon",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=443851094794264",
+  "shows": "Gelbe Sperrlinie, daneben weisse Striche"
+ },
+ {
+  "file": "ml-1593972137948573.webp",
+  "clue": "road-line:nz-mixed",
+  "country": "NZ",
+  "author": "skillsy",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1593972137948573",
+  "shows": "Gelbe Linie neben weissen Strichen, Gegenverkehr rechts"
+ },
+ {
+  "file": "ml-1690635215126170.webp",
+  "clue": "road-line:au-white",
+  "country": "AU",
+  "author": "saurya",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1690635215126170",
+  "shows": "Weisse Ränder und weisse Mittellinien, man fährt links"
+ },
+ {
+  "file": "ml-961953599409575.webp",
+  "clue": "road-line:au-white",
+  "country": "AU",
+  "author": "saurya",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=961953599409575",
+  "shows": "Weisse Striche in der Mitte, weisse Ränder"
+ },
+ {
+  "file": "ml-818175342139057.webp",
+  "clue": "road-line:cl-white",
+  "country": "CL",
+  "author": "dalacost",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=818175342139057",
+  "shows": "Weisse Mittelstriche und weisse Ränder"
+ },
+ {
+  "file": "ml-2244034045734038.webp",
+  "clue": "road-line:cl-white",
+  "country": "CL",
+  "author": "dalacost",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2244034045734038",
+  "shows": "Weisse Mitte und weisser Rand rechts"
+ },
+ {
+  "file": "ml-1197354937388863.webp",
+  "clue": "road-line:fr-wide",
+  "country": "FR",
+  "author": "thepriben",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1197354937388863",
+  "shows": "Lange Striche am rechten Rand mit grossen Lücken"
+ },
+ {
+  "file": "ml-695805209900123.webp",
+  "clue": "road-line:ie-yellow",
+  "country": "IE",
+  "author": "yannakis",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=695805209900123",
+  "shows": "Gelbe Striche am linken Rand, weisse Striche in der Mitte"
+ },
+ {
+  "file": "ml-1234080380689333.webp",
+  "clue": "road-line:gr-double",
+  "country": "GR",
+  "author": "tr4sk",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1234080380689333",
+  "shows": "Zwei durchgezogene weisse Linien in der Mitte"
+ },
+ {
+  "file": "ml-1673031463394215.webp",
+  "clue": "road-line:my-bars",
+  "country": "MY",
+  "author": "filipb",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1673031463394215",
+  "shows": "Dicke gelbe Balken auf der Fahrbahn"
+ },
+ {
+  "file": "ml-170385234991952.webp",
+  "clue": "road-line:my-bars",
+  "country": "MY",
+  "author": "kaart5",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=170385234991952",
+  "shows": "Breite gelbe Balken quer auf der Strasse"
+ },
+ {
+  "file": "ml-200571628445914.webp",
+  "clue": "road-line:asia-white",
+  "country": "MY",
+  "author": "zainabr",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=200571628445914",
+  "shows": "Weisse Mittelstriche und weisse Ränder zwischen Palmen"
+ },
+ {
+  "file": "ml-971521736719289.webp",
+  "clue": "road-line:asia-white",
+  "country": "MY",
+  "author": "zainabr",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=971521736719289",
+  "shows": "Weisse Striche und weisse Ränder, links und rechts Ölpalmen"
+ },
+ {
+  "file": "ml-1534913350045624.webp",
+  "clue": "road-line:asia-white",
+  "country": "IN",
+  "author": "deepak_bicycle",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1534913350045624",
+  "shows": "Weisse Mittellinie, gar keine Linie am linken Rand"
+ },
+ {
+  "file": "ml-1171937058035593.webp",
+  "clue": "road-line:asia-white",
+  "country": "BD",
+  "author": "SamsulArafin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1171937058035593",
+  "shows": "Weisse Striche in der Mitte, weisse Ränder"
+ },
+ {
+  "file": "ml-1960978240724300.webp",
+  "clue": "road-line:asia-white",
+  "country": "JP",
+  "author": "yasunari",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1960978240724300",
+  "shows": "Weisse Striche in der Mitte, weisser Rand links"
+ },
+ {
+  "file": "ml-1403405737512362.webp",
+  "clue": "road-line:asia-white",
+  "country": "ID",
+  "author": "lucomsky",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1403405737512362",
+  "shows": "Weisse Mittelstriche, weisse Ränder, Roller auf der Strasse"
+ },
+ {
+  "file": "ml-164766959435711.webp",
+  "clue": "road-line:jp-yellow",
+  "country": "JP",
+  "author": "drivephotograph",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=164766959435711",
+  "shows": "Durchgezogene gelbe Mittellinie, weisse Ränder"
+ },
+ {
+  "file": "ml-970969351714535.webp",
+  "clue": "road-line:vn-bare",
+  "country": "VN",
+  "author": "russmcd",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=970969351714535",
+  "shows": "Gelbe Striche in der Mitte, am Rand keine Linie"
+ },
+ {
+  "file": "ml-181159597214557.webp",
+  "clue": "road-line:af-white",
+  "country": "GH",
+  "author": "yoz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=181159597214557",
+  "shows": "Weisse Striche und weisse Ränder"
+ },
+ {
+  "file": "ml-826475647958322.webp",
+  "clue": "road-line:af-white",
+  "country": "GH",
+  "author": "mawutor",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=826475647958322",
+  "shows": "Weisse Mitte, breiter weisser Rand rechts"
+ },
+ {
+  "file": "ml-370379294371957.webp",
+  "clue": "road-line:sn-dash",
+  "country": "SN",
+  "author": "laminendiaye",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=370379294371957",
+  "shows": "Gestrichelter Rand rechts, weisse Striche in der Mitte"
+ },
+ {
+  "file": "ml-878272939438770.webp",
+  "clue": "road-line:zebra-yw",
+  "country": "KG",
+  "author": "vbombaerts",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=878272939438770",
+  "shows": "Fussgängerstreifen abwechselnd weiss und gelb"
+ },
+ {
+  "file": "ml-1224119071338948.webp",
+  "clue": "road-line:double-yellow-edge",
+  "country": "SG",
+  "author": "ashishgrab",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1224119071338948",
+  "shows": "Zwei gelbe Linien am linken Rand, dahinter der Randstein"
+ },
+ {
+  "file": "ml-3011567159127352.webp",
+  "clue": "road-line:kerb-bw",
+  "country": "SG",
+  "author": "kaartcam",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3011567159127352",
+  "shows": "Schwarz-weisser Randstein entlang der Kurve"
+ },
+ {
+  "file": "ml-515207576519509.webp",
+  "clue": "road-line:kerb-bw",
+  "country": "SG",
+  "author": "kaartcam",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=515207576519509",
+  "shows": "Schwarz-weisser Randstein links in der Kurve"
+ },
+ {
+  "file": "ml-282644113533499.webp",
+  "clue": "road-line:kerb-bw",
+  "country": "IN",
+  "author": "chethan",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=282644113533499",
+  "shows": "Schwarz-weisser Randstein auf beiden Seiten"
+ },
+ {
+  "file": "ml-214437000112049.webp",
+  "clue": "road-line:kerb-bw",
+  "country": "IN",
+  "author": "yogi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=214437000112049",
+  "shows": "Schwarz-weisse Randsteine links und rechts"
+ },
+ {
+  "file": "ml-615648910243517.webp",
+  "clue": "road-line:no-yellow",
+  "country": "NO",
+  "author": "pbb",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=615648910243517",
+  "shows": "Gelbe Striche in der Mitte, weisser Rand rechts"
+ },
+ {
+  "file": "ml-123721143567394.webp",
+  "clue": "sign:post-blue",
+  "country": "SE",
+  "author": "roadroid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=123721143567394",
+  "shows": "Breiter Pfosten mit blauen und weissen Ringen unter dem Pfeil"
+ },
+ {
+  "file": "ml-915485225904233.webp",
+  "clue": "sign:post-blue",
+  "country": "SE",
+  "author": "roadroid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=915485225904233",
+  "shows": "Blau-weiss gestreifter Pfosten auf der Verkehrsinsel"
+ },
+ {
+  "file": "ml-1348622466117207.webp",
+  "clue": "sign:post-blue",
+  "country": "EE",
+  "author": "ESTmapper1001",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1348622466117207",
+  "shows": "Blau-weiss gestreifter Pfosten auf der Verkehrsinsel"
+ },
+ {
+  "file": "ml-1330476932492376.webp",
+  "clue": "bollard:lt",
+  "country": "LT",
+  "author": "Mecislovas_M_Rytu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1330476932492376",
+  "shows": "Weisser Pfosten mit orange-rotem Reflektor rechts am Strassenrand"
+ },
+ {
+  "file": "ml-531273294915418.webp",
+  "clue": "pole:gb",
+  "country": "GB",
+  "author": "mapz4lolz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=531273294915418",
+  "shows": "Dunkler Holzmast mit Metallstiften zum Hochklettern"
+ },
+ {
+  "file": "ml-3955348064514808.webp",
+  "clue": "pole:lt",
+  "country": "LT",
+  "author": "mariuskarotkis",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3955348064514808",
+  "shows": "Eckiger Betonmast mit mehreren kurzen Querträgern übereinander"
+ },
+ {
+  "file": "ml-819077050544540.webp",
+  "clue": "pole:bg",
+  "country": "BG",
+  "author": "morflot",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=819077050544540",
+  "shows": "Drei grosse Haken an der Spitze, abwechselnd rechts und links"
+ },
+ {
+  "file": "ml-27706994082237317.webp",
+  "clue": "pole:holes",
+  "country": "HU",
+  "author": "JNSZ",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=27706994082237317",
+  "shows": "Betonmast mit grossen Löchern, unten reichen sie bis zum Boden"
  }
 ]

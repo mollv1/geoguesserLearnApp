@@ -117,6 +117,15 @@ const TRIDENT = pole(line("M160,58V16M240,58V16M160,58H240M200,58V8", STEEL, 8) 
 
 export const REGION_DRAWINGS: Record<string, string> = {
   ...ROAD_SIGNS,
+  /* Masten in Deutschland, Österreich und Russland */
+  "DE:pole:round-east": pole(rect(208, 20, 7, 256, "#fff", 'opacity=".25"') + arm(), "#c3c1b8", 24),
+  "DE:pole:thick-east": pole(path("M130,46H178L188,36H212L222,46H270V54H222L212,66H188L178,54H130Z", STEEL) + [136, 200, 264].map((x) => rect(x - 4, x === 200 ? 20 : 30, 8, 16, "#7b4a35", 'rx="3"')).join(""), BARK, 22),
+  "DE:pole:triangle-west": pole(line("M140,84H260L200,22Z", STEEL, 7, 'stroke-linejoin="round"') + [[142, 68], [200, 4], [258, 68]].map(([x, y]) => rect(x! - 4, y!, 8, 16, "#7b4a35", 'rx="3"')).join(""), BARK, 22),
+  "DE:pole:trident": TRIDENT,
+  "AT:pole:tape": pole([0, 1, 2, 3, 4].map((i) => rect(185 - i * 0.4, 140 + i * 11, 30 + i * 0.8, 11, i % 2 ? WHITE : RED)).join("") + arm(), "#8a7150", 24),
+  "RU:pole:long-bar": pole(rect(120, 44, 200, 9, STEEL) + [126, 176, 250, 312].map((x) => rect(x - 4, 28, 8, 16, "#7b4a35", 'rx="3"')).join("")),
+  "RU:pole:angled-bar": pole(line("M130,58H214L300,30", STEEL, 9, 'stroke-linejoin="round"') + [[136, 38], [186, 38], [252, 28], [294, 14]].map(([x, y]) => rect(x! - 4, y!, 8, 16, "#7b4a35", 'rx="3"')).join("")),
+  "RU:pole:mesh": MESH,
   /* Indien */
   "IN:pole:trident-ka": TRIDENT, "IN:pole:mesh-sk": MESH,
   "IN:pole:trapeze-ct": pole(arm(92, 70) + line("M136,92L172,40H228L264,92", STEEL, 7)),
