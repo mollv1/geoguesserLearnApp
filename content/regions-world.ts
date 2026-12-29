@@ -161,7 +161,6 @@ const northEurope = [
   ...rows("LV", [
     ["landscape", "lakes", "Hügel mit vielen kleinen Seen", "Viele kleine Seen", "Latgale", "Vidzeme", "Latgale im Südosten heisst auch Land der blauen Seen.", "RU:landscape:karelia", [wp("Latgale")]],
     ["landscape", "plain", "Flache, riesige Getreidefelder", "Flache Getreidefelder", "Zemgale", "Kurzeme Region_Riga", "Die Ebene von Zemgale südlich von Riga ist die Kornkammer des Landes.", "m:wheat", [wp("Semigallia")]],
-    ["object", "turbines", "Windräder nahe am Meer", "Windräder am Meer", "Kurzeme", "Region_Riga", "Die Küste von Kurzeme im Westen ist am windigsten.", "m:turbines", [wp("Wind_power_in_Latvia")]],
   ]),
   ...rows("LT", [
     ["landscape", "spit", "Hohe Sanddünen und Kiefern zwischen zwei Gewässern", "Dünen und Kiefern", "KL", "", "Die Kurische Nehrung ist ein schmaler Streifen Sand im Kreis Klaipėda.", "m:dunepines", [wp("Curonian_Spit")]],

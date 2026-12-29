@@ -91,7 +91,22 @@ def start() -> None:
     adb("shell", "am", "start", "-W", "-n", f"{APP}/.MainActivity")
 
 
+def settle(seconds: int = 90) -> None:
+    """Wartet, bis der frisch gestartete Emulator nicht mehr voll ausgelastet ist. Sonst meldet Android beim ersten Start jede App als hängend."""
+    ticks = lambda: [int(n) for n in adb("shell", "cat", "/proc/stat").splitlines()[0].split()[1:]]
+    end = time.time() + seconds
+    while time.time() < end:
+        a = ticks()
+        time.sleep(3)
+        used = [y - x for x, y in zip(a, ticks())]
+        idle = (used[3] + used[4]) / max(1, sum(used))
+        print(f"Emulator: {idle:.0%} frei")
+        if idle > 0.6:
+            return
+
+
 adb("install", OLD)
+settle()
 start()
 find("Weiter lernen", 120)
 shot("1-start")
