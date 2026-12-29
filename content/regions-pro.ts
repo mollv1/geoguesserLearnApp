@@ -50,6 +50,11 @@ const japan: RegionClue[] = [
 ];
 
 const india = [
+  ...rows("IN", ["https://geotips.net/asia/"], [
+    ["pole", "trident-ka", "Mastspitze wie ein Dreizack", "Mastspitze wie ein Dreizack", "KA", "GA TN KL AP TG MH", "In Karnataka sieht der Mastkopf oft aus wie ein Dreizack.", "Karnataka hält den Dreizack."],
+    ["pole", "trapeze-ct", "Zusätzliche Stange oben bildet ein Trapez", "Trapez an der Mastspitze", "CT", "MP OR JH MH", "In Chhattisgarh bildet eine zusätzliche Stange nahe der Spitze ein Trapez. In Madhya Pradesh ist es ein Dreieck."],
+    ["pole", "mesh-sk", "Mast aus Metallgitter", "Mast aus Metallgitter", "SK", "WB AS AR HP UT ML NL MN MZ TR JK LA", "In Sikkim sind Masten in Gitterbauweise häufig."],
+  ]),
   ...rows("IN", [GP("asia/india"), "https://geo-guide.vercel.app/countries/IND"], [
     ["pole", "square-hole", "Betonmast mit einem eckigen Loch weit oben", "Eckiges Loch oben im Mast", "PB", "HR CH HP", "In Punjab haben viele Masten kurz unter der Spitze ein einzelnes viereckiges Loch."],
     ["pole", "yellow-sticker", "Gelbes, rechteckiges Schild am Mast", "Gelbes Rechteck am Mast", "UP", "UT BR DL KL", "In Uttar Pradesh kleben an vielen Masten gelbe Rechtecke."],

@@ -112,9 +112,14 @@ const street = (body: string, side: string) => file(rect(0, 0, 400, 300, SKY) + 
 /** Dorfstrasse mit Häusern, das Pflaster kommt dazu. */
 const paved = (base: string, body: string) => file(rect(0, 0, 400, 300, SKY) + rect(0, 140, 400, 160, "#b7a688") + path("M0,60L168,118V146L0,230Z", "#d9a066") + path("M400,50L232,116V146L400,236Z", "#cfd8cf") + rect(30, 112, 26, 34, "#5d4a3a") + rect(330, 110, 28, 38, "#5d4a3a") + path("M184,140H216L372,300H28Z", base) + body);
 
+const MESH = file(ground() + line("M0,58Q200,40 400,58", "#2b3236", 1.6) + arm(44) + times(9, (i) => line(`M184,${36 + i * 26}L216,${62 + i * 26}M216,${36 + i * 26}L184,${62 + i * 26}`, STEEL, 3)) + line("M184,30V276M216,30V276", STEEL, 6));
+const TRIDENT = pole(line("M160,58V16M240,58V16M160,58H240M200,58V8", STEEL, 8) + [[160, 16], [200, 8], [240, 16]].map(([x, y]) => rect(x - 6, y - 2, 12, 20, "#7b4a35", 'rx="4"')).join(""));
+
 export const REGION_DRAWINGS: Record<string, string> = {
   ...ROAD_SIGNS,
   /* Indien */
+  "IN:pole:trident-ka": TRIDENT, "IN:pole:mesh-sk": MESH,
+  "IN:pole:trapeze-ct": pole(arm(92, 70) + line("M136,92L172,40H228L264,92", STEEL, 7)),
   "IN:object:holes": drawPole("holes"),
   "IN:object:ladder": file(ground() + line("M0,58Q200,40 400,58", "#2b3236", 1.6) + times(8, (i) => rect(180, 66 + i * 26, 40, 9, "#9a988f", 'stroke="#4a4f50"')) + [172, 214].map((x) => rect(x, 20, 14, 256, CONCRETE, 'stroke="#4a4f50" stroke-width="2"')).join("") + arm()),
   "IN:object:tree-tn": land({ ground: "#b59a63" }, [70, 330].map((x) => tree(x, 290, 250)).join("") + [70, 330].map((x) => rect(x - 11, 222, 22, 68, INK) + rect(x - 11, 222, 22, 15, WHITE) + rect(x - 11, 256, 22, 15, WHITE)).join("") + [142, 262].map((x) => tree(x, 186, 84) + rect(x - 4, 162, 8, 24, INK) + rect(x - 4, 162, 8, 5, WHITE) + rect(x - 4, 173, 8, 5, WHITE)).join("")),
@@ -237,7 +242,7 @@ export const REGION_DRAWINGS: Record<string, string> = {
   "MX:pole:hanging": pole(rect(130, 44, 140, 9, STEEL) + [138, 184, 262].map((x) => rect(x - 1, 53, 2, 8, INK) + times(3, (i) => rect(x - 6, 60 + i * 8, 12, 6, "#7b4a35", 'rx="3"'))).join("")),
   "MX:pole:double": pole(rect(170, 60, 160, 9, STEEL) + line("M200,104L286,66", STEEL, 5) + [184, 250, 318].map((x) => rect(x - 5, 42, 10, 18, "#f0efe8", 'rx="4" stroke="#4a4f50"') + rect(x - 5, 22, 10, 18, "#f0efe8", 'rx="4" stroke="#4a4f50"')).join("")),
   "MX:pole:lowbar": pole(rect(196, 4, 8, 16, "#7b4a35", 'rx="3"') + rect(134, 92, 132, 9, BARK) + [142, 258].map((x) => rect(x - 4, 76, 8, 16, "#7b4a35", 'rx="3"')).join(""), "#9a7450", 22),
-  "MX:pole:mesh": file(ground() + line("M0,58Q200,40 400,58", "#2b3236", 1.6) + arm(44) + times(9, (i) => line(`M184,${36 + i * 26}L216,${62 + i * 26}M216,${36 + i * 26}L184,${62 + i * 26}`, STEEL, 3)) + line("M184,30V276M216,30V276", STEEL, 6)),
+  "MX:pole:mesh": MESH,
   "MX:object:bollard-red": post(rect(168, 76, 64, 24, RED)),
   "MX:object:bollard-crown": post(path("M176,140V104L188,118L200,98L212,118L224,104V140Z", "#c79a2b", `stroke="${INK}" stroke-width="2"`) + rect(176, 156, 48, 9, INK, 'opacity=".3" rx="3"')),
   "MX:object:sign-cross": file(rect(0, 0, 400, 300, SKY) + rect(0, 250, 400, 50, "#c9ad78") + rect(193, 160, 14, 120, "#8b9498") + path("M200,28L300,128L200,228L100,128Z", "#b9c0c2", 'stroke="#7d8688" stroke-width="4"') + line("M150,78L250,178M250,78L150,178", "#6d7678", 18)),
@@ -266,7 +271,7 @@ export const REGION_DRAWINGS: Record<string, string> = {
   "ID:landscape:batak": land({ far: hills("#5f8a5a", 50) + rect(0, 122, 150, 18, "#4f94b5") }, [244, 288, 332, 372].map((x) => rect(x, 220, 9, 40, BARK)).join("") + path("M234,220L246,172H372L384,220Z", "#7d3a28") + times(5, (i) => rect(254 + i * 23, 184, 12, 14, i % 2 ? "#efe6d2" : INK)) + path("M208,92Q306,146 410,82L386,176H234Z", "#77695a") + path("M208,92L234,176L252,176Z", "#5a4d40") + house(18, 200, 56, "#8a5038", "#77695a")),
   "ID:landscape:sumba": land({ ground: "#c9b468", far: hills("#b9a55c", 40) }, [[72, 262, 1], [326, 238, 0.86]].map(([x, y, s]) => [-44, -16, 16, 44].map((d) => rect(x + d * s - 3, y - 34 * s, 6, 34 * s, BARK)).join("") + path(`M${x - 74 * s},${y - 26 * s}L${x - 24 * s},${y - 78 * s}L${x - 15 * s},${y - 176 * s}H${x + 15 * s}L${x + 24 * s},${y - 78 * s}L${x + 74 * s},${y - 26 * s}Z`, "#a08a5c") + line(`M${x - 15 * s},${y - 176 * s}l-8,-12M${x + 15 * s},${y - 176 * s}l8,-12`, BARK, 4)).join("")),
   "ID:landscape:tin": land({ ground: "#efe8d8", far: hills(LEAF, 20) }, oval(50, 206, 92, 28, "#4fc0c4") + oval(372, 236, 80, 32, "#4fc0c4") + oval(300, 164, 46, 9, "#4fc0c4") + path("M250,200L300,170L350,200Z", "#dccfb5") + [[20, 170], [130, 164], [384, 176]].map(([x, y]) => bush(x, y, 13, "#7c9a4e")).join("")),
-  "ID:pole:trident": pole(line("M160,58V16M240,58V16M160,58H240M200,58V8", STEEL, 8) + [[160, 16], [200, 8], [240, 16]].map(([x, y]) => rect(x - 6, y - 2, 12, 20, "#7b4a35", 'rx="4"')).join("")),
+  "ID:pole:trident": TRIDENT,
   /* Türkei */
   "TR:landscape:pistachio": land({ ground: "#b0633c", far: hills("#b99a6c", 24) }, rows((x, y, s, i) => tree(x, y, 74 * s, "#7c8f4c", times(6, (k) => dot(x + (mix(i * 5 + k) - 0.5) * 36 * s, y - (32 + mix(i + k * 3) * 26) * s, 3.6 * s, "#d98a86"))), 2, 5)),
   "TR:landscape:cotton": land({ ground: "#a07c55" }, rows((x, y, s, i) => bush(x, y, 28 * s, "#6d7a45") + times(7, (k) => dot(x + (mix(i * 7 + k) - 0.5) * 44 * s, y - (6 + mix(i * 3 + k) * 26) * s, 5 * s, WHITE)), 4, 6)),
