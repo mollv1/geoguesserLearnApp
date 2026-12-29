@@ -10,7 +10,7 @@
 - 1733 Fotos aus 121 Ländern (Mapillary und Wikimedia Commons), alle von Auge geprüft. Urheber und Lizenz erscheinen erst nach der Antwort, die ganze Liste steht in den Einstellungen
 - Strassenbilder aus 121 Ländern mit Text, woran man das Land erkennt, dazu 18 Merkmale zu Wegweisern und Tempotafeln
 - 31 Gruppen ähnlicher Länder (zum Beispiel Indien, Nepal, Bangladesch) mit eigener Runde und Unterschieden nach Fehlern
-- Tab «Regionen»: 21 Länder, 701 Merkmale (Masten und Plaketten, Schrift, Pflanzen und Erde, Häuser, Strassenschilder, Vorwahlen), 356 Fotos und 232 Zeichnungen. Antwort durch Antippen der Region, Auswahl der Region oder Auswahl des Merkmals (Fragetypen 4 und 5). Eigene Beherrschung pro Land, sie zählt nicht zur Weltkarte
+- Tab «Regionen»: 21 Länder, 701 Merkmale (Masten und Plaketten, Schrift, Pflanzen und Erde, Häuser, Strassenschilder, Vorwahlen), 362 Fotos und 232 Zeichnungen. Antwort durch Antippen der Region, Auswahl der Region oder Auswahl des Merkmals (Fragetypen 4 und 5). Eigene Beherrschung pro Land, sie zählt nicht zur Weltkarte
 - Themen «Regionen» und «Städte» (je 78 Länder, 2647 Städte): Name lesen, Gebiet auf der Karte antippen. Eigene Beherrschung und eigener Rekord pro Thema
 - Umrisse: Umschliesst ein Gebiet ein anderes (St. Gallen beide Appenzell, Brandenburg das Land Berlin, dazu Wien, Prag, Kiew, Seoul und weitere), bleibt im äusseren ein Loch. Bis 0.16.0 deckte das äussere das innere zu, und Städte wie Berlin oder Wien standen beim falschen Gebiet. `tests/outlines.test.ts` prüft das für alle Länder
 - Prüfung vom 29.12.2026: Städte zusätzlich mit den Regionsangaben von Natural Earth verglichen (1956 von 2647 vorhanden, alle Abweichungen einzeln angesehen), Gebietsnamen aller 78 Länder durchgesehen. Berichtigt: Bogotá, Lima, Vientiane und Sewastopol als eigene Gebiete, Elías Piña, Sarpang, Schreibweise Sumatera
@@ -43,7 +43,7 @@
 - Karte: D3-geo auf Canvas, einmal projiziert. Kein MapLibre, weil es nur Flächen braucht.
 - Spielstand: JSON-Datei im App-Speicher mit Sicherungskopie statt SQLite. Der Stand ist klein und wird immer ganz geladen. Im Browser IndexedDB.
 - Falsche Antworten: Ein Land ist nur dann falsche Antwort, wenn es weder in `countries` noch in `alsoIn` steht und für diese Kategorie selbst ein Merkmal erfasst ist. `npm run validate` prüft das für jedes Merkmal in jedem Land.
-- Beherrschung 100 % verlangt mindestens 85 % in jeder Kategorie. Der Goldrand durch die Boss-Prüfung kommt in Phase 3.
+- Beherrschung 100 % verlangt mindestens 85 % in jeder Kategorie. Ab 95 % zeigt die App 100 %. Seit 0.16.2 gilt das auch bei Regionen und Städten (jede Frage mindestens 85 %), vorher blieb man bei 98 % stehen, weil die Erinnerung schon kurz nach der Antwort sinkt. Der Goldrand durch die Boss-Prüfung kommt in Phase 3.
 - Nicht spielbar: Antarktis, Südgeorgien, BIOT, US-Aussengebiete, Akrotiri und Dekelia (`EXCLUDED` in `content/countries.ts`).
 
 - Vale: Man muss immer ein Land oder eine Region wählen. Seit 0.11.0 gibt es darum keine Fragen «Was gehört zu …?» mit Merkmalen als Antwort mehr (Fragetyp 2 im Master-Prompt).
@@ -106,7 +106,7 @@ Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfs
 
 ## Nächste Schritte
 
-1. Vale testet Version 0.16.1.
+1. Vale testet Version 0.16.2.
 2. Fotos statt Zeichnungen für die restlichen Regionen, vor allem Mastköpfe in Japan, Indien und Brasilien und US-Kennzeichen. Bei Wikimedia nur über Kategorien und mit etwa einer Anfrage pro Minute.
 3. Weitere Länder für die Regionen und mehr Merkmale, wo es erst Vorwahlen gibt (Südkorea, Neuseeland).
 4. Rest von Phase 2 und Phase 3 nach dem Master-Prompt.

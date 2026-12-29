@@ -24,6 +24,11 @@ export function cardMastery(card: CardState | undefined, now: Date): number {
   return evidence * (WEIGHTS.accuracy * accuracy(card.history) + WEIGHTS.memory * (level ? retrievability(card.srs, now) : 0) + WEIGHTS.difficulty * level);
 }
 
+/** Ab 95 % gilt etwas als gemeistert. Genau 100 % wären sonst unerreichbar, weil die Erinnerung schon kurz nach der Antwort leicht sinkt. Schwache Teile verhindern es. */
+export const fullAt = (percent: number, solid: boolean): number => Math.floor(percent >= 95 && solid ? 100 : Math.min(99, percent));
+export const SOLID = 85;
+export const cardPercent = (card: CardState | undefined, now: Date): number => fullAt(cardMastery(card, now) * 100, true);
+
 export const cardKey = (country: string, clueId: string) => `${country}|${clueId}`;
 
 export type CountryMastery = { percent: number; byCategory: Map<Clue["category"], number>; learned: number; total: number; memory: number };
@@ -40,11 +45,10 @@ export function countryMastery(country: string, clues: ClueRef[], progress: Prog
     cat.set(c.category, [a + m * c.usefulness, b + c.usefulness]);
   }
   const byCategory = new Map([...cat].map(([k, [a, b]]) => [k, (a / b) * 100]));
-  let percent = weight ? (sum / weight) * 100 : 0;
+  const percent = weight ? (sum / weight) * 100 : 0;
   // 100 % gibt es nur, wenn jede Kategorie sitzt.
-  const allSolid = [...byCategory.values()].every((v) => v >= 85);
-  percent = percent >= 95 && allSolid ? 100 : Math.min(99, percent);
-  return { percent: Math.floor(percent), byCategory, learned, total, memory: learned ? mem / learned : 1 };
+  const allSolid = [...byCategory.values()].every((v) => v >= SOLID);
+  return { percent: fullAt(percent, allSolid), byCategory, learned, total, memory: learned ? mem / learned : 1 };
 }
 
 export type Band = "none" | "new" | "red" | "orange" | "yellow" | "lime" | "green" | "gold";

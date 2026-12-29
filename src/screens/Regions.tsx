@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { RegionClue } from "../../content/region-clue";
 import { REGION_SHORT } from "../../content/region-signs";
 import { country, loadRegionShapes, REGION_COUNTRIES, regionClues, regionCountry, regionTopics } from "../data";
-import { band, cardKey, cardMastery } from "../engine/mastery";
+import { band, cardKey, cardPercent } from "../engine/mastery";
 import { holdsIn, placeClue, regionMastery, regionScoreKey, TOPICS, type RegionTopic } from "../engine/regions";
 import { t } from "../i18n";
 import { regionLayer, WorldMap, type Mark, type Paint } from "../map/WorldMap";
@@ -147,13 +147,13 @@ export function RegionScreen({ code }: { code: string }) {
         {places && region && <section className="region-card"><h2>{regionName(code, region)}</h2><PlaceFacts code={code} region={region} /></section>}
         {places && <section className="region-group"><h2>{t.regions.placesList}</h2><ul>{byName.map((r) => {
           const card = progress.cards[cardKey(code, placeClue(code, r).id)];
-          return <li key={r.code}><button type="button" aria-pressed={r.code === region} onClick={() => setRegion(r.code === region ? undefined : r.code)}><i style={{ background: bandColor(cardMastery(card, now) * 100, card ? 1 : 0) }} /><span>{r.name}{r.sign && <small lang="und">{r.sign}</small>}</span>{r.short && <b>{r.short}</b>}</button></li>;
+          return <li key={r.code}><button type="button" aria-pressed={r.code === region} onClick={() => setRegion(r.code === region ? undefined : r.code)}><i style={{ background: bandColor(cardPercent(card, now), card ? 1 : 0) }} /><span>{r.name}{r.sign && <small lang="und">{r.sign}</small>}</span>{r.short && <b>{r.short}</b>}</button></li>;
         })}</ul></section>}
         {cities && region && <div className="region-head"><h2>{regionName(code, region)}</h2><button type="button" className="link" onClick={() => { setOpen(undefined); setRegion(undefined); }}>{t.regions.all}</button></div>}
         {cities && !cityList.length && <p>{t.regions.noCity}</p>}
         {cities && cityList.length > 0 && <section className="region-group">{!region && <h2>{t.regions.citiesList}</h2>}<ul>{cityList.map((c) => {
           const card = progress.cards[cardKey(code, c.id)], on = open === c.id;
-          return <li key={c.id}><button type="button" aria-pressed={on} onClick={() => setOpen(on ? undefined : c.id)}><i style={{ background: bandColor(cardMastery(card, now) * 100, card ? 1 : 0) }} /><span>{c.title}{c.text !== c.title && <small lang="und">{c.text}</small>}</span><b className="in-region">{regionName(code, c.regions[0])}</b></button></li>;
+          return <li key={c.id}><button type="button" aria-pressed={on} onClick={() => setOpen(on ? undefined : c.id)}><i style={{ background: bandColor(cardPercent(card, now), card ? 1 : 0) }} /><span>{c.title}{c.text !== c.title && <small lang="und">{c.text}</small>}</span><b className="in-region">{regionName(code, c.regions[0])}</b></button></li>;
         })}</ul></section>}
         {topic !== "clues" ? null : region ? <div className="region-head"><h2>{t.regions.inRegion(home.regions.find((r) => r.code === region)!.name)}</h2><button type="button" className="link" onClick={() => setRegion(undefined)}>{t.regions.all}</button></div> : <p className="muted">{t.regions.tapHint}</p>}
         {topic === "clues" && !groups.length && <p>{t.regions.none}</p>}
@@ -162,7 +162,7 @@ export function RegionScreen({ code }: { code: string }) {
             const card = progress.cards[cardKey(code, c.id)], on = open === c.id;
             return (
               <li key={c.id}>
-                <button type="button" aria-expanded={on} onClick={() => setOpen(on ? undefined : c.id)}><i style={{ background: bandColor(cardMastery(card, now) * 100, card ? 1 : 0) }} /><span>{c.title}{region && !c.regions.includes(region) && <small>{t.regions.sometimes}</small>}</span></button>
+                <button type="button" aria-expanded={on} onClick={() => setOpen(on ? undefined : c.id)}><i style={{ background: bandColor(cardPercent(card, now), card ? 1 : 0) }} /><span>{c.title}{region && !c.regions.includes(region) && <small>{t.regions.sometimes}</small>}</span></button>
                 {on && <div className="region-more">{c.photos ? <Examples items={c.photos} alt={c.title} place={(p) => regionName(code, p.region)} /> : c.drawing ? <div className="region-drawing"><RegionMedia clue={c} alt={c.title} /></div> : ["script", "road"].includes(c.category) && <RegionText clue={c} small />}<p>{c.explanation}</p><Where clue={c} />{c.mnemonic && <p className="memo"><b>{t.play.memo}:</b> {c.mnemonic}</p>}</div>}
               </li>
             );

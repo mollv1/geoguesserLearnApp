@@ -3522,5 +3522,25 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Lemon_and_coconut_Colima.JPG",
   "shows": "Dichter Wald aus Kokospalmen hinter Zitronenbäumen"
+ },
+ {
+  "file": "r-32391087a9.webp",
+  "clue": "region:MX:landscape:coffee",
+  "region": "MX-PUE",
+  "author": "Feria de Productores",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_bajo_sombra_-_49465736457.jpg",
+  "shows": "Kaffeesträucher im Schatten hoher Bäume"
+ },
+ {
+  "file": "r-582170c416.webp",
+  "clue": "region:MX:landscape:coffee",
+  "region": "MX-PUE",
+  "author": "Jaontiveros",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Planta_de_caf%C3%A9_en_Zihuateutla.JPG",
+  "shows": "Kaffeestrauch mit roten Kirschen und glänzenden Blättern"
  }
 ]

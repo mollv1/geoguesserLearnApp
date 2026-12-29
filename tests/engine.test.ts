@@ -412,6 +412,14 @@ describe("Regionen", () => {
     }
   });
 
+  it("erreicht 100 %, auch einen Tag nach lauter richtigen Antworten, aber nicht mit einer Lücke", () => {
+    const { regions } = of("DE"), own = regions.map((r) => placeClue("DE", r)), p = emptyProgress();
+    for (const c of own) p.cards[cardKey("DE", c.id)] = card(Array(8).fill([true, 4, 16]));
+    expect(regionMastery(own, p, later(1)).percent).toBe(100);
+    p.cards[cardKey("DE", own[0]!.id)] = card([[true, 4, 16]]);
+    expect(regionMastery(own, p, NOW).percent).toBeLessThan(100);
+  });
+
   it("verbucht Antworten, ohne die Beherrschung des Landes zu verändern", () => {
     const { clues: own, regions } = of("BR"), q = regionQuestion(own[0], regions, 2, seeded(5))!;
     const p = applyRegionAnswer(emptyProgress(), q, "BR", true, false, regions.length, NOW);
