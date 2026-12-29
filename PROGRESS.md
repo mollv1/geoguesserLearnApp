@@ -4,7 +4,7 @@
 
 ## Was läuft
 
-- Weltkarte mit 104 Ländern, 401 Merkmale. Zahlen pro Land: [COVERAGE.md](COVERAGE.md)
+- Weltkarte mit 104 Ländern, 450 Merkmale. Zahlen pro Land: [COVERAGE.md](COVERAGE.md)
 - Lernen (zeigen, abfragen, wiederholen) und Quiz mit Punkten und Rekord, Fragetypen 1 bis 3
 - Lernen mit 1 bis 3 gewählten Ländern mischt bis zu 5 Merkmale ähnlicher Länder dazu, sonst wäre die Antwort immer gleich
 - 1733 Fotos aus 121 Ländern (Mapillary und Wikimedia Commons), alle von Auge geprüft. Urheber und Lizenz erscheinen erst nach der Antwort, die ganze Liste steht in den Einstellungen
@@ -61,6 +61,7 @@
 - Vale (29.12.2026): Die Schwierigkeitsstufen wirkten bei den Ländern kaum. Seit 0.16.2 stehen 4, 8, 16 oder alle Länder zur Wahl, auch wenn es nicht genug ähnliche gibt (dann füllen andere auf). Fehlen auf «Schwer» sichere falsche Antworten, gilt die ganze Karte. «Leicht» fragt eindeutige Merkmale häufiger, «Schwer» und «Profi» die kniffligen. «Auto» beginnt beim Lernen mit 4 Ländern statt mit 8. Die Stufe ist auch auf der Startseite wählbar.
 - Vale (29.12.2026): Länder lernt man nur noch über die ganze Welt oder einen Kontinent. Tippt man ein Land an, stehen dort seine Merkmale, aber kein Lernen, Quiz oder Duell mehr. Der Tab «Regionen» bleibt, wie er ist, weil dort immer ein einzelnes Land gelernt wird.
 - Vale (29.12.2026): Åland entfernen, generell nur richtige Länder. Seit 0.17.2 sind 20 Gebiete draussen, die zu einem anderen Staat gehören (`TERRITORIES` in `content/countries.ts`): Åland, Färöer, Gibraltar, Insel Man, Jersey, Spitzbergen, Grönland, Bermuda, Curaçao, Puerto Rico, Amerikanische Jungferninseln, Saint-Pierre und Miquelon, Réunion, Hongkong, Macau, Amerikanisch-Samoa, Guam, Nördliche Marianen, Weihnachtsinsel und Kokosinseln. Kosovo, Palästina und Taiwan bleiben. Die Inhalte liegen weiter in `content/`. In Ozeanien bleiben Australien und Neuseeland, dort stehen darum immer zwei Länder zur Wahl.
+- Vale (29.12.2026): Mehr Merkmale für ganze Länder, vor allem Strassenlinien, mit Bildern. Seit 0.18.0: neue Linien, Fussgängerstreifen, Randsteine, Schilderpfosten, Poller und Masten. Zeichnungen in `drawRoad`, `drawPost` und `drawPole` (`content/draw.ts`), Merkmale in `moreLines`, `posts` und `morePosts` (`content/visual.ts`). Quellen: geotips.net, geometas.com, metaguessr.io, geomastr.com und Wikipedia, nur verglichen. Vieles stützt sich auf eine einzige Quelle (`confidence: medium`), dort braucht es noch eine zweite. Wo dieselbe Linie anderswo vorkommen kann, steht das Land in `alsoIn` und nie als falsche Antwort zur Wahl. Ohne eigenes Foto sind: `fi-mixed`, `latam-yellow`, `fr-offset`, `gb-studs`, `my-double`, `asia-yellow`, `ke-yellow`, `ua-bare`, die Schilderpfosten ausser blau-weiss, die neuen Masten und die neuen Poller ausser Litauen. Weiter dünn: Pakistan, Madagaskar, Monaco, Georgien, Kosovo, Andorra, Libanon.
 - **Ähnliche Länder** (seit 0.17.0, `src/engine/similar.ts`): bekannte Doppelgänger zählen am meisten, dann gemeinsame Merkmale (Poller, Masten, Linien, Schrift, Schilder), Verwandtschaft und Entfernung. Danach richten sich die Länder zur Wahl und die fünf Länder einer Lernrunde. Bei einem Kontinent stehen nur Länder von dort zur Wahl (Vale, 29.12.2026, streng seit 0.17.1). Sind dort weniger als zwei Länder sicher falsch, steht der ganze Kontinent zur Wahl. Merkmale, die fast überall auf dem Kontinent gelten, kommen nur bei «Welt» vor. In kleinen Kontinenten unterscheiden sich die Stufen darum weniger.
 
 ## Unsicher oder offen
@@ -139,7 +140,7 @@ Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfs
 
 ## Nächste Schritte
 
-1. Vale testet Version 0.17.2.
+1. Vale testet Version 0.18.0.
 2. Fotos statt Zeichnungen für die restlichen Regionen, vor allem Mastköpfe in Japan, Indien und Brasilien und US-Kennzeichen. Bei Wikimedia nur über Kategorien und mit etwa einer Anfrage pro Minute.
 3. Mehr Merkmale für Länder mit wenigen: Lesotho (2), Guatemala, Dominikanische Republik, Dänemark, Nigeria und Ruanda (je 4).
 4. Rest von Phase 2 und Phase 3 nach dem Master-Prompt.

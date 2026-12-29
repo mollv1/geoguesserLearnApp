@@ -121,25 +121,57 @@ export function drawStop(lines: string[], o: { shape?: "octagon" | "triangle"; i
 }
 
 /* ---------- Strassenlinien ---------- */
-export type LineSpec = { x: number; color: string; dash?: "none" | "long" | "short" | "square"; w?: number };
+export type LineSpec = { x: number; color: string; dash?: "none" | "long" | "short" | "square" | "gap" | "wide" | "offset"; w?: number };
+/** Bemalte Randsteine, Fussgängerstreifen, Querbalken oder Reflektoren zwischen den Mittelstrichen. */
+export type RoadExtra = { kerb?: [string, string]; zebra?: [string, string]; bars?: string; studs?: boolean };
 /** x von -1 (linker Rand) bis 1 (rechter Rand), perspektivisch gezeichnet. */
-export function drawRoad(lines: LineSpec[]): string {
+export function drawRoad(lines: LineSpec[], o: RoadExtra = {}): string {
   const P = (x: number, t: number): [number, number] => { const half = 16 + 170 * t; return [200 + x * half, 92 + 208 * t]; };
   let b = `<rect width="400" height="92" fill="#c9dbe4"/><rect y="92" width="400" height="208" fill="#9fb087"/><path d="M182,92H218L388,300H12Z" fill="#6b7175"/>`;
+  const depth = (u: number) => u ** 2.1;
+  const quad = (x1: number, x2: number, a: number, z: number, fill: string) => {
+    const [ax, ay] = P(x1, a), [bx] = P(x2, a), [cx, cy] = P(x2, z), [dx] = P(x1, z);
+    return `<path d="M${ax.toFixed(1)},${ay.toFixed(1)}H${bx.toFixed(1)}L${cx.toFixed(1)},${cy.toFixed(1)}H${dx.toFixed(1)}Z" fill="${fill}"/>`;
+  };
+  const DASH = { long: [9, 0.6], short: [16, 0.5], square: [30, 0.45], gap: [15, 0.32], wide: [6, 0.5], offset: [9, 0.6] } as const;
+  if (o.kerb) for (const x of [-1.07, 0.99]) for (let i = 1; i < 22; i++) b += quad(x, x + 0.08, depth(i / 22), depth((i + 1) / 22), o.kerb[i % 2] as string);
   for (const l of lines) {
     const w = l.w ?? 0.028;
-    const seg = (a: number, z: number) => { const [x1, y1] = P(l.x - w, a), [x2] = P(l.x + w, a), [x3, y3] = P(l.x + w, z), [x4] = P(l.x - w, z); return `<path d="M${x1.toFixed(1)},${y1.toFixed(1)}H${x2.toFixed(1)}L${x3.toFixed(1)},${y3.toFixed(1)}H${x4.toFixed(1)}Z" fill="${l.color}"/>`; };
-    if (!l.dash || l.dash === "none") { b += seg(0.02, 1); continue; }
-    const [n, fill] = l.dash === "long" ? [9, 0.6] : l.dash === "short" ? [16, 0.5] : [30, 0.45];
-    const depth = (u: number) => u ** 2.1;
-    for (let i = 1; i < n; i++) b += seg(depth(i / n), depth((i + fill) / n));
+    if (!l.dash || l.dash === "none") { b += quad(l.x - w, l.x + w, 0.02, 1, l.color); continue; }
+    const [n, fill] = DASH[l.dash];
+    for (let i = 1; i < n; i++) {
+      const at = (k: number) => depth((i + fill * k) / n);
+      b += l.dash === "offset"
+        ? quad(l.x - w * 1.6, l.x + w * 0.2, at(0), at(0.55), l.color) + quad(l.x - w * 0.2, l.x + w * 1.6, at(0.45), at(1), l.color)
+        : quad(l.x - w, l.x + w, at(0), at(1), l.color);
+      if (o.studs && l.x === 0) { const t = depth((i + (1 + fill) / 2) / n), [x, y] = P(0, t); b += `<rect x="${(x - 1 - t * 7).toFixed(1)}" y="${y.toFixed(1)}" width="${(2 + t * 14).toFixed(1)}" height="${(1 + t * 6).toFixed(1)}" rx="1" fill="#2f3538" stroke="${WHITE}" stroke-width="${(0.4 + t * 1.4).toFixed(1)}"/>`; }
+    }
   }
+  if (o.zebra) { b += quad(-0.94, 0.94, 0.46, 0.72, "#6b7175"); for (let i = 0; i < 10; i++) b += quad(-0.92 + i * 0.187, -0.92 + i * 0.187 + 0.115, 0.48, 0.7, o.zebra[i % 2] as string); }
+  if (o.bars) for (const t of [0.24, 0.31, 0.4, 0.52, 0.68]) b += quad(-0.9, -0.06, t, t * 1.13, o.bars);
+  return svg(400, 300, b);
+}
+
+/* ---------- Schilderpfosten ---------- */
+/** Pfosten mit farbigen Ringen. frame = gebogenes Rohr rund um die Tafel, tight = nur unten bemalt. */
+export function drawPost(rings: string[], o: { frame?: boolean; low?: boolean; text?: [string, string] } = {}): string {
+  const top = o.frame ? 170 : 118, n = o.low ? 4 : 8, y0 = o.low ? 206 : top, h = (274 - y0) / n;
+  let b = `<rect width="400" height="250" fill="#d3e0e6"/><rect y="250" width="400" height="50" fill="#a9b79b"/>`;
+  if (o.frame) return svg(400, 300, b + `<path d="M118,276V58Q118,44 132,44H268Q282,44 282,58V276" fill="none" stroke="#8b9498" stroke-width="9"/><rect x="130" y="58" width="140" height="92" fill="${WHITE}" stroke="${SIGN_RED}" stroke-width="4"/><path d="M150,88H250M150,116H226" stroke="${SIGN_RED}" stroke-width="9"/>`);
+  if (o.text) {
+    b += `<rect x="112" y="150" width="9" height="126" fill="#8b9498"/><rect x="279" y="150" width="9" height="126" fill="#8b9498"/><path d="M52,56H312L352,106L312,156H52Z" fill="${SIGN_YELLOW}" stroke="${INK}" stroke-width="5"/>`;
+    b += o.text.map((t, i) => `<text x="186" y="${i ? 142 : 98}" font-family="Overpass, 'Noto Sans', sans-serif" font-weight="800" font-size="36" text-anchor="middle" fill="${INK}">${t}</text>`).join("");
+    return svg(400, 300, b);
+  }
+  b += `<rect x="191" y="${top}" width="18" height="${276 - top}" fill="#9aa3a6"/>`;
+  for (let i = 0; i < n; i++) b += `<rect x="191" y="${(y0 + i * h).toFixed(1)}" width="18" height="${h.toFixed(1)}" fill="${rings[i % rings.length]}"/>`;
+  b += `<rect x="191" y="${top}" width="18" height="${276 - top}" fill="none" stroke="#39444a" stroke-width="1.5"/><circle cx="200" cy="78" r="46" fill="${WHITE}" stroke="${SIGN_RED}" stroke-width="12"/>`;
   return svg(400, 300, b);
 }
 
 /* ---------- Strommasten ---------- */
 /** Mastformen ausserhalb Europas. */
-export type PoleExtra = "possum" | "red-band" | "tiny-holes" | "low-holes" | "groove" | "steps" | "stobie" | "striped-base" | "trident" | "three-arms" | "small-steps" | "white-base" | "a-top" | "lattice" | "pad" | "side-three" | "tricolour";
+export type PoleExtra = "possum" | "red-band" | "tiny-holes" | "low-holes" | "groove" | "steps" | "stobie" | "striped-base" | "trident" | "trident-concrete" | "blue-base" | "double-t" | "three-arms" | "small-steps" | "white-base" | "a-top" | "lattice" | "pad" | "side-three" | "tricolour";
 
 export function drawPole(kind: "holes" | "ladder" | "ladder-plate" | "octagon" | "harp" | "stripes-full" | "stripes-band" | "bands" | "can-transformer" | PoleExtra): string {
   const g = `<rect width="400" height="250" fill="#d3e0e6"/><rect y="250" width="400" height="50" fill="#a9b79b"/>`;
@@ -175,7 +207,9 @@ export function drawPole(kind: "holes" | "ladder" | "ladder-plate" | "octagon" |
   if (kind === "small-steps") { b = shaft(conc, 11, 18); for (let i = 0; i < 20; i++) b += `<rect x="195" y="${54 + i * 10.8}" width="10" height="5" fill="#6f6d66"/>`; b += arm; }
   if (kind === "stobie") b = `<path d="M184,22L176,276H224L216,22Z" fill="${conc}"/><path d="M184,22L176,276H184L191,22ZM209,22L216,276H224L216,22Z" fill="#7c4c36"/>${[70, 120, 170, 220].map((y) => `<circle cx="200" cy="${y}" r="3" fill="#7c4c36"/>`).join("")}${arm}`;
   if (kind === "striped-base") { b = shaft("#8f999d", 10, 15); for (let i = 0; i < 6; i++) b += paint(168 + i * 18, 18, i % 2 ? "#f4f5f2" : INK, 31); b += arm; }
-  if (kind === "trident") b = `${shaft(wood, 10, 15)}<g stroke="#5d666a" stroke-width="6" fill="none"><path d="M152,40V62H248V40M200,62V20"/></g>${isolator(152, 42)}${isolator(200, 24)}${isolator(248, 42)}`;
+  if (kind === "blue-base") return svg(400, 300, g + `${shaft("#a9b0b2", 7, 11)}${paint(196, 80, SIGN_BLUE, 23)}<path d="M200,26Q212,10 262,16" stroke="#8b9498" stroke-width="6" fill="none"/><rect x="252" y="11" width="44" height="10" rx="4" fill="#5d666a"/>`);
+  if (kind === "double-t") b = `${shaft(wood, 9, 14)}<rect x="118" y="34" width="164" height="9" fill="#5d666a"/><rect x="164" y="96" width="72" height="8" fill="#5d666a"/>${isolator(126, 36)}${isolator(200, 24)}${isolator(274, 36)}`;
+  if (kind === "trident" || kind === "trident-concrete") b = `${kind === "trident" ? shaft(wood, 10, 15) : shaft(conc, 9, 13)}<g stroke="#5d666a" stroke-width="6" fill="none"><path d="M152,40V62H248V40M200,62V20"/></g>${isolator(152, 42)}${isolator(200, 24)}${isolator(248, 42)}`;
   if (kind === "three-arms") b = `${shaft(conc, 11, 17)}<g stroke="#5d666a" stroke-width="7"><path d="M200,48H254M200,78H146M200,108H254"/></g>${isolator(250, 46)}${isolator(150, 76)}${isolator(250, 106)}`;
   if (kind === "side-three") b = `${shaft(wood, 10, 15)}${[44, 74, 104].map((y) => `<path d="M210,${y}H232" stroke="#5d666a" stroke-width="5"/><rect x="230" y="${y - 9}" width="18" height="13" rx="4" fill="#7b4a35"/>`).join("")}`;
   if (kind === "white-base") b = `${shaft(wood, 11, 16)}<path d="M186,190L184,276H216L214,190Z" fill="#f4f5f2"/>${arm}`;

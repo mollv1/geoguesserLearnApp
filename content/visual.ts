@@ -1,4 +1,4 @@
-import { C, drawBollard, drawChevron, drawCrossing, drawPlate, drawPole, drawRoad, drawStop, drawTaxi, drawWarning } from "./draw";
+import { type LineSpec, C, drawBollard, drawChevron, drawCrossing, drawPlate, drawPole, drawPost, drawRoad, drawStop, drawTaxi, drawWarning } from "./draw";
 import { drawCar, type CarSpec } from "./draw-car";
 import type { Category, Clue } from "./types";
 
@@ -32,8 +32,8 @@ const bollards: VisualClue[] = [
     { svg: drawBollard({ shape: "round", marks: [band(0.13, 0.2, INK), rect(0.16, 0.14, SOFT, 0.34)] }), also: "DE LU AT SE FI NO LT LV EE RU KZ BE BR IL", memo: "Rund wie ein Fünfliber.", u: 3, src: pk("switzerland", "liechtenstein") }),
   c("bollard", "de", "DE LU", "Keilförmig, schräges schwarzes Band", "Weisser, keilförmiger Leitpfosten mit schrägem schwarzem Band und hohem hellgrauem Reflektor. In Deutschland stehen sie sehr dicht.",
     { svg: drawBollard({ shape: "wedge", marks: [band(0.12, 0.23, INK, 0.12), rect(0.15, 0.17, SOFT, 0.3)] }), also: "CH LI RU SE FI NO AT LT LV EE KZ BE UA BY IL KR", memo: "Alle 50 Meter einer: Deutschland mag Ordnung.", u: 3, src: pk("germany", "luxembourg") }),
-  c("bollard", "at", "AT SI ME", "Schwarze Kappe, roter Reflektor vorne", "Weisser Pfosten mit schwarzem Kopf. Darunter sitzt vorne ein roter Reflektor. In Österreich ist er eher dunkelrot, in Slowenien leuchtend rot.",
-    { svg: drawBollard({ shape: "wedge", marks: [band(-0.05, 0.19, INK), rect(0.18, 0.13, "#b3121b", 0.4)] }), also: "IT AL SM MC HR HU MK BA RS XK KZ RU GE", memo: "Schwarze Mütze für die Alpen.", u: 3, src: pk("austria", "slovenia", "montenegro") }),
+  c("bollard", "at", "AT SI ME BA", "Schwarze Kappe, roter Reflektor vorne", "Weisser Pfosten mit schwarzem Kopf. Darunter sitzt vorne ein roter Reflektor. In Österreich ist er eher dunkelrot, in Slowenien leuchtend rot.",
+    { svg: drawBollard({ shape: "wedge", marks: [band(-0.05, 0.19, INK), rect(0.18, 0.13, "#b3121b", 0.4)] }), also: "IT AL SM MC HR HU MK BA RS XK KZ RU GE", memo: "Schwarze Mütze für die Alpen.", u: 3, src: [...pk("austria", "slovenia", "montenegro"), "https://geomastr.com/country/bosnia-and-herzegovina/"] }),
   c("bollard", "it", "IT AL SM", "Dreieckig, schräger schwarzer Kopf", "Im Querschnitt dreieckig, weiss mit schwarzem, schrägem Kopf. Vorne roter, hinten heller Reflektor.",
     { svg: drawBollard({ shape: "slant", marks: [band(-0.05, 0.3, INK), rect(0.15, 0.1, "#d0161f", 0.4)] }), also: "AT SI ME MC XK MK HR KZ RU GE", u: 3, src: pk("italy", "albania", "san-marino") }),
   c("bollard", "fr", "FR SN RE", "Rund mit Spitze und Reflektorring", "Runder weisser Pfosten mit spitzem Kopf. Der graue oder rote Reflektor läuft als Ring ganz herum.",
@@ -52,8 +52,8 @@ const bollards: VisualClue[] = [
     { svg: drawBollard({ shape: "round", marks: [band(0.13, 0.19, INK), rect(0.16, 0.13, "#ffa414", 0.4)] }), also: "PT BE DK DE LU FR IT LT LV EE AR CO BR", u: 3, src: pk("spain", "andorra", "chile") }),
   c("bollard", "gb", "GB", "Schwarz oben und unten, weiss in der Mitte", "Abgerundeter Pfosten: Kopf und Fuss schwarz, in der Mitte weiss mit rotem Reflektor.",
     { svg: drawBollard({ shape: "round", marks: [band(-0.05, 0.22, INK), rect(0.22, 0.12, "#d0161f", 0.4), band(0.6, 0.5, INK)] }), also: "ID CY IE IM JE GI MT MY CA", u: 3, src: pk("united-kingdom") }),
-  c("bollard", "red-front", "AU NL TR CX", "Schlicht weiss, roter Reflektor vorne", "Einfacher weisser Pfosten mit rotem Reflektor auf der Vorderseite, ohne schwarzes Band.",
-    { svg: drawBollard({ shape: "block", marks: [rect(0.1, 0.12, "#d0161f", 0.42)] }), also: "NZ CY RO BE CC AT SI ME DK GR MY ZA", memo: "Drei Kontinente, ein Pfosten: hier entscheidet die Landschaft.", u: 3, src: pk("australia", "netherlands", "turkey", "christmas-island") }),
+  c("bollard", "red-front", "AU NL TR CY CX", "Schlicht weiss, roter Reflektor vorne", "Einfacher weisser Pfosten mit rotem Reflektor auf der Vorderseite, ohne schwarzes Band.",
+    { svg: drawBollard({ shape: "block", marks: [rect(0.1, 0.12, "#d0161f", 0.42)] }), also: "NZ CY RO BE CC AT SI ME DK GR MY ZA", memo: "Drei Kontinente, ein Pfosten: hier entscheidet die Landschaft.", u: 3, src: [...pk("australia", "netherlands", "turkey", "christmas-island"), "https://metaguessr.io/en/country/CY"] }),
   c("bollard", "nz", "NZ", "Roter Streifen um den Kopf", "Der rote Streifen läuft oben um den Pfosten. Vorne oder hinten sitzt ein schmaler gelber oder weisser Reflektor.",
     { svg: drawBollard({ shape: "round", marks: [band(0.09, 0.13, "#cf1b24"), rect(0.26, 0.12, "#ffe27a", 0.16)] }), also: "PL AU TN", u: 3, src: pk("new-zealand") }),
   c("bollard", "mx", "MX", "Kleiner weisser Zylinder, schwarzer Fuss", "Kurzer, weisser, zylindrischer Pfosten mit schwarzem unterem Teil. Typisch für Mexiko.",
@@ -180,8 +180,8 @@ const chevrons: VisualClue[] = [
     { svg: drawChevron(WHITE, INK), also: "AU NZ HU LI IM JE GI SM AD MT CY RS SI IE FR HK SG LK BA XK PT TN", u: 2, src: pk("switzerland", "united-kingdom", "albania", "israel-west-bank") }),
   c("chevron", "black-white", "RS ME", "Schwarze Pfeile auf Weiss", "Schwarze Pfeile auf weissem Grund. In Europa nur auf dem Balkan üblich.",
     { svg: drawChevron(INK, WHITE), also: "SI MK CH HU GR LI BA XK GB IT AL ES", d: 3, src: pk("serbia", "montenegro") }),
-  c("chevron", "red-white", "PL LV LT CZ SK SI AR JO", "Rote Pfeile auf Weiss", "Rote Pfeile auf weissem Grund. In Amerika fast nur in Argentinien.",
-    { svg: drawChevron(RED, WHITE), also: redWhiteMix, u: 3, src: pk("poland", "latvia", "lithuania", "czechia", "argentina", "jordan") }),
+  c("chevron", "red-white", "PL LV LT CZ SK SI BG BE AR JO PH", "Rote Pfeile auf Weiss", "Rote Pfeile auf weissem Grund. In Amerika fast nur in Argentinien.",
+    { svg: drawChevron(RED, WHITE), also: redWhiteMix, u: 3, src: [...pk("poland", "latvia", "lithuania", "czechia", "argentina", "jordan"), "https://metaguessr.io/en/country/BG", "https://metaguessr.io/en/country/BE", "https://metaguessr.io/en/country/PH"] }),
   c("chevron", "white-red", "EE RU UA HU AT", "Weisse Pfeile auf Rot", "Weisse Pfeile auf rotem Grund. Damit lässt sich Estland von Lettland und Litauen trennen.",
     { svg: drawChevron(WHITE, RED), also: redWhiteMix + " PL LV LT CZ SK SI AR JO BY MN KG", u: 3, memo: "Estland macht es umgekehrt wie die baltischen Nachbarn.", src: pk("estonia", "ukraine", "hungary", "austria") }),
   c("chevron", "yellow-black", "IE PT FI LU BR KH IS NO", "Gelbe Pfeile auf Schwarz", "Gelbe Pfeile auf schwarzem Grund. In Südamerika nur in Brasilien, am Mittelmeer nur in Portugal.",
@@ -238,12 +238,12 @@ const stops: VisualClue[] = [
 
 /* ================= Strassenlinien ================= */
 const y = "#f3b71b", w = "#f4f5f2";
-const edges = (color: string, dash?: "none" | "long" | "short" | "square") => [{ x: -0.86, color, dash }, { x: 0.86, color, dash }];
+const edges = (color: string, dash?: LineSpec["dash"]) => [{ x: -0.86, color, dash }, { x: 0.86, color, dash }];
 const lines: VisualClue[] = [
-  c("road-line", "yellow-edge", "ZA BW LS SZ NA IL JO OM AE", "Gelb am Rand, weiss in der Mitte", "Gelbe Randlinien und eine weisse Mittellinie. Im südlichen Afrika fährt man dazu links, im Nahen Osten rechts.",
+  c("road-line", "yellow-edge", "ZA BW LS SZ NA IL PS JO OM AE", "Gelb am Rand, weiss in der Mitte", "Gelbe Randlinien und eine weisse Mittellinie. Im südlichen Afrika fährt man dazu links, im Nahen Osten rechts.",
     { svg: drawRoad([...edges(y), { x: 0, color: w, dash: "long" }]), also: "QA HK NP PS LB EG IN IE GB SG LK BD PK KE", u: 3, src: pk("south-africa", "namibia", "jordan", "oman", "united-arab-emirates") }),
-  c("road-line", "double-yellow", "US BR TW", "Doppelte gelbe Mittellinie", "Zwei gelbe Linien in der Mitte, weisse Randlinien. In Amerika verbreitet, in Europa sehr selten.",
-    { svg: drawRoad([...edges(w), { x: -0.05, color: y }, { x: 0.05, color: y }]), also: "AR CA MX PE CO CL EC BO PY UY GT CR PA DO PR GU MP AS VI NZ FI KR JP PH TH CW ID GL NO GR HK AU ZA LS SZ KE IS VN LA KH QA AE RW SG", u: 2, src: pk("united-states", "brazil", "taiwan") }),
+  c("road-line", "double-yellow", "US CA MX BR TW", "Doppelte gelbe Mittellinie", "Zwei gelbe Linien in der Mitte, weisse Randlinien. In Amerika verbreitet, in Europa sehr selten.",
+    { svg: drawRoad([...edges(w), { x: -0.05, color: y }, { x: 0.05, color: y }]), also: "AR CA MX PE CO CL EC BO PY UY GT CR PA DO PR GU MP AS VI NZ FI KR JP PH TH CW ID GL NO GR HK AU ZA LS SZ KE IS VN LA KH QA AE RW SG", u: 2, src: [...pk("united-states", "brazil", "taiwan"), "https://geotips.net/north-america/"] }),
   c("road-line", "dk-squares", "DK", "Rand aus kleinen weissen Quadraten", "Die Randlinie besteht aus kleinen, dicht gesetzten Quadraten.",
     { svg: drawRoad([...edges(w, "square"), { x: 0, color: w, dash: "long" }]), also: "SE NO EE LT NL IS AX FI", d: 3, u: 3, src: pk("denmark") }),
   c("road-line", "no-yellow", "NO", "Gelbe Mitte, weiss gestrichelter Rand", "Gelbe Mittellinie mit leichtem Orangeton. An kleineren Strassen sind die Randlinien lang gestrichelt.",
@@ -262,6 +262,112 @@ const lines: VisualClue[] = [
     { svg: drawRoad([{ x: 0, color: w, dash: "long" }, { x: -0.62, color: y, dash: "long" }, { x: 0.62, color: y, dash: "long" }]), also: "FI BE", u: 3, src: pk("switzerland", "liechtenstein") }),
   c("road-line", "edge-only", "IT", "Nur Randlinien, keine Mittellinie", "Durchgezogene weisse Randlinien ohne Mittellinie. In Italien sehr häufig.",
     { svg: drawRoad(edges(w)), also: "PA PE TW LK NL DK BE GB IE FR ES PT DE AT SM BR UY CR SE NO CH LI IS", d: 4, u: 1, src: pk("italy", "taiwan", "panama") }),
+];
+
+/**
+ * Länder, in denen die jeweilige Linie auch vorkommen kann. Sie stehen nie als falsche Antwort zur Wahl.
+ * Lieber ein Land zu viel als eine Frage, bei der mehrere Antworten stimmen.
+ */
+const YELLOW_MID = "RW KE TZ US CA MX AR UY BR PE CO CL EC BO PY GT CR PA DO NO FI IS JP KR TW TH PH ID MY KH LA VN IN NP BD PK LK BT IL AE QA OM AU NZ ZA LS SZ TR AL KZ RU MK MN RO IT";
+const ALL_WHITE = "SE DK FI IS EE LV LT PL DE NL BE LU FR MC GB IE ES PT AD IT SM MT CH LI AT CZ SK HU SI HR BA RS ME XK MK AL BG RO GR CY UA RU TR GE AU NZ CL AR UY MY IN BD LK LA SG NP PK PH ID JP KZ KG MN GH NG UG SN TN MG LB TH VN";
+const TIPS = (r: string) => `https://geotips.net/${r}/`, META = (...x: string[]) => x.map((c) => `https://metaguessr.io/en/country/${c}`), GEOM = (...x: string[]) => x.map((c) => `https://www.geometas.com/metas/countries/${c}/`);
+const MARK = wp("Road_surface_marking");
+const mid = (dash?: "none" | "long" | "short" | "gap") => ({ x: 0, color: w, dash });
+const moreLines: VisualClue[] = [
+  c("road-line", "se-dash", "SE", "Kurze weisse Striche am Rand, weisse Mitte", "Beide Ränder sind kurz gestrichelt, die Lücken sind länger als die Striche. Die Mitte ist weiss. In Norwegen sind die Randstriche länger und die Mitte ist gelb.",
+    { svg: drawRoad([...edges(w, "gap"), mid("long")]), also: "DK FI IS EE LV LT NL BE FR ES PT AD SN TN GE", memo: "Kurze Striche, weisse Mitte: Schweden. Gelbe Mitte: Norwegen.", d: 2, u: 3, conf: "high", src: [TIPS("europe"), ...GEOM("sweden"), ...META("SE")] }),
+  c("road-line", "se-bars", "SE", "Randlinie aus schmalen Querbalken", "An grossen Strassen sieht die Randlinie von weitem durchgezogen aus. Von nahem besteht sie aus vielen kurzen Balken. In Dänemark sind es deutliche Quadrate.",
+    { svg: drawRoad([{ x: -0.84, color: w, dash: "square", w: 0.06 }, { x: 0.84, color: w, dash: "square", w: 0.06 }, mid("long")]), also: "DK NO FI EE LV LT IS NL DE", d: 4, u: 2, src: META("SE") }),
+  c("road-line", "is-dash", "IS", "Gestrichelte Ränder, Gras bis an den Asphalt", "Dunkler Asphalt ohne Seitenstreifen, weisse gestrichelte Ränder und weisse Mitte. Das Gras oder Geröll beginnt direkt neben der Linie.",
+    { svg: drawRoad([...edges(w, "short"), mid("long")]), also: "SE DK FI NO EE LV LT NL BE FR ES PT AD", d: 3, u: 2, src: GEOM("iceland") }),
+  c("road-line", "narrow-dash", "NO NL", "Gestrichelte Ränder, gar keine Mittellinie", "Schmale Landstrasse: Nur die Ränder sind weiss gestrichelt, die Mitte bleibt leer. In Norwegen gilt das für Strassen unter 6 Metern Breite, in den Niederlanden für viele kleine Strassen ausserorts.",
+    { svg: drawRoad(edges(w, "short")), also: "SE DK FI IS EE LV LT BE FR DE GB IE ES PT LU", memo: "Berge und Fjord: Norwegen. Platt wie ein Brett: Niederlande.", d: 3, u: 3, src: [...MARK, ...META("NO")] }),
+  c("road-line", "fi-mixed", "FI", "Gelbe Sperrlinie neben weissen Strichen", "Durchgezogene weisse Ränder. In der Mitte weisse Striche und daneben eine gelbe Linie, wo man nicht überholen darf. Finnland ersetzt das Gelb seit 2020 nach und nach durch Weiss.",
+    { svg: drawRoad([...edges(w), { x: -0.05, color: y }, { x: 0.05, color: w, dash: "long" }]), also: "NO AR UY NZ CL JP KR IS KZ RU", memo: "In Norwegen ist die Mitte immer gelb, in Finnland nur beim Überholverbot.", d: 2, u: 3, conf: "high", src: [...MARK, TIPS("europe"), ...META("FI")] }),
+  c("road-line", "ar-mixed", "AR UY", "Gelb für das Überholverbot, Weiss zum Überholen", "In der Mitte eine gelbe Linie und daneben weisse Striche: Nur eine Seite darf überholen. Wo beide dürfen, ist die Mitte weiss gestrichelt. Im übrigen Südamerika ist die Mitte gelb oder, in Chile, meist weiss.",
+    { svg: drawRoad([...edges(w), { x: -0.05, color: y }, { x: 0.05, color: w, dash: "long" }]), also: "FI NO NZ CL JP KR KZ RU", memo: "Weiss und Gelb gemischt: am Río de la Plata.", d: 2, u: 3, conf: "high", src: [...MARK, TIPS("south-america")] }),
+  c("road-line", "nz-mixed", "NZ", "Gelbe Linie neben weissen Strichen, Linksverkehr", "Gelb heisst Überholverbot, weisse Striche heissen Überholen erlaubt. Die Ränder sind weiss. In Australien sind praktisch alle Linien weiss.",
+    { svg: drawRoad([...edges(w), { x: -0.05, color: w, dash: "long" }, { x: 0.05, color: y }]), also: "FI NO AR UY CL JP KR KZ RU TH", memo: "Gelb in der Mitte: Neuseeland. Alles weiss: Australien.", d: 1, u: 3, conf: "high", src: [...MARK, TIPS("oceania")] }),
+  c("road-line", "au-white", "AU", "Alles weiss, Linksverkehr", "Ränder und Mitte sind weiss. Gelbe Mittellinien gibt es nur in den Schneegebieten von New South Wales und Victoria. In Neuseeland ist die Sperrlinie gelb.",
+    { svg: drawRoad([...edges(w), mid("long")]), also: ALL_WHITE + " ZA KE NO BR CO PA PE CA US TW KR", memo: "Australien weiss, Neuseeland gelb.", d: 2, u: 3, conf: "high", src: [...MARK, TIPS("oceania")] }),
+  c("road-line", "cl-white", "CL", "Alles weiss in Südamerika", "Auch die Mitte ist weiss. In fast allen Nachbarländern ist sie bei Gegenverkehr gelb. Ausnahmen gibt es im tiefen Süden Chiles und in den Bergen, dort sind die Linien gelb.",
+    { svg: drawRoad([...edges(w), mid("long")]), also: ALL_WHITE + " NO CO PA PE BR EC MX", memo: "Weiss wie der Schnee der Anden.", d: 2, u: 3, conf: "high", src: [...MARK, TIPS("south-america"), ...META("CL")] }),
+  c("road-line", "latam-yellow", "CO PE EC BO PY PA CR GT DO", "Eine gelbe Mitte, weisse Ränder in Lateinamerika", "Fast ganz Lateinamerika malt die Mitte gelb und die Ränder weiss. Die Linie allein nennt das Land nicht, sie schliesst aber Chile praktisch aus. Danach helfen Masten, Schilder und Landschaft.",
+    { svg: drawRoad([...edges(w), { x: 0, color: y, dash: "long" }]), also: YELLOW_MID + " KG", d: 4, u: 2, conf: "high", src: [TIPS("south-america"), TIPS("north-america")] }),
+  c("road-line", "fr-wide", "FR", "Sehr lange Striche am Rand", "Die Randlinie besteht aus langen, weit auseinander liegenden Strichen. So lange Randstriche gibt es sonst nirgends in Europa. Auf Korsika sind sie kürzer.",
+    { svg: drawRoad([...edges(w, "wide"), mid("short")]), also: "ES AD MC LU BE TN SN SE CH", memo: "Lang wie eine Baguette.", d: 2, u: 3, conf: "high", src: [...GEOM("france"), TIPS("europe"), ...META("FR")] }),
+  c("road-line", "fr-offset", "FR", "Mittelstriche aus zwei versetzten Blöcken", "Jeder Strich besteht aus zwei Teilen, die leicht gegeneinander verschoben sind. Das gibt es nur in Frankreich, man sieht es aber nur ab und zu.",
+    { svg: drawRoad([...edges(w, "wide"), { x: 0, color: w, dash: "offset", w: 0.034 }]), also: "MC", d: 3, u: 2, src: [...META("FR"), TIPS("europe")] }),
+  c("road-line", "ie-yellow", "IE", "Gelb gestrichelter Rand, weisse Mitte", "Kurze gelbe Striche am Strassenrand und eine weisse Mitte. Dazu Linksverkehr. Im Vereinigten Königreich ist die Randlinie weiss.",
+    { svg: drawRoad([...edges(y, "short"), mid("long")]), also: "ZA BW NA LS SZ SG", memo: "Gelbe Striche und grüne Hecken: Irland.", d: 1, u: 3, conf: "high", src: [...MARK, TIPS("europe"), "https://knowt.com/flashcards/b63192bc-0163-4bc8-bab4-d23edb538c53"] }),
+  c("road-line", "gb-studs", "GB", "Reflektoren zwischen den Mittelstrichen", "In den Lücken der weissen Mittellinie sitzen kleine Reflektoren, die «Katzenaugen». Vor Gefahren werden die Striche länger und die Lücken kürzer.",
+    { svg: drawRoad([...edges(w), mid("long")], { studs: true }), also: "IE AU NZ ZA IL SG MY MT CY LK US MX JP BR KR TW", memo: "Katzenaugen sind eine britische Erfindung.", d: 2, u: 3, conf: "high", src: [TIPS("europe"), ...MARK, ...wp("Cat's_eye_(road)")] }),
+  c("road-line", "gr-double", "GR", "Doppelte weisse Mittellinie", "Zwei weisse Linien in der Mitte sind in Griechenland sehr häufig, auch auf kleineren Strassen. In Mitteleuropa steht dort meist nur eine Linie.",
+    { svg: drawRoad([...edges(w), { x: -0.05, color: w }, { x: 0.05, color: w }]), also: "BG CY GB IE MT ES PT IT PL RO HU TR AU ZA NA BW LS SZ IN LK SG MY KG KZ RU UA BD GH NG UG TN SN AL MK RS HR ME GE TH LA MN", d: 3, u: 2, src: [TIPS("europe")] }),
+  c("road-line", "my-double", "MY", "Doppelt weiss in der Mitte, Palmen am Rand", "Auf zweispurigen Strassen in Malaysia liegt oft eine doppelte weisse Mittellinie. Die Ränder sind weiss. In Thailand und Kambodscha ist die Mitte meist gelb.",
+    { svg: drawRoad([...edges(w), { x: -0.05, color: w }, { x: 0.05, color: w }]), also: "ID SG IN LK BD NP PK LA TH AU NZ GB IE MT CY GR BG ES PT IT PL RO HU TR ZA NA BW LS SZ KG KZ RU UA GH NG UG TN SN AL MK RS HR ME GE MN", d: 3, u: 2, src: META("MY") }),
+  c("road-line", "my-bars", "MY", "Dicke gelbe Querbalken auf der Strasse", "Breite gelbe Balken quer zur Fahrt sollen bremsen, zum Beispiel vor Schulen und Kreuzungen. Diese dicken Balken sieht man fast nur in Malaysia.",
+    { svg: drawRoad([...edges(w), mid("long")], { bars: y }), also: "SG ID TH IN LK PH GB IE AU", d: 2, u: 3, src: META("MY") }),
+  c("road-line", "asia-white", "IN BD LK LA MY JP ID", "Alles weiss in Asien", "Mitte und Ränder sind weiss, in Indien fehlen die Ränder oft ganz. In Thailand, Kambodscha, Vietnam, Südkorea und Taiwan ist die Mitte bei Gegenverkehr gelb. In Japan ist nur die Sperrlinie gelb, in Indonesien sind es grosse Strassen.",
+    { svg: drawRoad([...edges(w), mid("long")]), also: ALL_WHITE + " NO KE ZA CO PA PE BR KR TW KH", d: 3, u: 3, conf: "high", src: [TIPS("asia"), ...GEOM("indonesia"), ...MARK] }),
+  c("road-line", "asia-yellow", "TH KH KR", "Gelbe Mitte, weisse Ränder in Asien", "Die Mitte ist gelb, die Ränder sind weiss. In Südkorea ist die Mitte bei Gegenverkehr immer gelb. Laos, Malaysia, Indien und Bangladesch malen dagegen weiss.",
+    { svg: drawRoad([...edges(w), { x: 0, color: y }]), also: YELLOW_MID, d: 3, u: 3, conf: "high", src: [TIPS("asia"), ...MARK] }),
+  c("road-line", "jp-yellow", "JP", "Durchgezogen gelb heisst Überholverbot", "Die Mitte ist gelb und durchgezogen, die Ränder sind weiss, man fährt links. Wo man überholen darf, sind die Striche in Japan weiss.",
+    { svg: drawRoad([...edges(w), { x: 0, color: "#f0a01c" }]), also: YELLOW_MID, d: 3, u: 2, conf: "high", src: MARK }),
+  c("road-line", "vn-bare", "VN", "Gelbe Mitte, keine Randlinien", "In der Mitte gelbe Striche, am Rand gar nichts. In Thailand und Südkorea sind die Ränder weiss bemalt.",
+    { svg: drawRoad([{ x: 0, color: y, dash: "long" }]), also: YELLOW_MID + " KG", d: 2, u: 3, src: [TIPS("asia")] }),
+  c("road-line", "af-white", "GH NG UG ST", "Alles weiss in Afrika", "Mitte und Ränder sind weiss. Das schliesst Kenia und Ruanda aus, dort ist die Mitte gelb, und auch das südliche Afrika mit gelben Rändern. In Ghana und Nigeria fährt man rechts, in Uganda links. In São Tomé und Príncipe hat nur die Hauptinsel Linien.",
+    { svg: drawRoad([...edges(w), mid("long")]), also: ALL_WHITE + " NO CO PA PE BR KR TW KH", d: 2, u: 3, conf: "high", src: [TIPS("africa"), ...META("GH")] }),
+  c("road-line", "sn-dash", "SN TN", "Auch die Ränder sind gestrichelt", "Weisse Striche in der Mitte und an beiden Rändern, wie in Frankreich. In Ghana, Nigeria und Kenia sind die Ränder durchgezogen.",
+    { svg: drawRoad([...edges(w, "short"), mid("long")]), also: "FR SE DK FI IS NO EE LV LT NL BE ES PT AD MC LU MG", d: 2, u: 3, conf: "high", src: [TIPS("africa")] }),
+  c("road-line", "ke-yellow", "KE", "Gelbe Mitte und Linksverkehr in Afrika", "Die Ränder sind durchgezogen weiss, die Mitte ist gelb, gestrichelt oder durchgezogen. Ruanda malt gleich, dort fährt man aber rechts. Uganda hat weisse Linien.",
+    { svg: drawRoad([...edges(w), { x: 0, color: y }]), also: YELLOW_MID, memo: "Gelbe Mitte: links Kenia, rechts Ruanda.", d: 2, u: 3, conf: "high", src: [TIPS("africa"), ...META("KE")] }),
+  c("road-line", "ua-bare", "UA PL", "Weisse Mitte, Randlinie fehlt oft", "Nur die Mitte ist gestrichelt. Randlinien gibt es auf kleineren Strassen oft nicht. In der Ukraine ist der Asphalt dazu häufig geflickt und uneben.",
+    { svg: drawRoad([mid("long")]), also: ALL_WHITE + " NO", d: 4, u: 1, conf: "high", src: [TIPS("europe")] }),
+  c("road-line", "zebra-yw", "KZ RU KG", "Fussgängerstreifen in Weiss und Gelb", "Zwischen den weissen Balken liegen gelbe. In Russland, Kasachstan und Kirgistan sieht man das oft. In der Schweiz sind die Streifen ganz gelb.",
+    { svg: drawRoad([mid("none")], { zebra: [w, y] }), also: "UA GE MN BG RS TR LV LT EE KR IL AR BR", memo: "Gelb und Weiss im Wechsel: im Osten, wo man Kyrillisch schreibt.", d: 2, u: 3, src: META("KZ") }),
+  c("road-line", "kerb-bw", "MY SG IN", "Randsteine schwarz und weiss bemalt", "Der Randstein ist abwechselnd schwarz und weiss. In Malaysia und Singapur ist das sehr häufig, in indischen Städten auch, dort manchmal gelb und schwarz.",
+    { svg: drawRoad([mid("long")], { kerb: [INK, w] }), also: "ID LK TH BD PK NP AE JO OM QA PS IL LB KE GH NG UG RW ZA BW NA KZ KG RU UA GE MN PH KH VN LA BT BR MX TN SN TR GB MT KR CO PE", d: 3, u: 2, conf: "high", src: [TIPS("asia"), ...META("MY")] }),
+];
+
+/* ================= Schilderpfosten ================= */
+const posts: VisualClue[] = [
+  c("sign", "post-bw", "MY IN LK BT JO AE GH", "Schilderpfosten schwarz-weiss gestreift", "Der Pfosten unter dem Verkehrsschild ist abwechselnd schwarz und weiss. In Malaysia fast überall, häufig auch in Indien, Sri Lanka, Bhutan, Jordanien, den Emiraten und den Städten Ghanas.",
+    { svg: drawPost([INK, WHITE]), also: "JO AE OM QA PS IL LB SG BD NP PK BT KE UG RW NG ZA BW NA LS SZ NZ TH KH LA ID VN PH MN BR", d: 2, u: 3, conf: "high", src: [...META("MY", "IN", "GH", "BT"), TIPS("asia")] }),
+  c("sign", "post-blue", "FI SE EE", "Schilderpfosten blau-weiss gestreift", "Blaue und weisse Ringe am Pfosten, oft auf Verkehrsinseln unter dem blauen Pfeil. In Finnland, Schweden und Estland.",
+    { svg: drawPost([BLUE, WHITE], { low: true }), also: "LV LT NO DK IS", memo: "Blau und Weiss: rund um die Ostsee.", d: 2, u: 3, conf: "high", src: [...META("FI"), ...GEOM("estonia")] }),
+  c("sign", "post-ph", "PH", "Schilderpfosten rot, orange oder gelb", "Die Pfosten der Verkehrsschilder sind kräftig gestrichen, oft ganz in Rot, Orange oder Gelb.",
+    { svg: drawPost(["#e08a1e"]), also: "ID TH VN KH MX PE CO GT DO AU BE", d: 3, u: 2, src: META("PH") }),
+  c("sign", "post-be", "BE", "Orange Schilderpfosten", "Die Pfosten der Verkehrsschilder sind in Belgien oft orange gestrichen.",
+    { svg: drawPost(["#e8842a"]), also: "PH", memo: "Orange Pfosten vor rotem Backstein: Belgien.", d: 2, u: 3, src: META("BE") }),
+  c("sign", "post-yb", "BW", "Schilderpfosten schwarz-gelb gestreift", "Die Pfosten sind abwechselnd schwarz und gelb. Auch Randsteine und Leitplanken sind in Botswana oft gestreift.",
+    { svg: drawPost([INK, YELLOW]), also: "ZA NA LS SZ KE UG NG", memo: "Gestreift wie eine Wespe: Botswana.", d: 2, u: 3, src: META("BW") }),
+  c("sign", "post-foot", "KZ TH", "Weisser Schilderpfosten mit schwarzem Fuss", "Der Pfosten ist weiss, nur das unterste Stück ist schwarz. In Thailand fährt man links, in Kasachstan rechts.",
+    { svg: drawPost([WHITE, WHITE, WHITE, WHITE, WHITE, WHITE, INK, INK]), also: "RU UA KG GE MN LA KH VN MY ID BT", d: 3, u: 2, src: [TIPS("asia")] }),
+  c("sign", "post-rw", "VN", "Schilderpfosten rot-weiss gestreift", "Der Pfosten unter dem Schild ist abwechselnd rot und weiss. In Malaysia und Indien ist er schwarz-weiss.",
+    { svg: drawPost([RED, WHITE]), also: "GH KH LA TH ID NP BD PK CN BR AR PE CO BO EC PH KE UG", d: 2, u: 3, src: [TIPS("asia")] }),
+  c("sign", "post-bo", "BO", "Schilder auf Holzpfosten", "In Bolivien stehen die Verkehrsschilder auf Pfosten aus Holz. Die Farben der Schilder sind uneinheitlich.",
+    { svg: drawPost(["#8a6440"]), also: "PY UY AR BR PE CL EC CO US CA NZ AU SE FI NO MG RU", d: 4, u: 2, src: [TIPS("south-america")] }),
+  c("sign", "frame-dk", "DK", "Rohr läuft um die Tafel herum", "Ein gebogenes Rohr bildet einen Rahmen rund um das Schild. Diese Halterung gibt es nur in Dänemark.",
+    { svg: drawPost([], { frame: true }), also: "", d: 2, u: 3, src: META("DK") }),
+  c("sign", "mk", "MK", "Gelbe Wegweiser in zwei Schriften", "Schwarze Schrift auf Gelb, oben kyrillisch und unten lateinisch. Serbien hat ähnliche Tafeln, Bulgarien und Griechenland haben andere Farben.",
+    { svg: drawPost([], { text: ["Центар", "Centar"] }), also: "RS BA ME XK", d: 3, u: 3, src: META("MK") }),
+];
+
+/* ================= Weitere Poller ================= */
+const morePosts: VisualClue[] = [
+  c("bollard", "se", "SE", "Schwarzes Feld, grauer Reflektor", "Weisser Pfosten mit schwarzem Rechteck und grauem Reflektor. Bei Kreuzungen ist der Reflektor manchmal orange.",
+    { svg: drawBollard({ shape: "wedge", marks: [band(0.13, 0.22, INK), rect(0.17, 0.14, SOFT, 0.34)] }), also: "FI NO DE LU CH LI AT EE LV LT RU KZ BE BR IL KR UA", d: 3, u: 2, conf: "high", src: [TIPS("europe"), ...GEOM("sweden")] }),
+  c("bollard", "no", "NO", "Dünn und gebogen, schräges schwarzes Feld", "Schmaler, leicht gebogener Pfosten. Der Reflektor sitzt in einem schwarzen Feld mit schrägen Kanten.",
+    { svg: drawBollard({ shape: "baton", marks: [band(0.12, 0.22, INK, 0.22), rect(0.17, 0.12, SOFT, 0.4)] }), also: "SE FI DE LU CH EE LV LT RU KZ BE IL KR UA", d: 3, u: 2, src: META("NO") }),
+  c("bollard", "ee", "EE LV", "Vorne ein Rechteck, hinten zwei Punkte", "Schlanker weisser Pfosten. Auf der Vorderseite ein rechteckiger Reflektor, auf der Rückseite zwei runde. In Estland ist er rund, in Lettland eher dünn und flach.",
+    { svg: drawBollard({ shape: "baton", marks: [band(0.12, 0.2, INK), rect(0.16, 0.12, "#f6f7f7", 0.4)], back: [band(0.12, 0.2, INK), circ(0.18, 0.026, "#f6f7f7"), circ(0.27, 0.026, "#f6f7f7")] }), also: "ES AD IL SE FI NO DE LU CH LT PT JP", memo: "Zwei Punkte im Rücken: Baltikum.", d: 3, u: 3, conf: "high", src: GEOM("estonia", "latvia") }),
+  c("bollard", "lt", "LT", "Vorne orange, hinten weiss", "Keilförmiger Pfosten mit orangem Reflektor vorne und weissem hinten.",
+    { svg: drawBollard({ shape: "wedge", marks: [band(0.12, 0.22, INK, 0.1), rect(0.16, 0.14, ORANGE, 0.36)], back: [band(0.12, 0.22, INK, -0.1), rect(0.16, 0.14, "#f6f7f7", 0.36)] }), also: "ES AD CL CZ SK LV EE SE PT DK HU HR RU UA PL", d: 3, u: 3, src: GEOM("lithuania") }),
+  c("bollard", "be", "BE", "Vorne gelber, hinten weisser Reflektor", "Weisser Pfosten ohne schwarzes Band. Vorne sitzt ein gelber Reflektor, hinten ein weisser. In den Niederlanden ist der vordere rot.",
+    { svg: drawBollard({ shape: "wedge", marks: [rect(0.13, 0.13, "#ffc81c", 0.42)], back: [rect(0.13, 0.13, SOFT, 0.42)] }), also: "DK ES AD CL MX NZ LU", d: 2, u: 3, src: META("BE") }),
+  c("bollard", "kg-stripe", "KG", "Schräger schwarzer Streifen oben", "Weisser Pfosten, nahe der Spitze ein schräger schwarzer Streifen.",
+    { svg: drawBollard({ shape: "block", marks: [band(0.12, 0.12, INK, 0.2)] }), also: "KZ RU GE UA IT AL SM DE LU IL KR MN", d: 4, u: 2, src: META("KG") }),
 ];
 
 /* ================= Strommasten ================= */
@@ -302,6 +408,12 @@ const poles: VisualClue[] = [
     { svg: drawPole("striped-base"), also: "PS JO TH KH ID LB IN BD VN MY PH", d: 3, src: PO }),
   c("pole", "jp", "JP", "Gelb-schwarze Matte um den Mast", "Runder Betonmast mit einer gelb-schwarzen, geriffelten Matte im unteren Teil. Sie ist kürzer als die Markierung in Taiwan und Südkorea.",
     { svg: drawPole("pad"), also: "TW KR", d: 3, u: 3, src: PO }),
+  c("pole", "rw", "RW", "Lampenmast mit blauem Fuss", "An grossen Strassen in Ruanda ist der untere Teil der Strassenlampen oft blau gestrichen.",
+    { svg: drawPole("blue-base"), also: "KE UG", d: 3, u: 2, src: ["https://geotips.net/africa/"] }),
+  c("pole", "qa", "QA", "T-förmiger Mast mit kleinem Querträger darunter", "Oben ein breiter Querträger, etwas tiefer ein zweiter, kürzerer. Diese Form ist in Katar häufig.",
+    { svg: drawPole("double-t"), also: "AE OM JO IL PS LB US CA AU NZ ZA PH TR KE UG GH NG MX", d: 4, u: 2, src: ["https://geotips.net/asia/"] }),
+  c("pole", "in", "IN", "Eckiger Beton mit Dreizack oben", "Viereckiger, schlanker Betonmast. Oben trägt ein Dreizack aus Metall drei Isolatoren. Das ist der häufigste Mast in Indien, je nach Bundesstaat gibt es aber andere.",
+    { svg: drawPole("trident-concrete"), also: "UY AR BR PY BD NP PK LK BT AU NZ ZA TH", d: 3, u: 3, src: ["https://metaguessr.io/en/country/IN"] }),
   c("pole", "uy", "UY", "Dreizack mit drei Isolatoren", "Holzmast, dessen Spitze wie ein Dreizack aussieht: drei Isolatoren zeigen nach oben.",
     { svg: drawPole("trident"), also: "AR BR PY AU NZ ZA", memo: "Neptuns Dreizack am Río de la Plata.", u: 3, src: PO }),
   c("pole", "ar", "AR", "Runder Beton, drei versetzte Arme", "Runder Betonmast mit drei kurzen Armen, die abwechselnd nach links und rechts zeigen. Oft stehen zwei Masten nebeneinander.",
@@ -492,6 +604,7 @@ const sw = (id: string, countries: string, word: string, expl: string, src: stri
 const words: VisualClue[] = [
   sw("utca", "HU", "utca", "Ungarisch für Strasse. Grössere Strassen heissen «út».", pk("hungary"), { u: 3, d: 1, also: "RO SK RS" }),
   sw("via", "IT SM", "via", "Italienisch für Strasse. Steht auch im Tessin auf den Schildern.", pk("italy"), { also: "CH", u: 3, d: 1 }),
+  sw("triq", "MT", "triq", "Maltesisch für Strasse. Steht auf fast jedem Strassenschild, auch wenn sonst vieles auf Englisch ist.", ["https://metaguessr.io/en/country/MT"], { u: 3, d: 1 }),
   sw("ul-ru", "RU BG", "улица (ул.)", "Russisch und Bulgarisch für Strasse. Die Ukraine schreibt вулиця.", pk("russia"), { also: "MK RS KZ KG BY UA MN BA EE LV", u: 3 }),
   sw("vul", "UA", "вулиця (вул.)", "Ukrainisch für Strasse. Das в am Anfang unterscheidet es vom Russischen.", pk("russia", "ukraine"), { also: "BY", u: 3, memo: "Ein в mehr als in Russland." }),
   sw("barangay", "PH", "Barangay (Brgy.)", "So heisst auf den Philippinen die kleinste Gemeinde-Einheit. Das Wort steht auf Ortsschildern, Gemeindehallen und in Adressen, oft kurz als «Brgy.».", wp("Barangay"), { u: 3, d: 1, conf: "high", memo: "Brgy. auf dem Schild: Philippinen." }),
@@ -499,4 +612,4 @@ const words: VisualClue[] = [
   sw("safaricom", "KE", "Safaricom", "Kenianische Mobilfunkfirma. Fast jeder grössere Ort hat einen Laden mit diesem Namen, unter den Ländern dieser App nur in Kenia.", ["https://issuu.com/brian7359/docs/geoguessrgazette_final"], { u: 3, d: 1 }),
 ];
 
-export const VISUAL: VisualClue[] = [...bollards, ...plates, ...chevrons, ...crossing, ...warning, ...stops, ...lines, ...poles, ...taxis, ...cars, ...scripts, ...words];
+export const VISUAL: VisualClue[] = [...bollards, ...plates, ...chevrons, ...crossing, ...warning, ...stops, ...lines, ...moreLines, ...posts, ...morePosts, ...poles, ...taxis, ...cars, ...scripts, ...words];
