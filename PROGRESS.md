@@ -60,7 +60,7 @@
 - Vale (29.12.2026): Zuerst die Lücken in 14 Ländern füllen, die im Spiel oft vorkommen, ohne Plonk It als Quelle.
 - Vale (29.12.2026): Die Schwierigkeitsstufen wirkten bei den Ländern kaum. Seit 0.16.2 stehen 4, 8, 16 oder alle Länder zur Wahl, auch wenn es nicht genug ähnliche gibt (dann füllen andere auf). Fehlen auf «Schwer» sichere falsche Antworten, gilt die ganze Karte. «Leicht» fragt eindeutige Merkmale häufiger, «Schwer» und «Profi» die kniffligen. «Auto» beginnt beim Lernen mit 4 Ländern statt mit 8. Die Stufe ist auch auf der Startseite wählbar.
 - Vale (29.12.2026): Länder lernt man nur noch über die ganze Welt oder einen Kontinent. Tippt man ein Land an, stehen dort seine Merkmale, aber kein Lernen, Quiz oder Duell mehr. Der Tab «Regionen» bleibt, wie er ist, weil dort immer ein einzelnes Land gelernt wird.
-- **Ähnliche Länder** (seit 0.17.0, `src/engine/similar.ts`): bekannte Doppelgänger zählen am meisten, dann gemeinsame Merkmale (Poller, Masten, Linien, Schrift, Schilder), Verwandtschaft und Entfernung. Danach richten sich die Länder zur Wahl und die fünf Länder einer Lernrunde. Bei einem Kontinent stehen nur Länder von dort zur Wahl. Sind dort weniger als drei sicher falsch, füllen ähnliche von anderswo auf vier auf. In kleinen Kontinenten unterscheiden sich die Stufen darum weniger.
+- **Ähnliche Länder** (seit 0.17.0, `src/engine/similar.ts`): bekannte Doppelgänger zählen am meisten, dann gemeinsame Merkmale (Poller, Masten, Linien, Schrift, Schilder), Verwandtschaft und Entfernung. Danach richten sich die Länder zur Wahl und die fünf Länder einer Lernrunde. Bei einem Kontinent stehen nur Länder von dort zur Wahl (Vale, 29.12.2026, streng seit 0.17.1). Sind dort weniger als zwei Länder sicher falsch, steht der ganze Kontinent zur Wahl. Merkmale, die fast überall auf dem Kontinent gelten, kommen nur bei «Welt» vor. In kleinen Kontinenten unterscheiden sich die Stufen darum weniger.
 
 ## Unsicher oder offen
 
@@ -138,7 +138,7 @@ Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfs
 
 ## Nächste Schritte
 
-1. Vale testet Version 0.17.0.
+1. Vale testet Version 0.17.1.
 2. Fotos statt Zeichnungen für die restlichen Regionen, vor allem Mastköpfe in Japan, Indien und Brasilien und US-Kennzeichen. Bei Wikimedia nur über Kategorien und mit etwa einer Anfrage pro Minute.
 3. Mehr Merkmale für Länder mit wenigen: Lesotho (2), Guatemala, Dominikanische Republik, Dänemark, Nigeria und Ruanda (je 4).
 4. Rest von Phase 2 und Phase 3 nach dem Master-Prompt.

@@ -38,6 +38,9 @@ export function isSafeDistractor(clue: ClueRef, country: string, knownIn: Map<st
   return COMPLETE_CATEGORIES.includes(clue.category) || !!knownIn.get(clue.category)?.has(country);
 }
 
+/** Lohnt sich das Merkmal in diesem Kontinent? Kommt es fast überall dort vor, gibt es nichts zu unterscheiden. */
+export const tellsApart = (clue: ClueRef, area: string[]): boolean => area.filter((c) => !appliesTo(clue, c)).length >= 2;
+
 export const photosFrom = (clue: Pick<Clue, "media">, country?: string) => clue.media.filter((m) => m.kind === "photo" && (!country || m.country === country));
 
 const cache = new WeakMap<ClueRef[], Map<string, Set<string>>>();
@@ -60,7 +63,7 @@ export function inLessons(clue: ClueRef, country: string, clues: ClueRef[]): boo
   return n < 3;
 }
 
-type BuildInput = { clue: ClueRef; country: string; level: Level; countries: Country[]; clues: ClueRef[]; confusedWith?: string[]; /** Land, das als Antwort zur Wahl stehen soll, sofern es sicher falsch ist. */ include?: string; /** Gewähltes Gebiet: Zuerst stehen diese Länder zur Wahl. */ only?: string[]; shot?: number; random: Random };
+type BuildInput = { clue: ClueRef; country: string; level: Level; countries: Country[]; clues: ClueRef[]; confusedWith?: string[]; /** Land, das als Antwort zur Wahl stehen soll, sofern es sicher falsch ist. */ include?: string; /** Gewählter Kontinent: Nur diese Länder stehen zur Wahl. */ only?: string[]; shot?: number; random: Random };
 
 export function buildQuestion(q: BuildInput): Question | null {
   const base = { clueId: q.clue.id, country: q.country, level: q.level, shot: q.shot ?? q.random() };
@@ -74,10 +77,11 @@ export function buildQuestion(q: BuildInput): Question | null {
   // Auf jeder Stufe stehen die ähnlichsten Länder zur Wahl. Die Stufe bestimmt, wie viele Länder es sind.
   const near = new Map(safe.map((c) => [c.code, closeness(home, c, q.clues) + (q.confusedWith?.includes(c.code) ? 7 : 0) + (c.coverage === "full" ? 1 : 0)]));
   const ranked = safe.sort((a, b) => near.get(b.code)! - near.get(a.code)!);
-  // Im gewählten Kontinent zählen nur Länder von dort. Sind dort weniger als drei sicher falsch, füllen die ähnlichsten von anderswo auf vier auf.
-  const inside = ranked.filter((c) => q.only?.includes(c.code));
-  const from = !q.only ? ranked : inside.length >= MAP_CHOICES[1] - 1 ? inside : [...inside, ...ranked.filter((c) => !inside.includes(c))].slice(0, MAP_CHOICES[1] - 1);
+  // Ist ein Kontinent gewählt, stehen nur Länder von dort zur Wahl, nie eines von anderswo.
+  const from = q.only ? ranked.filter((c) => q.only!.includes(c.code)) : ranked;
   const wrong = [...from.filter((c) => c.code === q.include), ...from.filter((c) => c.code !== q.include)].slice(0, wanted).map((c) => c.code);
+  // Zu wenige sicher falsche Länder im Kontinent: Dann steht der ganze Kontinent zur Wahl, wie sonst die ganze Karte. Jedes Land mit dem Merkmal zählt.
+  if (q.only && wrong.length < 2) return tellsApart(q.clue, q.only) ? { ...base, options: shuffle([...q.only], q.random), answer: q.country } : null;
   if (wrong.length < 2) return null;
   // Auf «Schwer» wäre eine Handvoll Länder zu leicht: Dann steht die ganze Karte zur Wahl. In einem kleinen Kontinent sind es alle dort.
   if (q.level === 3 && !q.only && wrong.length < MAP_CHOICES[2]) return null;
