@@ -1,3 +1,4 @@
+import { TERRITORIES } from "../content/countries";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Clue, Country } from "../content/types";
@@ -66,7 +67,7 @@ describe("Falschantworten", () => {
     const share = (level: Level, n: number) => { const all = sizes(level); return all.filter((x) => x === n).length / all.length; };
     expect(share(1, 4)).toBeGreaterThan(0.95);
     expect(share(2, 8)).toBeGreaterThan(0.95);
-    expect(share(3, 16)).toBeGreaterThan(0.9);
+    expect(share(3, 16)).toBeGreaterThan(0.85);
     expect(sizes(3).every((n) => n === 0 || n >= 9)).toBe(true);
     expect(share(4, 0)).toBe(1);
   });
@@ -188,6 +189,11 @@ describe("Runde", () => {
       expect(foreign.every((q) => q.options.includes("BR"))).toBe(true);
     }
   });
+  it("enthält nur Staaten, keine Gebiete, die zu einem anderen Staat gehören", () => {
+    const codes = countries.map((c) => c.code), all = JSON.stringify([countries, clues]);
+    for (const x of TERRITORIES) { expect(codes).not.toContain(x); expect(all.includes(`"${x}"`), x).toBe(false); }
+    expect(countries.filter((c) => c.continent === "oceania").map((c) => c.code).sort()).toEqual(["AU", "NZ"]);
+  });
   it("enthält weder Landesvorwahlen noch Postleitzahlen", () => {
     const regions = JSON.parse(readFileSync("src/generated/regions.json", "utf8")).clues as { category: string }[];
     expect([...clues, ...regions].filter((c) => ["phone-code", "postal"].includes(c.category))).toEqual([]);
@@ -272,7 +278,7 @@ describe("Auswahl nach dem Vorbild der Profis", () => {
   });
   it("zeigt jedes Car Meta als Zeichnung, dazu eine Fassung mit markiertem Merkmal", () => {
     const cars = clues.filter((x) => x.category === "car"), pictures = cars.map((c) => c.media.find((m) => m.kind === "svg"));
-    expect(cars.length).toBeGreaterThan(30);
+    expect(cars.length).toBeGreaterThan(20);
     for (const [i, m] of pictures.entries()) { expect(m?.src, cars[i].id).toBeTruthy(); expect(m?.marked, cars[i].id).toBeTruthy(); expect(m?.marked).not.toBe(m?.src); }
   });
   it("stellt Indien, Nepal und Bangladesch einander gegenüber", () => {
@@ -288,7 +294,7 @@ describe("Auswahl nach dem Vorbild der Profis", () => {
         const qs = [1, 2, 3, 4, 5, 6, 7, 8].flatMap((n) => planSession({ mode: "quiz", countries: area, area }, { countries, clues }, p, NOW, seeded(n)).flatMap((s) => (s.kind === "question" ? [s.question] : [])));
         expect(qs.length, `${continent} ${level}`).toBe(80);
         for (const q of qs) {
-          expect(q.options.length, q.clueId).toBeGreaterThanOrEqual(3);
+          expect(q.options.length, q.clueId).toBeGreaterThanOrEqual(Math.min(3, area.length));
           expect(q.options.every((o) => area.includes(o)), `${continent} ${level} ${q.options.join()}`).toBe(true);
         }
         for (const q of qs) if (q.options.length < area.length) expect(q.options.filter((o) => appliesTo(clue(q.clueId), o))).toEqual([q.country]);
