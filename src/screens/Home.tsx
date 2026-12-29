@@ -3,6 +3,7 @@ import type { Category, Continent } from "../../content/types";
 import { CATEGORIES, clueRef, CLUES, COUNTRIES, country, isClue } from "../data";
 import { inLessons } from "../engine/questions";
 import { studyGroup } from "../engine/similar";
+import { mistakes, practice } from "../engine/session";
 import { isDue } from "../engine/srs";
 import { t } from "../i18n";
 import { WorldMap } from "../map/WorldMap";
@@ -39,6 +40,7 @@ export function Home({ selected }: { selected?: string }) {
     const rank = (code: string) => { const m = mastery.get(code)!; return (due.get(code) ?? 0) * 20 + (m.learned && m.learned < m.total ? 60 - m.percent / 2 : 0) + (start.includes(code) ? 25 : 0) + Math.min(12, m.total); };
     return studyGroup(inArea, rank, CLUES);
   };
+  const wrong = useMemo(() => mistakes(progress, inArea.map((c) => c.code), CLUES, category || undefined), [progress, area, category]);
   const cat = category || undefined, scope = area === "all" ? undefined : inArea.map((c) => c.code);
 
   return (
@@ -60,6 +62,7 @@ export function Home({ selected }: { selected?: string }) {
             <button type="button" className="btn btn-main" disabled={!inArea.length} onClick={() => play({ mode: "learn", countries: best(), category: cat, area: scope })}>{t.home.continue}</button>
             <button type="button" className="btn btn-alt" disabled={!inArea.length} onClick={() => play({ mode: "quiz", countries: inArea.map((c) => c.code), category: cat, area: scope })}>{t.home.quiz}</button>
           </div>
+          {wrong.length > 0 && <button type="button" className="btn btn-alt" onClick={() => play({ ...practice(wrong, scope), category: cat })}>{t.home.mistakes(wrong.length)}</button>}
           <LevelPicker short />
           <div className="dock-foot">
             <span>{t.home.summary(started, inArea.length)}</span>

@@ -1,16 +1,18 @@
 import { useMemo } from "react";
-import { CLUES, country } from "../data";
-import { band, countryMastery } from "../engine/mastery";
+import { clueRef, CLUES, country } from "../data";
+import { band, cardKey, countryMastery } from "../engine/mastery";
 import type { Progress } from "../engine/progress";
-import type { SessionConfig } from "../engine/session";
+import { practice, type SessionConfig } from "../engine/session";
 import { t } from "../i18n";
 import { WorldMap } from "../map/WorldMap";
 import { allMastery, BAND_COLOR, masteryPaint } from "../ui/colors";
+import { ClueMedia, pickPhoto } from "../ui/ClueMedia";
 import { useApp } from "../ui/state";
 
+export type Missed = { country: string; clueId: string; given: string };
 const STEPS = [[20, "orange"], [40, "yellow"], [60, "lime"], [80, "green"], [100, "gold"]] as const;
 
-export function Result({ config, before, score, best, right, asked }: { config: SessionConfig; before: Progress; score: number; best: number; right: number; asked: number }) {
+export function Result({ config, before, score, best, right, asked, missed }: { config: SessionConfig; before: Progress; score: number; best: number; right: number; asked: number; missed: Missed[] }) {
   const { progress, play, back } = useApp();
   const { changes, paint, focus } = useMemo(() => {
     const now = new Date();
@@ -40,8 +42,14 @@ export function Result({ config, before, score, best, right, asked }: { config: 
           <li key={c.code}><i style={{ background: BAND_COLOR[band(c.to.percent, c.to.learned) as keyof typeof BAND_COLOR] }} /><span>{country(c.code).name}</span><b>{c.from.percent}% → {c.to.percent}%</b></li>
         ))}</ul>
         {goal && <p className="goal">{t.result.goal(goal.n, country(goal.code).name, t.result.bands[goal.name])}</p>}
+        {missed.length > 0 && <>
+          <h2>{t.result.missed}</h2>
+          <button type="button" className="btn btn-main" onClick={() => play(practice(missed.map((m) => cardKey(m.country, m.clueId)), config.area), true)}>{t.result.practice(missed.length)}</button>
+          <ul className="missed">{missed.map((m) => { const clue = clueRef(m.clueId); return (
+            <li key={cardKey(m.country, m.clueId)}><ClueMedia clue={clue} alt="" small photo={pickPhoto(clue, m.country, 0)} /><span><b>{country(m.country).name}</b>{clue.title}<small>{t.result.tapped(country(m.given).name)}</small></span></li>); })}</ul>
+        </>}
         <div className="dock-main">
-          <button type="button" className="btn btn-main" onClick={() => play(config, true)}>{t.result.again}</button>
+          <button type="button" className={missed.length ? "btn btn-alt" : "btn btn-main"} onClick={() => play(config, true)}>{t.result.again}</button>
           <button type="button" className="btn btn-alt" onClick={back}>{t.result.toMap}</button>
         </div>
       </section>
