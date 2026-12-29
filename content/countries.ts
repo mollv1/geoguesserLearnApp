@@ -156,7 +156,7 @@ const ALL: Row[] = [
 ];
 
 /**
- * Nur einzelne Trekker-Aufnahmen, keine Strassen. Auf Vales Wunsch seit 0.15.0 nicht mehr in der App.
+ * Nur einzelne Trekker-Aufnahmen, keine Strassen. Auf Vales Wunsch seit 0.16.0 nicht mehr in der App.
  * Zwei Quellen stimmen überein: Tabelle in Wikipedia und https://geohints.com/meta/cameraGens (geprüft am 29.12.2026).
  * Die Merkmale bleiben in content/, damit ein Land mit neuer Abdeckung sofort wieder dabei sein kann.
  */
