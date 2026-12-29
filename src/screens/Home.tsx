@@ -6,6 +6,7 @@ import { isDue } from "../engine/srs";
 import { t } from "../i18n";
 import { WorldMap } from "../map/WorldMap";
 import { allMastery, BAND_COLOR, masteryPaint } from "../ui/colors";
+import { LevelPicker } from "../ui/LevelPicker";
 import { useApp } from "../ui/state";
 import { Tabs } from "../ui/Tabs";
 import { CountrySheet } from "./CountrySheet";
@@ -58,6 +59,7 @@ export function Home({ selected }: { selected?: string }) {
             <button type="button" className="btn btn-main" disabled={!inArea.length} onClick={() => play({ mode: "learn", countries: best(), category: cat })}>{t.home.continue}</button>
             <button type="button" className="btn btn-alt" disabled={!inArea.length} onClick={() => play({ mode: "quiz", countries: inArea.map((c) => c.code), category: cat })}>{t.home.quiz}</button>
           </div>
+          <LevelPicker short />
           <div className="dock-foot">
             <span>{t.home.summary(started, inArea.length)}</span>
             <button type="button" className="link" onClick={() => go({ name: "list" })}>{t.home.list}</button>

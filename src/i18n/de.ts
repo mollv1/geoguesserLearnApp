@@ -26,7 +26,7 @@ export const de = {
   },
   levels: {
     names: ["Auto", "Leicht", "Mittel", "Schwer", "Profi"],
-    hint: ["Wird schwieriger, je besser du ein Merkmal kennst.", "Auf der Karte stehen nur 4 Gebiete zur Wahl, bei Ländern lauter ähnliche.", "Auf der Karte stehen bis zu 8 Gebiete zur Wahl, bei Ländern lauter ähnliche.", "Auf der Karte stehen bis zu 16 Regionen oder 12 ähnliche Länder zur Wahl.", "Die ganze Karte steht zur Wahl."],
+    hint: ["Wird schwieriger, je besser du ein Merkmal kennst.", "Auf der Karte stehen nur 4 Gebiete zur Wahl. Bei Ländern sind es ähnliche, und eindeutige Merkmale kommen häufiger.", "Auf der Karte stehen bis zu 8 Gebiete zur Wahl. Bei Ländern kommen ähnliche zuerst.", "Auf der Karte stehen bis zu 16 Gebiete zur Wahl. Bei Ländern kommen schwierige Merkmale häufiger.", "Die ganze Karte steht zur Wahl. Bei Ländern kommen vor allem schwierige Merkmale."],
   },
   tabs: { home: "Länder", regions: "Regionen", label: "Bereich wählen" },
   regions: {
@@ -71,7 +71,7 @@ export const de = {
     intro: "Jedes Merkmal eines Landes hat einen Wert von 0 bis 100 %. Er besteht aus drei Teilen:",
     parts: ["50 % Trefferquote deiner letzten 8 Antworten. Neuere zählen mehr. Fehler ziehen etwas ab, damit Raten nichts bringt.", "25 % Erinnerung: Wie wahrscheinlich weisst du es jetzt noch? Das berechnet das Lernverfahren FSRS.", "25 % höchste Stufe, auf der du es richtig hattest."],
     evidence: "Der volle Wert ist erst nach 4 Antworten möglich. Eine einzelne richtige Antwort bringt also wenig.",
-    country: "Der Wert eines Landes ist der Durchschnitt aller Merkmale. Merkmale, die du im Spiel oft siehst, zählen bis zu dreimal so viel. 100 % gibt es nur, wenn jede Kategorie mindestens 85 % hat.",
+    country: "Der Wert eines Landes ist der Durchschnitt aller Merkmale. Merkmale, die du im Spiel oft siehst, zählen bis zu dreimal so viel. Ab 95 % zeigt die App 100 %, sofern jede Kategorie mindestens 85 % hat. Bei den Regionen und Städten muss dafür jede einzelne Frage mindestens 85 % haben.",
     confusion: "Verwechselst du zwei Länder, zählt der Fehler bei beiden.", fade: "Übst du ein Land lange nicht, sinkt die Erinnerung und das Land verblasst auf der Karte.",
   },
   credits: { drawings: "Alle Zeichnungen von Pollern, Schildern, Linien und Masten sind eigene Arbeiten für MetaMap.", map: "Karte: Natural Earth, gemeinfrei.", cities: "Städte: GeoNames (geonames.org), CC BY 4.0, über das Paket all-the-cities. Namen teilweise aus Natural Earth.", data: "Länderdaten: mledoze/countries, Open Database License.", fonts: "Schrift: Overpass, SIL Open Font License.", photos: "Fotos", photosNote: "Fotos sind verkleinert und teilweise zugeschnitten. Es gilt jeweils die genannte Lizenz. Viele Merkmale der Regionen stützen sich auf geopinning.space von nanja (CC BY 4.0), in eigenen Worten.", sources: "Quellen der Merkmale", disclaimer: "MetaMap ist ein privates Lernprojekt und steht in keiner Verbindung zu GeoGuessr oder Google." },

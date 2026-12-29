@@ -43,6 +43,9 @@ const project = (polygons: Record<string, number[][][][]>): Shape[] =>
   });
 let cached: Shape[] | undefined;
 const shapes = () => (cached ??= project(SHAPES));
+/** Seen, der grösste zuerst. Sie werden nachgeladen und sind nur Bild: Antippen trifft das Gebiet darunter. */
+let lakes: Shape[] = [];
+const lakesReady = import("../../content/lakes.json").then((m) => { lakes = project(Object.fromEntries((m.default as number[][][][]).map((p, i) => [`l${i}`, [p]]))); });
 
 /** Karte der Regionen eines Landes. view: [West, Nord, Ost, Süd], falls das ganze Land zu klein erscheinen würde. */
 export function regionLayer(country: string, polygons: Record<string, number[][][][]>, centers: { code: string; center: [number, number] }[], view?: Box): Layer {
@@ -91,6 +94,8 @@ export function WorldMap({ paint, focus = "all", onPick, label, redraw, layer, m
         if (p) { ctx.globalAlpha = p.alpha ?? 1; ctx.fillStyle = p.fill; ctx.fill(s.path); ctx.globalAlpha = 1; }
         ctx.stroke(s.path);
       }
+      ctx.fillStyle = v("--sea"); ctx.strokeStyle = v("--shore"); ctx.lineWidth = 0.8 / tf.k;
+      for (const s of lakes) if (Math.sqrt(s.area) * tf.k > 2.5 && s.box[1][0] > x0 && s.box[0][0] < x1 && s.box[1][1] > y0 && s.box[0][1] < y1) { ctx.fill(s.path); ctx.stroke(s.path); }
       for (const s of seen) { const p = latest.current.paint.get(s.code); if (p?.ring) { ctx.strokeStyle = p.ring; ctx.lineWidth = 3 / tf.k; ctx.stroke(s.path); } }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const ink = v("--ink");
@@ -191,6 +196,7 @@ export function WorldMap({ paint, focus = "all", onPick, label, redraw, layer, m
     canvas.addEventListener("click", click);
     api.current = { draw, fly, by: (k) => { shown = null; if (calm.matches) sel.call(z.scaleBy, k); else sel.transition().duration(200).call(z.scaleBy, k); } };
     void document.fonts?.ready.then(draw);
+    void lakesReady.then(draw);
     return () => { resize.disconnect(); cancelAnimationFrame(frame); canvas.removeEventListener("click", click); sel.on(".zoom", null); };
   }, [all, layer]);
 

@@ -50,7 +50,7 @@ const mexico = rows("MX", [GP("n_america/mexico"), MG("MX")], [
   ["landscape", "coffee", "Kaffeesträucher in Bergwäldern", "Kaffee am Berg", "CHP", "VER PUE OAX GRO HID SLP NAY JAL COL TAB", "Chiapas pflanzt am meisten Kaffee, danach Veracruz und Puebla.", [wp("Coffee_production_in_Mexico"), GP("n_america/mexico")]],
   ["landscape", "oilpalm", "Ölpalmen in Reihen", "Ölpalmen", "CHP", "TAB CAM VER ROO", "In Mexiko stehen die meisten Ölpalmen in Chiapas."],
   ["landscape", "coconut", "Kokospalmen in grossen Hainen", "Haine aus Kokospalmen", "GRO COL", "OAX MIC JAL TAB NAY SIN CAM ROO YUC VER CHP", "An der Pazifikküste von Guerrero und Colima füllen Kokospalmen ganze Felder."],
-  ["landscape", "popo", "Zwei hohe Vulkane nebeneinander, einer mit Schnee", "Zwei Vulkane nebeneinander", "MEX PUE", "MOR TLA DIF", "Popocatépetl ist der Kegel, daneben liegt der breite Iztaccíhuatl. Ihre Grenze trennt den Bundesstaat México von Puebla.", [wp("Popocat%C3%A9petl"), wp("Iztacc%C3%ADhuatl"), MG("MX")]],
+  ["landscape", "popo", "Zwei hohe Vulkane nebeneinander", "Zwei Vulkane nebeneinander", "MEX PUE", "MOR TLA DIF", "Popocatépetl ist der Kegel, daneben liegt der breite Iztaccíhuatl. Ihre Grenze trennt den Bundesstaat México von Puebla.", [wp("Popocat%C3%A9petl"), wp("Iztacc%C3%ADhuatl"), MG("MX")]],
   ["landscape", "pink-lake", "Rosa Salzseen am Meer", "Rosa Salzsee", "YUC", "", "In Las Coloradas färben kleine Lebewesen die Salzbecken rosa.", [wp("Las_Coloradas,_Yucat%C3%A1n"), MG("MX")]],
 ]);
 

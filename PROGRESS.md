@@ -10,9 +10,10 @@
 - 1733 Fotos aus 121 Ländern (Mapillary und Wikimedia Commons), alle von Auge geprüft. Urheber und Lizenz erscheinen erst nach der Antwort, die ganze Liste steht in den Einstellungen
 - Strassenbilder aus 121 Ländern mit Text, woran man das Land erkennt, dazu 18 Merkmale zu Wegweisern und Tempotafeln
 - 31 Gruppen ähnlicher Länder (zum Beispiel Indien, Nepal, Bangladesch) mit eigener Runde und Unterschieden nach Fehlern
-- Tab «Regionen»: 21 Länder, 701 Merkmale (Masten und Plaketten, Schrift, Pflanzen und Erde, Häuser, Strassenschilder, Vorwahlen), 356 Fotos und 232 Zeichnungen. Antwort durch Antippen der Region, Auswahl der Region oder Auswahl des Merkmals (Fragetypen 4 und 5). Eigene Beherrschung pro Land, sie zählt nicht zur Weltkarte
+- Tab «Regionen»: 21 Länder, 701 Merkmale (Masten und Plaketten, Schrift, Pflanzen und Erde, Häuser, Strassenschilder, Vorwahlen), 362 Fotos und 232 Zeichnungen. Antwort durch Antippen der Region, Auswahl der Region oder Auswahl des Merkmals (Fragetypen 4 und 5). Eigene Beherrschung pro Land, sie zählt nicht zur Weltkarte
 - Themen «Regionen» und «Städte» (je 78 Länder, 2647 Städte): Name lesen, Gebiet auf der Karte antippen. Eigene Beherrschung und eigener Rekord pro Thema
 - Umrisse: Umschliesst ein Gebiet ein anderes (St. Gallen beide Appenzell, Brandenburg das Land Berlin, dazu Wien, Prag, Kiew, Seoul und weitere), bleibt im äusseren ein Loch. Bis 0.16.0 deckte das äussere das innere zu, und Städte wie Berlin oder Wien standen beim falschen Gebiet. `tests/outlines.test.ts` prüft das für alle Länder
+- Seen ab 20 km² auf allen Karten (`content/lakes.json`, erzeugt mit `scripts/lakes.py` aus Natural Earth). Sie sind nur Bild, Antippen trifft das Gebiet darunter
 - Prüfung vom 29.12.2026: Städte zusätzlich mit den Regionsangaben von Natural Earth verglichen (1956 von 2647 vorhanden, alle Abweichungen einzeln angesehen), Gebietsnamen aller 78 Länder durchgesehen. Berichtigt: Bogotá, Lima, Vientiane und Sewastopol als eigene Gebiete, Elías Piña, Sarpang, Schreibweise Sumatera
 - Reihenfolge der Profis: Neues kommt in Stufen (Schrift, Linksverkehr, dann Poller, Masten, Linien, dann Strassenbild und Schilder, zuletzt Internet-Endung). In den Regionen kommen Schrift und Masten zuerst, im Quiz höchstens zwei Zahlenfragen pro Runde. Brasilien (67 Vorwahlen) und Russland (alle dreistelligen) haben bis zu vier, weil Vorwahlen dort am meisten bringen
 - Car Meta: 37 Merkmale mit eigenen Zeichnungen im Street-View-Blick und Beschreibung. Nach der Antwort ist das Merkmal gelb eingekreist (`content/draw-car.ts`)
@@ -43,7 +44,7 @@
 - Karte: D3-geo auf Canvas, einmal projiziert. Kein MapLibre, weil es nur Flächen braucht.
 - Spielstand: JSON-Datei im App-Speicher mit Sicherungskopie statt SQLite. Der Stand ist klein und wird immer ganz geladen. Im Browser IndexedDB.
 - Falsche Antworten: Ein Land ist nur dann falsche Antwort, wenn es weder in `countries` noch in `alsoIn` steht und für diese Kategorie selbst ein Merkmal erfasst ist. `npm run validate` prüft das für jedes Merkmal in jedem Land.
-- Beherrschung 100 % verlangt mindestens 85 % in jeder Kategorie. Der Goldrand durch die Boss-Prüfung kommt in Phase 3.
+- Beherrschung 100 % verlangt mindestens 85 % in jeder Kategorie. Ab 95 % zeigt die App 100 %. Seit 0.16.2 gilt das auch bei Regionen und Städten (jede Frage mindestens 85 %), vorher blieb man bei 98 % stehen, weil die Erinnerung schon kurz nach der Antwort sinkt. Der Goldrand durch die Boss-Prüfung kommt in Phase 3.
 - Nicht spielbar: Antarktis, Südgeorgien, BIOT, US-Aussengebiete, Akrotiri und Dekelia (`EXCLUDED` in `content/countries.ts`).
 
 - Vale: Man muss immer ein Land oder eine Region wählen. Seit 0.11.0 gibt es darum keine Fragen «Was gehört zu …?» mit Merkmalen als Antwort mehr (Fragetyp 2 im Master-Prompt).
@@ -57,6 +58,7 @@
 - Neu seit 0.13.0: Merkmal «Sonne im Norden» (Südhalbkugel) und 52 Vorwahlen der US-Bundesstaaten im Tab «Regionen», abgeglichen mit Wikipedia und geomastr.com.
 
 - Vale (29.12.2026): Zuerst die Lücken in 14 Ländern füllen, die im Spiel oft vorkommen, ohne Plonk It als Quelle.
+- Vale (29.12.2026): Die Schwierigkeitsstufen wirkten bei den Ländern kaum. Seit 0.16.2 stehen 4, 8, 16 oder alle Länder zur Wahl, auch wenn es nicht genug ähnliche gibt (dann füllen andere auf). Fehlen auf «Schwer» sichere falsche Antworten, gilt die ganze Karte. «Leicht» fragt eindeutige Merkmale häufiger, «Schwer» und «Profi» die kniffligen. «Auto» beginnt beim Lernen mit 4 Ländern statt mit 8. Die Stufe ist auch auf der Startseite wählbar.
 
 ## Unsicher oder offen
 
@@ -93,6 +95,23 @@
 - **Zeichnungen für Regionen** (0.10.0) sind nach den Beschreibungen der Quellen gemacht, nicht nach einem Foto. Nummern und Namen auf gezeichneten Mastschildern sind Beispiele, die genaue Form kann abweichen.
 - **Fotosuche für 0.12.0:** rund 1140 Bilder aus 47 Gegenden angesehen, 33 für Regionen (davon 14 Schilder von US-Autobahnen) und 5 für Länder aufgenommen. Ohne brauchbares Foto blieben unter anderem Lavendel, Termitenhügel, Baumwolle, Kühltürme, Hórreos, Haselsträucher und Toraja-Häuser.
 
+## Prüfliste Richtigkeit
+
+Vale (29.12.2026): Die App laufend auf Richtigkeit prüfen und immer wieder Fotos ergänzen. Es läuft dafür ein täglicher Durchgang.
+
+**29.12.2026, erster Durchgang:** alle Länder-Merkmale (449) und die Regionen-Merkmale (Vorwahlen, Autobahnen, Strassennummern, Schriften, Landschaften, Masten, Objekte) einmal durchgelesen. Das war eine Durchsicht mit eigenem Wissen, kein Abgleich jedes Eintrags mit einer zweiten Quelle.
+
+- Berichtigt: Strassenschilder im Umriss des Staates (North Carolina, Washington und Nebraska gehören nicht dazu), Street View in Paraguay (seit 23.11.2025 im ganzen Land, nicht nur an wenigen Orten), die Vulkane Popocatépetl und Iztaccíhuatl (beide können Schnee tragen), zu strenge Aussagen «nur in …» bei Pollern, Kurvenpfeilen, «PARE», den Kanaren und der Mojave-Wüste.
+- Mit zweiter Quelle geprüft: Städte und Umrisse (Natural Earth gegen GeoNames), Schilder der US-Bundesstaaten im Umriss und im Kreis (brilliantmaps.com), Paraguay (La Nación).
+
+**Noch mit zweiter Quelle zu prüfen, in dieser Reihenfolge:**
+
+1. Masten, Poller und Kennzeichen der Regionen (Sicherheit `medium`)
+2. Landschaften der Regionen: Asien, Amerika, Europa, Ozeanien und Afrika
+3. Poller, Masten, Pfeile und Linien der Länder
+4. Car Meta
+5. Namen auf Schildern (`content/region-signs.ts`)
+
 ## Phasen
 
 Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfskript, Karte, 10 Länder, Fragetypen 1 bis 3, Beherrschung und Highscore, Speicherung, signiertes APK.
@@ -106,7 +125,7 @@ Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfs
 
 ## Nächste Schritte
 
-1. Vale testet Version 0.16.1.
+1. Vale testet Version 0.16.2.
 2. Fotos statt Zeichnungen für die restlichen Regionen, vor allem Mastköpfe in Japan, Indien und Brasilien und US-Kennzeichen. Bei Wikimedia nur über Kategorien und mit etwa einer Anfrage pro Minute.
 3. Weitere Länder für die Regionen und mehr Merkmale, wo es erst Vorwahlen gibt (Südkorea, Neuseeland).
 4. Rest von Phase 2 und Phase 3 nach dem Master-Prompt.

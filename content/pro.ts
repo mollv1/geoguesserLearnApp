@@ -74,7 +74,7 @@ const southAmerica: Scene[] = [
   ["BO", "Rote Backsteinhäuser im Hochland", "Unverputzte Häuser aus rotem Backstein, karges Hochland oder tropisches Tiefland. Viele Minibusse und Frauen mit Hut und langem Rock. Schildpfosten oft aus Holz, die Kennzeichen haben blaue Schrift."],
   ["EC", "Sehr grün, Vulkane, gelbe Mittellinien", "Gute Strassen in steilen grünen Anden oder zwischen Bananenplantagen an der Küste. Häuser aus Beton mit Eisenstangen auf dem Dach, gelbe Taxis, grüne Wegweiser."],
   ["CO", "Gelbe Kennzeichen, Kreuz auf der Schildrückseite", "Gelbe Kennzeichen, die es sonst in Südamerika kaum gibt. Grüne Berge, bunte Häuser, viele Motorräder. Auf der Rückseite der Schilder ist ein Kreuz zu sehen.", "Gelb hinten, Kreuz dahinter: Kolumbien."],
-  ["PY", "Rote Erde und kleine Wahltafeln", "Rötliche Erde, flach und grün im Osten. Niedrige Häuser mit Vordächern und schattigen Bäumen. Wörter in Guaraní neben Spanisch. Street View gibt es erst an wenigen Orten."],
+  ["PY", "Rote Erde und kleine Wahltafeln", "Rötliche Erde, flach und grün im Osten. Niedrige Häuser mit Vordächern und schattigen Bäumen. Wörter in Guaraní neben Spanisch."],
 ];
 
 const northAmerica: Scene[] = [

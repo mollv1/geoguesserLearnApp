@@ -18,7 +18,7 @@ export type Question = {
 };
 
 /** So viele Länder stehen auf der Karte zur Wahl. Auf Stufe 4 sind es alle, ausser im Duell. */
-const MAP_CHOICES: Record<Level, number> = { 1: 4, 2: 8, 3: 12, 4: 16 };
+export const MAP_CHOICES: Record<Level, number> = { 1: 4, 2: 8, 3: 16, 4: 16 };
 
 export const shuffle = <T,>(items: T[], random: Random): T[] => {
   const a = [...items];
@@ -70,16 +70,17 @@ export function buildQuestion(q: BuildInput): Question | null {
 
   const known = categoryIndex(q.clues);
   const safe = shuffle(q.countries.filter((c) => isSafeDistractor(q.clue, c.code, known)), q.random);
-  // Auf jeder Stufe stehen ähnliche Länder zur Wahl. Die Stufe bestimmt nur, wie viele es sind.
+  // Auf jeder Stufe stehen zuerst ähnliche Länder zur Wahl. Die Stufe bestimmt, wie viele Länder es sind.
   const closeness = (c: Country) => (home.similar.includes(c.code) ? 8 : 0) + (q.confusedWith?.includes(c.code) ? 7 : 0) + (home.related.includes(c.code) ? 4 : 0) + (home.neighbours.includes(c.code) ? 2 : 0) + (c.continent === home.continent ? 1 : 0);
   const main = (c: Country) => (c.coverage === "full" ? 0 : 1);
   const ranked = safe.sort((a, b) => closeness(b) - closeness(a) || main(a) - main(b));
   const rivals = ranked.filter((c) => q.only?.includes(c.code));
-  // Länder ohne jede Ähnlichkeit machen die Frage nur einfacher. Sie füllen erst auf, wenn sonst weniger als vier zur Wahl stehen.
-  const alike = ranked.filter((c) => closeness(c) > 0 || c.code === q.include);
-  const from = rivals.length >= 2 ? rivals : alike.length >= 3 ? alike : ranked.slice(0, 3);
+  // Gibt es nicht genug ähnliche, füllen andere Länder auf. Sonst wäre «Mittel» manchmal so klein wie «Leicht».
+  const from = rivals.length >= 2 ? rivals : ranked;
   const wrong = [...from.filter((c) => c.code === q.include), ...from.filter((c) => c.code !== q.include)].slice(0, wanted).map((c) => c.code);
   if (wrong.length < 2) return null;
+  // Auf «Schwer» wäre eine Handvoll Länder zu leicht: Dann steht die ganze Karte zur Wahl.
+  if (q.level === 3 && !q.only && wrong.length < MAP_CHOICES[2]) return null;
   return { ...base, options: shuffle([q.country, ...wrong], q.random), answer: q.country };
 }
 

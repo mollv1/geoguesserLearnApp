@@ -90,7 +90,7 @@ const usa = [
     ["road", "shield-ks", "Nummer in einer Sonnenblume", "Sonnenblume", "KS", "", "Kansas ist der Sunflower State.", "Kansas blüht."],
     ["road", "shield-ut", "Nummer in einem Bienenkorb", "Bienenkorb", "UT", "", "Der Bienenkorb ist das Wappenzeichen von Utah."],
     ["road", "shield-pa", "Nummer in einem Schlussstein", "Schlussstein", "PA", "", "Pennsylvania nennt sich Keystone State, das Schild zeigt einen Schlussstein."],
-    ["road", "shield-outline", "Nummer im Umriss des Staates", "Umriss des Staates", "TX GA FL AL AR AZ LA MO OK OH ID", "SD NV NC TN WA ND NE MN", "Viele Staaten setzen die Nummer in ihren eigenen Umriss. Erkennst du die Form, hast du den Staat."],
+    ["road", "shield-outline", "Nummer im Umriss des Staates", "Umriss des Staates", "TX GA FL AL AR AZ LA MO OK OH ID", "SD NV TN ND MN", "Viele Staaten setzen die Nummer in ihren eigenen Umriss. Erkennst du die Form, hast du den Staat. In Texas gilt das für die kleinen Landstrassen (FM und RM)."],
     ["road", "letters-mo", "Strassen mit Buchstaben statt Nummern", "Strasse «BB»", "MO", "WI", "Kleine Strassen heissen in Missouri A, K oder BB. In Wisconsin tragen Landkreisstrassen auch Buchstaben."],
   ]),
   ...rows("US", US, [
@@ -98,7 +98,7 @@ const usa = [
     ["object", "plate-green", "Dunkelgrüne Kennzeichen", "Kennzeichen dunkelgrün", "VT", "CO", "Vermont hat ganz grüne Schilder. In Colorado sind es weisse Berge auf Grün.", "Vermont heisst grüner Berg."],
   ]),
   ...rows("US", [GP("n_america/usa"), "https://geotips.net/north-america/"], [
-    ["landscape", "joshua", "Joshua-Bäume in der Wüste", "Joshua-Bäume", "CA NV", "AZ UT", "Stachelige Bäume mit krummen Armen. Sie wachsen nur in der Mojave-Wüste."],
+    ["landscape", "joshua", "Joshua-Bäume in der Wüste", "Joshua-Bäume", "CA NV", "AZ UT", "Stachelige Bäume mit krummen Armen. Sie wachsen fast nur in der Mojave-Wüste."],
     ["landscape", "redrock", "Rote Felswände und Tafelberge", "Rote Felsen", "UT AZ", "CO NM NV WY TX OK", "Das Colorado-Plateau hat rote Felsen, die waagrecht geschichtet sind."],
     ["landscape", "plains", "Völlig flach, trocken, fast kein Baum", "Flach und baumlos", "KS NE ND SD", "OK TX CO MT WY MN IA NM", "Die Great Plains: Weizen, Getreidesilos und gerade Schotterstrassen."],
     ["landscape", "sagebrush", "Graugrüne, kniehohe Büsche", "Graugrüner Beifuss", "NV WY ID", "UT OR CO MT WA CA NM AZ", "Der Wüstenbeifuss bedeckt die trockenen Hochebenen zwischen den Rocky Mountains und den Kaskaden."],
@@ -195,7 +195,7 @@ const france = rows("FR", EU("france"), [
 ]);
 const spain = rows("ES", EU("spain"), [
   ["landscape", "dehesa", "Steineichen verstreut auf Weideland", "Einzelne Eichen auf Weiden", "Extremadura", "Andalusien Kastilien-La_Mancha Kastilien-León Madrid", "In der Dehesa weiden Schweine und Rinder unter den Eichen."],
-  ["landscape", "canary", "Schwarze Lava und Vulkankegel", "Schwarze Lava", "Kanaren", "", "Dunkles Gestein, Kakteen und Palmen gibt es nur auf den Kanaren."],
+  ["landscape", "canary", "Schwarze Lava und Vulkankegel", "Schwarze Lava", "Kanaren", "", "So viel schwarzes Vulkangestein sieht man in Spanien nur auf den Kanaren, dazu Kakteen und Palmen."],
   ["landscape", "mancha", "Rötliche Erde, Reben, völlig flach", "Rote Erde, flache Weinfelder", "Kastilien-La_Mancha", "Madrid Extremadura Valencia Murcia Aragonien Kastilien-León Katalonien La_Rioja Andalusien Navarra", "La Mancha ist das grösste Weinbaugebiet des Landes."],
   ["object", "horreo", "Kleiner Speicher auf Steinfüssen neben dem Haus", "Speicher auf Stelzen", "Galicien Asturias", "Cantabria Kastilien-León Navarra Baskenland", "Der Hórreo schützt Mais vor Mäusen und Feuchtigkeit. In Galicien ist er lang und schmal, in Asturien quadratisch."],
 ]);

@@ -63,13 +63,17 @@ const PRO_STEPS: Category[][] = [["script", "side", "sun"], ["bollard", "pole", 
 /** Rechtsverkehr gilt fast überall und hilft kaum. Er kommt darum erst am Schluss. */
 export const proStep = (c: Pick<ClueRef, "category" | "usefulness">) => { const i = PRO_STEPS.findIndex((s) => s.includes(c.category)); return i < 0 || (c.category === "side" && c.usefulness === 1) ? PRO_STEPS.length : i; };
 
+/** Auf «Leicht» kommen eindeutige Merkmale häufiger dran, auf «Schwer» und «Profi» die kniffligen. Reihenfolge: Schwierigkeit 1 bis 3 des Merkmals. */
+const FITS: Record<0 | Level, [number, number, number]> = { 0: [1, 1, 1], 1: [2.5, 1.2, 0.5], 2: [1, 1, 1], 3: [0.5, 1, 1.5], 4: [0.25, 1, 2] };
+
 /** Stellt eine Runde zusammen. Lernen: Fälliges zuerst, dann Neues mit kurzer Einführung. Quiz: gemischt aus allem. */
 export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Date, random: Random): Step[] {
   const pool: Card[] = cfg.countries.flatMap((country) => data.clues
     .filter((c) => c.countries.includes(country) && (cfg.category ? c.category === cfg.category : inLessons(c, country, data.clues)) && (!cfg.duel || !COMPLETE_CATEGORIES.includes(c.category)) && c.confidence !== "unverified")
     .map((clue) => ({ country, clue, card: p.cards[cardKey(country, clue.id)] })));
   const mixed = shuffle(pool, random);
-  const useful = (a: Card, b: Card) => proStep(a.clue) - proStep(b.clue) || b.clue.usefulness - a.clue.usefulness || a.clue.difficulty - b.clue.difficulty;
+  const fits = (x: Card) => FITS[p.settings.level][x.clue.difficulty - 1];
+  const useful = (a: Card, b: Card) => proStep(a.clue) - proStep(b.clue) || fits(b) - fits(a) || b.clue.usefulness - a.clue.usefulness || a.clue.difficulty - b.clue.difficulty;
   const mix = !cfg.duel && cfg.countries.length <= MIX_UP_TO;
   const size = mix ? ROUND - MIXED_IN : ROUND, fresher = mix ? 3 : NEW_PER_ROUND;
   let picked: Card[];
@@ -81,7 +85,7 @@ export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Da
     for (const x of [...later, ...due, ...fresh]) { if (picked.length >= size) break; if (!picked.includes(x)) picked.push(x); }
   } else {
     // Nützliche Merkmale kommen häufiger dran.
-    picked = mixed.map((x) => ({ x, w: random() ** (1 / x.clue.usefulness) })).sort((a, b) => b.w - a.w).map(({ x }) => x);
+    picked = mixed.map((x) => ({ x, w: random() ** (1 / (x.clue.usefulness * fits(x))) })).sort((a, b) => b.w - a.w).map(({ x }) => x);
   }
 
   if (mix) {
@@ -125,7 +129,7 @@ export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Da
 }
 
 export function questionFor(country: string, clue: ClueRef, mode: Mode, data: Data, p: Progress, now: Date, random: Random, include?: string, only?: string[], shot?: number): Question | null {
-  const level: Level = p.settings.level || Math.max(autoLevel(p.cards[cardKey(country, clue.id)], now), only ? 3 : mode === "quiz" || include ? 2 : 1) as Level;
+  const level: Level = p.settings.level || Math.max(autoLevel(p.cards[cardKey(country, clue.id)], now), only ? 3 : mode === "quiz" ? 2 : 1) as Level;
   const confusedWith = Object.entries(p.confusions).filter(([k]) => k.startsWith(`${country}>`) || k.endsWith(`>${country}`)).map(([k]) => k.replace(country, "").replace(">", ""));
   const ask = { clue, country, ...data, confusedWith, include, only, shot, random };
   // Gibt es zu wenige sichere falsche Länder, steht die ganze Karte zur Wahl.
