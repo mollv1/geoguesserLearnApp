@@ -38,8 +38,8 @@ export function isSafeDistractor(clue: ClueRef, country: string, knownIn: Map<st
   return COMPLETE_CATEGORIES.includes(clue.category) || !!knownIn.get(clue.category)?.has(country);
 }
 
-/** Lohnt sich das Merkmal in diesem Kontinent? Kommt es fast überall dort vor, gibt es nichts zu unterscheiden. */
-export const tellsApart = (clue: ClueRef, area: string[]): boolean => area.filter((c) => !appliesTo(clue, c)).length >= 2;
+/** Lohnt sich das Merkmal in diesem Kontinent? Kommt es fast überall dort vor, gibt es nichts zu unterscheiden. In Ozeanien sind es nur zwei Länder, da genügt eines ohne das Merkmal. */
+export const tellsApart = (clue: ClueRef, area: string[]): boolean => area.filter((c) => !appliesTo(clue, c)).length >= Math.min(2, area.length - 1);
 
 export const photosFrom = (clue: Pick<Clue, "media">, country?: string) => clue.media.filter((m) => m.kind === "photo" && (!country || m.country === country));
 

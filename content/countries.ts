@@ -161,9 +161,16 @@ const ALL: Row[] = [
  * Die Merkmale bleiben in content/, damit ein Land mit neuer Abdeckung sofort wieder dabei sein kann.
  */
 export const UNCOVERED = ["AF", "BY", "CN", "EG", "FK", "IQ", "ML", "MQ", "PN", "TZ", "VU"];
-export const ROWS: Row[] = ALL.filter((r) => !UNCOVERED.includes(r[0]));
-/** Entfernt Länder ohne Abdeckung aus einer Liste. */
-export const covered = (codes: string[]) => codes.filter((c) => !UNCOVERED.includes(c));
+/**
+ * Gebiete, die zu einem anderen Staat gehören. Auf Vales Wunsch seit 0.17.2 nicht mehr in der App.
+ * Kosovo, Palästina und Taiwan bleiben: Sie sind nicht überall anerkannt, haben aber eine eigene Regierung und gelten in GeoGuessr als eigene Länder.
+ * Soll ein Gebiet zurückkommen, genügt es, den Code hier zu streichen. Der Lernfortschritt dazu ist noch im Spielstand.
+ */
+export const TERRITORIES = "AX FO GI IM JE SJ HK MO RE BM CW GL MQ PR PM VI FK AS CX CC GU MP PN".split(" ");
+const isOut = (code: string) => UNCOVERED.includes(code) || TERRITORIES.includes(code);
+export const ROWS: Row[] = ALL.filter((r) => !isOut(r[0]));
+/** Entfernt Länder aus einer Liste, die nicht in der App sind. */
+export const covered = (codes: string[]) => codes.filter((c) => !isOut(c));
 
 /** Länder, die ganz oder zum grössten Teil südlich des südlichen Wendekreises liegen oder dort fast alle Strassen haben. */
 export const SUN_NORTH = "NZ UY LS SZ ZA AR CL AU PN FK".split(" ");

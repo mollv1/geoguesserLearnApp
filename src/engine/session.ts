@@ -19,7 +19,7 @@ type Data = { countries: Country[]; clues: ClueRef[] };
 type Card = { country: string; clue: ClueRef; card?: CardState; /** Gewähltes Land, mit dem verglichen wird. */ versus?: string; versusUsed?: boolean; /** Wiederholung mit einem anderen Foto. */ shot?: number };
 
 /** Merkmale ähnlicher Länder zum Vergleich: gleiche Kategorie, anderes Land, nie auch im gewählten Land gültig. */
-function comparisons(own: Card[], chosen: string[], data: Data, p: Progress, random: Random, area?: string[]): Card[] {
+function comparisons(own: Card[], chosen: string[], data: Data, p: Progress, random: Random): Card[] {
   const known = categoryIndex(data.clues), out: Card[] = [], used = new Set<string>();
   for (const { country, clue } of own) {
     const home = data.countries.find((c) => c.code === country)!;
@@ -28,7 +28,7 @@ function comparisons(own: Card[], chosen: string[], data: Data, p: Progress, ran
       if (k.category !== clue.category || k.confidence === "unverified" || used.has(k.id) || !isSafeDistractor(k, country, known)) continue;
       for (const code of k.countries) {
         const c = data.countries.find((y) => y.code === code);
-        if (!c || chosen.includes(code) || (area && (!area.includes(code) || !tellsApart(k, area)))) continue;
+        if (!c || chosen.includes(code)) continue;
         const card = p.cards[cardKey(code, k.id)];
         const confused = p.confusions[`${country}>${code}`] || p.confusions[`${code}>${country}`];
         const w = (confused ? 5 : 0) + closeness(home, c, data.clues) + (card ? 1.5 : 0) + (c.coverage === "full" ? 1 : 0) + random();
@@ -75,7 +75,7 @@ export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Da
   const mixed = shuffle(pool, random);
   const fits = (x: Card) => FITS[p.settings.level][x.clue.difficulty - 1];
   const useful = (a: Card, b: Card) => proStep(a.clue) - proStep(b.clue) || fits(b) - fits(a) || b.clue.usefulness - a.clue.usefulness || a.clue.difficulty - b.clue.difficulty;
-  const mix = cfg.countries.length <= MIX_UP_TO;
+  const mix = !cfg.area && cfg.countries.length <= MIX_UP_TO;
   const size = mix ? ROUND - MIXED_IN : ROUND, fresher = mix ? 3 : NEW_PER_ROUND;
   let picked: Card[];
   if (cfg.mode === "learn") {
@@ -93,7 +93,7 @@ export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Da
     const own: Card[] = [], seen = new Set<string>();
     for (const x of picked) if (own.length < size && !seen.has(x.clue.id)) { seen.add(x.clue.id); own.push(x); }
     own.splice(0, own.length, ...repeatPhotos(own, size, random));
-    const other = comparisons(own, cfg.countries, data, p, random, cfg.area);
+    const other = comparisons(own, cfg.countries, data, p, random);
     // Paarweise, damit das Vergleichsland gleich neben dem gewählten eingeführt wird.
     picked = own.flatMap((x) => {
       const y = other.find((o) => o.clue.category === x.clue.category && o.versus === x.country && !o.versusUsed);

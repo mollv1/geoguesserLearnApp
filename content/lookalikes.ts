@@ -174,6 +174,7 @@ export const RELATED: string[] = [
   "PK AF IQ KG IN OM", // trockenes Asien
   "TH LA KH VN MY ID PH SG BD LK", // Südostasien
   "CN HK MO TW JP KR", // Ostasien
+  "JP KR TW TH SG", // dichte Städte in Asien
   "ZA BW LS SZ NA KE", // südliches Afrika
   "KE UG TZ RW MG GH NG", // tropisches Afrika
   "SN ML GH NG TN", // Westafrika und Sahel

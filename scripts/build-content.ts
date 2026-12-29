@@ -70,7 +70,7 @@ const DATA = "https://github.com/mledoze/countries";
 const names = (codes: string[]) => codes.map((c) => ROWS.find((r) => r[0] === c)![1]).join(", ");
 
 for (const [tld, codes] of group((r) => r[4]))
-  clues.push({ ...base, id: `tld:${tld}`, category: "tld", countries: codes, alsoIn: tld === ".no" ? ["SJ"] : [], title: tld, text: tld, explanation: `Die Internet-Endung ${tld} gehört zu ${names(codes)}. Achte auf Werbung, Lieferwagen und Ladenschilder.`, difficulty: 2, usefulness: 2, media: [], sources: ["https://en.wikipedia.org/wiki/Country_code_top-level_domain", DATA], confidence: "high" });
+  clues.push({ ...base, id: `tld:${tld}`, category: "tld", countries: codes, alsoIn: covered(tld === ".no" ? ["SJ"] : []), title: tld, text: tld, explanation: `Die Internet-Endung ${tld} gehört zu ${names(codes)}. Achte auf Werbung, Lieferwagen und Ladenschilder.`, difficulty: 2, usefulness: 2, media: [], sources: ["https://en.wikipedia.org/wiki/Country_code_top-level_domain", DATA], confidence: "high" });
 
 for (const [side, codes] of group((r) => r[5])) {
   const left = side === "L";
@@ -96,7 +96,7 @@ writeFileSync("COVERAGE.md", `# COVERAGE
 
 Automatisch erzeugt mit \`npm run content\`. Stand der Prüfung: ${CHECKED_AT}. Abdeckung laut [Wikipedia](${COVERAGE_SOURCE}).
 
-- ${countries.length} Länder und Gebiete, ${clues.length} Merkmale in ${CATS.length} Kategorien
+- ${countries.length} Länder, ${clues.length} Merkmale in ${CATS.length} Kategorien
 - «Grund» umfasst Internet-Endung, Fahrseite und Sonnenstand. Die Spalte «Strasse» zählt alles andere.
 - Merkmale für Regionen innerhalb eines Landes stehen in \`content/regions.ts\` und sind hier nicht mitgezählt.
 
