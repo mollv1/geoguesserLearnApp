@@ -1,5 +1,5 @@
 import { type LineSpec, C, drawBollard, drawChevron, drawCrossing, drawPlate, drawPole, drawPost, drawRoad, drawStop, drawTaxi, drawWarning } from "./draw";
-import { drawEuroPole } from "./draw-pole";
+import { drawEuroPole, drawEyeSign, drawStone } from "./draw-pole";
 import { drawCar, type CarSpec } from "./draw-car";
 import type { Category, Clue } from "./types";
 
@@ -464,7 +464,7 @@ const poles: VisualClue[] = [
   c("pole", "jp", "JP", "Gelb-schwarze Matte um den Mast", "Runder Betonmast mit einer gelb-schwarzen, geriffelten Matte im unteren Teil. Sie ist kürzer als die Markierung in Taiwan und Südkorea.",
     { svg: drawPole("pad"), also: "TW KR", d: 3, u: 3, src: PO }),
   c("pole", "rw", "RW", "Lampenmast mit blauem Fuss", "An grossen Strassen in Ruanda ist der untere Teil der Strassenlampen oft blau gestrichen.",
-    { svg: drawPole("blue-base"), also: "KE UG", d: 3, u: 2, src: ["https://geotips.net/africa/"] }),
+    { svg: drawPole("blue-base"), also: "KE UG ST", d: 3, u: 2, src: ["https://geotips.net/africa/"] }),
   c("pole", "qa", "QA", "T-förmiger Mast mit kleinem Querträger darunter", "Oben ein breiter Querträger, etwas tiefer ein zweiter, kürzerer. Diese Form ist in Katar häufig.",
     { svg: drawPole("double-t"), also: "AE OM JO IL PS LB US CA AU NZ ZA PH TR KE UG GH NG MX", d: 4, u: 2, src: ["https://geotips.net/asia/"] }),
   c("pole", "in", "IN", "Eckiger Beton mit Dreizack oben", "Viereckiger, schlanker Betonmast. Oben trägt ein Dreizack aus Metall drei Isolatoren. Das ist der häufigste Mast in Indien, je nach Bundesstaat gibt es aber andere.",
@@ -667,4 +667,56 @@ const words: VisualClue[] = [
   sw("safaricom", "KE", "Safaricom", "Kenianische Mobilfunkfirma. Fast jeder grössere Ort hat einen Laden mit diesem Namen, unter den Ländern dieser App nur in Kenia.", ["https://issuu.com/brian7359/docs/geoguessrgazette_final"], { u: 3, d: 1 }),
 ];
 
-export const VISUAL: VisualClue[] = [...bollards, ...plates, ...chevrons, ...crossing, ...warning, ...stops, ...lines, ...moreLines, ...posts, ...morePosts, ...poles, ...euroPoles, ...taxis, ...cars, ...scripts, ...words];
+
+/* ================= Länder mit wenigen Merkmalen ================= */
+const geoCountry = (...names: string[]) => names.map((x) => `https://geomastr.com/country/${x}/`);
+const thin: VisualClue[] = [
+  c("pole", "lb", "LB", "Gittermast, leuchtend gelb gestrichen", "Mast aus Metallgitter. Viele sind kräftig gelb gestrichen, andere grau. Gelb gibt es das sonst kaum.",
+    { svg: drawEuroPole("lebanon"), also: "PH TN IL TR", memo: "Gelbes Gitter: Libanon.", d: 2, u: 3, conf: "high", src: [...META("LB"), ...geoCountry("lebanon"), GMP] }),
+  c("pole", "mg", "MG", "Mastspitze aus Metall wie ein V", "Eckiger Mast aus Beton, manchmal aus Holz. Oben sitzt ein V aus Metall, oft hängt eine Strassenlampe am Mast.",
+    { svg: drawEuroPole("madagascar"), also: "SN TN IN CO", d: 3, u: 3, src: [...geoCountry("madagascar"), GMP] }),
+  c("pole", "ke", "KE", "Querarm nur auf einer Seite, wie ein L", "Mast aus Holz oder Beton. Der Querarm steht nur auf eine Seite ab. Am Mast hängt oft ein kleines Schild mit Totenkopf.",
+    { svg: drawEuroPole("kenya"), also: "GH DO PR UY EC UG CR", memo: "L wie Linksverkehr: Kenia.", d: 2, u: 3, conf: "high", src: [...META("KE"), ...geoCountry("kenya")] }),
+  c("pole", "np", "NP", "Dreizack mit Dreieck darunter", "Eckiger Betonmast. Oben ein Dreizack, gleich darunter ein Dreieck aus Metall. In Indien fehlt das Dreieck. In den Bergen Nepals sind die Masten dünn und aus Metall.",
+    { svg: drawEuroPole("nepal"), also: "IN BD BT", d: 3, u: 3, src: [...geoCountry("nepal"), GMP] }),
+  c("pole", "st", "ST", "Holzmast mit blauem Fuss", "Einige Holzmasten sind unten blau gestrichen, zum Teil mit den Buchstaben CST. Daneben stehen Leitermasten aus Beton wie in Portugal.",
+    { svg: drawEuroPole("saotome"), also: "RW", d: 2, u: 3, conf: "high", src: [...META("ST"), ...geoCountry("sao-tome-and-principe")] }),
+  c("pole", "bt", "BT", "Sehr dünner, silberner Mast mit schwarzem Fuss", "Dünner Metallmast an steilen Hängen, unten schwarz gestrichen. In Dörfern stehen auch Holzmasten.",
+    { svg: drawEuroPole("bhutan"), also: "NP IN MY", d: 3, u: 2, src: [...META("BT"), ...geoCountry("bhutan")] }),
+  c("pole", "om", "OM", "Dreieck aus Metall über dem Holzmast", "Holzmast mit drei Isolatoren. Die Halterung aus Metall ragt über das Ende des Holzes hinaus, oft als Dreieck.",
+    { svg: drawEuroPole("oman"), also: "AE ZA NA BW", d: 3, u: 3, src: [...META("OM"), GMP] }),
+  c("pole", "do", "DO", "Eckiger Beton, Spitze wie ein umgedrehtes L", "Die meisten Masten sind viereckig und aus Beton. Oben steht der Querarm nur auf eine Seite ab.",
+    { svg: drawEuroPole("dominican"), also: "PR UY KE EC CO CR GT PA", d: 2, u: 3, conf: "high", src: [...META("DO"), GMP] }),
+  c("pole", "gt", "GT", "Mast unten rosa oder grün gestrichen", "Der untere Teil des Masts ist rosa, grün oder beides. Ganz grüne Masten stehen vor allem im Südosten.",
+    { svg: drawEuroPole("guatemala"), also: "MX CR PH", memo: "Rosa und Grün am Mast: Guatemala.", d: 2, u: 3, src: [GMP] }),
+  c("pole", "bo", "BO", "Sehr krummer Holzmast", "Der Mast ist ein krummer Baumstamm. Solche stehen vor allem im Osten Boliviens. Sonst sind die Masten rund und aus Beton oder Holz.",
+    { svg: drawEuroPole("bolivia"), also: "PY BR NG GH UG KH LA SN MG AR", d: 3, u: 2, src: [GMP] }),
+  c("pole", "cr", "CR", "Lange, silberne Isolatoren, zwei rechts, einer links", "Runder Betonmast. Der Querarm sitzt etwas unter der Spitze. Meist steht auf einer Seite ein Isolator, auf der anderen stehen zwei.",
+    { svg: drawEuroPole("costarica"), also: "PA GT CO EC MX", d: 3, u: 3, src: [GMP] }),
+  c("pole", "jo", "JO", "Runder Beton mit drei Armen wie ein Y", "Oben am runden Betonmast stehen drei Arme, die sich am Ende teilen. Es gibt auch schmale Rahmen aus Metall, die wie eine Leiter aussehen.",
+    { svg: drawEuroPole("jordan"), also: "AR IL PS", d: 3, u: 3, src: [GMP] }),
+  c("pole", "bd", "BD", "Isolatoren hoch gestapelt auf beiden Seiten", "Schlanker Betonmast. Links und rechts sitzen viele Isolatoren übereinander. Daneben gibt es auch Masten aus Holz und Metall.",
+    { svg: drawEuroPole("bangladesh"), also: "IN NP LT PK TR", d: 3, u: 2, src: [GMP] }),
+  c("bollard", "sg", "SG", "Dicker Betonpfosten, gelb-schwarz gestreift", "Die dicken Pfosten schützen in Singapur jede Bushaltestelle.",
+    { svg: drawBollard({ shape: "block", body: YELLOW, marks: [band(0.12, 0.16, INK), band(0.44, 0.16, INK), band(0.76, 0.16, INK)] }), also: "MY TH ID PH GH KH HK LK IN", memo: "Gelb-Schwarz an der Haltestelle: Singapur.", d: 2, u: 3, conf: "high", src: [...META("SG"), ...geoCountry("singapore")] }),
+  c("bollard", "ug", "UG", "Weisser Stein mit den Buchstaben UNRA", "UNRA hiess die Strassenbehörde Ugandas. Die kleinen weissen Steine stehen selten am Strassenrand, sind aber eindeutig.",
+    { svg: drawStone("UNRA"), d: 1, u: 2, src: [...geoCountry("uganda"), ...wp("Uganda_National_Roads_Authority")] }),
+  c("bollard", "ge", "GE", "Niedrige Blöcke, schwarz-weiss bemalt", "Entlang der Strasse stehen niedrige Betonblöcke in Schwarz und Weiss. Es gibt auch weisse Pfosten mit rotem Reflektor.",
+    { svg: drawBollard({ shape: "low", marks: [{ kind: "rect", y: 0, h: 1, fill: INK, w: 0.22, x: -0.26 }, { kind: "rect", y: 0, h: 1, fill: INK, w: 0.22, x: 0.2 }] }), also: "BT IN NP TR RU KG KZ MN LK LB AL BD", d: 4, u: 2, src: geoCountry("georgia") }),
+  c("bollard", "qa", "QA", "Schmal und weiss mit rotem Kopf", "Nur an wenigen Strassen. Manchmal sitzt stattdessen ein roter Reflektor in einem schwarzen Rahmen.",
+    { svg: drawBollard({ shape: "stick", marks: [band(0, 0.16, RED)] }), also: "VN AE KE PE IE TH", d: 3, u: 1, src: geoCountry("qatar") }),
+  c("road-line", "kerb-yb", "OM", "Randsteine schwarz und gelb bemalt", "Der Randstein ist abwechselnd schwarz und gelb. In Oman ist das sehr häufig.",
+    { svg: drawRoad([...edges(y), mid("long")], { kerb: [INK, YELLOW] }), also: "IN AE QA JO IL PS LB BD PK NP LK ID MY TH PH MX GT PA CO EC PE BO KE GH NG UG RW ZA BW KZ KG TW SG CR DO", memo: "Schwarz und Gelb am Rand: Oman.", d: 3, u: 3, conf: "high", src: [...META("OM"), ...geoCountry("oman")] }),
+  c("sign", "pa-eye", "PA", "Rotes Achteck mit einem Auge", "Das Schild gehört zu «Vecinos Vigilantes», der Nachbarschaftswache in Panama. Es sieht aus wie ein Stoppschild mit einem Auge.",
+    { svg: drawEyeSign(), memo: "Panama passt auf: ein Auge im Stoppschild.", d: 1, u: 3, src: [...geoCountry("panama"), "https://www.panamaamerica.com.pa/sociedad/hay-1532-grupos-de-los-vecinos-vigilantes-en-todo-el-pais-1163734"] }),
+  sw("rruga", "AL XK", "Rruga (Rr.)", "Albanisch für Strasse. In Kosovo steht oft das serbische «ulica» daneben.", [...geoCountry("kosovo"), ...wp("Albanian_language")], { also: "MK ME", u: 3, d: 1 }),
+  sw("lalana", "MG", "Lalana", "Madagassisch für Strasse. Daneben sieht man das französische «Rue».", geoCountry("madagascar"), { u: 3, d: 1 }),
+  sw("carrer", "AD ES", "Carrer", "Katalanisch für Strasse. In Andorra gilt nur Katalanisch, in Spanien steht das Wort in Katalonien, Valencia und auf den Balearen.", [...geoCountry("andorra"), ...wp("Catalan_language")], { also: "FR IT", u: 3 }),
+  sw("lam", "BT", "Lam", "Dzongkha für Strasse, zum Beispiel «Norzin Lam» in Thimphu. Meist steht darüber die tibetische Schrift.", [...geoCountry("bhutan"), ...wp("Thimphu")], { u: 2 }),
+  sw("woqod", "QA", "WOQOD", "So heissen die Tankstellen in Katar. In den Emiraten steht dort ADNOC oder ENOC.", [...geoCountry("qatar"), ...wp("Woqod")], { u: 3, d: 1 }),
+  sw("adnoc", "AE", "ADNOC", "Tankstellen der staatlichen Ölfirma von Abu Dhabi, in allen Emiraten zu sehen. In Katar heissen sie WOQOD.", [...geoCountry("qatar"), ...wp("ADNOC_Distribution")], { u: 3, d: 1 }),
+  sw("goil", "GH", "GOIL", "Ghanas eigene Tankstellen. Sie trennen das Land von Nigeria.", [...geoCountry("ghana"), "https://goil.com.gh/?p=50"], { u: 3, d: 1, memo: "G wie Ghana." }),
+  sw("makpetrol", "MK", "Макпетрол", "Tankstellen in Nordmazedonien, oft auch lateinisch als «Makpetrol» angeschrieben.", [...geoCountry("north-macedonia"), "https://www.makpetrol.com.mk/?p=244644"], { u: 2, d: 1, memo: "Mak steht für Makedonija." }),
+  sw("jovena", "MG", "Jovena", "Tankstellen in Madagaskar. Häufig ist auch «Galana».", geoCountry("madagascar"), { u: 2 }),
+];
+export const VISUAL: VisualClue[] = [...bollards, ...plates, ...chevrons, ...crossing, ...warning, ...stops, ...lines, ...moreLines, ...posts, ...morePosts, ...poles, ...euroPoles, ...taxis, ...cars, ...scripts, ...words, ...thin];

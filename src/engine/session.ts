@@ -6,7 +6,7 @@ import { buildQuestion, categoryIndex, inLessons, isSafeDistractor, shuffle, tel
 import { isDue } from "./srs";
 
 export type Mode = "learn" | "quiz";
-export type SessionConfig = { mode: Mode; countries: string[]; category?: Category; /** Gewählter Kontinent: Nur Länder daraus stehen zur Wahl. Fehlt bei der ganzen Welt. */ area?: string[] };
+export type SessionConfig = { mode: Mode; countries: string[]; category?: Category; /** Gewählter Kontinent: Nur Länder daraus stehen zur Wahl. Fehlt bei der ganzen Welt. */ area?: string[]; /** Nur diese Karten üben, zum Beispiel die Fehler der letzten Runde. */ cards?: string[] };
 export type Step = { kind: "intro"; country: string; clueId: string } | { kind: "question"; question: Question };
 
 export const ROUND = 10;
@@ -69,13 +69,14 @@ const FITS: Record<0 | Level, [number, number, number]> = { 0: [1, 1, 1], 1: [2.
 
 /** Stellt eine Runde zusammen. Lernen: Fälliges zuerst, dann Neues mit kurzer Einführung. Quiz: gemischt aus allem. */
 export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Date, random: Random): Step[] {
+  const only = cfg.cards && new Set(cfg.cards);
   const pool: Card[] = cfg.countries.flatMap((country) => data.clues
-    .filter((c) => c.countries.includes(country) && (cfg.category ? c.category === cfg.category : inLessons(c, country, data.clues)) && c.confidence !== "unverified" && (!cfg.area || tellsApart(c, cfg.area)))
+    .filter((c) => c.countries.includes(country) && (!only || only.has(cardKey(country, c.id))) && (cfg.category ? c.category === cfg.category : inLessons(c, country, data.clues)) && c.confidence !== "unverified" && (!cfg.area || tellsApart(c, cfg.area)))
     .map((clue) => ({ country, clue, card: p.cards[cardKey(country, clue.id)] })));
   const mixed = shuffle(pool, random);
   const fits = (x: Card) => FITS[p.settings.level][x.clue.difficulty - 1];
   const useful = (a: Card, b: Card) => proStep(a.clue) - proStep(b.clue) || fits(b) - fits(a) || b.clue.usefulness - a.clue.usefulness || a.clue.difficulty - b.clue.difficulty;
-  const mix = !cfg.area && cfg.countries.length <= MIX_UP_TO;
+  const mix = !cfg.area && !only && cfg.countries.length <= MIX_UP_TO;
   const size = mix ? ROUND - MIXED_IN : ROUND, fresher = mix ? 3 : NEW_PER_ROUND;
   let picked: Card[];
   if (cfg.mode === "learn") {
@@ -102,7 +103,7 @@ export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Da
     });
   }
 
-  if (!mix) picked = repeatPhotos(picked, ROUND, random);
+  if (!mix && !only) picked = repeatPhotos(picked, ROUND, random);
 
   const steps: Step[] = [];
   const intros: Step[] = [];
@@ -145,6 +146,18 @@ export function requeue(steps: Step[], at: number, q: Question, data: Data, p: P
   const pos = Math.min(steps.length, at + 4);
   return [...steps.slice(0, pos), { kind: "question", question: again }, ...steps.slice(pos)];
 }
+
+/** Was zuletzt falsch war, das Älteste zuerst. Eine richtige Antwort nimmt die Karte wieder heraus. */
+export function mistakes(p: Progress, countries: string[], clues: ClueRef[], category?: Category): string[] {
+  const inside = new Set(countries), byId = new Map(clues.map((c) => [c.id, c]));
+  return Object.entries(p.cards).filter(([key, card]) => {
+    const [country, id] = key.split("|"), clue = byId.get(id);
+    return clue && inside.has(country) && clue.countries.includes(country) && clue.confidence !== "unverified" && (category ? clue.category === category : inLessons(clue, country, clues)) && card.history.at(-1)?.ok === false;
+  }).sort(([, a], [, b]) => a.srs.dueAt.localeCompare(b.srs.dueAt)).map(([key]) => key);
+}
+
+/** Runde nur aus diesen Karten. */
+export const practice = (cards: string[], area?: string[]): SessionConfig => ({ mode: "learn", countries: [...new Set(cards.map((k) => k.split("|")[0]))], cards, area });
 
 /** Schlüssel für den Highscore: gleiche Auswahl, gleicher Rekord. */
 export const scoreKey = (cfg: SessionConfig) => `${cfg.mode}:${cfg.category ?? "all"}:${[...cfg.countries].sort().join("")}`;

@@ -7,7 +7,7 @@ import { accuracy, autoLevel, band, cardKey, cardMastery, countryMastery } from 
 import { applyAnswer, emptyProgress, ImportError, parseProgress, topConfusion, type CardState } from "../src/engine/progress";
 import { appliesTo, buildQuestion, categoryIndex, isCorrect, isSafeDistractor, photosFrom, type ClueRef, type Level, type Question } from "../src/engine/questions";
 import { points } from "../src/engine/score";
-import { planSession, requeue, ROUND, scoreKey } from "../src/engine/session";
+import { mistakes, planSession, practice, requeue, ROUND, scoreKey } from "../src/engine/session";
 import { newCard, retrievability, review } from "../src/engine/srs";
 import type { RegionClue } from "../content/region-clue";
 import { applyRegionAnswer, cityClue, holdsIn, isRegionCorrect, mapChoices, placeClue, planRegions, regionMastery, regionQuestion, REGION_ROUND, type City, type Region } from "../src/engine/regions";
@@ -469,5 +469,22 @@ describe("Regionen", () => {
     const p = applyRegionAnswer(emptyProgress(), q, "BR", true, false, regions.length, NOW);
     expect(regionMastery(own, p, NOW).learned).toBe(1);
     expect(countryMastery("BR", clues, p, NOW)).toEqual(countryMastery("BR", clues, emptyProgress(), NOW));
+  });
+});
+
+describe("Fehler üben", () => {
+  const codes = countries.map((c) => c.code);
+  const start = planSession({ mode: "learn", countries: ["PL", "CZ", "DE"] }, data, emptyProgress(), NOW, seeded(5)).flatMap((s) => (s.kind === "question" ? [s.question] : [])).slice(0, 3);
+  const wrong = start.reduce((p, q) => applyAnswer(p, q, "BR", false, false, clues, NOW), emptyProgress());
+  const keys = start.map((q) => cardKey(q.country, q.clueId));
+  it("sammelt falsche Antworten und fragt genau diese ab", () => {
+    expect([...mistakes(wrong, codes, clues)].sort()).toEqual([...new Set(keys)].sort());
+    const asked = planSession(practice(keys), data, wrong, later(1), seeded(9)).flatMap((s) => (s.kind === "question" ? [cardKey(s.question.country, s.question.clueId)] : []));
+    expect([...new Set(asked)].sort()).toEqual([...new Set(keys)].sort());
+  });
+  it("vergisst einen Fehler nach der richtigen Antwort und achtet auf den Kontinent", () => {
+    const right = applyAnswer(wrong, start[0], start[0].country, true, false, clues, later(1));
+    expect(mistakes(right, codes, clues)).not.toContain(keys[0]);
+    expect(mistakes(wrong, ["BR"], clues)).toEqual([]);
   });
 });

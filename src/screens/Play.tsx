@@ -11,7 +11,7 @@ import { ClueMedia, Examples, Explanation, moreExamples, PhotoCredit, pickPhoto 
 import { NameButtons } from "../ui/NameButtons";
 import { feedback } from "../ui/feedback";
 import { useApp } from "../ui/state";
-import { Result } from "./Result";
+import { Result, type Missed } from "./Result";
 
 export function Play({ config }: { config: SessionConfig }) {
   const { progress, update, back } = useApp();
@@ -21,11 +21,12 @@ export function Play({ config }: { config: SessionConfig }) {
   const [score, setScore] = useState(0);
   const [right, setRight] = useState(0);
   const [asked, setAsked] = useState(0);
+  const [missed, setMissed] = useState<Missed[]>([]);
   const key = scoreKey(config), best = start.current.highscores[key]?.score ?? 0;
   const total = steps.filter((s) => s.kind === "question").length;
 
   if (!steps.length) return <main className="play play-empty"><p>{t.result.empty}</p><button type="button" className="btn btn-main" onClick={back}>{t.result.toMap}</button></main>;
-  if (at >= steps.length) return <Result config={config} before={start.current} score={score} best={best} right={right} asked={asked} />;
+  if (at >= steps.length) return <Result config={config} before={start.current} score={score} best={best} right={right} asked={asked} missed={missed} />;
 
   const step = steps[at];
   const answer = (q: Question, given: string, ms: number): boolean => {
@@ -37,7 +38,8 @@ export function Play({ config }: { config: SessionConfig }) {
     update(() => next);
     setScore(s); setAsked(asked + 1);
     if (ok) setRight(right + 1);
-    else if (config.mode === "learn" && steps.length < 30) setSteps(requeue(steps, at, q, DATA, next, now, Math.random, config.area));
+    else setMissed((m) => (m.some((x) => x.country === q.country && x.clueId === q.clueId) ? m : [...m, { country: q.country, clueId: q.clueId, given }]));
+    if (!ok && config.mode === "learn" && steps.length < 30) setSteps(requeue(steps, at, q, DATA, next, now, Math.random, config.area));
     return ok;
   };
   const left = best - score;

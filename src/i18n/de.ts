@@ -9,7 +9,7 @@ export const de = {
     tld: "Internet-Endung", side: "Fahrseite", sun: "Sonnenstand",
   },
   home: {
-    continue: "Weiter lernen", quiz: "Quiz", list: "Länderliste", settings: "Einstellungen", allCategories: "Alle Merkmale", categoryLabel: "Merkmal wählen",
+    continue: "Weiter lernen", quiz: "Quiz", mistakes: (n: number) => (n === 1 ? "1 Fehler üben" : `${n} Fehler üben`), list: "Länderliste", settings: "Einstellungen", allCategories: "Alle Merkmale", categoryLabel: "Merkmal wählen",
     mapLabel: "Weltkarte. Tippe auf ein Land. Alle Länder findest du auch in der Länderliste.", summary: (a: number, b: number) => `${a} von ${b} Ländern begonnen`,
     legend: ["neu", "ab 0 %", "ab 20 %", "ab 40 %", "ab 60 %", "ab 80 %", "gemeistert"], zoomIn: "Vergrössern", zoomOut: "Verkleinern",
   },
@@ -46,7 +46,7 @@ export const de = {
     also: "Kommt auch vor in", holds: "Gilt für", more: (n: number) => `${n} weitere`, alsoRight: "Stimmt auch, typisch ist es aber für die dunkelgrünen Regionen.", back: "Zu den Regionen",
   },
   result: {
-    title: "Runde fertig", correct: (a: number, b: number) => `${a} von ${b} richtig`, record: "Neuer Rekord!", again: "Nochmals", toMap: "Zur Karte", points: "Punkte",
+    title: "Runde fertig", correct: (a: number, b: number) => `${a} von ${b} richtig`, record: "Neuer Rekord!", again: "Nochmals", toMap: "Zur Karte", missed: "Das war falsch", tapped: (c: string) => `Du hast ${c} getippt.`, practice: (n: number) => (n === 1 ? "Diesen Fehler üben" : `Diese ${n} Fehler üben`), points: "Punkte",
     goal: (n: number, c: string, b: string) => `Noch etwa ${n} richtige Antworten, dann ist ${c} ${b}.`, bands: { orange: "orange", yellow: "gelb", lime: "hellgrün", green: "grün", gold: "gemeistert" },
     empty: "Zu dieser Auswahl gibt es keine Fragen.",
   },
