@@ -1,7 +1,7 @@
 /* Formensprache: Verkehrsschild. Blaue Wegweiser für Aktionen, Ortstafel für Ländernamen. */
 :root {
   --paper: #f4f5f1; --card: #ffffff; --ink: #1c2226; --muted: #566268; --line: #ccd3d2;
-  --sea: #d5e2e6; --land-off: #eceeea; --border: #ffffff;
+  --sea: #d5e2e6; --shore: #7fa9ba; --land-off: #eceeea; --border: #ffffff;
   --blue: #0a4fa3; --on-blue: #ffffff; --yellow: #ffc81f; --ok: #1f7a3c; --bad: #b52a1e; --ok-bg: #e0f1e3; --bad-bg: #fbe5e1;
   --top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)); --bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
   --left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px)); --right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
@@ -9,7 +9,7 @@
 }
 :root[data-theme="dark"] {
   --paper: #1a1f22; --card: #262d31; --ink: #f1f3f0; --muted: #aab5b8; --line: #3d474c;
-  --sea: #141a1e; --land-off: #2a3236; --border: #141a1e;
+  --sea: #141a1e; --shore: #3f6172; --land-off: #2a3236; --border: #141a1e;
   --blue: #2f74cf; --ok: #6bcf88; --bad: #ff9a8c; --ok-bg: #1d3a27; --bad-bg: #46241f; color-scheme: dark;
 }
 * { box-sizing: border-box; }
