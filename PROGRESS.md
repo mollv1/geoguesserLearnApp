@@ -58,6 +58,7 @@
 - Neu seit 0.13.0: Merkmal «Sonne im Norden» (Südhalbkugel) und 52 Vorwahlen der US-Bundesstaaten im Tab «Regionen», abgeglichen mit Wikipedia und geomastr.com.
 
 - Vale (29.12.2026): Zuerst die Lücken in 14 Ländern füllen, die im Spiel oft vorkommen, ohne Plonk It als Quelle.
+- Vale (29.12.2026): Die Schwierigkeitsstufen wirkten bei den Ländern kaum. Seit 0.16.2 stehen 4, 8, 16 oder alle Länder zur Wahl, auch wenn es nicht genug ähnliche gibt (dann füllen andere auf). Fehlen auf «Schwer» sichere falsche Antworten, gilt die ganze Karte. «Leicht» fragt eindeutige Merkmale häufiger, «Schwer» und «Profi» die kniffligen. «Auto» beginnt beim Lernen mit 4 Ländern statt mit 8. Die Stufe ist auch auf der Startseite wählbar.
 
 ## Unsicher oder offen
 

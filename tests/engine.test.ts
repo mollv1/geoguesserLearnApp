@@ -14,6 +14,7 @@ import { validateContent } from "../scripts/validate";
 
 const index = JSON.parse(readFileSync("src/generated/index.json", "utf8")) as { countries: Country[]; clues: ClueRef[] };
 const { countries, clues } = index;
+const data = { countries, clues };
 const clue = (id: string) => clues.find((c) => c.id === id)!;
 const NOW = new Date("2027-01-10T12:00:00Z");
 const later = (days: number) => new Date(NOW.getTime() + days * 86_400_000);
@@ -58,6 +59,19 @@ describe("Falschantworten", () => {
     const q = buildQuestion({ clue: clue("tld:.pl"), country: "PL", level: 3, countries, clues, confusedWith: ["JP"], random: seeded(4) })!;
     expect(q.options).toContain("JP");
     expect(q.options.some((o) => ["DE", "CZ", "SK", "UA", "LT", "BY", "RU"].includes(o))).toBe(true);
+  });
+  it("bietet in ganzen Runden auf jeder Stufe deutlich mehr Länder an als auf der tieferen", () => {
+    const sizes = (level: 0 | Level) => countries.flatMap((c) => { const p = emptyProgress(); p.settings.level = level; return planSession({ mode: "quiz", countries: [c.code] }, data, p, NOW, seeded(5)).flatMap((s) => (s.kind === "question" ? [s.question.options.length] : [])); });
+    const share = (level: Level, n: number) => { const all = sizes(level); return all.filter((x) => x === n).length / all.length; };
+    expect(share(1, 4)).toBeGreaterThan(0.95);
+    expect(share(2, 8)).toBeGreaterThan(0.95);
+    expect(share(3, 16)).toBeGreaterThan(0.9);
+    expect(sizes(3).every((n) => n === 0 || n >= 9)).toBe(true);
+    expect(share(4, 0)).toBe(1);
+  });
+  it("beginnt auf Auto beim Lernen mit vier Ländern", () => {
+    const qs = planSession({ mode: "learn", countries: ["PL"] }, data, emptyProgress(), NOW, seeded(5)).flatMap((s) => (s.kind === "question" ? [s.question] : []));
+    expect(qs.every((q) => q.options.length <= 4)).toBe(true);
   });
   it("lässt bei Kartenfragen jedes zutreffende Land gelten", () => {
     expect(isCorrect("GT", clue("stop-sign:alto"))).toBe(true);
@@ -148,7 +162,6 @@ describe("Runde", () => {
         expect(s.question.options.every((o) => countries.some((c) => c.code === o))).toBe(true);
       }
   });
-  const data = { countries, clues };
   it("stellt jedes neue Merkmal zuerst vor", () => {
     const steps = planSession({ mode: "learn", countries: ["CH", "DE"] }, data, emptyProgress(), NOW, seeded(5));
     const shown = new Set<string>();

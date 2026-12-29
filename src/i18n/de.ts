@@ -26,7 +26,7 @@ export const de = {
   },
   levels: {
     names: ["Auto", "Leicht", "Mittel", "Schwer", "Profi"],
-    hint: ["Wird schwieriger, je besser du ein Merkmal kennst.", "Auf der Karte stehen nur 4 Gebiete zur Wahl, bei Ländern lauter ähnliche.", "Auf der Karte stehen bis zu 8 Gebiete zur Wahl, bei Ländern lauter ähnliche.", "Auf der Karte stehen bis zu 16 Regionen oder 12 ähnliche Länder zur Wahl.", "Die ganze Karte steht zur Wahl."],
+    hint: ["Wird schwieriger, je besser du ein Merkmal kennst.", "Auf der Karte stehen nur 4 Gebiete zur Wahl. Bei Ländern sind es ähnliche, und eindeutige Merkmale kommen häufiger.", "Auf der Karte stehen bis zu 8 Gebiete zur Wahl. Bei Ländern kommen ähnliche zuerst.", "Auf der Karte stehen bis zu 16 Gebiete zur Wahl. Bei Ländern kommen schwierige Merkmale häufiger.", "Die ganze Karte steht zur Wahl. Bei Ländern kommen vor allem schwierige Merkmale."],
   },
   tabs: { home: "Länder", regions: "Regionen", label: "Bereich wählen" },
   regions: {
