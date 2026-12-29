@@ -34,7 +34,7 @@ export const de = {
     pro: { title: "So gehen Profis vor", steps: [
       ["Schrift und Fahrseite:", "Sie schliessen in einer Sekunde die meisten Länder aus."], ["Poller, Masten und Linien:", "Sie stehen an fast jeder Strasse und verraten das Land am sichersten."], ["Pflanzen, Erde und Häuser:", "Damit findest du den Teil des Landes."],
       ["Plaketten und Mastköpfe:", "In Japan, Indien und Brasilien zeigen sie das Gebiet der Stromfirma."], ["Strassenschilder:", "Nummern und Schilderformen grenzen die Region ein."], ["Vorwahl:", "Fast eindeutig. In Brasilien und Russland lohnt es sich, sie auswendig zu lernen."]] },
-    categories: { script: "Schrift und Sprache", pole: "Masten und Plaketten", landscape: "Landschaft und Pflanzen", object: "Häuser und Fahrzeuge", road: "Strassennummer", phone: "Vorwahl", place: "Lage" },
+    categories: { script: "Schrift und Sprache", pole: "Masten und Plaketten", landscape: "Landschaft und Pflanzen", object: "Häuser, Strasse und Fahrzeuge", road: "Strassennummer", phone: "Vorwahl", place: "Lage" },
     topics: { clues: "Merkmale", places: "Lage auf der Karte" }, topicLabel: "Was lernen?", placesHint: "Du liest einen Namen auf einem Schild. Wo liegt diese Region?", placesLearned: (a: number, b: number) => `${a} von ${b} Regionen gelernt`,
     where: "Wo liegt diese Region?", placesList: "Alle Regionen",
     sign: "Auf Schildern", short: { code: "Kürzel", number: "Nummer", plate: "Kennzeichen beginnt mit" }, near: "Nachbarn",
