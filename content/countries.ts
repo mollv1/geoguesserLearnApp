@@ -155,6 +155,11 @@ export const ROWS: Row[] = [
   ["VU", "Vanuatu", o, P, ".vu", "+678", "R"],
 ];
 
+/** Länder, die ganz oder zum grössten Teil südlich des südlichen Wendekreises liegen oder dort fast alle Strassen haben. */
+export const SUN_NORTH = "NZ UY LS SZ ZA AR CL AU PN FK".split(" ");
+/** Länder, die ganz oder teilweise zwischen den Wendekreisen liegen. Dort steht die Sonne je nach Jahreszeit im Norden oder Süden. */
+export const SUN_BOTH = "BD KH CN HK IN ID LA MO MY OM PH SG LK TW TH AE VN BW EG GH KE MG ML NA NG RE RW ST SN TZ UG CR CW DO GT MQ MX PA PR US VI BO BR CO EC PY PE AS CX CC GU MP VU".split(" ");
+
 /** Gebiete mit einzelnen Aufnahmen, zu denen es keine lernbaren Strassenmerkmale gibt. */
 export const EXCLUDED = [
   ["AQ", "Antarktis", "nur Trekker, keine Strassen"],

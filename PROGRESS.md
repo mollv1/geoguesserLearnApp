@@ -44,9 +44,14 @@
 - Vale: Geantwortet wird nur auf der Karte, bei Regionen und Ländern, nie über eine Liste mit Namen. Seit 0.12.0 gibt es darum nur noch einen Fragetyp, die Einstellung «Kartenfragen» entfällt. Für die Vorlesefunktion liegen die Namen unsichtbar als Tasten auf der Seite (`src/ui/NameButtons.tsx`).
 - Vale: Die Schwierigkeit grenzt die Regionen ein. Auf der Karte stehen je nach Stufe 4, bis 8, bis 16 oder alle Regionen zur Wahl (`mapChoices`), bei Ländern 4, 8, 12 oder alle. Die Stufe wählt man direkt beim Land.
 - Vale: Man soll wissen, wo eine Region liegt, wenn ihr Name irgendwo steht. Seit 0.11.0 hat jedes Land im Tab «Regionen» neben «Merkmale» auch «Lage auf der Karte»: Name lesen und Gebiet antippen. Ab Stufe 3 steht der Name nur noch so da wie auf Schildern (Japanisch, Koreanisch, Russisch, Thai) oder als Kürzel (USA, Kanada, Australien, Brasilien, Frankreich, Türkei). Neue Regionen kommen in Vierergruppen von Nachbarn. Eigene IDs `region:CC:place:XX` und eigener Rekord, damit der bisherige Stand gleich bleibt.
+- Vale: Auf jeder Stufe stehen ähnliche Länder zur Wahl, sonst ist es zu einfach. Seit 0.13.0 kommen zuerst die Doppelgänger aus `LOOKALIKES`, dann frühere Verwechslungen, dann weitere passende Länder aus `RELATED` (beides in `content/lookalikes.ts`). Die Stufe bestimmt nur noch die Zahl der Länder.
+- Vale: Lernen soll man, was Profis brauchen. Nachgelesen am 29.12.2026: Einstiegsguides (geomastr.com, geotips.net), Rainbolt bei WIRED und r/geoguessr nennen Fahrseite, Schrift, Poller, Masten, Linien, Kennzeichen, Car Meta und Sonnenstand. Landesvorwahl und Internet-Endung nennen sie nicht oder nur für Runden mit Herumfahren. Seit 0.13.0 fehlen beide in normalen Runden und im Prozentwert (`EXTRA_CATEGORIES`), bleiben aber unter «Merkmal wählen». Länder fast ohne Strassenmerkmale behalten sie.
+- Neu seit 0.13.0: Merkmal «Sonne im Norden» (Südhalbkugel) und 52 Vorwahlen der US-Bundesstaaten im Tab «Regionen», abgeglichen mit Wikipedia und geomastr.com.
 
 ## Unsicher oder offen
 
+- **Sonnenstand:** Australien, Südafrika, Argentinien und Chile reichen im Norden über den Wendekreis hinaus. Dort steht die Mittagssonne einen kleinen Teil des Jahres im Süden.
+- **Ähnliche Länder (`RELATED`)** sind eine eigene Einteilung nach Landschaft, Schrift und Bauweise, ohne einzelne Quelle. Sie bestimmt nur, was zur Wahl steht, nie was richtig ist.
 - **Namen auf Schildern** (`content/region-signs.ts`) stammen aus Natural Earth. Von Hand ergänzt sind die Landesnamen in lateinischer Schrift, von Hand berichtigt Bangkok und zwei weitere Provinzen in Thailand sowie die Region Altai. Diese Handarbeit ist noch nicht mit einer zweiten Quelle verglichen, weil Wikipedia am 27.12.2026 alle Anfragen drosselte. Südkoreas Provinzen Gangwon und Jeollabuk heissen offiziell inzwischen anders, die App zeigt die älteren Namen.
 - **Moskau:** In Natural Earth sind die Codes von Stadt und Umland vertauscht. Seit 0.11.0 ist das in `content/regions/RU.json` und in `scripts/region-shapes.py` berichtigt.
 
@@ -84,7 +89,7 @@ Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfs
 
 ## Nächste Schritte
 
-1. Vale testet Version 0.12.0.
+1. Vale testet Version 0.13.0.
 2. Fotos statt Zeichnungen für die restlichen Regionen, vor allem Mastköpfe in Japan, Indien und Brasilien. Wikimedia hat am 27.12.2026 alle Anfragen gedrosselt (HTTP 429), dort später nochmals suchen.
 3. Weitere Länder für die Regionen und mehr Merkmale, wo es erst Vorwahlen gibt (Südkorea, Neuseeland).
 4. Rest von Phase 2 und Phase 3 nach dem Master-Prompt.

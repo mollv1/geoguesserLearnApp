@@ -55,6 +55,19 @@ const usa: RegionClue[] = [
   r("US", "landscape", "corn", "Mais bis zum Horizont, Strassen im Raster", "IA IL IN NE", "Der Maisgürtel: flach, schwarze Erde, Farmen mit Silos und Strassen genau nach Himmelsrichtung.", { text: "Mais und Silos", also: "OH MN WI SD MO KS MI ND KY PA", src: [wp("Corn_Belt")] }),
   r("US", "landscape", "redsoil", "Rote Erde und Kiefernwald", "GA AL SC NC MS", "Der Südosten hat rötliche Lehmböden unter dichten Kiefern.", { text: "Rote Erde, Kiefern", also: "VA TN AR LA TX OK FL MD KY", src: [wp("Ultisol"), GT("north-america")] }),
   r("US", "landscape", "conifer", "Riesige, dunkle Nadelbäume und Farne", "WA OR", "Westlich der Kaskaden ist es feucht und dicht bewaldet, oft mit Moos an den Stämmen.", { text: "Nasser Nadelwald", also: "CA AK ID MT", src: [wp("Pacific_temperate_rainforests"), GT("north-america")] }),
+  // Drei Ziffern in Klammern auf fast jedem Firmenschild. Zuerst Staaten mit einer einzigen Vorwahl, dann je Staat die grösste Stadt.
+  ...phones("US", wp("List_of_North_American_Numbering_Plan_area_codes"), [
+    ["(207)", "ME", "Maine"], ["(603)", "NH", "New Hampshire"], ["(802)", "VT", "Vermont"], ["(401)", "RI", "Rhode Island"], ["(302)", "DE", "Delaware"],
+    ["(304)", "WV", "West Virginia"], ["(406)", "MT", "Montana"], ["(701)", "ND", "North Dakota"], ["(605)", "SD", "South Dakota"], ["(307)", "WY", "Wyoming"],
+    ["(907)", "AK", "Alaska"], ["(808)", "HI", "Hawaii"], ["(208)", "ID", "Idaho"], ["(505)", "NM", "New Mexico (Albuquerque)"], ["(501)", "AR", "Arkansas (Little Rock)"],
+    ["(212)", "NY", "New York (Manhattan)"], ["(617)", "MA", "Massachusetts (Boston)"], ["(215)", "PA", "Pennsylvania (Philadelphia)"], ["(305)", "FL", "Florida (Miami)"], ["(404)", "GA", "Georgia (Atlanta)"],
+    ["(713)", "TX", "Texas (Houston)"], ["(214)", "TX", "Texas (Dallas)"], ["(312)", "IL", "Illinois (Chicago)"], ["(313)", "MI", "Michigan (Detroit)"], ["(216)", "OH", "Ohio (Cleveland)"],
+    ["(612)", "MN", "Minnesota (Minneapolis)"], ["(303)", "CO", "Colorado (Denver)"], ["(801)", "UT", "Utah (Salt Lake City)"], ["(702)", "NV", "Nevada (Las Vegas)"], ["(602)", "AZ", "Arizona (Phoenix)"],
+    ["(213)", "CA", "Kalifornien (Los Angeles)"], ["(415)", "CA", "Kalifornien (San Francisco)"], ["(503)", "OR", "Oregon (Portland)"], ["(206)", "WA", "Washington (Seattle)"], ["(504)", "LA", "Louisiana (New Orleans)"],
+    ["(205)", "AL", "Alabama (Birmingham)"], ["(601)", "MS", "Mississippi (Jackson)"], ["(901)", "TN", "Tennessee (Memphis)"], ["(704)", "NC", "North Carolina (Charlotte)"], ["(803)", "SC", "South Carolina (Columbia)"],
+    ["(804)", "VA", "Virginia (Richmond)"], ["(301)", "MD", "Maryland (nördlich von Washington)"], ["(203)", "CT", "Connecticut (New Haven)"], ["(201)", "NJ", "New Jersey (Jersey City)"], ["(317)", "IN", "Indiana (Indianapolis)"],
+    ["(414)", "WI", "Wisconsin (Milwaukee)"], ["(515)", "IA", "Iowa (Des Moines)"], ["(314)", "MO", "Missouri (St. Louis)"], ["(913)", "KS", "Kansas (Kansas City)"], ["(402)", "NE", "Nebraska (Omaha)"],
+    ["(405)", "OK", "Oklahoma (Oklahoma City)"], ["(502)", "KY", "Kentucky (Louisville)"]]),
   ...postal("US", "ZIP-Code", wp("ZIP_Code"), [
     ["0xxxx", "CT MA ME NH NJ RI VT", "Neuengland und New Jersey", "NY"], ["1xxxx", "DE NY PA", "New York, Pennsylvania und Delaware"], ["2xxxx", "MD NC SC VA WV", "von Maryland bis South Carolina"], ["3xxxx", "AL FL GA MS TN", "Südosten mit Florida und Georgia"],
     ["4xxxx", "IN KY MI OH", "Ohio, Michigan, Indiana und Kentucky"], ["5xxxx", "IA MN MT ND SD WI", "oberer Mittlerer Westen bis Montana"], ["6xxxx", "IL KS MO NE", "Illinois, Missouri, Kansas und Nebraska"], ["7xxxx", "AR LA OK TX", "Texas, Oklahoma, Arkansas und Louisiana"],

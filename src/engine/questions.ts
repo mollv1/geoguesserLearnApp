@@ -1,4 +1,4 @@
-import { COMPLETE_CATEGORIES, type Clue, type Country } from "../../content/types";
+import { COMPLETE_CATEGORIES, EXTRA_CATEGORIES, type Clue, type Country } from "../../content/types";
 
 export type Level = 1 | 2 | 3 | 4;
 /** Was die Fragenauswahl über ein Merkmal wissen muss (ohne Erklärtexte). */
@@ -51,6 +51,14 @@ export function categoryIndex(clues: ClueRef[]): Map<string, Set<string>> {
   return m;
 }
 
+/** Vorwahl und Internet-Endung fragt eine normale Runde nur ab, wenn es zum Land sonst fast nichts gibt. Einzeln wählen kann man sie immer. */
+export function inLessons(clue: ClueRef, country: string, clues: ClueRef[]): boolean {
+  if (!EXTRA_CATEGORIES.includes(clue.category)) return true;
+  let n = 0;
+  for (const c of clues) if (!COMPLETE_CATEGORIES.includes(c.category) && c.countries.includes(country)) n++;
+  return n < (clue.category === "tld" ? 3 : 1);
+}
+
 type BuildInput = { clue: ClueRef; country: string; level: Level; countries: Country[]; clues: ClueRef[]; confusedWith?: string[]; /** Land, das als Antwort zur Wahl stehen soll, sofern es sicher falsch ist. */ include?: string; /** Nur diese Länder als falsche Antworten, wenn genug davon sicher falsch sind. */ only?: string[]; shot?: number; random: Random };
 
 export function buildQuestion(q: BuildInput): Question | null {
@@ -62,16 +70,14 @@ export function buildQuestion(q: BuildInput): Question | null {
 
   const known = categoryIndex(q.clues);
   const safe = shuffle(q.countries.filter((c) => isSafeDistractor(q.clue, c.code, known)), q.random);
-  const closeness = (c: Country) => (home.similar.includes(c.code) ? 5 : 0) + (q.confusedWith?.includes(c.code) ? 4 : 0) + (home.neighbours.includes(c.code) ? 2 : 0) + (c.continent === home.continent ? 1 : 0);
-  /** Stufe 2: ähnliche und verwechselte Länder zuerst, dann der gleiche Kontinent, sonst zufällig. */
-  const step = (c: Country) => (closeness(c) >= 4 ? 2 : Math.min(1, closeness(c)));
+  // Auf jeder Stufe stehen ähnliche Länder zur Wahl. Die Stufe bestimmt nur, wie viele es sind.
+  const closeness = (c: Country) => (home.similar.includes(c.code) ? 8 : 0) + (q.confusedWith?.includes(c.code) ? 7 : 0) + (home.related.includes(c.code) ? 4 : 0) + (home.neighbours.includes(c.code) ? 2 : 0) + (c.continent === home.continent ? 1 : 0);
   const main = (c: Country) => (c.coverage === "full" ? 0 : 1);
-  const ranked = safe.sort((a, b) =>
-    q.level === 1 ? main(a) - main(b) || Math.min(1, closeness(a)) - Math.min(1, closeness(b))
-      : q.level === 2 ? step(b) - step(a) || main(a) - main(b)
-        : closeness(b) - closeness(a) || main(a) - main(b));
+  const ranked = safe.sort((a, b) => closeness(b) - closeness(a) || main(a) - main(b));
   const rivals = ranked.filter((c) => q.only?.includes(c.code));
-  const from = rivals.length >= 2 ? rivals : ranked;
+  // Länder ohne jede Ähnlichkeit machen die Frage nur einfacher. Sie füllen erst auf, wenn sonst weniger als vier zur Wahl stehen.
+  const alike = ranked.filter((c) => closeness(c) > 0 || c.code === q.include);
+  const from = rivals.length >= 2 ? rivals : alike.length >= 3 ? alike : ranked.slice(0, 3);
   const wrong = [...from.filter((c) => c.code === q.include), ...from.filter((c) => c.code !== q.include)].slice(0, wanted).map((c) => c.code);
   if (wrong.length < 2) return null;
   return { ...base, options: shuffle([q.country, ...wrong], q.random), answer: q.country };

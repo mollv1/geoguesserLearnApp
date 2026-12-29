@@ -1,7 +1,7 @@
 import { COMPLETE_CATEGORIES, type Category, type Country } from "../../content/types";
 import { autoLevel, cardKey } from "./mastery";
 import type { CardState, Progress } from "./progress";
-import { buildQuestion, categoryIndex, isSafeDistractor, shuffle, type ClueRef, type Level, type Question, type Random } from "./questions";
+import { buildQuestion, categoryIndex, inLessons, isSafeDistractor, shuffle, type ClueRef, type Level, type Question, type Random } from "./questions";
 import { isDue } from "./srs";
 
 export type Mode = "learn" | "quiz";
@@ -30,7 +30,7 @@ function comparisons(own: Card[], chosen: string[], data: Data, p: Progress, ran
         if (!c || chosen.includes(code)) continue;
         const card = p.cards[cardKey(code, k.id)];
         const confused = p.confusions[`${country}>${code}`] || p.confusions[`${code}>${country}`];
-        const w = (confused ? 5 : 0) + (home.similar.includes(code) ? 6 : 0) + (home.neighbours.includes(code) ? 3 : 0) + (c.continent === home.continent ? 2 : 0) + (card ? 1.5 : 0) + (c.coverage === "full" ? 1 : 0) + random();
+        const w = (confused ? 5 : 0) + (home.similar.includes(code) ? 6 : 0) + (home.related.includes(code) ? 3 : 0) + (home.neighbours.includes(code) ? 3 : 0) + (c.continent === home.continent ? 2 : 0) + (card ? 1.5 : 0) + (c.coverage === "full" ? 1 : 0) + random();
         options.push({ x: { country: code, clue: k, card, versus: country }, w });
       }
     }
@@ -59,14 +59,14 @@ function repeatPhotos(cards: Card[], size: number, random: Random): Card[] {
  * In dieser Folge lesen Profis ein Bild: zuerst Schrift und Fahrseite, dann Poller, Masten und Linien, dann das Strassenbild.
  * Neues wird in vier Stufen eingeführt, Vorwahl und Internet-Endung zuletzt.
  */
-const PRO_STEPS: Category[][] = [["script", "side"], ["bollard", "pole", "road-line", "car", "chevron"], ["scene", "plate", "sign", "crossing-sign", "warning-sign", "stop-sign", "taxi", "street-word"]];
+const PRO_STEPS: Category[][] = [["script", "side", "sun"], ["bollard", "pole", "road-line", "car", "chevron"], ["scene", "plate", "sign", "crossing-sign", "warning-sign", "stop-sign", "taxi", "street-word"]];
 /** Rechtsverkehr gilt fast überall und hilft kaum. Er kommt darum erst am Schluss. */
 export const proStep = (c: Pick<ClueRef, "category" | "usefulness">) => { const i = PRO_STEPS.findIndex((s) => s.includes(c.category)); return i < 0 || (c.category === "side" && c.usefulness === 1) ? PRO_STEPS.length : i; };
 
 /** Stellt eine Runde zusammen. Lernen: Fälliges zuerst, dann Neues mit kurzer Einführung. Quiz: gemischt aus allem. */
 export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Date, random: Random): Step[] {
   const pool: Card[] = cfg.countries.flatMap((country) => data.clues
-    .filter((c) => c.countries.includes(country) && (!cfg.category || c.category === cfg.category) && (!cfg.duel || !COMPLETE_CATEGORIES.includes(c.category)) && c.confidence !== "unverified")
+    .filter((c) => c.countries.includes(country) && (cfg.category ? c.category === cfg.category : inLessons(c, country, data.clues)) && (!cfg.duel || !COMPLETE_CATEGORIES.includes(c.category)) && c.confidence !== "unverified")
     .map((clue) => ({ country, clue, card: p.cards[cardKey(country, clue.id)] })));
   const mixed = shuffle(pool, random);
   const useful = (a: Card, b: Card) => proStep(a.clue) - proStep(b.clue) || b.clue.usefulness - a.clue.usefulness || a.clue.difficulty - b.clue.difficulty;

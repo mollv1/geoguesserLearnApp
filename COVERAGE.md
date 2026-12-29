@@ -2,8 +2,8 @@
 
 Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdeckung laut [Wikipedia](https://en.wikipedia.org/wiki/Google_Street_View_coverage).
 
-- 135 Länder und Gebiete, 585 Merkmale in 17 Kategorien
-- «Grund» umfasst Vorwahl, Internet-Endung und Fahrseite. Die Spalte «Strasse» zählt alles andere.
+- 135 Länder und Gebiete, 586 Merkmale in 18 Kategorien
+- «Grund» umfasst Vorwahl, Internet-Endung, Fahrseite und Sonnenstand. Die Spalte «Strasse» zählt alles andere.
 - Merkmale für Regionen innerhalb eines Landes stehen in `content/regions.ts` und sind hier nicht mitgezählt.
 
 | Land | Street View | Merkmale | Strasse | Bilder | Strassenmerkmale |
@@ -94,10 +94,10 @@ Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdec
 | Vietnam | voll | 7 | 4 | 34 | Lateinische Buchstaben mit vielen Akzenten, Motorräder; Kurzer weisser Stein mit roter Kappe; Rotes Dreieck, gelb gefüllt; Vietnamesische Zeichen |
 | Botswana | voll | 6 | 3 | 17 | Flach, trocken, Dornbüsche und Kühe; Gelb am Rand, weiss in der Mitte; Weisses Heck mit rotem Bremslicht |
 | Ägypten | teilweise | 5 | 2 | 5 | Ziegelhäuser ohne Verputz, Wüste und Nil; Arabische Schrift |
-| Eswatini | voll | 8 | 5 | 21 | Grüne Hügel, dicht besiedelt; Gelb am Rand, weiss in der Mitte; Dreifache weisse Mittellinie; Drei Isolatoren an einer Seite; Weisses Heck mit rotem Bremslicht |
+| Eswatini | voll | 9 | 5 | 21 | Grüne Hügel, dicht besiedelt; Gelb am Rand, weiss in der Mitte; Dreifache weisse Mittellinie; Drei Isolatoren an einer Seite; Weisses Heck mit rotem Bremslicht |
 | Ghana | voll | 5 | 2 | 6 | Rote Erde, religiöse Ladennamen, Rechtsverkehr; Schwarzes Klebeband vorne rechts am Dachträger |
 | Kenia | voll | 5 | 2 | 6 | Rote Erde, bunte Ladenfronten, Schnorchel am Auto; Schnorchel vorne rechts |
-| Lesotho | voll | 7 | 4 | 20 | Hochland ohne Bäume, Steinhütten; Gelb am Rand, weiss in der Mitte; Dreifache weisse Mittellinie; Weisses Heck mit rotem Bremslicht |
+| Lesotho | voll | 8 | 4 | 20 | Hochland ohne Bäume, Steinhütten; Gelb am Rand, weiss in der Mitte; Dreifache weisse Mittellinie; Weisses Heck mit rotem Bremslicht |
 | Madagaskar | teilweise | 4 | 1 | 6 | Rote Erde, Ziegelhäuser mit steilen Dächern |
 | Mali | teilweise | 3 | 0 | 0 | – |
 | Namibia | voll | 7 | 4 | 19 | Wüste, Schotterpisten und weiter Himmel; Gelb am Rand, weiss in der Mitte; Spitze in A-Form; Pick-up, kurze Antenne kippt nach links |
@@ -106,7 +106,7 @@ Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdec
 | Ruanda | voll | 4 | 1 | 7 | Steile grüne Hügel, sehr sauber, Rechtsverkehr |
 | São Tomé und Príncipe | voll | 6 | 3 | 9 | Tropische Insel mit Holzhäusern auf Stelzen; Unscharfe, blasse Kamera; Portugiesische Zeichen |
 | Senegal | voll | 7 | 4 | 11 | Sand, Baobabs und französische Schilder; Rund mit Spitze und Reflektorring; Gelb mit schwarzen Kotflügeln; Dachträger ohne Klebeband und ohne Spiegel |
-| Südafrika | voll | 10 | 7 | 25 | Gelbe Randlinien, Mauern und Zäune, Linksverkehr; Grünes Schild, Strassennummer in Gelb; Breiter weisser Beton, eckiger Reflektor; Gelb am Rand, weiss in der Mitte; Dreifache weisse Mittellinie; Spitze in A-Form; Weisses Heck mit rotem Bremslicht |
+| Südafrika | voll | 11 | 7 | 25 | Gelbe Randlinien, Mauern und Zäune, Linksverkehr; Grünes Schild, Strassennummer in Gelb; Breiter weisser Beton, eckiger Reflektor; Gelb am Rand, weiss in der Mitte; Dreifache weisse Mittellinie; Spitze in A-Form; Weisses Heck mit rotem Bremslicht |
 | Tansania | teilweise | 4 | 1 | 5 | Swahili, trockener als Uganda, Dreiräder |
 | Tunesien | voll | 7 | 4 | 15 | Weisse Häuser mit blauen Türen, Olivenhaine; Gittermast aus Metall; Begleitauto in Sichtweite; Arabische Schrift |
 | Uganda | voll | 5 | 2 | 6 | Sehr rote Erde und kräftiges Grün, Bananen; Weisser Kasten mit eckigen Spiegeln |
@@ -124,22 +124,22 @@ Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdec
 | Saint-Pierre und Miquelon | teilweise | 3 | 0 | 0 | – |
 | USA | voll | 9 | 6 | 61 | Breite Strassen, gelbe Mittellinie, Meilen; «SPEED LIMIT» auf weissem Rechteck; Rot-blaues Wappen auf grünem Schild; Gelbe Raute; Doppelte gelbe Mittellinie; Holzmast mit Transformator-Tonne |
 | Amerikanische Jungferninseln | voll | 3 | 0 | 0 | – |
-| Argentinien | voll | 9 | 6 | 80 | Endlos flach oder patagonisch leer, alte Autos; Rote Pfeile auf Weiss; PARE; Runder Beton, drei versetzte Arme; Schwarzes Auto; Spanische Zeichen |
+| Argentinien | voll | 10 | 6 | 80 | Endlos flach oder patagonisch leer, alte Autos; Rote Pfeile auf Weiss; PARE; Runder Beton, drei versetzte Arme; Schwarzes Auto; Spanische Zeichen |
 | Bolivien | voll | 7 | 4 | 65 | Rote Backsteinhäuser im Hochland; PARE; Weisses Heck mit rotem Bremslicht; Spanische Zeichen |
 | Brasilien | voll | 10 | 7 | 96 | Portugiesisch, rote Erde, schwarze Schildrückseiten; Gelbe Pfeile auf Schwarz; PARE; Doppelte gelbe Mittellinie; Unten Leiter, oben kleine Löcher; Kurze, dicke Antenne; Portugiesische Zeichen |
-| Chile | voll | 10 | 7 | 88 | Weisse Mittellinien, Anden im Osten; Gelb-oranger Reflektor vorne; Schwarze Pfeile auf Gelb; PARE; Viereckig mit langer Rille; Weisses Heck mit rotem Bremslicht; Spanische Zeichen |
+| Chile | voll | 11 | 7 | 88 | Weisse Mittellinien, Anden im Osten; Gelb-oranger Reflektor vorne; Schwarze Pfeile auf Gelb; PARE; Viereckig mit langer Rille; Weisses Heck mit rotem Bremslicht; Spanische Zeichen |
 | Kolumbien | voll | 9 | 6 | 73 | Gelbe Kennzeichen, Kreuz auf der Schildrückseite; Ganz gelb, ohne Streifen; PARE; Achteckiger Betonmast; Kurze, dicke Antenne; Spanische Zeichen |
 | Ecuador | voll | 9 | 6 | 71 | Sehr grün, Vulkane, gelbe Mittellinien; Rund, unter dem Kopf rot; PARE; Rund mit vielen kleinen Stufen; Kurze, dicke Antenne; Spanische Zeichen |
-| Falklandinseln | teilweise | 3 | 0 | 0 | – |
+| Falklandinseln | teilweise | 4 | 0 | 0 | – |
 | Paraguay | teilweise | 7 | 4 | 71 | Rote Erde und kleine Wahltafeln; PARE; Unten Leiter, oben kleine Löcher; Spanische Zeichen |
 | Peru | voll | 9 | 6 | 76 | Wüste an der Küste, unfertige Backsteinhäuser; Betonkeil in Rot oder Gelb; Weisser Pfosten mit gelbem Kopf; PARE; Weisses Heck mit rotem Bremslicht; Spanische Zeichen |
-| Uruguay | voll | 11 | 8 | 85 | Flache grüne Weiden, ruhige Strassen; Hoher weisser Betonpfosten mit Reflektor; Schwarze Pfeile auf Gelb; PARE; Zwei gelbe Linien, dazwischen weiss gestrichelt; Dreizack mit drei Isolatoren; Schwarzes Auto; Spanische Zeichen |
+| Uruguay | voll | 12 | 8 | 85 | Flache grüne Weiden, ruhige Strassen; Hoher weisser Betonpfosten mit Reflektor; Schwarze Pfeile auf Gelb; PARE; Zwei gelbe Linien, dazwischen weiss gestrichelt; Dreizack mit drei Isolatoren; Schwarzes Auto; Spanische Zeichen |
 | Amerikanisch-Samoa | voll | 4 | 1 | 1 | Dunkle Ladefläche |
-| Australien | voll | 9 | 6 | 69 | Eukalyptus, trockenes Gras, Linksverkehr; Roter Kreis auf weissem Rechteck; Schlicht weiss, roter Reflektor vorne; Schwarze Pfeile auf Gelb; Gelbe Raute; Stobie-Mast aus Stahl und Beton |
+| Australien | voll | 10 | 6 | 69 | Eukalyptus, trockenes Gras, Linksverkehr; Roter Kreis auf weissem Rechteck; Schlicht weiss, roter Reflektor vorne; Schwarze Pfeile auf Gelb; Gelbe Raute; Stobie-Mast aus Stahl und Beton |
 | Weihnachtsinsel | voll | 5 | 2 | 5 | Schlicht weiss, roter Reflektor vorne; Silberne Ladefläche |
 | Kokosinseln | voll | 4 | 1 | 1 | Graue Ladefläche und Schnorchel mit Kappe |
 | Guam | voll | 4 | 1 | 1 | Antenne rechts, kleine Stange links |
 | Nördliche Marianen | voll | 4 | 1 | 1 | Lange Antenne vorne rechts |
-| Neuseeland | voll | 8 | 5 | 73 | Sattgrüne Hügel, Schafe, gelbe Überholverbotslinien; Roter Streifen um den Kopf; Schwarze Pfeile auf Gelb; Gelbe Raute; Metallband gegen Possums |
-| Pitcairninseln | voll | 3 | 0 | 0 | – |
+| Neuseeland | voll | 9 | 5 | 73 | Sattgrüne Hügel, Schafe, gelbe Überholverbotslinien; Roter Streifen um den Kopf; Schwarze Pfeile auf Gelb; Gelbe Raute; Metallband gegen Possums |
+| Pitcairninseln | voll | 4 | 0 | 0 | – |
 | Vanuatu | teilweise | 3 | 0 | 0 | – |

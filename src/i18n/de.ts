@@ -6,7 +6,7 @@ export const de = {
     scene: "Strassenbild", sign: "Wegweiser und Schilder",
     bollard: "Poller", plate: "Kennzeichen", chevron: "Kurvenpfeile", "crossing-sign": "Fussgängerschild", "warning-sign": "Warnschild", "stop-sign": "Stoppschild",
     "road-line": "Strassenlinien", pole: "Strommasten", car: "Car Meta", taxi: "Taxis", script: "Schrift", "street-word": "Wort für Strasse",
-    tld: "Internet-Endung", "phone-code": "Vorwahl", side: "Fahrseite",
+    tld: "Internet-Endung", "phone-code": "Vorwahl", side: "Fahrseite", sun: "Sonnenstand",
   },
   home: {
     continue: "Weiter lernen", quiz: "Quiz", list: "Länderliste", settings: "Einstellungen", allCategories: "Alle Merkmale", categoryLabel: "Merkmal wählen",
@@ -26,7 +26,7 @@ export const de = {
   },
   levels: {
     names: ["Auto", "Leicht", "Mittel", "Schwer", "Profi"],
-    hint: ["Wird schwieriger, je besser du ein Merkmal kennst.", "Auf der Karte stehen nur 4 Gebiete zur Wahl.", "Auf der Karte stehen bis zu 8 Gebiete zur Wahl, bei Ländern sind ähnliche dabei.", "Auf der Karte bis zu 16 Regionen oder 12 Länder, viele davon in der Nähe.", "Die ganze Karte steht zur Wahl."],
+    hint: ["Wird schwieriger, je besser du ein Merkmal kennst.", "Auf der Karte stehen nur 4 Gebiete zur Wahl, bei Ländern lauter ähnliche.", "Auf der Karte stehen bis zu 8 Gebiete zur Wahl, bei Ländern lauter ähnliche.", "Auf der Karte stehen bis zu 16 Regionen oder 12 ähnliche Länder zur Wahl.", "Die ganze Karte steht zur Wahl."],
   },
   tabs: { home: "Länder", regions: "Regionen", label: "Bereich wählen" },
   regions: {
