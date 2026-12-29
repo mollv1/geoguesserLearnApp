@@ -204,6 +204,23 @@ const italy = rows("IT", EU("italy"), [
   ["landscape", "dolomites", "Bleiche, senkrechte Felszacken über Tannen", "Felszacken über Tannen", "Trentino-Südtirol Venetien", "Friaul-Julisch_Venetien Lombardei Aostatal Piemont", "Die Dolomiten liegen in Südtirol, im Trentino und in Venetien."],
   ["landscape", "citrus", "Orangen- und Zitronenhaine", "Orangen und Zitronen", "Sizilien", "Kalabrien Kampanien Apulien Basilicata Sardinien Ligurien Latium Lombardei", "Sizilien erntet am meisten, vor allem um den Ätna."],
 ]);
+const POLES = (code: string, country: string) => [`https://metaguessr.io/en/country/${code}`, `https://geomastr.com/country/${country}/`];
+const germanPoles = rows("DE", POLES("DE", "germany"), [
+  ["pole", "round-east", "Runder Mast aus Beton", "Runder Betonmast", "MV BB ST SN TH", "BE", "Runde Betonmasten stehen fast nur dort, wo früher die DDR war.", "Rund und aus Beton: Osten."],
+  ["pole", "thick-east", "Querarm, der in der Mitte dicker ist", "Querarm in der Mitte dicker", "MV BB ST SN TH", "BE", "Diese Mastspitze gibt es in der ganzen ehemaligen DDR."],
+  ["pole", "triangle-west", "Mastspitze wie ein Dreieck", "Spitze wie ein Dreieck", "NW RP HE SL", "NI BW BY SH HH HB", "Im Westen ist die Spitze oft ein Dreieck, ähnlich wie in Tschechien und der Slowakei."],
+]);
+const germanTrident = rows("DE", ["https://metaguessr.io/en/country/DE"], [
+  ["pole", "trident", "Mastspitze wie ein Dreizack", "Spitze wie ein Dreizack", "BY BW ST", "HE SN TH", "Drei Zacken oben am Mast kommen in Bayern, Baden-Württemberg und Sachsen-Anhalt vor."],
+]);
+const austrianPoles = rows("AT", POLES("AT", "austria"), [
+  ["pole", "tape", "Rot-weisses Klebeband um den Mast", "Rot-weisses Band am Mast", "9 7", "", "Das Band sieht aus wie die Flagge Österreichs. Man sieht es in Wien und in Innsbruck."],
+]);
+const russianPoles = rows("RU", ["https://metaguessr.io/en/country/RU"], [
+  ["pole", "long-bar", "Isolatoren auf einem verlängerten, geraden Träger", "Verlängerter Träger", "CHE ORE KEM", "ZAB", "Den langen Träger gibt es im Süden von Tscheljabinsk, im Osten von Orenburg und im Süden von Kemerowo."],
+  ["pole", "angled-bar", "Verlängerter Träger mit Knick", "Träger mit Knick", "ZAB", "CHE ORE KEM", "Der schräg abgeknickte Träger steht in Tschita."],
+  ["pole", "mesh", "Mast aus Metallgitter", "Mast aus Metallgitter", "KR", "SAM", "Masten in Gitterbauweise stehen meist in Petrosawodsk, viel seltener in Toljatti."],
+]);
 const germany = rows("DE", EU("germany"), [
   ["object", "slate", "Dunkle Schieferdächer und Schieferwände", "Dunkler Schiefer", "RP HE NW", "TH SL SN BY NI ST", "Schiefer deckt Dächer am Rhein, an der Mosel und im Bergischen Land."],
   ["landscape", "steep-vines", "Reben an steilen Hängen über dem Fluss", "Reben am Steilhang", "RP BW", "HE BY SN ST SL TH NW", "Mosel, Mittelrhein und Neckar haben steile Weinberge."],
@@ -214,4 +231,4 @@ const korea = rows("KR", [GP("asia/korea")], [
   ["landscape", "jeju", "Mauern aus schwarzem Lavastein, dunkle Erde", "Schwarze Lavamauern", "49", "", "Jeju ist eine Vulkaninsel. In der Mitte steht der Hallasan.", "Jeju: schwarz wie Lava."],
 ]);
 
-export const PRO_REGION_CLUES: RegionClue[] = [...japan, ...india, ...brazil, ...usa, ...canada, ...australia, ...nz, ...indonesia, ...malaysia, ...thailand, ...turkey, ...russia, ...mexico, ...argentina, ...chile, ...southAfrica, ...france, ...spain, ...italy, ...germany, ...korea];
+export const PRO_REGION_CLUES: RegionClue[] = [...japan, ...india, ...brazil, ...usa, ...canada, ...australia, ...nz, ...indonesia, ...malaysia, ...thailand, ...turkey, ...russia, ...mexico, ...argentina, ...chile, ...southAfrica, ...france, ...spain, ...italy, ...germany, ...korea, ...germanPoles, ...germanTrident, ...austrianPoles, ...russianPoles];

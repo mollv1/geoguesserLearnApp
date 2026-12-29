@@ -36,6 +36,9 @@ const KINDS = {
   poland: () => shaft(CONC, 11, 18) + holes(9, 60, 18, 9, 12) + arm(),
   hungary: () => shaft(CONC, 11, 18) + holes(17, 58, 13, 8, 8.5) + arm(),
   andorra: () => shaft(CONC, 11, 16) + times(5, (i) => `<circle cx="200" cy="${66 + i * 14}" r="3.6" fill="${SKY}" stroke="${LINE}" stroke-width="1.5"/>`) + arm(),
+  sticker: () => shaft(WOOD, 9, 14) + arm(46, 48) + rect(191, 150, 18, 28, C.WHITE, `rx="2" stroke="${LINE}" stroke-width="1.5"`) + path("M195,158H205M195,164H205M195,170H202", 2, C.INK),
+  footing: () => `<path d="M191,24L189,238H211L209,24Z" fill="${WOOD}" stroke="${LINE}" stroke-width="2"/><path d="M212,176H234L238,276H210Z" fill="${CONC}" stroke="${LINE}" stroke-width="2"/>` + path("M185,190H238M185,222H240", 5, "#3d4346") + arm(),
+  malta: () => shaft(WOOD, 5, 8) + rect(192, 34, 16, 12, STEEL) + [52, 60, 74, 90].map((y, i) => `<path d="M0,${y - 14}Q100,${y + 34} 200,${36 + i * 5}Q300,${y + 44 + i * 6} 400,${y - 20 + i * 5}" stroke="#2b3236" stroke-width="1.6" fill="none"/>`).join("") + times(3, (r) => times(11, (i) => rect(-20 + i * 40 + (r % 2) * 18, 214 + r * 20, 38, 19, ["#d8c79c", "#cdb988", "#e0d1a9"][(i + r) % 3]!, 'rx="4" stroke="#9c8a5c" stroke-width="1"'))),
 };
 export type EuroPole = keyof typeof KINDS;
 

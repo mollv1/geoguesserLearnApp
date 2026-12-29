@@ -2,7 +2,7 @@
 
 Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdeckung laut [Wikipedia](https://en.wikipedia.org/wiki/Google_Street_View_coverage).
 
-- 104 Länder, 468 Merkmale in 17 Kategorien
+- 104 Länder, 471 Merkmale in 17 Kategorien
 - «Grund» umfasst Internet-Endung, Fahrseite und Sonnenstand. Die Spalte «Strasse» zählt alles andere.
 - Merkmale für Regionen innerhalb eines Landes stehen in `content/regions.ts` und sind hier nicht mitgezählt.
 
@@ -14,25 +14,25 @@ Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdec
 | Belgien | voll | 8 | 6 | 29 | Backsteinhäuser, Betonplatten, Masten vor dem Haus; Rote Pfeile auf Weiss; Zwei waagrechte Linien; Orange Schilderpfosten; Vorne gelber, hinten weisser Reflektor; Eckiger Beton mit kleinen Löchern bis oben |
 | Bosnien und Herzegowina | voll | 5 | 3 | 40 | Berge, neue Backsteinhäuser, zwei Schriften; Schwarze Kappe, roter Reflektor vorne; ć und đ in lateinischer Schrift |
 | Bulgarien | voll | 8 | 6 | 18 | Kyrillisch in der EU, Plattenbauten, Todesanzeigen; Rote Pfeile auf Weiss; Betonmast, drei grosse Haken im Wechsel; Antenne mit Klebeband; Bulgarisches ъ; «улица (ул.)» |
-| Kroatien | voll | 8 | 6 | 38 | Rote Dächer, unverputzte Ziegel, Küste mit Karst; Grüne Autobahnschilder in Europa; Schwarzes Feld mit rotem Reflektor; Rote Pfeile auf Gelb; Blauer Schimmer unter dir; ć und đ in lateinischer Schrift |
+| Kroatien | voll | 9 | 7 | 39 | Rote Dächer, unverputzte Ziegel, Küste mit Karst; Grüne Autobahnschilder in Europa; Schwarzes Feld mit rotem Reflektor; Rote Pfeile auf Gelb; Haken links und rechts im Wechsel; Blauer Schimmer unter dir; ć und đ in lateinischer Schrift |
 | Zypern | voll | 6 | 4 | 13 | Griechisch und Linksverkehr; Schlicht weiss, roter Reflektor vorne; Metallrahmen wie eine Harfe; Griechische Schrift |
 | Tschechien | voll | 8 | 6 | 31 | Alleen mit Obstbäumen, gepflegte Dörfer; Zwei orange Reflektoren vorne; Rote Pfeile auf Weiss; Zwei dicke runde Betonmasten nebeneinander; Antenne mit Klebeband; Tschechische Zeichen |
 | Dänemark | voll | 9 | 7 | 22 | Backsteinhäuser, flache Felder, weisse Quadrate am Rand; Weisse Schilder mit roter Schrift und rotem Rand; Gelber Reflektor, dunkeloranger Streifen; Rand aus kleinen weissen Quadraten; Rohr läuft um die Tafel herum; Blauer Schimmer unter dir; Dänische und norwegische Zeichen |
 | Estland | voll | 10 | 8 | 40 | Kiefernwald, Holzhäuser, weisse Pfeile auf Rot; Blaue Wegweiser, Strassennummer auf rotem Feld; Weisse Pfeile auf Rot; 3 Streifen; Schilderpfosten blau-weiss gestreift; Vorne ein Rechteck, hinten zwei Punkte; Eckiger Beton mit schräger Stütze; Estnische Zeichen |
 | Finnland | voll | 12 | 10 | 74 | Endloser Wald, Birken, gelbe Linien bei Überholverbot; Blaue Wegweiser, Strassennummer auf rotem Feld; Jeder Ort steht doppelt: Finnisch und Schwedisch; Gelbe Pfeile auf Schwarz; 5 Streifen; Rotes Dreieck, gelb gefüllt; Gelbe Sperrlinie neben weissen Strichen; Schilderpfosten blau-weiss gestreift; Lampe ganz oben am Holzmast; Schwedische Zeichen |
 | Frankreich | voll | 11 | 9 | 24 | Platanen, graue Fensterläden, Betonmasten; Stapel aus weissen und grünen Pfeiltafeln; Rund mit Spitze und Reflektorring; Blaue Streifen links und rechts; Weisse Pfeile auf Blau; Sehr lange Striche am Rand; Mittelstriche aus zwei versetzten Blöcken; Leitermast mit blauem Plättchen; Blauer Schimmer unter dir |
-| Deutschland | voll | 7 | 5 | 31 | Rote Ziegeldächer, dichte Leitpfosten, gelbe Ortstafeln; Gelbe Wegweiser mit schwarzer Schrift; Keilförmig, schräges schwarzes Band; Blauer Schimmer unter dir; Das Eszett |
+| Deutschland | voll | 8 | 6 | 32 | Rote Ziegeldächer, dichte Leitpfosten, gelbe Ortstafeln; Gelbe Wegweiser mit schwarzer Schrift; Keilförmig, schräges schwarzes Band; Holzmast mit weissem Plättchen; Blauer Schimmer unter dir; Das Eszett |
 | Griechenland | voll | 9 | 7 | 40 | Griechische Buchstaben, Olivenbäume, flache Dächer; Weisse Pfeile auf Schwarz; Rotes Dreieck, gelb gefüllt; Doppelte weisse Mittellinie; Metallrahmen wie eine Harfe; Runde Lampe mit breitem Schirm am Mast; Griechische Schrift |
 | Ungarn | voll | 11 | 9 | 75 | Flach, quadratische Häuser mit Zeltdach; Schwarzes Feld mit rotem Reflektor; Weisse Pfeile auf Rot; 5 Streifen; Betonmast mit durchgehenden Löchern; Lochmast, schmale Löcher bis ins Gras; Antenne mit Klebeband; Doppelter Akut; «utca» |
 | Island | voll | 10 | 8 | 58 | Baumlos, Lavafelder, gelbe Leitpfosten; Gelb mit weissem Reflektor; Gelbe Pfeile auf Schwarz; 4 Streifen, gelblicher Grund; Rotes Dreieck, gelb gefüllt; Gestrichelte Ränder, Gras bis an den Asphalt; Zwei Holzmasten in H-Form; Isländische Zeichen |
 | Irland | voll | 11 | 9 | 67 | Linksverkehr, gelbe Randlinien, zweisprachige Schilder; Schrägschrift oben, Englisch darunter; Tempotafel mit «km/h» in einem Land mit Linksverkehr; Grün und weiss; Gelbe Pfeile auf Schwarz; Gelbe Raute; Zwei gelbe Linien am Rand; Gelb gestrichelter Rand, weisse Mitte; Holzmast mit gelbem Warnkleber und Steigeisen |
 | Italien | voll | 9 | 7 | 29 | Pinien, verblasste Farben, enge Orte; Dreieckig, schräger schwarzer Kopf; Blaue Streifen links und rechts; Weisse Pfeile auf Schwarz; Runder Beton, oben ein Dreizack aus Beton; Blauer Schimmer unter dir; «via» |
 | Kosovo | voll | 3 | 2 | 5 | Neue Backsteinhäuser, Albanisch, viele Tankstellen; Albanische Zeichen |
-| Lettland | voll | 9 | 7 | 47 | Flach, Birken, «iela» auf Strassenschildern; Blaue Wegweiser, Strassennummer auf rotem Feld; Rote Pfeile auf Weiss; 5 Streifen; Vorne ein Rechteck, hinten zwei Punkte; Holzmast mit Haken links und rechts im Wechsel; Lettische Zeichen |
+| Lettland | voll | 9 | 7 | 47 | Flach, Birken, «iela» auf Strassenschildern; Blaue Wegweiser, Strassennummer auf rotem Feld; Rote Pfeile auf Weiss; 5 Streifen; Vorne ein Rechteck, hinten zwei Punkte; Haken links und rechts im Wechsel; Lettische Zeichen |
 | Liechtenstein | voll | 7 | 5 | 31 | Wie die Schweiz, aber schwarze Kennzeichen; Rund, schwarzes Band, heller Reflektor; Hohes Schild mit 7 Streifen; Lange gelbe Striche; Kamera auffallend tief |
 | Litauen | voll | 9 | 7 | 31 | Offene Felder, gelbe Häuser, «gatvė»; Blaue Wegweiser, Strassennummer auf rotem Feld; Rote Pfeile auf Weiss; 3 Streifen; Vorne orange, hinten weiss; Eckiger Beton mit schräger Stütze; Litauische Zeichen |
 | Luxemburg | voll | 8 | 6 | 70 | Hügelig und wohlhabend, gelbe Kennzeichen; Keilförmig, schräges schwarzes Band; Gelb mit blauem Streifen links; Gelbe Pfeile auf Schwarz; 5 Streifen; Drei Isolatoren hängen nach unten |
-| Malta | voll | 6 | 4 | 9 | Honigfarbener Stein, Linksverkehr; Zwei gelbe Linien am Rand; Maltesische Zeichen; «triq» |
+| Malta | voll | 7 | 5 | 10 | Honigfarbener Stein, Linksverkehr; Zwei gelbe Linien am Rand; Dünner Holzmast, viele lose Kabel, Trockenmauer; Maltesische Zeichen; «triq» |
 | Monaco | voll | 3 | 1 | 7 | Hochhäuser am Hang direkt am Meer |
 | Montenegro | voll | 8 | 6 | 46 | Steile Berge und Karst bis ans Meer; Schwarze Kappe, roter Reflektor vorne; Schwarze Pfeile auf Weiss; Rote Pfeile auf Gelb; Risse im Himmel; ć und đ in lateinischer Schrift |
 | Niederlande | voll | 6 | 4 | 22 | Rote Radwege, Backstein, alles flach; Schlicht weiss, roter Reflektor vorne; Gelb mit blauem Streifen links; Gestrichelte Ränder, gar keine Mittellinie |
@@ -41,7 +41,7 @@ Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdec
 | Polen | voll | 11 | 9 | 56 | Ziegel und Verputz, grüne Wegweiser, Werbetafeln; Rotes Band rundherum; Rote Pfeile auf Weiss; Eine waagrechte Linie; Rotes Dreieck, gelb gefüllt; Weisse Mitte, Randlinie fehlt oft; Betonmast mit durchgehenden Löchern; Lochmast, die Löcher enden über dem Boden; Polnische Zeichen |
 | Portugal | voll | 8 | 6 | 46 | Pflaster, Kacheln und rote Dächer; Gelber Streifen rechts; Gelbe Pfeile auf Schwarz; 5 Streifen; Leitermast mit sehr hohen Stufen; Portugiesische Zeichen |
 | Rumänien | voll | 7 | 5 | 14 | Blechdächer, bemalte Tore, Betonmasten mit Löchern; Betonmast mit durchgehenden Löchern; Lochmast mit gelber Marke und weissem Fuss; Antenne mit Klebeband; Rumänische Zeichen |
-| Russland | voll | 7 | 5 | 22 | Birken, bunte Holzhäuser, Plattenbauten; Weisse Pfeile auf Rot; Fussgängerstreifen in Weiss und Gelb; Russische Buchstaben; «улица (ул.)» |
+| Russland | voll | 8 | 6 | 23 | Birken, bunte Holzhäuser, Plattenbauten; Weisse Pfeile auf Rot; Fussgängerstreifen in Weiss und Gelb; Holzmast an einen Betonfuss gebunden; Russische Buchstaben; «улица (ул.)» |
 | San Marino | voll | 7 | 5 | 21 | Italien an einem steilen Berg; Dreieckig, schräger schwarzer Kopf; Rote Pfeile auf Gelb; Runder Beton, oben ein Dreizack aus Beton; «via» |
 | Serbien | voll | 7 | 5 | 14 | Kyrillisch und Lateinisch, flacher Norden; Gelbe Wegweiser mit schwarzer Schrift; Schwarze Pfeile auf Weiss; Serbische Buchstaben; ć und đ in lateinischer Schrift |
 | Slowakei | voll | 8 | 6 | 29 | Wie Tschechien, aber bergiger; Zwei orange Reflektoren vorne; Rote Pfeile auf Weiss; Zwei dicke runde Betonmasten nebeneinander; Antenne mit Klebeband; Slowakische Zeichen |
