@@ -43,8 +43,6 @@ for (const [code, list] of Object.entries(cities)) {
     for (const x of [c.region, ...(c.also ?? [])]) if (!home?.regions.some((r) => r.code === x)) e(`unbekannte Region ${x}`);
     if (c.also?.includes(c.region)) e("Region doppelt");
     if (/ß/.test(c.de ?? "")) e("ß im Namen");
-    const own = home?.regions.find((r) => r.code === c.region);
-    if (own && [own.name, own.sign].some((n) => n && [c.name, c.de, c.sign].includes(n))) e("heisst wie die Region");
   }
 }
 writeFileSync(`${OUT}/cities.json`, JSON.stringify(cities));

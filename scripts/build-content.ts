@@ -7,9 +7,9 @@
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { CHECKED_AT, COVERAGE_SOURCE, ROWS, SUN_BOTH, SUN_NORTH } from "../content/countries";
+import { CHECKED_AT, covered, COVERAGE_SOURCE, ROWS, SUN_BOTH, SUN_NORTH } from "../content/countries";
 import { COMPLETE_CATEGORIES } from "../content/types";
-import { LOOKALIKES, RELATED } from "../content/lookalikes";
+import { LOOKALIKES as GROUPS, RELATED } from "../content/lookalikes";
 import { SCENES } from "../content/pro";
 import { SIGNS } from "../content/signs";
 import { PHOTO_ONLY, RETIRED } from "../content/selection";
@@ -18,6 +18,7 @@ import { VISUAL } from "../content/visual";
 
 const require = createRequire(import.meta.url);
 const world: { cca2: string; cca3: string; latlng: [number, number]; borders: string[] }[] = require("world-countries");
+const LOOKALIKES = GROUPS.map((g) => ({ ...g, tell: Object.fromEntries(Object.entries(g.tell).filter(([c]) => covered([c]).length)) })).filter((g) => Object.keys(g.tell).length > 1);
 const OUT = "src/generated", MEDIA = "public/media";
 for (const d of [OUT, MEDIA]) { rmSync(d, { recursive: true, force: true }); mkdirSync(d, { recursive: true }); }
 mkdirSync(`${OUT}/countries`);
@@ -31,7 +32,7 @@ const saveSvg = (key: string, content: string): string => {
 const own = (key: string, content: string): Media => ({ src: saveSvg(key, content), kind: "svg", author: "MetaMap", license: "Eigene Zeichnung", source: "https://github.com/mollv1/geoguesserlearnapp" });
 
 type Photo = { file: string; clue: string; country: string; author: string; license: string; licenseUrl?: string; source: string; shows?: string };
-const PHOTOS: Photo[] = JSON.parse(readFileSync("content/photos.json", "utf8"));
+const ALL_PHOTOS: Photo[] = JSON.parse(readFileSync("content/photos.json", "utf8")), PHOTOS = ALL_PHOTOS.filter((p) => covered([p.country]).length);
 /** Fotos aus content/photos, auch mit neutralem Namen. */
 const photosOf = (clue: string): Media[] => PHOTOS.filter((p) => p.clue === clue).map(({ file, clue: _c, ...p }) => {
   const name = `m${createHash("sha256").update(`metamap:foto:${file}`).digest("hex").slice(0, 10)}.webp`;
@@ -44,12 +45,12 @@ const known = new Set(ROWS.map((r) => r[0]));
 const countries: Country[] = ROWS.map(([code, name, continent, coverage]) => {
   const w = world.find((x) => x.cca2 === code);
   if (!w) throw new Error(`Land ${code} fehlt in world-countries`);
-  return { code, name, continent, coverage, center: [w.latlng[1], w.latlng[0]], neighbours: w.borders.map((b) => byIso3.get(b) ?? "").filter((b) => known.has(b)), similar: [...new Set(LOOKALIKES.filter((g) => g.tell[code]).flatMap((g) => Object.keys(g.tell)))].filter((x) => x !== code && known.has(x)), related: [...new Set(RELATED.map((g) => g.split(" ")).filter((g) => g.includes(code)).flat())].filter((x) => x !== code) };
+  return { code, name, continent, coverage, center: [w.latlng[1], w.latlng[0]], neighbours: w.borders.map((b) => byIso3.get(b) ?? "").filter((b) => known.has(b)), similar: [...new Set(LOOKALIKES.filter((g) => g.tell[code]).flatMap((g) => Object.keys(g.tell)))].filter((x) => x !== code && known.has(x)), related: [...new Set(RELATED.map((g) => g.split(" ")).filter((g) => g.includes(code)).flat())].filter((x) => x !== code && known.has(x)) };
 });
 
 const base = { scope: "country" as const, checkedAt: CHECKED_AT };
 /** Vom Aufnahmefahrzeug gibt es keine freien Fotos, darum Zeichnungen. Taxis und Kennzeichen gibt es nur als Foto. Länder ohne Foto gelten dann als «kommt dort auch vor». */
-const clues: Clue[] = [...SCENES, ...SIGNS, ...VISUAL].filter((v) => !RETIRED.has(v.id)).flatMap(({ svg, marked, ...v }) => {
+const clues: Clue[] = [...SCENES, ...SIGNS, ...VISUAL].map((v) => ({ ...v, countries: covered(v.countries), alsoIn: covered(v.alsoIn) })).filter((v) => !RETIRED.has(v.id) && v.countries.length).flatMap(({ svg, marked, ...v }) => {
   const photos = photosOf(v.id);
   if (!PHOTO_ONLY.has(v.category)) return [{ ...base, ...v, media: [...(svg ? [{ ...own(v.id, svg), ...(marked && { marked: saveSvg(`${v.id}:marked`, marked) }) }] : []), ...photos] }];
   const seen = v.countries.filter((code) => photos.some((p) => p.country === code));
@@ -76,7 +77,7 @@ for (const [side, codes] of group((r) => r[5])) {
   clues.push({ ...base, id: `side:${left ? "left" : "right"}`, category: "side", countries: codes, alsoIn: [], title: left ? "Linksverkehr" : "Rechtsverkehr", text: left ? "Linksverkehr" : "Rechtsverkehr", explanation: left ? "Hier fährt man links. Prüfe es an geparkten Autos, Schildern und der Fahrspur der Kamera." : "Hier fährt man rechts.", difficulty: 2, usefulness: left ? 2 : 1, media: [], sources: ["https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic"], confidence: "high" });
 }
 // Sonnenstand: südlich des südlichen Wendekreises steht die Mittagssonne immer im Norden, zwischen den Wendekreisen je nach Jahreszeit.
-clues.push({ ...base, id: "sun:north", category: "sun", countries: SUN_NORTH, alsoIn: SUN_BOTH, title: "Die Sonne steht im Norden", text: "Sonne im Norden", explanation: "Suche die Sonne oder die Schatten und vergleiche mit dem Kompass. Steht die Mittagssonne im Norden, bist du auf der Südhalbkugel. In Europa, Nordamerika und dem grössten Teil Asiens steht sie im Süden. Nahe am Äquator gilt die Regel nicht, dort wechselt es mit der Jahreszeit.", mnemonic: "Schatten zeigen zum näheren Pol.", difficulty: 1, usefulness: 3, media: [], sources: ["https://geotips.net/", "https://en.wikipedia.org/wiki/Direction_determination"], confidence: "high" });
+clues.push({ ...base, id: "sun:north", category: "sun", countries: covered(SUN_NORTH), alsoIn: covered(SUN_BOTH), title: "Die Sonne steht im Norden", text: "Sonne im Norden", explanation: "Suche die Sonne oder die Schatten und vergleiche mit dem Kompass. Steht die Mittagssonne im Norden, bist du auf der Südhalbkugel. In Europa, Nordamerika und dem grössten Teil Asiens steht sie im Süden. Nahe am Äquator gilt die Regel nicht, dort wechselt es mit der Jahreszeit.", mnemonic: "Schatten zeigen zum näheren Pol.", difficulty: 1, usefulness: 3, media: [], sources: ["https://geotips.net/", "https://en.wikipedia.org/wiki/Direction_determination"], confidence: "high" });
 const { version } = JSON.parse(readFileSync("package.json", "utf8"));
 writeFileSync(`${OUT}/index.json`, JSON.stringify({ version, coverageSource: COVERAGE_SOURCE, checkedAt: CHECKED_AT, countries, clues: clues.map(({ explanation: _e, mnemonic: _m, sources: _s, ...rest }) => rest) }));
 for (const c of countries) writeFileSync(`${OUT}/countries/${c.code}.json`, JSON.stringify(clues.filter((k) => k.countries.includes(c.code)), null, 1));

@@ -20,7 +20,7 @@ export const de = {
   play: {
     carVaries: "Zeichnung mit erfundener Landschaft. Nicht jede Aufnahme im Land zeigt das Merkmal.",
     map: "Tippe das Land auf der Karte an", intro: "Neu", introNext: "Verstanden", next: "Weiter",
-    right: "Richtig", wrong: "Falsch", itWas: (c: string) => `Falsch, richtig ist ${c}`, choices: (n: number) => `Zur Wahl: ${n} blaue Gebiete`, pickFirst: "Zuerst ein Land antippen", alsoIn: "Gilt auch für", memo: "Eselsbrücke", tell: "Unterschied",
+    right: "Richtig", wrong: "Falsch", itWas: (c: string) => `Falsch, richtig ist ${c}`, choices: (n: number) => `Zur Wahl: ${n} blaue Gebiete`, confirmPlace: "Dieses Gebiet bestätigen", pickFirst: "Zuerst ein Land antippen", alsoIn: "Gilt auch für", memo: "Eselsbrücke", tell: "Unterschied",
     stop: "Runde beenden", progress: (a: number, b: number) => `Frage ${a} von ${b}`, toRecord: (n: number) => `Noch ${n} Punkte bis zum Rekord`, overRecord: "Neuer Rekord",
     image: "Bild zur Frage", photo: "Foto", examples: "Weitere Beispiele", shows: "Auf diesem Foto", typical: "Typisch im Land", zoom: "Bild vergrössern", zoomTitle: "Grosses Bild", zoomIn: "Näher heran", zoomOut: "Weiter weg", zoomClose: "Grosses Bild schliessen",
   },
@@ -38,11 +38,11 @@ export const de = {
     categories: { script: "Schrift und Sprache", pole: "Masten und Plaketten", landscape: "Landschaft und Pflanzen", object: "Häuser, Strasse und Fahrzeuge", road: "Strassennummer", phone: "Vorwahl", place: "Lage", city: "Stadt" },
     topics: { clues: "Merkmale", places: "Regionen", cities: "Städte" }, topicLabel: "Was lernen?", placesHint: "Du liest einen Namen auf einem Schild. Wo liegt diese Region?", placesLearned: (a: number, b: number) => `${a} von ${b} Regionen gelernt`,
     where: "Wo liegt diese Region?", placesList: "Alle Regionen",
-    cityWhere: "In welcher Region liegt diese Stadt?", citiesHint: "Du liest eine Stadt auf einem Schild. In welcher Region liegt sie? Städte, die gleich heissen wie ihre Region, fehlen hier.", citiesLearned: (a: number, b: number) => `${a} von ${b} Städten gelernt`, citiesList: "Alle Städte, die grössten zuerst", noCity: "In dieser Region gibt es keine Stadt zum Lernen.",
+    cityWhere: "In welcher Region liegt diese Stadt?", citiesHint: "Du liest eine Stadt auf einem Schild. In welcher Region liegt sie?", citiesLearned: (a: number, b: number) => `${a} von ${b} Städten gelernt`, citiesList: "Alle Städte, die grössten zuerst", noCity: "In dieser Region gibt es keine Stadt zum Lernen.",
     lies: (c: string, r: string) => `${c} liegt in der Region ${r}.`, sameName: "Gleichnamige Orte gibt es auch in",
     sign: "Auf Schildern", short: { code: "Kürzel", number: "Nummer", plate: "Kennzeichen beginnt mit" }, near: "Nachbarn",
     mapLabel: (c: string) => `Karte der Regionen von ${c}. Alle Merkmale stehen auch in der Liste darunter.`, tapHint: "Tippe auf eine Region oder auf ein Merkmal in der Liste.", inRegion: (r: string) => `In ${r}`, all: "Alle zeigen", none: "Zu dieser Region gibt es noch kein Merkmal.", sometimes: "kommt vor",
-    tap: "Tippe eine Region an, zu der das passt", several: "Mehrere Regionen sind richtig. Eine genügt.", pickFirst: "Zuerst eine Region antippen", confirm: (r: string) => `${r} bestätigen`,
+    tap: "Tippe eine Region an, zu der das passt", several: "Mehrere Regionen sind richtig. Eine genügt.", confirmPlace: "Dieses Gebiet bestätigen", pickFirst: "Zuerst eine Region antippen", confirm: (r: string) => `${r} bestätigen`,
     also: "Kommt auch vor in", holds: "Gilt für", more: (n: number) => `${n} weitere`, alsoRight: "Stimmt auch, typisch ist es aber für die dunkelgrünen Regionen.", back: "Zu den Regionen",
   },
   result: {

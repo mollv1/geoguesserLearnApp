@@ -14,7 +14,7 @@ from shapely.ops import unary_union
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 LANDS = "IN US CA AU JP MX AR BR RU ID TR ZA FR DE IT ES TH CL NZ MY KR".split()
-MORE = "AE AL AT BD BE BG BO BT BW BY CH CO CR CZ DK DO EC EE EG FI GB GE GR GT HR HU IE IL IS JO KG KH LA LK LS LT LV MN NG NL NO OM PA PE PH PL PT PY RO RW SE SI SK SN SZ TN TW UA UY".split()
+MORE = "AE AL AT BD BE BG BO BT BW CH CO CR CZ DK DO EC EE FI GB GE GR GT HR HU IE IL IS JO KG KH LA LK LS LT LV MN NG NL NO OM PA PE PH PL PT PY RO RW SE SI SK SN SZ TN TW UA UY".split()
 if len(sys.argv) > 3: LANDS = sys.argv[3:]
 else: LANDS += MORE
 # In diesen Ländern sind Provinzen zu klein zum Antippen, darum grössere Einheiten.
@@ -31,12 +31,11 @@ NAMES = {"IT": {"Valle d'Aosta": "Aostatal", "Piemonte": "Piemont", "Lombardia":
 # Neuere Verwaltungsgrenzen und falsche oder doppelte Codes der Quelle.
 MERGE = {"NO-04": "NO-34", "NO-05": "NO-34", "NO-09": "NO-42", "NO-10": "NO-42", "NO-12": "NO-46", "NO-14": "NO-46", "NO-16": "NO-50", "NO-17": "NO-50",
          "BW-GA": "BW-SE", "BW-LO": "BW-SE", "BW-FR": "BW-NE", "BW-SP": "BW-CE", "BW-ST": "BW-CE", "BW-JW": "BW-SO", "UA-40": "UA-43", "IS-0": "IS-1"}
-GERMAN = {"NO-34": "Innlandet", "NO-42": "Agder", "NO-46": "Vestland", "NO-50": "Trøndelag", "UA-43": "Krim", "UA-30": "Stadt Kiew", "UA-32": "Gebiet Kiew", "BY-HM": "Stadt Minsk", "BY-MI": "Gebiet Minsk", "BY-HO": "Gebiet Homel", "BY-BR": "Gebiet Brest", "BY-VI": "Gebiet Wizebsk", "BY-HR": "Gebiet Hrodna", "BY-MA": "Gebiet Mahiljou",
+GERMAN = {"NO-34": "Innlandet", "NO-42": "Agder", "NO-46": "Vestland", "NO-50": "Trøndelag", "UA-43": "Krim", "UA-30": "Stadt Kiew", "UA-32": "Gebiet Kiew", 
           "BG-22": "Stadt Sofia", "BG-23": "Gebiet Sofia", "HR-21": "Stadt Zagreb", "HR-01": "Umland Zagreb", "HR-11": "Požega-Slawonien", "CO-CUN": "Cundinamarca", "CZ-US": "Aussig (Ústí)", "CZ-LI": "Reichenberg (Liberec)", "CZ-KA": "Karlsbad (Karlovy Vary)", "CZ-PL": "Pilsen", "CZ-KR": "Königgrätz (Hradec Králové)", "CZ-OL": "Olmütz (Olomouc)", "CZ-PA": "Pardubice", "CZ-MO": "Mährisch-Schlesien", "CZ-ZL": "Zlín", "CZ-VY": "Vysočina", "CZ-ST": "Mittelböhmen", "DK-83": "Süddänemark", "DK-82": "Mitteljütland", "DK-81": "Nordjütland", "DK-85": "Seeland", "DK-84": "Hauptstadtregion", "DO-01": "Distrito Nacional",
-          "EG-SIN": "Nordsinai", "EG-BA": "Rotes Meer", "EG-WAD": "Neues Tal", "EG-SUZ": "Sues", "EG-JS": "Südsinai", "EG-PTS": "Port Said", "EG-DK": "Dakahlia", "EG-SHR": "Scharkia", "EG-IS": "Ismailia", "EG-DT": "Damiette", "EG-KFS": "Kafr asch-Schaich", "EG-BH": "Buhaira", "EG-ALX": "Alexandria", "EG-C": "Kairo", "EG-GZ": "Gizeh", "EG-MN": "Minya", "EG-FYM": "Fayyum", "EG-BNS": "Bani Suwaif", "EG-MNF": "Minufiya", "EG-KB": "Qalyubiya", "EG-GH": "Gharbiya", "EG-SHG": "Sohag", "EG-AST": "Assiut", "EG-LX": "Luxor", "EG-KN": "Qina",
           "IE-D": "Dublin", "IE-G": "Galway", "IE-CO": "Cork", "IE-LK": "Limerick", "IE-WD": "Waterford", "IL-HA": "Haifa", "IL-JM": "Jerusalem", "IL-TA": "Tel Aviv", "JO-AT": "Tafila", "JO-BA": "Balqa", "JO-AJ": "Adschlun", "KG-Y": "Yssykköl", "LA-VI": "Vientiane", "LT-AL": "Alytus", "LK-21": "Kandy", "NG-FC": "Hauptstadtgebiet Abuja", "OM-BA": "Nord-Batina", "OM-SH": "Süd-Scharqiyya", "OM-SS": "Nord-Scharqiyya", "OM-BJ": "Süd-Batina", "OM-DA": "Dachiliyya", "OM-WU": "Wusta", "OM-ZA": "Zahira", "PL-WP": "Grosspolen", "PY-2": "San Pedro", "SK-ZI": "Žilina", "SK-PV": "Prešov", "SK-KI": "Košice", "SK-BL": "Bratislava", "SK-TA": "Trnava", "SK-TC": "Trenčín", "SK-BC": "Banská Bystrica", "SK-NI": "Nitra",
           "TW-HSQ": "Landkreis Hsinchu", "TW-HSZ": "Stadt Hsinchu", "TW-CYQ": "Landkreis Chiayi", "TW-CYI": "Stadt Chiayi", "PE-LIM": "Lima", "KH-3": "Kampong Cham (mit Tboung Khmum)", "BD-C": "Dhaka (mit Mymensingh)", "PA-8": "Panamá (mit Panamá Oeste)", "BW-CE": "Central", "BW-NE": "North-East", "BW-SE": "South-East", "BW-SO": "Southern", "NG-NA": "Nasarawa", "PE-APU": "Apurímac", "HR-08": "Primorje-Gorski kotar", "TW-ILA": "Yilan", "IS-1": "Hauptstadtregion", "BE-BRU": "Brüssel"}
-PREFIX = re.compile(r"^(Kanton|Qark|Gespanschaft|Kreis|Woiwodschaft|Gouvernement|Bezirk|Gebiet|Landkreis|Präfektur|de[lr]) (?!(Kiew|Minsk|Homel|Brest|Wizebsk|Hrodna|Mahiljou|Sofia|Hsinchu|Chiayi)$)")
+PREFIX = re.compile(r"^(Kanton|Qark|Gespanschaft|Kreis|Woiwodschaft|Gouvernement|Bezirk|Gebiet|Landkreis|Präfektur|de[lr]) (?!(Kiew|Sofia|Hsinchu|Chiayi)$)")
 SUFFIX = re.compile(r"(-Aimag|s? län)$")
 # So steht der Name auf Schildern, wo er vom deutschen abweicht.
 SIGN = {"PL": "name_pl", "GR": "name_el", "UA": "name_uk", "IL": "name_he", "TW": "name_zht", "BD": "name_bn", "PT": "name_pt", "CZ": "name", "DK": "name"}

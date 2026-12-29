@@ -44,7 +44,7 @@ export function CountrySheet({ country, category, mastery }: { country: Country;
       {group && <button type="button" className="btn btn-alt btn-duel" onClick={() => play({ mode: "learn", duel: true, countries: Object.keys(group.tell), category })}>{t.country.duel}</button>}
       <dl className="facts">
         <div><dt>{t.country.weakest}</dt><dd>{weakest ? t.categories[weakest.category] : t.country.none}</dd></div>
-        <div><dt>{t.country.confusion}</dt><dd>{confusion ? byCode(confusion.country).name : t.country.none}</dd></div>
+        <div><dt>{t.country.confusion}</dt><dd>{confusion && byCode(confusion.country) ? byCode(confusion.country).name : t.country.none}</dd></div>
       </dl>
       <ul className="bars">
         {[...mastery.byCategory].map(([c, p]) => {
