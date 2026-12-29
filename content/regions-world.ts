@@ -173,7 +173,7 @@ const northEurope = [
     ["script", "sami", "Schilder zusätzlich auf Samisch", "Anár", "10", "", "Samisch steht nur ganz im Norden von Lappland auf Schildern, bis zu vier Sprachen übereinander.", "m:sami", [wp("S%C3%A1mi_languages"), wp("Inari,_Finland")]],
     ["landscape", "flat", "Flache Felder mit vielen kleinen Holzscheunen", "Flach mit Scheunen", "03 12", "14 07 17 10", "Ostbottnien im Westen ist flach. Auf den Wiesen stehen alte Heuscheunen.", "m:barns", [GP("europe/finland"), wp("Ostrobothnia_(historical_province)")]],
     ["landscape", "lakes", "Wald und immer wieder grosse Seen", "Viele grosse Seen", "04 08 15", "02 13 11 16 06 09 05", "Die Seenplatte liegt im Südosten und in der Mitte. An der Westküste gibt es kaum Seen.", "RU:landscape:karelia", [wp("Finnish_Lakeland")]],
-    ["object", "reindeer", "Warnschild mit Rentier", "Achtung Rentiere", "10", "05 14", "Rentiere laufen in Lappland und im Norden von Nordösterbotten und Kainuu frei herum.", "m:reindeer", [wp("Reindeer_in_Finland"), GP("europe/finland")]],
+    ["object", "reindeer", "Warnschild mit Rentier", "Achtung Rentiere", "10", "05 14", "Rentiere laufen in Lappland und im Norden von Nordösterbotten und Kainuu frei herum.", "m:reindeer", [wp("Reindeer"), GP("europe/finland")]],
   ]),
   ...rows("SE", [
     ["landscape", "skane", "Offene Felder ohne Wald", "Offene Felder", "M", "N H I E O K U C", "Skåne ganz im Süden sieht fast wie Dänemark aus. Sonst ist Schweden meist Wald.", "m:wheat", [GP("europe/sweden")]],
@@ -218,7 +218,7 @@ const eastEurope = [
     ["landscape", "apples", "Lange Reihen von Apfelbäumen", "Apfelbäume", "MZ", "SK LU LD PK WP MA", "Rund um Grójec südlich von Warschau liegt das grösste Obstgebiet.", "JP:landscape:apple", [wp("Gr%C3%B3jec"), GP("europe/poland")]],
   ]),
   ...rows("CZ", [
-    ["landscape", "vines", "Weinreben und kleine Kellerhäuser", "Weinreben", "JM", "ZL US ST PR", "Über 90 Prozent der Reben stehen in Südmähren.", "m:vines", [wp("Moravia_wine_region")]],
+    ["landscape", "vines", "Weinreben und kleine Kellerhäuser", "Weinreben", "JM", "ZL US ST PR", "Über 90 Prozent der Reben stehen in Südmähren.", "m:vines", [wp("Czech_wine")]],
     ["landscape", "hops", "Hohe Stangen mit Drähten für Hopfen", "Hopfen", "US", "ST OL PL LI ZL KA", "Der berühmte Hopfen kommt aus Žatec im Nordwesten.", "m:hops", [wp("Saaz_hops")]],
     ["landscape", "ponds", "Flaches Land mit vielen Fischteichen", "Viele Fischteiche", "JC", "VY PA ST PL JM", "Rund um Třeboň in Südböhmen wurden im Mittelalter Hunderte Teiche angelegt.", "RU:landscape:karelia", [wp("T%C5%99ebo%C5%88_Basin")]],
     ["landscape", "coal", "Offene Kohlegruben und Kraftwerke vor steilen Bergen", "Grosse Kohlegrube", "US", "KA", "Am Fuss des Erzgebirges wird Braunkohle im Tagebau abgebaut.", "m:mine", [wp("Most_(Most_District)")]],

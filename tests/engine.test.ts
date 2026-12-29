@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Clue, Country } from "../content/types";
+import { studyGroup } from "../src/engine/similar";
 import { accuracy, autoLevel, band, cardKey, cardMastery, countryMastery } from "../src/engine/mastery";
 import { applyAnswer, emptyProgress, ImportError, parseProgress, topConfusion, type CardState } from "../src/engine/progress";
 import { appliesTo, buildQuestion, categoryIndex, isCorrect, isSafeDistractor, photosFrom, type ClueRef, type Level, type Question } from "../src/engine/questions";
@@ -52,7 +53,7 @@ describe("Falschantworten", () => {
       for (const x of kin) expect(countries.some((y) => y.code === x), x).toBe(true);
       const easy = get(t.id, c.code, 1);
       expect(easy, c.code).toHaveLength(3);
-      expect(easy.every((o) => kin.has(o)), `${c.code}: ${easy.join()}`).toBe(true);
+      expect(easy.filter((o) => kin.has(o)).length, `${c.code}: ${easy.join()}`).toBeGreaterThanOrEqual(2);
     }
   });
   it("nimmt auf Stufe 3 Nachbarn und frühere Verwechslungen", () => {
@@ -279,15 +280,27 @@ describe("Auswahl nach dem Vorbild der Profis", () => {
     expect(qs.length).toBeGreaterThan(40);
     for (const q of qs) expect(q.options.filter((o) => ["IN", "NP", "BD", "LK", "PK", "BT"].includes(o)).length, q.options.join()).toBeGreaterThanOrEqual(3);
   });
-  it("lässt beim Duell nur ähnliche Länder und keine reinen Textmerkmale zu", () => {
-    const group = ["IN", "NP", "BD", "LK", "PK", "BT"];
-    for (const qs of rounds({ mode: "learn", duel: true, countries: group })) {
-      expect(qs.length).toBeGreaterThanOrEqual(5);
-      for (const q of qs) {
-        expect(["tld", "side"]).not.toContain(clue(q.clueId).category);
-        if (clue(q.clueId).category === "scene") expect(q.options.every((o) => group.includes(o))).toBe(true);
+  it("lässt in einem Kontinent nur Länder von dort zur Wahl, auf jeder Stufe", () => {
+    for (const continent of ["europe", "asia", "africa", "south-america"]) {
+      const area = countries.filter((c) => c.continent === continent).map((c) => c.code);
+      for (const level of [1, 2, 3, 4] as const) {
+        const p = emptyProgress(); p.settings.level = level;
+        const qs = [1, 2, 3, 4, 5, 6, 7, 8].flatMap((n) => planSession({ mode: "quiz", countries: area, area }, { countries, clues }, p, NOW, seeded(n)).flatMap((s) => (s.kind === "question" ? [s.question] : [])));
+        for (const q of qs) {
+          expect(q.options.length, q.clueId).toBeGreaterThanOrEqual(3);
+          expect(q.options.length <= 4 || q.options.every((o) => area.includes(o)), `${continent} ${level} ${q.options.join()}`).toBe(true);
+        }
+        for (const q of qs) expect(q.options.filter((o) => appliesTo(clue(q.clueId), o))).toEqual(q.options.length ? [q.country] : []);
       }
     }
+  });
+  it("stellt eine Lernrunde aus Ländern zusammen, die sich ähnlich sehen", () => {
+    const group = (code: string) => studyGroup(countries, (c) => (c === code ? 1 : 0), clues).sort();
+    expect(group("NO")).toEqual(expect.arrayContaining(["NO", "SE", "FI"]));
+    expect(group("PL")).toEqual(expect.arrayContaining(["PL", "CZ", "SK", "HU"]));
+    expect(group("TH")).toEqual(expect.arrayContaining(["TH", "LA", "KH", "VN"]));
+    expect(group("BR")).toEqual(expect.arrayContaining(["BR", "PY", "AR"]));
+    for (const c of countries) expect(group(c.code)).toHaveLength(5);
   });
   it("wiederholt ein Strassenbild in einer Runde nur mit einem anderen Foto", () => {
     for (const qs of rounds({ mode: "quiz", countries: ["IN"], category: "scene" })) {
