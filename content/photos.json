@@ -13850,5 +13850,45 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1330476932492376",
   "shows": "Weisser Pfosten mit orange-rotem Reflektor rechts am Strassenrand"
+ },
+ {
+  "file": "ml-531273294915418.webp",
+  "clue": "pole:gb",
+  "country": "GB",
+  "author": "mapz4lolz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=531273294915418",
+  "shows": "Dunkler Holzmast mit Metallstiften zum Hochklettern"
+ },
+ {
+  "file": "ml-3955348064514808.webp",
+  "clue": "pole:lt",
+  "country": "LT",
+  "author": "mariuskarotkis",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3955348064514808",
+  "shows": "Eckiger Betonmast mit mehreren kurzen Querträgern übereinander"
+ },
+ {
+  "file": "ml-819077050544540.webp",
+  "clue": "pole:bg",
+  "country": "BG",
+  "author": "morflot",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=819077050544540",
+  "shows": "Drei grosse Haken an der Spitze, abwechselnd rechts und links"
+ },
+ {
+  "file": "ml-27706994082237317.webp",
+  "clue": "pole:holes",
+  "country": "HU",
+  "author": "JNSZ",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=27706994082237317",
+  "shows": "Betonmast mit grossen Löchern, unten reichen sie bis zum Boden"
  }
 ]

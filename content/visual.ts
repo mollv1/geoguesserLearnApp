@@ -1,4 +1,5 @@
 import { type LineSpec, C, drawBollard, drawChevron, drawCrossing, drawPlate, drawPole, drawPost, drawRoad, drawStop, drawTaxi, drawWarning } from "./draw";
+import { drawEuroPole } from "./draw-pole";
 import { drawCar, type CarSpec } from "./draw-car";
 import type { Category, Clue } from "./types";
 
@@ -330,6 +331,54 @@ const moreLines: VisualClue[] = [
     { svg: drawRoad([mid("long")], { kerb: [INK, w] }), also: "ID LK TH BD PK NP AE JO OM QA PS IL LB KE GH NG UG RW ZA BW NA KZ KG RU UA GE MN PH KH VN LA BT BR MX TN SN TR GB MT KR CO PE", d: 3, u: 2, conf: "high", src: [TIPS("asia"), ...META("MY")] }),
 ];
 
+/* ================= Strommasten in Europa ================= */
+// Zwei unabhängige Übersichten nennen dasselbe Merkmal, sonst steht confidence auf medium.
+const GMP = "https://geomastr.com/utility-poles/", GOC = "https://goconqr.com/flashcard/38927876/geoguessr-utility-poles";
+const BRAIN = (x: "east" | "west") => x === "east" ? "https://www.brainscape.com/flashcards/utility-poles-east-europe-14561272/packs/21728022" : "https://www.brainscape.com/flashcards/utility-poles-west-europe-14561274/packs/21728022";
+const LADDER = "https://ltdt-apex.github.io/myblog/2026/03/09/geoguessr_beginner_pole";
+const euroPoles: VisualClue[] = [
+  c("pole", "bg", "BG", "Betonmast, drei grosse Haken im Wechsel", "Der Mast ist meist rund, manchmal hat er Stufen. Oben stehen drei grosse Haken nach oben, abwechselnd links und rechts. Diesen Mast gibt es nur in Bulgarien. Daneben kommen Gittermasten vor, die an den Eiffelturm erinnern.",
+    { svg: drawEuroPole("bulgaria"), memo: "Drei Haken, drei Silben: Bul-ga-rien.", d: 2, u: 3, conf: "high", src: [GMP, BRAIN("east"), ...META("BG")] }),
+  c("pole", "pt", "PT", "Leitermast mit sehr hohen Stufen", "Betonmast mit langen, hohen Feldern. In jedem Feld sitzt ein kleines Loch. In Spanien und Frankreich sind die Stufen kurz und dicht.",
+    { svg: drawEuroPole("portugal"), memo: "Portugal macht grosse Schritte.", d: 2, u: 3, conf: "high", src: [GMP, LADDER, BRAIN("west")] }),
+  c("pole", "es", "ES", "Leitermast mit kurzen Stufen, Metall oben", "Betonmast mit dichten, kurzen Stufen und einem geschwungenen Aufsatz aus Metall. Frankreich hat fast gleiche Masten. Dort helfen die Sprache und an Holzmasten das blaue Plättchen.",
+    { svg: drawEuroPole("spain"), also: "FR PT AD", d: 3, u: 3, conf: "high", src: [GMP, LADDER, BRAIN("west"), "https://metaspotter.com/en/utility-poles/"] }),
+  c("pole", "it", "IT SM", "Runder Beton, oben ein Dreizack aus Beton", "Heller, runder Betonmast. Oben ragen drei Arme aus Beton nach oben. Einzelne solche Masten stehen auch in Albanien, Serbien und Nordmazedonien.",
+    { svg: drawEuroPole("italy"), also: "AL RS MK XK ME MT", memo: "Neptuns Dreizack steht in Italien.", d: 2, u: 3, conf: "high", src: [GMP, BRAIN("west"), GOC] }),
+  c("pole", "al", "AL", "Mastspitze wie ein Dreieck auf dem Kopf", "Der Querträger liegt auf zwei schrägen Stützen. Zusammen bilden sie ein Dreieck, dessen Spitze nach unten zeigt.",
+    { svg: drawEuroPole("albania"), also: "CZ SK RS RO", d: 3, u: 3, conf: "high", src: [GMP, "https://metaspotter.com/en/utility-poles/", BRAIN("east")] }),
+  c("pole", "cz", "CZ SK", "Zwei dicke runde Betonmasten nebeneinander", "Breite, runde Betonmasten stehen oft zu zweit und sind miteinander verbunden. In der Slowakei sieht man dazu häufiger Holzmasten auf weissen Betonfüssen.",
+    { svg: drawEuroPole("double"), also: "RO", memo: "Früher ein Land, heute noch ein Paar.", d: 2, u: 3, conf: "high", src: [GMP, BRAIN("east")] }),
+  c("pole", "lt", "LT EE", "Eckiger Beton mit schräger Stütze", "Viereckiger Betonmast, oft lehnt ein zweiter schräg dagegen. Der Querträger ist kurz. In Lettland überwiegt Holz mit Haken.",
+    { svg: drawEuroPole("square"), also: "UA RU LV KZ KG GE", d: 3, u: 3, conf: "high", src: [GMP, BRAIN("east"), GOC] }),
+  c("pole", "lv", "LV", "Holzmast mit Haken links und rechts im Wechsel", "Die Isolatoren sitzen auf Haken, einer links, der nächste rechts. Oft lehnen auch zwei Holzmasten wie ein A aneinander.",
+    { svg: drawEuroPole("latvia"), also: "HR EE LT RU", memo: "Links, rechts, links: Lettland.", d: 2, u: 3, conf: "high", src: [GMP, BRAIN("east"), GOC] }),
+  c("pole", "fi", "FI", "Lampe ganz oben am Holzmast", "Schlichter Holzmast, die Strassenlampe ist direkt an der Spitze befestigt. In Schweden sitzt sie etwas tiefer.",
+    { svg: drawEuroPole("lampTop"), also: "EE LV", memo: "Finnland hängt die Lampe zuoberst auf.", d: 3, u: 3, conf: "high", src: [GMP, ...META("FI")] }),
+  c("pole", "se", "SE NO", "Holzmast mit schwarzer Metallkappe", "Holzmast mit kleiner schwarzer Kappe. In Schweden hängt die Lampe etwas unterhalb der Spitze. Norwegen hat die gleichen Kappen.",
+    { svg: drawEuroPole("lampLow"), also: "EE FI IS DK", d: 3, u: 3, conf: "high", src: [GMP, ...META("NO")] }),
+  c("pole", "is", "IS", "Zwei Holzmasten in H-Form", "Zwei Holzmasten mit einem Querbalken stehen frei im offenen Land.",
+    { svg: drawEuroPole("hframe"), also: "NO SE FI EE LV LT RU UA GB IE PL", d: 3, u: 2, src: [GMP] }),
+  c("pole", "gb", "GB IE", "Holzmast mit gelbem Warnkleber und Steigeisen", "Brauner Holzmast mit dünnen Metallstiften zum Hochklettern und einem gelben Warnschild. In Irland sieht der Kleber anders aus. Dazu Linksverkehr.",
+    { svg: drawEuroPole("britain"), also: "MT CY", memo: "Gelber Kleber, linke Strassenseite: britische Inseln.", d: 2, u: 3, conf: "high", src: [GMP, BRAIN("west"), GOC] }),
+  c("pole", "ua", "UA", "Eckiger Beton, unten weiss gestrichen", "Viereckiger Betonmast aus der Sowjetzeit, oft mit schräger Stütze. Der Fuss ist sehr oft weiss gestrichen.",
+    { svg: drawEuroPole("soviet"), also: "RU KZ KG GE RO BG MN LT EE", memo: "Weisse Socken: Ukraine.", d: 2, u: 3, conf: "high", src: [GMP, TIPS("europe"), "https://geometas.com/metas/categories/poles/"] }),
+  c("pole", "lu", "LU", "Drei Isolatoren hängen nach unten", "Der Aufsatz sieht aus wie ein umgedrehter Dreizack: Drei Isolatoren und die Drähte hängen daran. Die Masten sind oft aus Metall.",
+    { svg: drawEuroPole("hanging"), also: "FR ES PT BE AD", d: 3, u: 3, conf: "high", src: [GMP, TIPS("europe")] }),
+  c("pole", "greek-lamp", "MK GR", "Runde Lampe mit breitem Schirm am Mast", "Am Holzmast hängt eine kleine Lampe mit rundem Schirm. Spieler nennen sie «griechische Lampe». In Nordmazedonien ist sie ebenfalls häufig, dort sind die Schilder kyrillisch.",
+    { svg: drawEuroPole("greekLamp"), also: "AL BG CY XK", d: 3, u: 3, conf: "high", src: [GMP, ...META("MK"), "https://geometas.com/metas/categories/poles/"] }),
+  c("pole", "tr", "TR", "Metallmast mit grossen Löchern", "Der Mast ist aus Metall und hat grosse, eckige Öffnungen, manchmal sieht er aus wie eine Leiter. In Rumänien, Ungarn und Polen sind die Lochmasten aus Beton.",
+    { svg: drawEuroPole("metalHoles"), also: "ES TN IL PS ME RS BG", d: 2, u: 3, conf: "high", src: [GMP, ...GEOM("turkey")] }),
+  c("pole", "ro", "RO", "Lochmast mit gelber Marke und weissem Fuss", "Betonmast mit breiten Löchern, dazu ein grosses gelbes Schild oder ein gelber Farbfleck. Der Fuss ist oft weiss gestrichen.",
+    { svg: drawEuroPole("romania"), memo: "Gelbe Marke am Käsemast: Rumänien.", d: 1, u: 3, conf: "high", src: [GMP, TIPS("europe"), BRAIN("east"), "https://geometas.com/metas/categories/poles/"] }),
+  c("pole", "pl", "PL", "Lochmast, die Löcher enden über dem Boden", "Dünner Betonmast mit Löchern zum Durchsehen. Das unterste Stück ist voll, etwa einen halben Meter über dem Boden hören die Löcher auf.",
+    { svg: drawEuroPole("poland"), also: "UA", memo: "Polen lässt den Sockel ganz.", d: 2, u: 3, conf: "high", src: [GMP, LADDER, BRAIN("east"), "https://geometas.com/metas/categories/poles/"] }),
+  c("pole", "hu", "HU", "Lochmast, schmale Löcher bis ins Gras", "Betonmast, dessen schmale Löcher bis zum Boden reichen. In Rumänien sind die Löcher breiter und der Mast trägt oft eine gelbe Marke.",
+    { svg: drawEuroPole("hungary"), also: "RO", memo: "In Ungarn reicht der Käse bis ins Gras.", d: 2, u: 3, conf: "high", src: [GMP, LADDER, "https://geometas.com/metas/categories/poles/", ...GEOM("hungary")] }),
+  c("pole", "ad", "AD", "Eckiger Beton, fünf Löcher nahe der Spitze", "Viereckiger Betonmast, nur oben sitzen etwa fünf kleine Löcher. Solche Masten sind in Andorra nicht häufig.",
+    { svg: drawEuroPole("andorra"), also: "ES FR BE PT", d: 4, u: 2, src: [GMP] }),
+];
+
 /* ================= Schilderpfosten ================= */
 const posts: VisualClue[] = [
   c("sign", "post-bw", "MY IN LK BT JO AE GH", "Schilderpfosten schwarz-weiss gestreift", "Der Pfosten unter dem Verkehrsschild ist abwechselnd schwarz und weiss. In Malaysia fast überall, häufig auch in Indien, Sri Lanka, Bhutan, Jordanien, den Emiraten und den Städten Ghanas.",
@@ -612,4 +661,4 @@ const words: VisualClue[] = [
   sw("safaricom", "KE", "Safaricom", "Kenianische Mobilfunkfirma. Fast jeder grössere Ort hat einen Laden mit diesem Namen, unter den Ländern dieser App nur in Kenia.", ["https://issuu.com/brian7359/docs/geoguessrgazette_final"], { u: 3, d: 1 }),
 ];
 
-export const VISUAL: VisualClue[] = [...bollards, ...plates, ...chevrons, ...crossing, ...warning, ...stops, ...lines, ...moreLines, ...posts, ...morePosts, ...poles, ...taxis, ...cars, ...scripts, ...words];
+export const VISUAL: VisualClue[] = [...bollards, ...plates, ...chevrons, ...crossing, ...warning, ...stops, ...lines, ...moreLines, ...posts, ...morePosts, ...poles, ...euroPoles, ...taxis, ...cars, ...scripts, ...words];
