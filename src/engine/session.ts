@@ -1,11 +1,12 @@
-import { COMPLETE_CATEGORIES, type Category, type Country } from "../../content/types";
+import { type Category, type Country } from "../../content/types";
 import { autoLevel, cardKey } from "./mastery";
 import type { CardState, Progress } from "./progress";
+import { closeness } from "./similar";
 import { buildQuestion, categoryIndex, inLessons, isSafeDistractor, shuffle, type ClueRef, type Level, type Question, type Random } from "./questions";
 import { isDue } from "./srs";
 
 export type Mode = "learn" | "quiz";
-export type SessionConfig = { mode: Mode; countries: string[]; category?: Category; /** Nur diese Länder gegeneinander, auf hoher Stufe und ohne reine Textmerkmale. */ duel?: boolean };
+export type SessionConfig = { mode: Mode; countries: string[]; category?: Category; /** Gewählter Kontinent: Nur Länder daraus stehen zur Wahl. Fehlt bei der ganzen Welt. */ area?: string[] };
 export type Step = { kind: "intro"; country: string; clueId: string } | { kind: "question"; question: Question };
 
 export const ROUND = 10;
@@ -30,7 +31,7 @@ function comparisons(own: Card[], chosen: string[], data: Data, p: Progress, ran
         if (!c || chosen.includes(code)) continue;
         const card = p.cards[cardKey(code, k.id)];
         const confused = p.confusions[`${country}>${code}`] || p.confusions[`${code}>${country}`];
-        const w = (confused ? 5 : 0) + (home.similar.includes(code) ? 6 : 0) + (home.related.includes(code) ? 3 : 0) + (home.neighbours.includes(code) ? 3 : 0) + (c.continent === home.continent ? 2 : 0) + (card ? 1.5 : 0) + (c.coverage === "full" ? 1 : 0) + random();
+        const w = (confused ? 5 : 0) + closeness(home, c, data.clues) + (card ? 1.5 : 0) + (c.coverage === "full" ? 1 : 0) + random();
         options.push({ x: { country: code, clue: k, card, versus: country }, w });
       }
     }
@@ -69,12 +70,12 @@ const FITS: Record<0 | Level, [number, number, number]> = { 0: [1, 1, 1], 1: [2.
 /** Stellt eine Runde zusammen. Lernen: Fälliges zuerst, dann Neues mit kurzer Einführung. Quiz: gemischt aus allem. */
 export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Date, random: Random): Step[] {
   const pool: Card[] = cfg.countries.flatMap((country) => data.clues
-    .filter((c) => c.countries.includes(country) && (cfg.category ? c.category === cfg.category : inLessons(c, country, data.clues)) && (!cfg.duel || !COMPLETE_CATEGORIES.includes(c.category)) && c.confidence !== "unverified")
+    .filter((c) => c.countries.includes(country) && (cfg.category ? c.category === cfg.category : inLessons(c, country, data.clues)) && c.confidence !== "unverified")
     .map((clue) => ({ country, clue, card: p.cards[cardKey(country, clue.id)] })));
   const mixed = shuffle(pool, random);
   const fits = (x: Card) => FITS[p.settings.level][x.clue.difficulty - 1];
   const useful = (a: Card, b: Card) => proStep(a.clue) - proStep(b.clue) || fits(b) - fits(a) || b.clue.usefulness - a.clue.usefulness || a.clue.difficulty - b.clue.difficulty;
-  const mix = !cfg.duel && cfg.countries.length <= MIX_UP_TO;
+  const mix = cfg.countries.length <= MIX_UP_TO;
   const size = mix ? ROUND - MIXED_IN : ROUND, fresher = mix ? 3 : NEW_PER_ROUND;
   let picked: Card[];
   if (cfg.mode === "learn") {
@@ -111,7 +112,7 @@ export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Da
     if (count >= ROUND) break;
     const again = usedClues.has(x.clue.id);
     if (again && picked.length > ROUND && x.shot === undefined) continue;
-    const q = questionFor(x.country, x.clue, cfg.mode, data, p, now, random, x.versus, cfg.duel ? cfg.countries : undefined, x.shot);
+    const q = questionFor(x.country, x.clue, cfg.mode, data, p, now, random, x.versus, cfg.area, x.shot);
     if (!q) continue;
     usedClues.add(x.clue.id); count++;
     if (cfg.mode === "learn" && !x.card && !again) intros.push({ kind: "intro", country: x.country, clueId: x.clue.id }, { kind: "question", question: q });
@@ -129,7 +130,7 @@ export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Da
 }
 
 export function questionFor(country: string, clue: ClueRef, mode: Mode, data: Data, p: Progress, now: Date, random: Random, include?: string, only?: string[], shot?: number): Question | null {
-  const level: Level = p.settings.level || Math.max(autoLevel(p.cards[cardKey(country, clue.id)], now), only ? 3 : mode === "quiz" ? 2 : 1) as Level;
+  const level: Level = p.settings.level || Math.max(autoLevel(p.cards[cardKey(country, clue.id)], now), mode === "quiz" ? 2 : 1) as Level;
   const confusedWith = Object.entries(p.confusions).filter(([k]) => k.startsWith(`${country}>`) || k.endsWith(`>${country}`)).map(([k]) => k.replace(country, "").replace(">", ""));
   const ask = { clue, country, ...data, confusedWith, include, only, shot, random };
   // Gibt es zu wenige sichere falsche Länder, steht die ganze Karte zur Wahl.
@@ -146,4 +147,4 @@ export function requeue(steps: Step[], at: number, q: Question, data: Data, p: P
 }
 
 /** Schlüssel für den Highscore: gleiche Auswahl, gleicher Rekord. */
-export const scoreKey = (cfg: SessionConfig) => `${cfg.duel ? "duel" : cfg.mode}:${cfg.category ?? "all"}:${[...cfg.countries].sort().join("")}`;
+export const scoreKey = (cfg: SessionConfig) => `${cfg.mode}:${cfg.category ?? "all"}:${[...cfg.countries].sort().join("")}`;

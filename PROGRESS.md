@@ -49,7 +49,7 @@
 
 - Vale: Man muss immer ein Land oder eine Region wählen. Seit 0.11.0 gibt es darum keine Fragen «Was gehört zu …?» mit Merkmalen als Antwort mehr (Fragetyp 2 im Master-Prompt).
 - Vale: Geantwortet wird nur auf der Karte, bei Regionen und Ländern, nie über eine Liste mit Namen. Seit 0.12.0 gibt es darum nur noch einen Fragetyp, die Einstellung «Kartenfragen» entfällt. Für die Vorlesefunktion liegen die Namen unsichtbar als Tasten auf der Seite (`src/ui/NameButtons.tsx`).
-- Vale: Die Schwierigkeit grenzt die Regionen ein. Auf der Karte stehen je nach Stufe 4, bis 8, bis 16 oder alle Regionen zur Wahl (`mapChoices`), bei Ländern 4, 8, 12 oder alle. Die Stufe wählt man direkt beim Land.
+- Vale: Die Schwierigkeit grenzt die Regionen ein. Auf der Karte stehen je nach Stufe 4, bis 8, bis 16 oder alle Regionen zur Wahl (`mapChoices`), bei Ländern 4, 8, 12 oder alle.
 - Vale: Man soll wissen, wo eine Region liegt, wenn ihr Name irgendwo steht. Seit 0.11.0 hat jedes Land im Tab «Regionen» neben «Merkmale» auch «Lage auf der Karte»: Name lesen und Gebiet antippen. Ab Stufe 3 steht der Name nur noch so da wie auf Schildern (Japanisch, Koreanisch, Russisch, Thai) oder als Kürzel (USA, Kanada, Australien, Brasilien, Frankreich, Türkei). Neue Regionen kommen in Vierergruppen von Nachbarn. Eigene IDs `region:CC:place:XX` und eigener Rekord, damit der bisherige Stand gleich bleibt.
 - Vale: Auf jeder Stufe stehen ähnliche Länder zur Wahl, sonst ist es zu einfach. Seit 0.13.0 kommen zuerst die Doppelgänger aus `LOOKALIKES`, dann frühere Verwechslungen, dann weitere passende Länder aus `RELATED` (beides in `content/lookalikes.ts`). Die Stufe bestimmt nur noch die Zahl der Länder.
 - Vale: Lernen soll man, was Profis brauchen. Nachgelesen am 29.12.2026: Einstiegsguides (geomastr.com, geotips.net), Rainbolt bei WIRED und r/geoguessr nennen Fahrseite, Schrift, Poller, Masten, Linien, Kennzeichen, Car Meta und Sonnenstand. Landesvorwahl und Internet-Endung nennen sie nicht oder nur für Runden mit Herumfahren. Die Landesvorwahl ist weg, die Internet-Endung fehlt in normalen Runden und im Prozentwert (`EXTRA_CATEGORIES`), bleibt aber unter «Merkmal wählen». Länder fast ohne Strassenmerkmale behalten sie.
@@ -59,6 +59,8 @@
 
 - Vale (29.12.2026): Zuerst die Lücken in 14 Ländern füllen, die im Spiel oft vorkommen, ohne Plonk It als Quelle.
 - Vale (29.12.2026): Die Schwierigkeitsstufen wirkten bei den Ländern kaum. Seit 0.16.2 stehen 4, 8, 16 oder alle Länder zur Wahl, auch wenn es nicht genug ähnliche gibt (dann füllen andere auf). Fehlen auf «Schwer» sichere falsche Antworten, gilt die ganze Karte. «Leicht» fragt eindeutige Merkmale häufiger, «Schwer» und «Profi» die kniffligen. «Auto» beginnt beim Lernen mit 4 Ländern statt mit 8. Die Stufe ist auch auf der Startseite wählbar.
+- Vale (29.12.2026): Länder lernt man nur noch über die ganze Welt oder einen Kontinent. Tippt man ein Land an, stehen dort seine Merkmale, aber kein Lernen, Quiz oder Duell mehr. Der Tab «Regionen» bleibt, wie er ist, weil dort immer ein einzelnes Land gelernt wird.
+- **Ähnliche Länder** (seit 0.17.0, `src/engine/similar.ts`): bekannte Doppelgänger zählen am meisten, dann gemeinsame Merkmale (Poller, Masten, Linien, Schrift, Schilder), Verwandtschaft und Entfernung. Danach richten sich die Länder zur Wahl und die fünf Länder einer Lernrunde. Bei einem Kontinent stehen nur Länder von dort zur Wahl. Sind dort weniger als drei sicher falsch, füllen ähnliche von anderswo auf vier auf. In kleinen Kontinenten unterscheiden sich die Stufen darum weniger.
 
 ## Unsicher oder offen
 
@@ -95,6 +97,17 @@
 - **Zeichnungen für Regionen** (0.10.0) sind nach den Beschreibungen der Quellen gemacht, nicht nach einem Foto. Nummern und Namen auf gezeichneten Mastschildern sind Beispiele, die genaue Form kann abweichen.
 - **Fotosuche für 0.12.0:** rund 1140 Bilder aus 47 Gegenden angesehen, 33 für Regionen (davon 14 Schilder von US-Autobahnen) und 5 für Länder aufgenommen. Ohne brauchbares Foto blieben unter anderem Lavendel, Termitenhügel, Baumwolle, Kühltürme, Hórreos, Haselsträucher und Toraja-Häuser.
 
+## Regionen in allen Ländern (0.17.0)
+
+Vale (29.12.2026): In jedem Land sollen die Regionen so gelernt werden können wie bei den Profis. Bis 0.16.2 hatten 58 von 78 Ländern nur Lage und Städte. Jetzt hat jedes Land Merkmale.
+
+- **Vorwahlen** (`content/regions-phone.ts`, 361 Stück): aus Wikipedia, mit den Ortsdaten von libphonenumber verglichen (`scripts/check-phones.py`, 1976 Orte). Die 5 übrigen Abweichungen sind gleichnamige Orte. Für kleine Länder ohne regionale Nummern gibt es keine.
+- **Schilder, Sprachen, Masten, Strassennummern und Landschaften** (`content/regions-world.ts`): Quellen sind Wikipedia und geopinning.space (CC BY 4.0). Alle 306 Links zu Wikipedia sind aufgerufen, vier tote sind ersetzt. Die Windräder in Lettland sind gestrichen, weil keine Quelle sie Kurzeme zuordnet. Landschaften haben Sicherheit `medium`: Die Gegend ist belegt, die Grenze zu den Nachbarn (`alsoIn`) ist grosszügig geschätzt.
+- **Taiwan:** Die Buchstaben an den Strommasten sind nach dem Raster von Taipower den Kreisen zugerechnet. **Panama:** Die Plaketten an den Masten nennt nur eine Quelle.
+- **Bangladesch:** Neuere Festnetznummern sind anders aufgebaut, das steht beim Merkmal.
+- **Fotos:** 86 neue von Mapillary aus rund 1500 angesehenen Bildern, jedes einzeln geprüft und über die Koordinaten der Region zugeordnet. Eingeblendete Koordinaten und Ortsnamen sind abgeschnitten. Für die Ukraine und die Mongolei liefert Mapillary nichts, dort bleiben Zeichnungen.
+- 125 neue Zeichnungen (`content/draw-world.ts`) nach den Beschreibungen, nicht nach einem Foto.
+
 ## Prüfliste Richtigkeit
 
 Vale (29.12.2026): Die App laufend auf Richtigkeit prüfen und immer wieder Fotos ergänzen. Es läuft dafür ein täglicher Durchgang.
@@ -125,7 +138,7 @@ Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfs
 
 ## Nächste Schritte
 
-1. Vale testet Version 0.16.2.
+1. Vale testet Version 0.17.0.
 2. Fotos statt Zeichnungen für die restlichen Regionen, vor allem Mastköpfe in Japan, Indien und Brasilien und US-Kennzeichen. Bei Wikimedia nur über Kategorien und mit etwa einer Anfrage pro Minute.
-3. Weitere Länder für die Regionen und mehr Merkmale, wo es erst Vorwahlen gibt (Südkorea, Neuseeland).
+3. Mehr Merkmale für Länder mit wenigen: Lesotho (2), Guatemala, Dominikanische Republik, Dänemark, Nigeria und Ruanda (je 4).
 4. Rest von Phase 2 und Phase 3 nach dem Master-Prompt.

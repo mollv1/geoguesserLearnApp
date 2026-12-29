@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import type { Category, Continent } from "../../content/types";
 import { CATEGORIES, clueRef, CLUES, COUNTRIES, country, isClue } from "../data";
 import { inLessons } from "../engine/questions";
+import { studyGroup } from "../engine/similar";
 import { isDue } from "../engine/srs";
 import { t } from "../i18n";
 import { WorldMap } from "../map/WorldMap";
@@ -29,16 +30,16 @@ export function Home({ selected }: { selected?: string }) {
   const inArea = COUNTRIES.filter((c) => (area === "all" || c.continent === area) && mastery.has(c.code) && (progress.settings.partial || c.coverage === "full"));
   const started = inArea.filter((c) => mastery.get(c.code)!.learned > 0).length;
 
-  /** Sinnvollste Auswahl: Länder mit Fälligem, dann angefangene, dann wichtige neue. */
+  /** Das wichtigste Land (Fälliges, dann Angefangenes, dann Neues) und dazu die Länder, die ihm am ähnlichsten sehen. */
   const best = (): string[] => {
     const now = new Date();
     const due = new Map<string, number>();
     for (const [k, c] of Object.entries(progress.cards)) if (country(k.split("|")[0]) && isDue(c.srs, now) && isClue(k.split("|")[1]) && inLessons(clueRef(k.split("|")[1]), k.split("|")[0], CLUES)) { const code = k.split("|")[0]; due.set(code, (due.get(code) ?? 0) + 1); }
     const start = ["CH", "DE", "FR", "IT", "ES", "PL", "JP", "BR", "US", "AU"];
-    const rank = (code: string) => { const m = mastery.get(code)!; return (due.get(code) ?? 0) * 20 + (m.learned ? 60 - m.percent / 2 : 0) + (start.includes(code) ? 25 : 0) + Math.min(12, m.total); };
-    return inArea.map((c) => c.code).sort((a, b) => rank(b) - rank(a)).slice(0, 5);
+    const rank = (code: string) => { const m = mastery.get(code)!; return (due.get(code) ?? 0) * 20 + (m.learned && m.learned < m.total ? 60 - m.percent / 2 : 0) + (start.includes(code) ? 25 : 0) + Math.min(12, m.total); };
+    return studyGroup(inArea, rank, CLUES);
   };
-  const cat = category || undefined;
+  const cat = category || undefined, scope = area === "all" ? undefined : inArea.map((c) => c.code);
 
   return (
     <main className="home">
@@ -56,8 +57,8 @@ export function Home({ selected }: { selected?: string }) {
         <section className="dock">
           <div className="legend">{Object.values(BAND_COLOR).map((c, i) => <span key={c}><i style={{ background: c }} />{t.home.legend[i]}</span>)}</div>
           <div className="dock-main">
-            <button type="button" className="btn btn-main" disabled={!inArea.length} onClick={() => play({ mode: "learn", countries: best(), category: cat })}>{t.home.continue}</button>
-            <button type="button" className="btn btn-alt" disabled={!inArea.length} onClick={() => play({ mode: "quiz", countries: inArea.map((c) => c.code), category: cat })}>{t.home.quiz}</button>
+            <button type="button" className="btn btn-main" disabled={!inArea.length} onClick={() => play({ mode: "learn", countries: best(), category: cat, area: scope })}>{t.home.continue}</button>
+            <button type="button" className="btn btn-alt" disabled={!inArea.length} onClick={() => play({ mode: "quiz", countries: inArea.map((c) => c.code), category: cat, area: scope })}>{t.home.quiz}</button>
           </div>
           <LevelPicker short />
           <div className="dock-foot">

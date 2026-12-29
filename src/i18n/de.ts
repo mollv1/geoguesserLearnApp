@@ -15,7 +15,7 @@ export const de = {
   },
   country: {
     learn: "Lernen", quiz: "Quiz", weakest: "Schwächstes Merkmal", confusion: "Oft verwechselt mit", none: "noch nichts", record: "Rekord", learned: (a: number, b: number) => `${a} von ${b} Merkmalen gelernt`,
-    partial: "Street View gibt es hier nur an einzelnen Orten.", clues: "Merkmale", close: "Schliessen", points: "Punkte", duel: "Gegen ähnliche Länder", tell: "So unterscheidest du sie", fading: "Schon länger nicht geübt. Eine kurze Runde frischt es auf.",
+    partial: "Street View gibt es hier nur an einzelnen Orten.", clues: "Merkmale", close: "Schliessen", points: "Punkte", where: "Lernen und Quiz startest du auf der Karte für die ganze Welt oder einen Kontinent.", tell: "So unterscheidest du sie", fading: "Schon länger nicht geübt. Eine kurze Runde frischt es auf.",
   },
   play: {
     carVaries: "Zeichnung mit erfundener Landschaft. Nicht jede Aufnahme im Land zeigt das Merkmal.",

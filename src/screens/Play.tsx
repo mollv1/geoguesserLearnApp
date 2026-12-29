@@ -37,7 +37,7 @@ export function Play({ config }: { config: SessionConfig }) {
     update(() => next);
     setScore(s); setAsked(asked + 1);
     if (ok) setRight(right + 1);
-    else if (config.mode === "learn" && steps.length < 30) setSteps(requeue(steps, at, q, DATA, next, now, Math.random, config.duel ? config.countries : undefined));
+    else if (config.mode === "learn" && steps.length < 30) setSteps(requeue(steps, at, q, DATA, next, now, Math.random, config.area));
     return ok;
   };
   const left = best - score;

@@ -1,13 +1,15 @@
 /** Prüft die Merkmale der Regionen und schreibt Karten und Texte nach src/generated. */
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { REGION_DRAWINGS } from "../content/draw-region";
+import { REGION_DRAWINGS as OWN } from "../content/draw-region";
+import { WORLD_DRAWINGS } from "../content/draw-world";
 import { REGION_SHORT, REGION_SIGNS } from "../content/region-signs";
 import { REGION_CLUES, REGION_NAMES, REGION_VIEW } from "../content/regions";
 import type { RegionPhoto } from "../content/region-clue";
 import { cityClue, holdsIn, regionQuestion, type City, type Region } from "../src/engine/regions";
 
 const OUT = "src/generated";
+const REGION_DRAWINGS: Record<string, string> = { ...OWN, ...WORLD_DRAWINGS };
 type Shape = { code: string; name: string; /** Name auf Schildern. */ sign?: string; polys: [number, number][][][] };
 rmSync(`${OUT}/regions`, { recursive: true, force: true });
 mkdirSync(`${OUT}/regions`, { recursive: true });

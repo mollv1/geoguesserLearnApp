@@ -32,7 +32,7 @@ const RANK: Record<RegionClue["category"], number> = { script: 0, pole: 0, lands
 export const isNumber = (c: RegionClue) => c.category === "phone";
 /** In Brasilien und Russland grenzen Vorwahlen die Region am besten ein. Zuerst kommt die grobe erste Ziffer wie (4x), dann die einzelnen Vorwahlen. */
 const PHONE_COUNTRIES = ["BR", "RU"];
-const rank = (c: RegionClue) => (c.category === "phone" && PHONE_COUNTRIES.includes(c.country) && c.text?.includes("x") ? 1 : RANK[c.category]);
+const rank = (c: RegionClue) => (c.category === "phone" && PHONE_COUNTRIES.includes(c.country) && c.text?.includes("x") ? 1 : RANK[c.category] - (c.category === "phone" && c.text?.includes("x") ? 0.5 : 0));
 const numbersInQuiz = (clues: RegionClue[]) => (PHONE_COUNTRIES.includes(clues[0]?.country) ? 4 : 2);
 
 const distance = (a: Region, b: Region) => Math.hypot((a.center[0] - b.center[0]) * Math.cos((a.center[1] * Math.PI) / 180), a.center[1] - b.center[1]);
