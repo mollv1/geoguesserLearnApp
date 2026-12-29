@@ -1,16 +1,16 @@
 # PROGRESS
 
-**Stand (27.12.2026):** Phase 1 ist gebaut. Version 0.2.0 brachte nach Vales Test echte Fotos und Vergleichsländer, Version 0.3.0 das Car Meta, Version 0.4.0 Fotos von Pollern, Masten und Linien, das Vergrössern von Bildern und den Verzicht auf die Währung, Version 0.5.0 mehr Poller und Masten ausserhalb Europas, Version 0.6.0 Strassenbilder, Wegweiser, ähnliche Länder und den Tab «Regionen» (Teil von Phase 2). Vale testet.
+**Stand (27.12.2026):** Phase 1 ist gebaut. Version 0.2.0 brachte nach Vales Test echte Fotos und Vergleichsländer, Version 0.3.0 das Car Meta, Version 0.4.0 Fotos von Pollern, Masten und Linien, das Vergrössern von Bildern und den Verzicht auf die Währung, Version 0.5.0 mehr Poller und Masten ausserhalb Europas, Version 0.6.0 Strassenbilder, Wegweiser, ähnliche Länder und den Tab «Regionen» (Teil von Phase 2). Version 0.13.0 ergänzt Lücken bei 8 Ländern. Vale testet.
 
 ## Was läuft
 
-- Weltkarte mit 135 Ländern und Gebieten, 585 Merkmale. Zahlen pro Land: [COVERAGE.md](COVERAGE.md)
+- Weltkarte mit 135 Ländern und Gebieten, 591 Merkmale. Zahlen pro Land: [COVERAGE.md](COVERAGE.md)
 - Lernen (zeigen, abfragen, wiederholen) und Quiz mit Punkten und Rekord, Fragetypen 1 bis 3
 - Lernen mit 1 bis 3 gewählten Ländern mischt bis zu 5 Merkmale ähnlicher Länder dazu, sonst wäre die Antwort immer gleich
 - 1733 Fotos aus 121 Ländern (Mapillary und Wikimedia Commons), alle von Auge geprüft. Urheber und Lizenz erscheinen erst nach der Antwort, die ganze Liste steht in den Einstellungen
 - Strassenbilder aus 121 Ländern mit Text, woran man das Land erkennt, dazu 18 Merkmale zu Wegweisern und Tempotafeln
 - 31 Gruppen ähnlicher Länder (zum Beispiel Indien, Nepal, Bangladesch) mit eigener Runde und Unterschieden nach Fehlern
-- Tab «Regionen»: 21 Länder, 640 Merkmale (Masten und Plaketten, Schrift, Pflanzen und Erde, Häuser, Strassenschilder, Vorwahlen, Postleitzahlen), 78 Fotos bei 47 Merkmalen. Antwort durch Antippen der Region, Auswahl der Region oder Auswahl des Merkmals (Fragetypen 4 und 5). Eigene Beherrschung pro Land, sie zählt nicht zur Weltkarte
+- Tab «Regionen»: 21 Länder, 643 Merkmale (Masten und Plaketten, Schrift, Pflanzen und Erde, Häuser, Strassenschilder, Vorwahlen, Postleitzahlen), 78 Fotos bei 47 Merkmalen. Antwort durch Antippen der Region, Auswahl der Region oder Auswahl des Merkmals (Fragetypen 4 und 5). Eigene Beherrschung pro Land, sie zählt nicht zur Weltkarte
 - Reihenfolge der Profis: Neues kommt in Stufen (Schrift, Linksverkehr, dann Poller, Masten, Linien, dann Strassenbild und Schilder, zuletzt Vorwahl und Internet-Endung). In den Regionen kommen Schrift und Masten zuerst, im Quiz höchstens zwei Zahlenfragen pro Runde. Brasilien (67 Vorwahlen) und Russland (alle dreistelligen) haben bis zu vier, weil Vorwahlen dort am meisten bringen
 - Car Meta: 37 Merkmale mit eigenen Zeichnungen im Street-View-Blick und Beschreibung. Nach der Antwort ist das Merkmal gelb eingekreist (`content/draw-car.ts`)
 - Web-App für iPhone, iPad und Browser: Symbol, Vollbild, offline (`scripts/web-app.ts`, `src/ui/webapp.ts`). Auf einem echten iPhone noch nicht getestet, nur in Chromium mit iPhone-Grösse.
@@ -45,7 +45,12 @@
 - Vale: Die Schwierigkeit grenzt die Regionen ein. Auf der Karte stehen je nach Stufe 4, bis 8, bis 16 oder alle Regionen zur Wahl (`mapChoices`), bei Ländern 4, 8, 12 oder alle. Die Stufe wählt man direkt beim Land.
 - Vale: Man soll wissen, wo eine Region liegt, wenn ihr Name irgendwo steht. Seit 0.11.0 hat jedes Land im Tab «Regionen» neben «Merkmale» auch «Lage auf der Karte»: Name lesen und Gebiet antippen. Ab Stufe 3 steht der Name nur noch so da wie auf Schildern (Japanisch, Koreanisch, Russisch, Thai) oder als Kürzel (USA, Kanada, Australien, Brasilien, Frankreich, Türkei). Neue Regionen kommen in Vierergruppen von Nachbarn. Eigene IDs `region:CC:place:XX` und eigener Rekord, damit der bisherige Stand gleich bleibt.
 
+- Vale (29.12.2026): Zuerst die Lücken in 14 Ländern füllen, die im Spiel oft vorkommen, ohne Plonk It als Quelle.
+
 ## Unsicher oder offen
+
+- **Lücken in 14 Ländern (0.13.0):** Neu sind Merkmale für Belgien, Bhutan, Hongkong, Kenia, die Philippinen, Ruanda und Singapur sowie drei Masttypen für Regionen in Indien. Der Kilometerstein (Bhutan), der Mast (Belgien), die Linien (Ruanda) und die indischen Masten stützen sich auf Community-Seiten, die Zeichnungen auf deren Beschreibung. Ohne neues Merkmal blieben Ghana, Uganda, Bosnien, Nordmazedonien, Georgien und Kosovo, weil die gelesenen Quellen nichts Eindeutiges nennen.
+- **Kennzeichen warten auf Fotos:** Für Hongkong, Kenia und Uganda (vorne weiss, hinten gelb), Bhutan (rot), Singapur (schwarz) und Belgien (rote Schrift) ist der Text in `content/visual.ts` fertig. Es fehlt nur je ein freies Foto.
 
 - **Namen auf Schildern** (`content/region-signs.ts`) stammen aus Natural Earth. Von Hand ergänzt sind die Landesnamen in lateinischer Schrift, von Hand berichtigt Bangkok und zwei weitere Provinzen in Thailand sowie die Region Altai. Diese Handarbeit ist noch nicht mit einer zweiten Quelle verglichen, weil Wikipedia am 27.12.2026 alle Anfragen drosselte. Südkoreas Provinzen Gangwon und Jeollabuk heissen offiziell inzwischen anders, die App zeigt die älteren Namen.
 - **Moskau:** In Natural Earth sind die Codes von Stadt und Umland vertauscht. Seit 0.11.0 ist das in `content/regions/RU.json` und in `scripts/region-shapes.py` berichtigt.
@@ -84,7 +89,7 @@ Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfs
 
 ## Nächste Schritte
 
-1. Vale testet Version 0.12.0.
+1. Vale testet Version 0.13.0.
 2. Fotos statt Zeichnungen für die restlichen Regionen, vor allem Mastköpfe in Japan, Indien und Brasilien. Wikimedia hat am 27.12.2026 alle Anfragen gedrosselt (HTTP 429), dort später nochmals suchen.
 3. Weitere Länder für die Regionen und mehr Merkmale, wo es erst Vorwahlen gibt (Südkorea, Neuseeland).
 4. Rest von Phase 2 und Phase 3 nach dem Master-Prompt.
