@@ -281,17 +281,29 @@ describe("Auswahl nach dem Vorbild der Profis", () => {
     for (const q of qs) expect(q.options.filter((o) => ["IN", "NP", "BD", "LK", "PK", "BT"].includes(o)).length, q.options.join()).toBeGreaterThanOrEqual(3);
   });
   it("lässt in einem Kontinent nur Länder von dort zur Wahl, auf jeder Stufe", () => {
-    for (const continent of ["europe", "asia", "africa", "south-america"]) {
+    for (const continent of ["europe", "asia", "africa", "north-america", "south-america", "oceania"]) {
       const area = countries.filter((c) => c.continent === continent).map((c) => c.code);
       for (const level of [1, 2, 3, 4] as const) {
         const p = emptyProgress(); p.settings.level = level;
         const qs = [1, 2, 3, 4, 5, 6, 7, 8].flatMap((n) => planSession({ mode: "quiz", countries: area, area }, { countries, clues }, p, NOW, seeded(n)).flatMap((s) => (s.kind === "question" ? [s.question] : [])));
+        expect(qs.length, `${continent} ${level}`).toBe(80);
         for (const q of qs) {
           expect(q.options.length, q.clueId).toBeGreaterThanOrEqual(3);
-          expect(q.options.length <= 4 || q.options.every((o) => area.includes(o)), `${continent} ${level} ${q.options.join()}`).toBe(true);
+          expect(q.options.every((o) => area.includes(o)), `${continent} ${level} ${q.options.join()}`).toBe(true);
         }
-        for (const q of qs) expect(q.options.filter((o) => appliesTo(clue(q.clueId), o))).toEqual(q.options.length ? [q.country] : []);
+        for (const q of qs) if (q.options.length < area.length) expect(q.options.filter((o) => appliesTo(clue(q.clueId), o))).toEqual([q.country]);
       }
+    }
+  });
+  it("bleibt auch beim Lernen und nach Fehlern im gewählten Kontinent", () => {
+    const area = countries.filter((c) => c.continent === "north-america").map((c) => c.code);
+    for (const first of area) {
+      const group = studyGroup(countries.filter((c) => area.includes(c.code)), (c) => (c === first ? 1 : 0), clues);
+      const steps = planSession({ mode: "learn", countries: group, area }, { countries, clues }, emptyProgress(), NOW, seeded(6));
+      const qs = steps.flatMap((s) => (s.kind === "question" ? [s.question] : []));
+      expect(qs.length, first).toBeGreaterThanOrEqual(5);
+      const again = requeue(steps, 0, qs[0], { countries, clues }, emptyProgress(), NOW, seeded(7), area).flatMap((s) => (s.kind === "question" ? [s.question] : []));
+      for (const q of again) expect(q.options.length && q.options.every((o) => area.includes(o)), `${first} ${q.options.join()}`).toBe(true);
     }
   });
   it("stellt eine Lernrunde aus Ländern zusammen, die sich ähnlich sehen", () => {

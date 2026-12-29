@@ -2,7 +2,7 @@ import { type Category, type Country } from "../../content/types";
 import { autoLevel, cardKey } from "./mastery";
 import type { CardState, Progress } from "./progress";
 import { closeness } from "./similar";
-import { buildQuestion, categoryIndex, inLessons, isSafeDistractor, shuffle, type ClueRef, type Level, type Question, type Random } from "./questions";
+import { buildQuestion, categoryIndex, inLessons, isSafeDistractor, shuffle, tellsApart, type ClueRef, type Level, type Question, type Random } from "./questions";
 import { isDue } from "./srs";
 
 export type Mode = "learn" | "quiz";
@@ -19,7 +19,7 @@ type Data = { countries: Country[]; clues: ClueRef[] };
 type Card = { country: string; clue: ClueRef; card?: CardState; /** Gewähltes Land, mit dem verglichen wird. */ versus?: string; versusUsed?: boolean; /** Wiederholung mit einem anderen Foto. */ shot?: number };
 
 /** Merkmale ähnlicher Länder zum Vergleich: gleiche Kategorie, anderes Land, nie auch im gewählten Land gültig. */
-function comparisons(own: Card[], chosen: string[], data: Data, p: Progress, random: Random): Card[] {
+function comparisons(own: Card[], chosen: string[], data: Data, p: Progress, random: Random, area?: string[]): Card[] {
   const known = categoryIndex(data.clues), out: Card[] = [], used = new Set<string>();
   for (const { country, clue } of own) {
     const home = data.countries.find((c) => c.code === country)!;
@@ -28,7 +28,7 @@ function comparisons(own: Card[], chosen: string[], data: Data, p: Progress, ran
       if (k.category !== clue.category || k.confidence === "unverified" || used.has(k.id) || !isSafeDistractor(k, country, known)) continue;
       for (const code of k.countries) {
         const c = data.countries.find((y) => y.code === code);
-        if (!c || chosen.includes(code)) continue;
+        if (!c || chosen.includes(code) || (area && (!area.includes(code) || !tellsApart(k, area)))) continue;
         const card = p.cards[cardKey(code, k.id)];
         const confused = p.confusions[`${country}>${code}`] || p.confusions[`${code}>${country}`];
         const w = (confused ? 5 : 0) + closeness(home, c, data.clues) + (card ? 1.5 : 0) + (c.coverage === "full" ? 1 : 0) + random();
@@ -70,7 +70,7 @@ const FITS: Record<0 | Level, [number, number, number]> = { 0: [1, 1, 1], 1: [2.
 /** Stellt eine Runde zusammen. Lernen: Fälliges zuerst, dann Neues mit kurzer Einführung. Quiz: gemischt aus allem. */
 export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Date, random: Random): Step[] {
   const pool: Card[] = cfg.countries.flatMap((country) => data.clues
-    .filter((c) => c.countries.includes(country) && (cfg.category ? c.category === cfg.category : inLessons(c, country, data.clues)) && c.confidence !== "unverified")
+    .filter((c) => c.countries.includes(country) && (cfg.category ? c.category === cfg.category : inLessons(c, country, data.clues)) && c.confidence !== "unverified" && (!cfg.area || tellsApart(c, cfg.area)))
     .map((clue) => ({ country, clue, card: p.cards[cardKey(country, clue.id)] })));
   const mixed = shuffle(pool, random);
   const fits = (x: Card) => FITS[p.settings.level][x.clue.difficulty - 1];
@@ -93,7 +93,7 @@ export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Da
     const own: Card[] = [], seen = new Set<string>();
     for (const x of picked) if (own.length < size && !seen.has(x.clue.id)) { seen.add(x.clue.id); own.push(x); }
     own.splice(0, own.length, ...repeatPhotos(own, size, random));
-    const other = comparisons(own, cfg.countries, data, p, random);
+    const other = comparisons(own, cfg.countries, data, p, random, cfg.area);
     // Paarweise, damit das Vergleichsland gleich neben dem gewählten eingeführt wird.
     picked = own.flatMap((x) => {
       const y = other.find((o) => o.clue.category === x.clue.category && o.versus === x.country && !o.versusUsed);
@@ -133,8 +133,8 @@ export function questionFor(country: string, clue: ClueRef, mode: Mode, data: Da
   const level: Level = p.settings.level || Math.max(autoLevel(p.cards[cardKey(country, clue.id)], now), mode === "quiz" ? 2 : 1) as Level;
   const confusedWith = Object.entries(p.confusions).filter(([k]) => k.startsWith(`${country}>`) || k.endsWith(`>${country}`)).map(([k]) => k.replace(country, "").replace(">", ""));
   const ask = { clue, country, ...data, confusedWith, include, only, shot, random };
-  // Gibt es zu wenige sichere falsche Länder, steht die ganze Karte zur Wahl.
-  return buildQuestion({ ...ask, level }) ?? buildQuestion({ ...ask, level: 4, only: undefined });
+  // Gibt es weltweit zu wenige sichere falsche Länder, steht die ganze Karte zur Wahl. In einem Kontinent entfällt die Frage.
+  return buildQuestion({ ...ask, level }) ?? (only ? null : buildQuestion({ ...ask, level: 4 }));
 }
 
 /** Falsch beantwortete Fragen kommen in derselben Runde einmal neu gemischt zurück. */
