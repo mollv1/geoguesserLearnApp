@@ -3542,5 +3542,865 @@
   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
   "source": "https://commons.wikimedia.org/wiki/File:Planta_de_caf%C3%A9_en_Zihuateutla.JPG",
   "shows": "Kaffeestrauch mit roten Kirschen und glänzenden Blättern"
+ },
+ {
+  "file": "r-0e290f9b1a.webp",
+  "clue": "region:CO:landscape:waxpalm",
+  "region": "CO-QUI",
+  "author": "angoca",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1162180765128623",
+  "shows": "Sehr hohe, dünne Palmen mit hellem Stamm links am Hang"
+ },
+ {
+  "file": "r-d0419df01a.webp",
+  "clue": "region:CO:landscape:waxpalm",
+  "region": "CO-QUI",
+  "author": "angoca",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1772881946561805",
+  "shows": "Einzelne Palmen mit sehr langem Stamm rechts und oben am Hang"
+ },
+ {
+  "file": "r-9ce97ea6fd.webp",
+  "clue": "region:EC:landscape:banana",
+  "region": "EC-O",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=135017872822072",
+  "shows": "Bananenstauden mit grossen, zerrissenen Blättern direkt an der Strasse"
+ },
+ {
+  "file": "r-8122a3ed25.webp",
+  "clue": "region:EC:landscape:banana",
+  "region": "EC-O",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=213751594702974",
+  "shows": "Dichte Bananenpflanzung, darüber eine Reihe Palmen"
+ },
+ {
+  "file": "r-c169d5ef61.webp",
+  "clue": "region:BO:landscape:altiplano",
+  "region": "BO-L",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1491888704915754",
+  "shows": "Flache, gelbbraune Ebene ohne einen Baum"
+ },
+ {
+  "file": "r-37d292d802.webp",
+  "clue": "region:BO:landscape:altiplano",
+  "region": "BO-L",
+  "author": "cesarc",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1403408483379660",
+  "shows": "Leere Ebene, dunkelblauer Himmel, keine Bäume"
+ },
+ {
+  "file": "r-a51a68ce39.webp",
+  "clue": "region:GT:landscape:cane",
+  "region": "GT-ES",
+  "author": "jaas",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=482965853209485",
+  "shows": "Fahrzeug, hoch beladen mit langen Halmen, links ein dichtes grünes Feld"
+ },
+ {
+  "file": "r-f4b989a369.webp",
+  "clue": "region:GB:landscape:walls",
+  "region": "GB-Yorkshire und Humber",
+  "author": "skifans",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=462236814877613",
+  "shows": "Mauern aus losen Steinen auf beiden Strassenseiten"
+ },
+ {
+  "file": "r-05323200eb.webp",
+  "clue": "region:GB:landscape:walls",
+  "region": "GB-Yorkshire und Humber",
+  "author": "skifans",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=218539263067906",
+  "shows": "Mauern aus losen Steinen, dahinter kahle grüne Hügel"
+ },
+ {
+  "file": "r-c20d884096.webp",
+  "clue": "region:GB:landscape:highlands",
+  "region": "GB-Schottland",
+  "author": "martinl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1549978551874798",
+  "shows": "Kahler, dunkler Felsberg über einer Ebene ohne Bäume"
+ },
+ {
+  "file": "r-eda10b2a9b.webp",
+  "clue": "region:GB:landscape:highlands",
+  "region": "GB-Schottland",
+  "author": "trigpoint",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=257207886184099",
+  "shows": "Breites Tal mit braungrünen Hängen ohne Bäume, tiefe Wolken"
+ },
+ {
+  "file": "r-2e98c1c5fc.webp",
+  "clue": "region:GB:landscape:highlands",
+  "region": "GB-Schottland",
+  "author": "chrisbeddow",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=227372162493507",
+  "shows": "Braune Heide, dahinter kahle Berge"
+ },
+ {
+  "file": "r-7bcf3712b3.webp",
+  "clue": "region:IE:landscape:walls",
+  "region": "IE-G",
+  "author": "yannakis",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=5040040426103532",
+  "shows": "Hüfthohe Mauern aus grauen, losen Steinen auf beiden Seiten"
+ },
+ {
+  "file": "r-1d953a9c5a.webp",
+  "clue": "region:CH:landscape:vineterraces",
+  "region": "CH-VD",
+  "author": "lvl5",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=135972785238222",
+  "shows": "Reben am steilen Hang, darunter eine Steinmauer"
+ },
+ {
+  "file": "r-6f1d141e93.webp",
+  "clue": "region:CH:landscape:vineterraces",
+  "region": "CH-VD",
+  "author": "Balbenar",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=255726133341829",
+  "shows": "Terrassen mit Mauern übereinander am ganzen Hang"
+ },
+ {
+  "file": "r-615903c766.webp",
+  "clue": "region:BE:landscape:polder",
+  "region": "BE-VWV",
+  "author": "zors1843",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=3744854235640686",
+  "shows": "Schmale Betonstrasse durch ganz flache Felder, eine Baumreihe"
+ },
+ {
+  "file": "r-7f4ed6c219.webp",
+  "clue": "region:SE:landscape:alvar",
+  "region": "SE-H",
+  "author": "roadroid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=374523014329768",
+  "shows": "Flaches Land mit niedrigem Gebüsch, kein Wald"
+ },
+ {
+  "file": "r-f316e8bde3.webp",
+  "clue": "region:NO:landscape:fruit",
+  "region": "NO-46",
+  "author": "km2bp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=522708668729693",
+  "shows": "Reihen von Obstbäumen im Vordergrund, dahinter der Fjord"
+ },
+ {
+  "file": "r-5dcf969b8d.webp",
+  "clue": "region:DK:landscape:dunes",
+  "region": "DK-81",
+  "author": "stokrenden",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=459407678454220",
+  "shows": "Strasse durch Dünen, die mit Gras bewachsen sind"
+ },
+ {
+  "file": "r-2cd9821edb.webp",
+  "clue": "region:DK:landscape:dunes",
+  "region": "DK-81",
+  "author": "stokrenden",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=291750065767042",
+  "shows": "Heller Sand zwischen rotbraunem Heidekraut"
+ },
+ {
+  "file": "r-2569387f5e.webp",
+  "clue": "region:IS:landscape:blacksand",
+  "region": "IS-7",
+  "author": "kjarrval",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1000035877198460",
+  "shows": "Dunkle, fast leere Ebene bis zum Horizont"
+ },
+ {
+  "file": "r-11d2b75eee.webp",
+  "clue": "region:IS:landscape:blacksand",
+  "region": "IS-7",
+  "author": "bartjakob1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1221623808631375",
+  "shows": "Schwarzgraue Ebene, rechts am Rand ein Tafelberg"
+ },
+ {
+  "file": "r-ea477df761.webp",
+  "clue": "region:IS:landscape:lava",
+  "region": "IS-2",
+  "author": "stalfur",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=4245062672193217",
+  "shows": "Dunkles, unebenes Lavafeld auf beiden Seiten"
+ },
+ {
+  "file": "r-225d78b1c7.webp",
+  "clue": "region:IS:landscape:fjords",
+  "region": "IS-4",
+  "author": "stalfur",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=310999530611698",
+  "shows": "Berge mit flachem Gipfel am Fjord"
+ },
+ {
+  "file": "r-84d0c5aa25.webp",
+  "clue": "region:IS:landscape:fjords",
+  "region": "IS-4",
+  "author": "canadarunner",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=26589648353956031",
+  "shows": "Steiler Hang rechts, links das Wasser des Fjords"
+ },
+ {
+  "file": "r-bdfb281418.webp",
+  "clue": "region:IS:landscape:birch",
+  "region": "IS-7",
+  "author": "xdTAGCLAN",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1101943249466928",
+  "shows": "Birken und Nadelbäume dicht an der Strasse"
+ },
+ {
+  "file": "r-93b7c9a485.webp",
+  "clue": "region:PL:landscape:tatra",
+  "region": "PL-MA",
+  "author": "and987",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=865340623037539",
+  "shows": "Häuser mit viel dunklem Holz und steilen Dächern"
+ },
+ {
+  "file": "r-d11656626f.webp",
+  "clue": "region:CZ:landscape:ponds",
+  "region": "CZ-JC",
+  "author": "miguel_andrade",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=177446077576665",
+  "shows": "Grosse, stille Wasserfläche mit flachem Ufer"
+ },
+ {
+  "file": "r-eca61d5a1e.webp",
+  "clue": "region:CZ:landscape:ponds",
+  "region": "CZ-JC",
+  "author": "miguel_andrade",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1693460137514261",
+  "shows": "Teich mit einer kleinen Insel, dahinter eine Baumreihe"
+ },
+ {
+  "file": "r-69392e8268.webp",
+  "clue": "region:SK:landscape:tatra",
+  "region": "SK-PV",
+  "author": "atze777",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=513706689995129",
+  "shows": "Verschneite, spitze Berge steigen direkt aus der Ebene auf"
+ },
+ {
+  "file": "r-a630ca9492.webp",
+  "clue": "region:SK:landscape:tatra",
+  "region": "SK-PV",
+  "author": "atze777",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=472542913825302",
+  "shows": "Spitze Bergkette hinter flachen Feldern"
+ },
+ {
+  "file": "r-6a076dbb04.webp",
+  "clue": "region:HR:landscape:karst",
+  "region": "HR-17",
+  "author": "smon",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=483535596125305",
+  "shows": "Kahles, hellgraues Gebirge direkt am Meer"
+ },
+ {
+  "file": "r-b6449b50cb.webp",
+  "clue": "region:HR:landscape:karst",
+  "region": "HR-17",
+  "author": "smon",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=320465512838743",
+  "shows": "Heller Fels über einem Ort am Wasser"
+ },
+ {
+  "file": "r-d667119260.webp",
+  "clue": "region:HR:landscape:lika",
+  "region": "HR-09",
+  "author": "mik007",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1132911451258388",
+  "shows": "Weite, flache Ebene, am Horizont eine Bergkette"
+ },
+ {
+  "file": "r-f39099406e.webp",
+  "clue": "region:AL:landscape:alps",
+  "region": "AL-10",
+  "author": "denisju_osm",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=903834427068681",
+  "shows": "Steile, helle Felsgipfel hinter grünen Hügeln"
+ },
+ {
+  "file": "r-545fc51341.webp",
+  "clue": "region:GR:object:slate",
+  "region": "GR-D",
+  "author": "agniroga",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=2244680088995243",
+  "shows": "Haus, Mauern und Weg ganz aus grauem Stein"
+ },
+ {
+  "file": "r-11796f5c56.webp",
+  "clue": "region:GR:object:greenhouses",
+  "region": "GR-M",
+  "author": "pelgrim",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=700960648190358",
+  "shows": "Folientunnel dicht an der Strasse, links Olivenbäume"
+ },
+ {
+  "file": "r-e667302d61.webp",
+  "clue": "region:PT:landscape:eucalyptus",
+  "region": "PT-01",
+  "author": "leugim",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=4032248996865676",
+  "shows": "Hohe, dünne Eukalyptusbäume rechts der Strasse"
+ },
+ {
+  "file": "r-bdc885f412.webp",
+  "clue": "region:PT:landscape:eucalyptus",
+  "region": "PT-01",
+  "author": "leugim",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=539475357048004",
+  "shows": "Eukalyptus mit hängenden, schmalen Blättern rechts"
+ },
+ {
+  "file": "r-9f2a49e1c8.webp",
+  "clue": "region:PT:object:alentejo",
+  "region": "PT-07",
+  "author": "filohipo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=957546982717194",
+  "shows": "Weisse Häuser mit blaugrauem Streifen am Boden"
+ },
+ {
+  "file": "r-2e7028e9e2.webp",
+  "clue": "region:PT:object:alentejo",
+  "region": "PT-07",
+  "author": "filohipo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=453567867056082",
+  "shows": "Weisses Haus mit gelbem Streifen am Boden"
+ },
+ {
+  "file": "r-896e7987fe.webp",
+  "clue": "region:PT:landscape:douro",
+  "region": "PT-18",
+  "author": "sanjorgepinho",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1423448021337390",
+  "shows": "Stützmauern aus Stein, oben am Hang die Reben"
+ },
+ {
+  "file": "r-8a91e3ebed.webp",
+  "clue": "region:PH:landscape:riceterrace",
+  "region": "PH-Cordillera Administrative Region",
+  "author": "couacc",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=765662907482518",
+  "shows": "Schmale Reisterrassen an den Hängen des Tals"
+ },
+ {
+  "file": "r-042a0598ba.webp",
+  "clue": "region:LK:landscape:palmyra",
+  "region": "LK-41",
+  "author": "SkantharajahRajiv",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1085885242207147",
+  "shows": "Palmen mit fächerförmigen Blättern rechts der Strasse"
+ },
+ {
+  "file": "r-354eb22a03.webp",
+  "clue": "region:LA:landscape:karst",
+  "region": "LA-VI",
+  "author": "Oby",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1605710840670004",
+  "shows": "Steile, dunkle Kalkfelsen hinter der flachen Ebene"
+ },
+ {
+  "file": "r-9e406ccd77.webp",
+  "clue": "region:AE:landscape:mountains",
+  "region": "AE-RK",
+  "author": "countzero5",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1184731591989433",
+  "shows": "Kahler, grauer Felsberg ohne jede Pflanze"
+ },
+ {
+  "file": "r-fcd7569809.webp",
+  "clue": "region:AE:landscape:mountains",
+  "region": "AE-RK",
+  "author": "awaydah",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=307030387633103",
+  "shows": "Zerklüftete, hellbraune Felsberge auf beiden Seiten"
+ },
+ {
+  "file": "r-2d1d438c85.webp",
+  "clue": "region:OM:landscape:hajar",
+  "region": "OM-DA",
+  "author": "vbombaerts",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=948264699299125",
+  "shows": "Nackter, grauer Fels bis an die Strasse"
+ },
+ {
+  "file": "r-5cecb074dd.webp",
+  "clue": "region:OM:landscape:hajar",
+  "region": "OM-DA",
+  "author": "vbombaerts",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1618273378383563",
+  "shows": "Kahler Fels und Geröll, nur wenige trockene Büsche"
+ },
+ {
+  "file": "r-74fb68ddab.webp",
+  "clue": "region:OM:landscape:dhofar",
+  "region": "OM-ZU",
+  "author": "vbombaerts",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1440241092979970",
+  "shows": "Grün bewachsener Hügel, die Wolken hängen tief"
+ },
+ {
+  "file": "r-0de5085187.webp",
+  "clue": "region:JO:landscape:wadirum",
+  "region": "JO-AQ",
+  "author": "rriemann",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=318621212947136",
+  "shows": "Rötliche Felswand neben einer flachen Sandebene"
+ },
+ {
+  "file": "r-1000f7ef3e.webp",
+  "clue": "region:JO:landscape:wadirum",
+  "region": "JO-AQ",
+  "author": "km2bp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=822369641706673",
+  "shows": "Glatte, hohe Sandsteinfelsen ragen aus dem Sand"
+ },
+ {
+  "file": "r-cdc440845a.webp",
+  "clue": "region:IL:landscape:negev",
+  "region": "IL-D",
+  "author": "richlv",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=208820420846346",
+  "shows": "Heller, kahler Fels auf beiden Seiten der Strasse"
+ },
+ {
+  "file": "r-0704667dd8.webp",
+  "clue": "region:IL:landscape:negev",
+  "region": "IL-D",
+  "author": "richlv",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=251803880059656",
+  "shows": "Steinige Hügel mit wenigen niedrigen Büschen"
+ },
+ {
+  "file": "r-0f4dec2bde.webp",
+  "clue": "region:TN:landscape:dates",
+  "region": "TN-72",
+  "author": "YahmadiMed",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=971210444896461",
+  "shows": "Dichte Gruppe von Dattelpalmen rechts der Strasse"
+ },
+ {
+  "file": "r-e5c0055f43.webp",
+  "clue": "region:TN:landscape:dates",
+  "region": "TN-72",
+  "author": "YahmadiMed",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1362234158521906",
+  "shows": "Dattelpalmen hinter einer Mauer"
+ },
+ {
+  "file": "r-98bde38094.webp",
+  "clue": "region:TN:landscape:wheat",
+  "region": "TN-31",
+  "author": "ghassen98",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=473238073902991",
+  "shows": "Goldgelbe Hügel nach der Ernte, einzelne Baumgruppen"
+ },
+ {
+  "file": "r-78ae37c191.webp",
+  "clue": "region:TN:landscape:wheat",
+  "region": "TN-31",
+  "author": "ghassen98",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=939855986587519",
+  "shows": "Gelbe Getreidefelder bis zum Horizont"
+ },
+ {
+  "file": "r-718d295710.webp",
+  "clue": "region:RW:landscape:city",
+  "region": "RW-01",
+  "author": "kingvik",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1755772739067141",
+  "shows": "Hohe Bürohäuser, Strasse mit Mittelstreifen und Motorrädern"
+ },
+ {
+  "file": "r-67c7a03211.webp",
+  "clue": "region:KG:landscape:naryn",
+  "region": "KG-N",
+  "author": "isoipsa",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1213367965752164",
+  "shows": "Weite, trockene Hochebene ohne Bäume, hinten Berge"
+ },
+ {
+  "file": "r-36e87a348c.webp",
+  "clue": "region:HU:landscape:balaton",
+  "region": "HU-Südtransdanubien",
+  "author": "utvonalfelmeresek",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=392424911769030",
+  "shows": "Sehr weite Wasserfläche rechts vom Damm, die Hügel sind weit weg"
+ },
+ {
+  "file": "r-981ed6d66d.webp",
+  "clue": "region:NL:landscape:greenhouses",
+  "region": "NL-ZH",
+  "author": "micmin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=295352825385659",
+  "shows": "Langes Gewächshaus aus Glas rechts neben der Strasse"
+ },
+ {
+  "file": "r-631a35700b.webp",
+  "clue": "region:PE:landscape:desert",
+  "region": "PE-ARE",
+  "author": "derfred",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=2910320535919583",
+  "shows": "Hohe, helle Sandberge direkt hinter den Häusern"
+ },
+ {
+  "file": "r-1eb438460c.webp",
+  "clue": "region:PE:landscape:desert",
+  "region": "PE-ARE",
+  "author": "derfred",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=159482156103879",
+  "shows": "Grosser Sandberg über den Häusern, kein Grün am Hang"
+ },
+ {
+  "file": "r-23e178bf77.webp",
+  "clue": "region:NG:landscape:rocks",
+  "region": "NG-FC",
+  "author": "alaminsani",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=3904774442976658",
+  "shows": "Riesige, runde Felskuppe mit senkrechten dunklen Streifen"
+ },
+ {
+  "file": "r-cf0d85bc34.webp",
+  "clue": "region:LK:landscape:tea",
+  "region": "LK-23",
+  "author": "sadeepa",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=886244915288900",
+  "shows": "Teebüsche in dichten Reihen am Hang, dazwischen einzelne Bäume"
+ },
+ {
+  "file": "r-f51f50c9c9.webp",
+  "clue": "region:RW:landscape:kivu",
+  "region": "RW-04",
+  "author": "lisapech",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=921884545268020",
+  "shows": "Grosser See, am Ufer hohe Hügel"
+ },
+ {
+  "file": "r-4ea3dfc6cc.webp",
+  "clue": "region:LS:landscape:highlands",
+  "region": "LS-J",
+  "author": "fifi1984mkg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=626541575413604",
+  "shows": "Braungrüne Berge ohne Wald, unten im Tal ein Dorf"
+ },
+ {
+  "file": "r-704f7b8408.webp",
+  "clue": "region:SI:landscape:alps",
+  "region": "SI-Gorenjska",
+  "author": "rdnnk",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=194416219649443",
+  "shows": "Bewaldete, steile Berge auf beiden Seiten des Tals"
+ },
+ {
+  "file": "r-f176b44a32.webp",
+  "clue": "region:MX:landscape:sugarcane",
+  "region": "MX-VER",
+  "author": "KARLA_ELIZALDE",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1018119180047620",
+  "shows": "Zuckerrohr dicht an beiden Strassenrändern"
+ },
+ {
+  "file": "r-fa4e8660bf.webp",
+  "clue": "region:PE:landscape:puna",
+  "region": "PE-PUN",
+  "author": "jaderbavaresco",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1115090853175341",
+  "shows": "Weites, grünes Hochland ohne Bäume"
+ },
+ {
+  "file": "r-d6b0310ea9.webp",
+  "clue": "region:PE:landscape:puna",
+  "region": "PE-PUN",
+  "author": "derfred",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1206127316486626",
+  "shows": "Trockene Grasbüschel, Lehmziegelhäuser, keine Bäume"
+ },
+ {
+  "file": "r-c2c6fb9d62.webp",
+  "clue": "region:LS:landscape:lowlands",
+  "region": "LS-A",
+  "author": "ascannell22",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1197180177461515",
+  "shows": "Tafelberg mit einer Kante aus gelbem Fels über einem Ort"
+ },
+ {
+  "file": "r-09df9e75b4.webp",
+  "clue": "region:LS:landscape:lowlands",
+  "region": "LS-A",
+  "author": "dacor",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=156554309806192",
+  "shows": "Gelbbrauner Fels rechts, weites Grasland links"
+ },
+ {
+  "file": "r-3ebe2575ed.webp",
+  "clue": "region:LT:landscape:spit",
+  "region": "LT-KL",
+  "author": "jurkis",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1234329920320303",
+  "shows": "Dünen mit Gras, davor heller Sandstrand"
+ },
+ {
+  "file": "r-757f9d99a8.webp",
+  "clue": "region:LT:landscape:spit",
+  "region": "LT-KL",
+  "author": "jurkis",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=537360007457993",
+  "shows": "Holztreppe über die Düne an einen langen Sandstrand"
+ },
+ {
+  "file": "r-73c6709a66.webp",
+  "clue": "region:LT:landscape:pines",
+  "region": "LT-AL",
+  "author": "RitaM_Pietu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1051360584014173",
+  "shows": "Gerade Strasse durch dichten Kiefernwald"
+ },
+ {
+  "file": "r-f7d8214ad0.webp",
+  "clue": "region:LT:landscape:pines",
+  "region": "LT-AL",
+  "author": "RitaM_Pietu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1034331079216755",
+  "shows": "Hohe Kiefern auf beiden Seiten der Strasse"
+ },
+ {
+  "file": "r-3a215e4359.webp",
+  "clue": "region:NO:landscape:tundra",
+  "region": "NO-20",
+  "author": "catoandersen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1276646862767920",
+  "shows": "Kahle, grüne Hügel ohne einen Baum"
+ },
+ {
+  "file": "r-468d2ad6d4.webp",
+  "clue": "region:NO:landscape:tundra",
+  "region": "NO-20",
+  "author": "catoandersen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1169855823882347",
+  "shows": "Baumloser Hang bis hinunter ans Wasser"
+ },
+ {
+  "file": "r-d55465b015.webp",
+  "clue": "region:DK:landscape:chalk",
+  "region": "DK-85",
+  "author": "hajak",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=499126847949296",
+  "shows": "Hohe, weisse Kreidewand direkt am Strand"
+ },
+ {
+  "file": "r-19b3a98752.webp",
+  "clue": "region:BE:landscape:ardennes",
+  "region": "BE-WLX",
+  "author": "fuchserl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=890769568322283",
+  "shows": "Dichter Fichtenwald auf beiden Seiten einer Kurve"
+ },
+ {
+  "file": "r-93756702eb.webp",
+  "clue": "region:NL:landscape:heath",
+  "region": "NL-GE",
+  "author": "peewee32",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1823018387866019",
+  "shows": "Offene Heide mit braunem Gras, dahinter Kiefern"
+ },
+ {
+  "file": "r-e1c72d709b.webp",
+  "clue": "region:OM:landscape:dunes",
+  "region": "OM-SS",
+  "author": "geoeki",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=236497338275073",
+  "shows": "Sandpiste zwischen hohen Dünen, ein einzelner Baum"
+ },
+ {
+  "file": "r-9b83329b65.webp",
+  "clue": "region:OM:landscape:dunes",
+  "region": "OM-SS",
+  "author": "geoeki",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1165657050615667",
+  "shows": "Breite Sandpiste, hinten auf beiden Seiten Dünen"
+ },
+ {
+  "file": "r-90c182e560.webp",
+  "clue": "region:PH:landscape:pineapple",
+  "region": "PH-Northern Mindanao",
+  "author": "WBGCP",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=654793539384632",
+  "shows": "Ananasfeld mit bläulichen Blättern rechts der Strasse"
  }
 ]

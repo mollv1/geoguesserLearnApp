@@ -95,6 +95,17 @@
 - **Zeichnungen für Regionen** (0.10.0) sind nach den Beschreibungen der Quellen gemacht, nicht nach einem Foto. Nummern und Namen auf gezeichneten Mastschildern sind Beispiele, die genaue Form kann abweichen.
 - **Fotosuche für 0.12.0:** rund 1140 Bilder aus 47 Gegenden angesehen, 33 für Regionen (davon 14 Schilder von US-Autobahnen) und 5 für Länder aufgenommen. Ohne brauchbares Foto blieben unter anderem Lavendel, Termitenhügel, Baumwolle, Kühltürme, Hórreos, Haselsträucher und Toraja-Häuser.
 
+## Regionen in allen Ländern (0.17.0)
+
+Vale (29.12.2026): In jedem Land sollen die Regionen so gelernt werden können wie bei den Profis. Bis 0.16.2 hatten 58 von 78 Ländern nur Lage und Städte. Jetzt hat jedes Land Merkmale.
+
+- **Vorwahlen** (`content/regions-phone.ts`, 361 Stück): aus Wikipedia, mit den Ortsdaten von libphonenumber verglichen (`scripts/check-phones.py`, 1976 Orte). Die 5 übrigen Abweichungen sind gleichnamige Orte. Für kleine Länder ohne regionale Nummern gibt es keine.
+- **Schilder, Sprachen, Masten, Strassennummern und Landschaften** (`content/regions-world.ts`): Quellen sind Wikipedia und geopinning.space (CC BY 4.0). Von 306 Links zu Wikipedia sind bisher 120 aufgerufen, zwei tote sind ersetzt. Landschaften haben Sicherheit `medium`: Die Gegend ist belegt, die Grenze zu den Nachbarn (`alsoIn`) ist grosszügig geschätzt.
+- **Taiwan:** Die Buchstaben an den Strommasten sind nach dem Raster von Taipower den Kreisen zugerechnet. **Panama:** Die Plaketten an den Masten nennt nur eine Quelle.
+- **Bangladesch:** Neuere Festnetznummern sind anders aufgebaut, das steht beim Merkmal.
+- **Fotos:** 86 neue von Mapillary aus rund 1500 angesehenen Bildern, jedes einzeln geprüft und über die Koordinaten der Region zugeordnet. Eingeblendete Koordinaten und Ortsnamen sind abgeschnitten. Für die Ukraine und die Mongolei liefert Mapillary nichts, dort bleiben Zeichnungen.
+- 125 neue Zeichnungen (`content/draw-world.ts`) nach den Beschreibungen, nicht nach einem Foto.
+
 ## Prüfliste Richtigkeit
 
 Vale (29.12.2026): Die App laufend auf Richtigkeit prüfen und immer wieder Fotos ergänzen. Es läuft dafür ein täglicher Durchgang.
@@ -125,7 +136,7 @@ Wie in Kapitel 12. Phase 1 wird in dieser Reihenfolge gebaut: Gerüst und Prüfs
 
 ## Nächste Schritte
 
-1. Vale testet Version 0.16.2.
+1. Vale testet Version 0.17.0.
 2. Fotos statt Zeichnungen für die restlichen Regionen, vor allem Mastköpfe in Japan, Indien und Brasilien und US-Kennzeichen. Bei Wikimedia nur über Kategorien und mit etwa einer Anfrage pro Minute.
-3. Weitere Länder für die Regionen und mehr Merkmale, wo es erst Vorwahlen gibt (Südkorea, Neuseeland).
+3. Mehr Merkmale für Länder mit wenigen: Lesotho (2), Guatemala, Dominikanische Republik, Dänemark, Nigeria und Ruanda (je 4).
 4. Rest von Phase 2 und Phase 3 nach dem Master-Prompt.

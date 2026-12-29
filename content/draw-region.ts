@@ -1,34 +1,34 @@
 /** Eigene Zeichnungen für Merkmale von Regionen, zu denen es kein gutes freies Foto gibt. Schlüssel: Merkmal ohne «region:». */
 import { C, drawBollard, drawPole, drawStop } from "./draw";
 
-const { INK, SIGN_RED: RED, WHITE } = C;
-const SKY = "#c9dfea", GRASS = "#8fab63", LEAF = "#4f7d3a", DARK = "#2f5530", BARK = "#7a5a3d", CONCRETE = "#b4b2a9", STEEL = "#5d666a";
-const file = (body: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">${body}</svg>`;
-const n = (x: number) => +x.toFixed(1);
+export const { INK, SIGN_RED: RED, WHITE } = C;
+export const SKY = "#c9dfea", GRASS = "#8fab63", LEAF = "#4f7d3a", DARK = "#2f5530", BARK = "#7a5a3d", CONCRETE = "#b4b2a9", STEEL = "#5d666a";
+export const file = (body: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">${body}</svg>`;
+export const n = (x: number) => +x.toFixed(1);
 /** Gleichmässig verteilte, aber unregelmässig wirkende Zahl zwischen 0 und 1. Immer gleich, damit sich die Dateien nicht ändern. */
-const mix = (i: number) => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
-const times = (k: number, f: (i: number) => string) => Array.from({ length: k }, (_, i) => f(i)).join("");
-const rect = (x: number, y: number, w: number, h: number, fill: string, more = "") => `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" fill="${fill}" ${more}/>`;
-const path = (d: string, fill: string, more = "") => `<path d="${d}" fill="${fill}" ${more}/>`;
-const line = (d: string, color: string, w: number, more = "") => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" ${more}/>`;
-const dot = (x: number, y: number, r: number, fill: string, more = "") => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${fill}" ${more}/>`;
-const oval = (x: number, y: number, rx: number, ry: number, fill: string, more = "") => `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(rx)}" ry="${n(ry)}" fill="${fill}" ${more}/>`;
+export const mix = (i: number) => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
+export const times = (k: number, f: (i: number) => string) => Array.from({ length: k }, (_, i) => f(i)).join("");
+export const rect = (x: number, y: number, w: number, h: number, fill: string, more = "") => `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" fill="${fill}" ${more}/>`;
+export const path = (d: string, fill: string, more = "") => `<path d="${d}" fill="${fill}" ${more}/>`;
+export const line = (d: string, color: string, w: number, more = "") => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" ${more}/>`;
+export const dot = (x: number, y: number, r: number, fill: string, more = "") => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${fill}" ${more}/>`;
+export const oval = (x: number, y: number, rx: number, ry: number, fill: string, more = "") => `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(rx)}" ry="${n(ry)}" fill="${fill}" ${more}/>`;
 
 /* ---------- Landschaft ---------- */
 const HORIZON = 140;
 type Land = { ground?: string; verge?: string; far?: string; road?: string | false; sky?: string };
 /** Himmel, Hintergrund, Boden und eine Strasse nach hinten. Danach kommt, was das Merkmal ausmacht. */
-const land = (o: Land, body: string) => file(
+export const land = (o: Land, body: string) => file(
   rect(0, 0, 400, 300, o.sky ?? SKY) + (o.far ?? "") + rect(0, HORIZON, 400, 160, o.ground ?? GRASS)
   + (o.road === false ? "" : (o.verge ? path("M196,140H206L352,300H48Z", o.verge) : "") + path("M198,140H204L300,300H100Z", o.road ?? "#6b7175") + line("M201,150V158M201,168V180M201,194V212M201,232V260M201,284V300", "#f1f1ea", 3)) + body);
-const hills = (color: string, h = 40, y = HORIZON) => path(`M0,${y}V${y - h * 0.5}Q50,${y - h * 1.1} 110,${y - h * 0.6}T230,${y - h * 0.7}T330,${y - h * 0.8}T400,${y - h * 0.4}V${y}Z`, color);
-const peaks = (color: string, snow?: string) => {
+export const hills = (color: string, h = 40, y = HORIZON) => path(`M0,${y}V${y - h * 0.5}Q50,${y - h * 1.1} 110,${y - h * 0.6}T230,${y - h * 0.7}T330,${y - h * 0.8}T400,${y - h * 0.4}V${y}Z`, color);
+export const peaks = (color: string, snow?: string) => {
   const p: [number, number, number][] = [[40, 70, 70], [118, 44, 84], [214, 62, 78], [300, 36, 92], [380, 66, 66]];
   return p.map(([x, y, w]) => path(`M${x - w},140L${x},${y}L${x + w},140Z`, color) + (snow ? path(`M${x},${y}L${n(x + w * 0.27)},${n(y + (140 - y) * 0.27)}L${x + 5},${n(y + (140 - y) * 0.2)}L${x - 6},${n(y + (140 - y) * 0.3)}L${n(x - w * 0.24)},${n(y + (140 - y) * 0.24)}Z`, snow) : "")).join("");
 };
-const sea = rect(0, 118, 400, 22, "#4f94b5");
+export const sea = rect(0, 118, 400, 22, "#4f94b5");
 /** Beide Strassenseiten von hinten nach vorne füllen: x und y am Boden, s als Grösse von 0 bis 1. */
-const rows = (f: (x: number, y: number, s: number, i: number) => string, cols = 4, depth = 6) => {
+export const rows = (f: (x: number, y: number, s: number, i: number) => string, cols = 4, depth = 6) => {
   let b = "", k = 0;
   for (let d = 0; d < depth; d++) {
     const t = ((d + 0.6) / depth) ** 1.7, y = HORIZON + 6 + t * 150, half = 12 + t * 106, gap = 26 + t * 62;
@@ -37,39 +37,39 @@ const rows = (f: (x: number, y: number, s: number, i: number) => string, cols = 
   return b;
 };
 /** Ackerfurchen, die zum Horizont laufen. */
-const furrows = (color: string, w = 5) => times(26, (i) => { const x = (i - 12.5) * 60; return Math.abs(x) < 130 ? "" : path(`M${n(201 + x * 0.09)},141L${n(201 + x - w)},300H${n(201 + x + w)}Z`, color); });
+export const furrows = (color: string, w = 5) => times(26, (i) => { const x = (i - 12.5) * 60; return Math.abs(x) < 130 ? "" : path(`M${n(201 + x * 0.09)},141L${n(201 + x - w)},300H${n(201 + x + w)}Z`, color); });
 
 /* ---------- Pflanzen: x, Boden y, Höhe h ---------- */
-const bush = (x: number, y: number, r: number, color: string, more = "") => oval(x, y - r * 0.6, r, r * 0.75, color) + oval(x - r * 0.3, y - r * 0.85, r * 0.5, r * 0.4, "#fff", 'opacity=".1"') + more;
-const tree = (x: number, y: number, h: number, color = LEAF, more = "") => rect(x - h * 0.04, y - h * 0.45, h * 0.08, h * 0.45, BARK) + oval(x, y - h * 0.66, h * 0.34, h * 0.32, color) + oval(x - h * 0.1, y - h * 0.76, h * 0.16, h * 0.13, "#fff", 'opacity=".12"') + more;
-const pine = (x: number, y: number, h: number, color = DARK) => rect(x - h * 0.025, y - h * 0.3, h * 0.05, h * 0.3, BARK) + [0, 1, 2].map((i) => path(`M${n(x)},${n(y - h + i * h * 0.2)}L${n(x + h * (0.13 + i * 0.05))},${n(y - h * 0.62 + i * h * 0.22)}H${n(x - h * (0.13 + i * 0.05))}Z`, color)).join("");
-const poplar = (x: number, y: number, h: number, color = "#6f9440") => rect(x - h * 0.02, y - h * 0.14, h * 0.04, h * 0.14, BARK) + oval(x, y - h * 0.55, h * 0.1, h * 0.45, color);
-const palm = (x: number, y: number, h: number) => line(`M${n(x)},${n(y)}Q${n(x + h * 0.06)},${n(y - h * 0.4)} ${n(x)},${n(y - h * 0.78)}`, "#8a7150", n(h * 0.055)) + times(8, (i) => { const a = -Math.PI * (0.02 + i * 0.137), r = h * 0.36, ex = x + Math.cos(a) * r, ey = y - h * 0.78 + Math.sin(a) * r * 0.5 + r * 0.32; return line(`M${n(x)},${n(y - h * 0.78)}Q${n(x + Math.cos(a) * r * 0.6)},${n(y - h * 0.86 + Math.sin(a) * r * 0.75)} ${n(ex)},${n(ey)}`, LEAF, n(h * 0.045), 'stroke-linecap="round"'); });
-const fanPalm = (x: number, y: number, h: number) => line(`M${n(x)},${n(y)}V${n(y - h * 0.75)}`, "#85745a", n(h * 0.05)) + times(13, (i) => { const a = (i / 13) * Math.PI * 2, r = h * 0.2; return line(`M${n(x)},${n(y - h * 0.8)}l${n(Math.cos(a) * r)},${n(Math.sin(a) * r)}`, "#5f8447", n(h * 0.04), 'stroke-linecap="round"'); });
+export const bush = (x: number, y: number, r: number, color: string, more = "") => oval(x, y - r * 0.6, r, r * 0.75, color) + oval(x - r * 0.3, y - r * 0.85, r * 0.5, r * 0.4, "#fff", 'opacity=".1"') + more;
+export const tree = (x: number, y: number, h: number, color = LEAF, more = "") => rect(x - h * 0.04, y - h * 0.45, h * 0.08, h * 0.45, BARK) + oval(x, y - h * 0.66, h * 0.34, h * 0.32, color) + oval(x - h * 0.1, y - h * 0.76, h * 0.16, h * 0.13, "#fff", 'opacity=".12"') + more;
+export const pine = (x: number, y: number, h: number, color = DARK) => rect(x - h * 0.025, y - h * 0.3, h * 0.05, h * 0.3, BARK) + [0, 1, 2].map((i) => path(`M${n(x)},${n(y - h + i * h * 0.2)}L${n(x + h * (0.13 + i * 0.05))},${n(y - h * 0.62 + i * h * 0.22)}H${n(x - h * (0.13 + i * 0.05))}Z`, color)).join("");
+export const poplar = (x: number, y: number, h: number, color = "#6f9440") => rect(x - h * 0.02, y - h * 0.14, h * 0.04, h * 0.14, BARK) + oval(x, y - h * 0.55, h * 0.1, h * 0.45, color);
+export const palm = (x: number, y: number, h: number) => line(`M${n(x)},${n(y)}Q${n(x + h * 0.06)},${n(y - h * 0.4)} ${n(x)},${n(y - h * 0.78)}`, "#8a7150", n(h * 0.055)) + times(8, (i) => { const a = -Math.PI * (0.02 + i * 0.137), r = h * 0.36, ex = x + Math.cos(a) * r, ey = y - h * 0.78 + Math.sin(a) * r * 0.5 + r * 0.32; return line(`M${n(x)},${n(y - h * 0.78)}Q${n(x + Math.cos(a) * r * 0.6)},${n(y - h * 0.86 + Math.sin(a) * r * 0.75)} ${n(ex)},${n(ey)}`, LEAF, n(h * 0.045), 'stroke-linecap="round"'); });
+export const fanPalm = (x: number, y: number, h: number) => line(`M${n(x)},${n(y)}V${n(y - h * 0.75)}`, "#85745a", n(h * 0.05)) + times(13, (i) => { const a = (i / 13) * Math.PI * 2, r = h * 0.2; return line(`M${n(x)},${n(y - h * 0.8)}l${n(Math.cos(a) * r)},${n(Math.sin(a) * r)}`, "#5f8447", n(h * 0.04), 'stroke-linecap="round"'); });
 /** Araukarie: nackter Stamm, Äste nur oben, wie ein Kerzenständer. */
 const araucaria = (x: number, y: number, h: number) => rect(x - h * 0.025, y - h * 0.95, h * 0.05, h * 0.95, BARK) + [0, 1, 2].map((i) => line(`M${n(x - h * (0.36 - i * 0.07))},${n(y - h * (0.8 + i * 0.07))}Q${n(x)},${n(y - h * (0.6 + i * 0.09))} ${n(x + h * (0.36 - i * 0.07))},${n(y - h * (0.8 + i * 0.07))}`, DARK, n(h * 0.045), 'stroke-linecap="round"') + [-1, 1].map((s) => oval(x + s * h * (0.36 - i * 0.07), y - h * (0.82 + i * 0.07), h * 0.07, h * 0.035, DARK)).join("")).join("");
-const cactus = (x: number, y: number, h: number, arms = 2) => { const w = h * 0.13, c = "#5d8250"; const col = (cx: number, top: number, bottom: number) => rect(cx - w / 2, top, w, bottom - top, c, `rx="${n(w / 2)}"`) + line(`M${n(cx)},${n(top + w * 0.5)}V${n(bottom)}`, "#3f6138", n(w * 0.12)); return times(arms, (i) => { const s = i % 2 ? 1 : -1, ax = x + s * h * (0.17 + (i > 1 ? 0.14 : 0)), jy = y - h * (0.22 + 0.06 * i); return line(`M${n(x)},${n(jy)}H${n(ax)}`, c, n(w)) + col(ax, y - h * (0.78 - 0.07 * i), jy + w / 2); }) + col(x, y - h, y); };
-const cane = (x: number, y: number, h: number) => times(5, (i) => { const dx = (i - 2) * h * 0.11; return line(`M${n(x + dx)},${n(y)}V${n(y - h * 0.7)}`, "#a3a45a", n(h * 0.04)) + line(`M${n(x + dx)},${n(y - h * 0.55)}q${n(h * 0.06)},${n(-h * 0.4)} ${n(h * 0.24)},${n(-h * 0.3)}M${n(x + dx)},${n(y - h * 0.5)}q${n(-h * 0.05)},${n(-h * 0.45)} ${n(-h * 0.22)},${n(-h * 0.36)}M${n(x + dx)},${n(y - h * 0.6)}v${n(-h * 0.38)}`, "#7c9f45", n(h * 0.035)); });
-const fruit = (color: string, size = 0.045) => (x: number, y: number, h: number, leaf = "#3f6d35") => tree(x, y, h, leaf, times(9, (i) => dot(x + (mix(i + x) - 0.5) * h * 0.5, y - h * (0.5 + mix(i * 3 + x) * 0.34), h * size, color)));
+export const cactus = (x: number, y: number, h: number, arms = 2) => { const w = h * 0.13, c = "#5d8250"; const col = (cx: number, top: number, bottom: number) => rect(cx - w / 2, top, w, bottom - top, c, `rx="${n(w / 2)}"`) + line(`M${n(cx)},${n(top + w * 0.5)}V${n(bottom)}`, "#3f6138", n(w * 0.12)); return times(arms, (i) => { const s = i % 2 ? 1 : -1, ax = x + s * h * (0.17 + (i > 1 ? 0.14 : 0)), jy = y - h * (0.22 + 0.06 * i); return line(`M${n(x)},${n(jy)}H${n(ax)}`, c, n(w)) + col(ax, y - h * (0.78 - 0.07 * i), jy + w / 2); }) + col(x, y - h, y); };
+export const cane = (x: number, y: number, h: number) => times(5, (i) => { const dx = (i - 2) * h * 0.11; return line(`M${n(x + dx)},${n(y)}V${n(y - h * 0.7)}`, "#a3a45a", n(h * 0.04)) + line(`M${n(x + dx)},${n(y - h * 0.55)}q${n(h * 0.06)},${n(-h * 0.4)} ${n(h * 0.24)},${n(-h * 0.3)}M${n(x + dx)},${n(y - h * 0.5)}q${n(-h * 0.05)},${n(-h * 0.45)} ${n(-h * 0.22)},${n(-h * 0.36)}M${n(x + dx)},${n(y - h * 0.6)}v${n(-h * 0.38)}`, "#7c9f45", n(h * 0.035)); });
+export const fruit = (color: string, size = 0.045) => (x: number, y: number, h: number, leaf = "#3f6d35") => tree(x, y, h, leaf, times(9, (i) => dot(x + (mix(i + x) - 0.5) * h * 0.5, y - h * (0.5 + mix(i * 3 + x) * 0.34), h * size, color)));
 const teaRow = (shade: string, light: string) => times(9, (i) => { const y = 156 + i * i * 1.9; return `<g>${line(`M-10,${n(y + 6)}Q90,${n(y - 8)} 190,${n(y + 4)}`, shade, n(9 + i * 2.6), 'stroke-linecap="round"')}${line(`M-10,${n(y + 2)}Q90,${n(y - 12)} 190,${n(y)}`, light, n(4 + i * 1.2), 'stroke-linecap="round"')}</g>`; });
-const vines = rows((x, y, s) => rect(x - 1.5 * s, y - 40 * s, 3 * s, 40 * s, "#7d6a4d") + oval(x, y - 32 * s, 24 * s, 13 * s, "#6b9a3f"));
-const terrace = (shade: string, light: string, base: string) => path("M0,300V60Q90,30 180,96Q240,136 400,150V300Z", base) + times(9, (i) => line(`M-6,${84 + i * 25}Q90,${52 + i * 25} ${186 + i * 8},${118 + i * 21}T410,${166 + i * 18}`, shade, 13) + line(`M-6,${80 + i * 25}Q90,${48 + i * 25} ${186 + i * 8},${114 + i * 21}T410,${162 + i * 18}`, light, 6));
+export const vines = rows((x, y, s) => rect(x - 1.5 * s, y - 40 * s, 3 * s, 40 * s, "#7d6a4d") + oval(x, y - 32 * s, 24 * s, 13 * s, "#6b9a3f"));
+export const terrace = (shade: string, light: string, base: string) => path("M0,300V60Q90,30 180,96Q240,136 400,150V300Z", base) + times(9, (i) => line(`M-6,${84 + i * 25}Q90,${52 + i * 25} ${186 + i * 8},${118 + i * 21}T410,${166 + i * 18}`, shade, 13) + line(`M-6,${80 + i * 25}Q90,${48 + i * 25} ${186 + i * 8},${114 + i * 21}T410,${162 + i * 18}`, light, 6));
 
 /* ---------- Häuser und Dinge ---------- */
-const house = (x: number, y: number, w: number, wall: string, roof: string, h = 0.5) => rect(x, y - w * h, w, w * h, wall) + path(`M${n(x - w * 0.08)},${n(y - w * h)}L${n(x + w * 0.22)},${n(y - w * (h + 0.32))}H${n(x + w * 0.78)}L${n(x + w * 1.08)},${n(y - w * h)}Z`, roof) + rect(x + w * 0.14, y - w * h * 0.7, w * 0.2, w * h * 0.34, "#52636b") + rect(x + w * 0.62, y - w * h * 0.7, w * 0.2, w * h * 0.7, "#5b4634");
+export const house = (x: number, y: number, w: number, wall: string, roof: string, h = 0.5) => rect(x, y - w * h, w, w * h, wall) + path(`M${n(x - w * 0.08)},${n(y - w * h)}L${n(x + w * 0.22)},${n(y - w * (h + 0.32))}H${n(x + w * 0.78)}L${n(x + w * 1.08)},${n(y - w * h)}Z`, roof) + rect(x + w * 0.14, y - w * h * 0.7, w * 0.2, w * h * 0.34, "#52636b") + rect(x + w * 0.62, y - w * h * 0.7, w * 0.2, w * h * 0.7, "#5b4634");
 const ground = (color = "#a9b79b") => rect(0, 0, 400, 300, "#d3e0e6") + rect(0, 250, 400, 50, color);
 /** Nahaufnahme eines Masts, damit man die Plakette lesen kann. */
-const closePole = (body: string, color = CONCRETE) => file(rect(0, 0, 400, 300, "#d3e0e6") + rect(0, 220, 400, 80, "#a9b79b") + rect(118, -6, 164, 312, color, 'stroke="#4a4f50" stroke-width="3"') + rect(240, 0, 40, 300, "#000", 'opacity=".08"') + body);
-const text = (t: string, x: number, y: number, size: number, more = "") => `<text x="${x}" y="${y}" font-family="'Noto Sans JP','Hiragino Sans',sans-serif" font-weight="700" font-size="${size}" text-anchor="middle" fill="${INK}" ${more}>${t}</text>`;
-const plate = (x: number, y: number, w: number, h: number, fill: string, body: string, r = 4) => rect(x, y, w, h, fill, `rx="${r}" stroke="#4a4f50" stroke-width="2.5"`) + body;
+export const closePole = (body: string, color = CONCRETE) => file(rect(0, 0, 400, 300, "#d3e0e6") + rect(0, 220, 400, 80, "#a9b79b") + rect(118, -6, 164, 312, color, 'stroke="#4a4f50" stroke-width="3"') + rect(240, 0, 40, 300, "#000", 'opacity=".08"') + body);
+export const text = (t: string, x: number, y: number, size: number, more = "") => `<text x="${x}" y="${y}" font-family="'Noto Sans JP','Hiragino Sans',sans-serif" font-weight="700" font-size="${size}" text-anchor="middle" fill="${INK}" ${more}>${t}</text>`;
+export const plate = (x: number, y: number, w: number, h: number, fill: string, body: string, r = 4) => rect(x, y, w, h, fill, `rx="${r}" stroke="#4a4f50" stroke-width="2.5"`) + body;
 const top = (body: string) => file(rect(0, 0, 400, 300, "#d3e0e6") + rect(186, 110, 28, 196, CONCRETE, 'stroke="#4a4f50" stroke-width="2.5"') + rect(96, 190, 208, 12, STEEL) + [112, 160, 240, 288].map((x) => rect(x - 6, 168, 12, 22, "#f0efe8", 'rx="4" stroke="#6b7478" stroke-width="1.5"')).join("") + line("M0,176H400", "#2b3236", 2) + body);
 const guy = (body: string) => file(ground() + rect(108, 0, 34, 262, CONCRETE, 'stroke="#4a4f50" stroke-width="2.5"') + line("M142,20L330,268", "#4a4f50", 3) + body);
 const GUY = "M232,139L320,255";
 /** Mast mit gewöhnlichem Querarm. */
 const pole = (body: string, color = CONCRETE, w = 26) => file(ground() + line("M0,58Q200,40 400,58", "#2b3236", 1.6) + path(`M${200 - w / 2},20L${200 - w * 0.7},276H${200 + w * 0.7}L${200 + w / 2},20Z`, color, 'stroke="#4a4f50" stroke-width="2"') + body);
 const arm = (y = 44, half = 66) => rect(200 - half, y, half * 2, 8, STEEL) + [-half + 6, 0, half - 6].map((x) => rect(196 + x, y - 15, 8, 15, "#7b4a35", 'rx="3"')).join("");
-const shield = (body: string) => file(rect(0, 0, 400, 300, SKY) + rect(0, 262, 400, 38, GRASS) + rect(194, 200, 12, 80, "#8b9498") + body);
-const num = (t: string, y = 176, size = 84, fill = INK) => `<text x="200" y="${y}" font-family="Overpass,'Noto Sans',sans-serif" font-weight="800" font-size="${size}" text-anchor="middle" fill="${fill}">${t}</text>`;
+export const shield = (body: string) => file(rect(0, 0, 400, 300, SKY) + rect(0, 262, 400, 38, GRASS) + rect(194, 200, 12, 80, "#8b9498") + body);
+export const num = (t: string, y = 176, size = 84, fill = INK) => `<text x="200" y="${y}" font-family="Overpass,'Noto Sans',sans-serif" font-weight="800" font-size="${size}" text-anchor="middle" fill="${fill}">${t}</text>`;
 const interstate = (t: string) => shield(path("M112,64Q156,78 200,52Q244,78 288,64Q312,118 294,164Q272,214 200,240Q128,214 106,164Q88,118 112,64Z", WHITE, 'stroke="#8b9498" stroke-width="2"') + path("M118,72Q158,84 200,60Q242,84 282,72Q290,92 292,104H108Q110,92 118,72Z", RED) + path("M107,112H293Q298,150 284,168Q262,208 200,232Q138,208 116,168Q102,150 107,112Z", "#1c4f9c") + num(t, 192, 82, WHITE));
 const autorickshaw = (body: string, roof: string) => file(rect(0, 0, 400, 300, "#d8dedb") + rect(0, 222, 400, 78, "#8c9296") + path("M84,214V150Q88,140 104,138H128L150,84H296Q312,86 314,104V214Z", body, 'stroke="#39444a" stroke-width="3"') + path("M136,112L150,78Q154,70 166,70H290Q314,72 316,96V112Z", roof, 'stroke="#39444a" stroke-width="3"') + path("M134,142L146,116H186V142Z", "#a9c3cc") + rect(200, 118, 74, 62, "#30383b") + rect(206, 152, 62, 28, "#5b4634") + dot(96, 162, 9, "#f7f2d0", 'stroke="#39444a" stroke-width="2"') + [116, 284].map((x) => dot(x, 220, 23, "#22282b") + dot(x, 220, 10, "#aeb5b8")).join(""));
 const car = (rightHand: boolean) => file(rect(0, 0, 400, 300, "#cfdadd") + rect(0, 236, 400, 64, "#8c9296") + path("M92,232V150L128,76Q132,68 142,68H258Q268,68 272,76L308,150V232Z", "#e6e9ea", 'stroke="#39444a" stroke-width="3"') + path("M118,140L140,84H260L282,140Z", "#7f9aa5") + line(rightHand ? "M134,132a20,15 0 0 1 40,0" : "M226,132a20,15 0 0 1 40,0", INK, 6) + dot(rightHand ? 154 : 246, 102, 13, "#4b5a61") + rect(148, 176, 104, 20, "#39444a", 'rx="6"') + [116, 284].map((x) => oval(x, 176, 17, 11, "#fbf6da", 'stroke="#39444a" stroke-width="2"')).join("") + [118, 282].map((x) => rect(x - 16, 226, 32, 26, "#22282b", 'rx="5"')).join(""));
@@ -106,9 +106,9 @@ const ROAD_SIGNS: Record<string, string> = {
 const corn = (leaf: string) => rows((x, y, s) => line(`M${n(x)},${n(y)}v${n(-74 * s)}`, leaf, n(5 * s)) + line(`M${n(x)},${n(y - 24 * s)}q${n(12 * s)},${n(-20 * s)} ${n(22 * s)},${n(-4 * s)}M${n(x)},${n(y - 38 * s)}q${n(-12 * s)},${n(-20 * s)} ${n(-22 * s)},${n(-4 * s)}`, leaf, n(4 * s)) + line(`M${n(x)},${n(y - 72 * s)}v${n(-14 * s)}`, "#d9bf66", n(6 * s)), 5, 6);
 const fence = () => [0, 1].map((k) => line(k ? "M262,176L400,268M262,168L400,244" : "M140,176L0,268M140,168L0,244", "#8a7f6c", 2.5)).join("") + [[20, 262], [80, 222], [122, 194], [280, 194], [322, 222], [382, 262]].map(([x, y], i) => rect(x - 3, y - 34 + (i > 1 && i < 4 ? 8 : 0), 6, 36, BARK)).join("");
 /** Weisser Leitpfosten, die Bemalung kommt dazu. */
-const post = (body: string) => file(rect(0, 0, 400, 300, SKY) + rect(0, 200, 400, 100, "#a9a866") + rect(168, 56, 64, 210, WHITE, 'rx="6" stroke="#8b9498" stroke-width="3"') + body);
+export const post = (body: string) => file(rect(0, 0, 400, 300, SKY) + rect(0, 200, 400, 100, "#a9a866") + rect(168, 56, 64, 210, WHITE, 'rx="6" stroke="#8b9498" stroke-width="3"') + body);
 /** Blick die Strasse entlang ohne die übliche Mittellinie. */
-const street = (body: string, side: string) => file(rect(0, 0, 400, 300, SKY) + hills("#7f9a6c", 30) + rect(0, 140, 400, 160, side) + path("M190,140H212L372,300H28Z", "#73787a") + line("M192,142L40,300M210,142L360,300", WHITE, 3) + body);
+export const street = (body: string, side: string) => file(rect(0, 0, 400, 300, SKY) + hills("#7f9a6c", 30) + rect(0, 140, 400, 160, side) + path("M190,140H212L372,300H28Z", "#73787a") + line("M192,142L40,300M210,142L360,300", WHITE, 3) + body);
 /** Dorfstrasse mit Häusern, das Pflaster kommt dazu. */
 const paved = (base: string, body: string) => file(rect(0, 0, 400, 300, SKY) + rect(0, 140, 400, 160, "#b7a688") + path("M0,60L168,118V146L0,230Z", "#d9a066") + path("M400,50L232,116V146L400,236Z", "#cfd8cf") + rect(30, 112, 26, 34, "#5d4a3a") + rect(330, 110, 28, 38, "#5d4a3a") + path("M184,140H216L372,300H28Z", base) + body);
 

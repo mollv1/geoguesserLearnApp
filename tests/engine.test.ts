@@ -420,7 +420,7 @@ describe("Regionen", () => {
       if (!own.length) continue; // nur Lage und Städte
       const learn = planRegions("learn", own, regions, p, NOW, seeded(3)), quiz = planRegions("quiz", own, regions, p, NOW, seeded(4));
       for (const s of learn) if (s.kind === "intro") seen.add(s.clueId); else expect(seen.has(s.question.clueId)).toBe(true);
-      expect(learn.filter((s) => s.kind === "question").length).toBeGreaterThanOrEqual(5);
+      expect(learn.filter((s) => s.kind === "question").length).toBeGreaterThanOrEqual(Math.min(5, own.length * 2)); // Lesotho hat nur zwei Merkmale
       expect(quiz.length).toBe(Math.min(REGION_ROUND, own.length));
     }
   });

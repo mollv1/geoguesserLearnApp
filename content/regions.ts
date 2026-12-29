@@ -5,6 +5,8 @@
 import { PRO_REGION_CLUES } from "./regions-pro";
 import { CODE_REGION_CLUES } from "./regions-codes";
 import { GUIDE_REGIONS } from "./regions-guides";
+import { WORLD_REGIONS } from "./regions-world";
+import { PHONE_REGIONS } from "./regions-phone";
 import { r, wp, type RegionClue } from "./region-clue";
 
 const GT = (a: string) => `https://geotips.net/${a}/`;
@@ -205,7 +207,7 @@ const korea = phones("KR", wp("Telephone_numbers_in_South_Korea"), [["02", "11",
 
 /** Diese älteren Merkmale zeigen Masten. Die ID behält den alten Namen, weil sie im Spielstand steht. */
 const POLES = new Set(["region:IN:object:holes", "region:IN:object:ladder", "region:IN:object:kerala-yellow", "region:AU:object:stobie", "region:AU:object:metal"]);
-export const REGION_CLUES: RegionClue[] = [...india, ...usa, ...canada, ...australia, ...japan, ...mexico, ...argentina, ...brazil, ...russia, ...indonesia, ...southAfrica, ...turkey, ...france, ...germany, ...italy, ...spain, ...thailand, ...chile, ...newZealand, ...malaysia, ...korea, ...PRO_REGION_CLUES, ...GUIDE_REGIONS, ...CODE_REGION_CLUES].map((c) => (POLES.has(c.id) ? { ...c, category: "pole" } : c));
+export const REGION_CLUES: RegionClue[] = [...india, ...usa, ...canada, ...australia, ...japan, ...mexico, ...argentina, ...brazil, ...russia, ...indonesia, ...southAfrica, ...turkey, ...france, ...germany, ...italy, ...spain, ...thailand, ...chile, ...newZealand, ...malaysia, ...korea, ...PRO_REGION_CLUES, ...GUIDE_REGIONS, ...CODE_REGION_CLUES, ...PHONE_REGIONS, ...WORLD_REGIONS].map((c) => (POLES.has(c.id) ? { ...c, category: "pole" } : c));
 
 /** Ausschnitt beim Öffnen [West, Nord, Ost, Süd], wo das ganze Land zu klein erscheinen würde. */
 export const REGION_VIEW: Record<string, [number, number, number, number]> = { US: [-126, 50, -66, 24], RU: [18, 72, 180, 42], CA: [-141, 62, -52, 41], ES: [-10, 44, 5, 35] };
