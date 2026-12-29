@@ -50,6 +50,10 @@ def nodes() -> list[tuple[str, int, int]]:
         button = next((n for n in found if n[0] in ("Wait", "Close app")), None)
         if button:
             adb("shell", "input", "tap", str(button[1]), str(button[2]))
+        # Ein hängender Launcher drängt sich dabei vor die App. Sie kommt zurück, ausser sie ist selbst abgestürzt.
+        if f"Process: {APP}" in adb("logcat", "-b", "crash", "-d"):
+            fail("MetaMap ist abgestürzt")
+        start()
         return []
     return found
 
