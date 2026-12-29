@@ -3482,5 +3482,45 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Turecko_Meteor_Cukuru_(04).jpg",
   "shows": "Beide Kegel hinter trockener, brauner Ebene"
+ },
+ {
+  "file": "r-b4e057ce82.webp",
+  "clue": "region:RU:landscape:drysteppe",
+  "region": "RU-KL",
+  "author": "22 july . Original uploader was 22 july at ru.wikipedia",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D1%80%D0%B8%D1%80%D0%BE%D0%B4%D0%B0_%D0%9A%D0%B0%D0%BB%D0%BC%D1%8B%D0%BA%D0%B8%D0%B8.JPG",
+  "shows": "Sandweg durch niedriges, trockenes Steppenkraut"
+ },
+ {
+  "file": "r-6347c9bd53.webp",
+  "clue": "region:TR:landscape:olive",
+  "region": "TR-10",
+  "author": "Maurice Flesier",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Olive_groves_in_G%C3%B6me%C3%A7.jpg",
+  "shows": "Alte Olivenbäume mit knorrigen Stämmen auf nackter Erde"
+ },
+ {
+  "file": "r-c1f9101e77.webp",
+  "clue": "region:TR:landscape:olive",
+  "region": "TR-01",
+  "author": "Zeynel Cebeci",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Olives_orchards,_Ceyhan_-_Adana_01.jpg",
+  "shows": "Olivenbäume in Reihen auf einem sanften Hügel"
+ },
+ {
+  "file": "r-1af48b5722.webp",
+  "clue": "region:MX:landscape:coconut",
+  "region": "MX-COL",
+  "author": "SLevinR",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lemon_and_coconut_Colima.JPG",
+  "shows": "Dichter Wald aus Kokospalmen hinter Zitronenbäumen"
  }
 ]
