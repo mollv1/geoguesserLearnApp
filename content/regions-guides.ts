@@ -57,7 +57,7 @@ const mexico = rows("MX", [GP("n_america/mexico"), MG("MX")], [
 const indonesia = rows("ID", [GP("asia/indonesia"), MG("ID")], [
   ["landscape", "tea", "Teefelder an kühlen Hängen", "Teefelder", "JB", "JT SU SB JA BE SS JI BT YO", "Zwei Drittel des indonesischen Tees wachsen im Hochland von Westjava."],
   ["landscape", "tiled", "Dörfer mit rotbraunen Ziegeldächern und Reisfeldern", "Ziegeldächer und Reis", "JT JI YO JB", "BT JK BA LA NB", "Auf Java haben fast alle Häuser Ziegeldächer. Auf den anderen Inseln überwiegt Blech."],
-  ["landscape", "batak", "Hohe Häuser mit geschwungenem Dach am Toba-See", "Batak-Haus", "SU", "", "Die Häuser der Batak stehen in Nordsumatra. Ihr Dach ist flacher geschwungen als das in Westsumatra und hat keine Hörner."],
+  ["landscape", "batak", "Hohe Häuser mit geschwungenem Dach am Toba-See", "Batak-Haus", "SU", "", "Die Häuser der Batak stehen in Nordsumatra. Das Dach ist ein einziger Bogen. In Westsumatra sitzen mehrere Hörner hintereinander."],
   ["landscape", "sumba", "Strohdach mit hohem Turm in der Mitte", "Strohdach mit Turm", "NT", "", "Auf der Insel Sumba wächst das Dach in der Mitte steil nach oben."],
   ["landscape", "tin", "Weisse Sandflächen und türkise Teiche alter Zinnminen", "Zinnminen", "BB", "KR RI", "Auf Bangka und Belitung hat der Zinnabbau helle Narben und Teiche hinterlassen."],
   ["pole", "trident", "Mastspitze wie ein Dreizack", "Spitze wie ein Dreizack", "JT YO", "JI JB", "Drei Zacken oben am Mast kommen vor allem in Zentraljava und Yogyakarta vor.", [MG("ID")]],
