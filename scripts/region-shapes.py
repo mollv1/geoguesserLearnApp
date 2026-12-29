@@ -9,7 +9,7 @@ Ohne Codes entstehen alle Länder neu. Die zweite Gruppe (MORE) gibt es seit 0.1
 import collections, json, os, re, sys
 import shapefile
 from shapely import coverage_simplify
-from shapely.geometry import MultiPolygon, box, shape
+from shapely.geometry import MultiPolygon, Polygon, box, shape
 from shapely.ops import unary_union
 
 SRC, OUT = sys.argv[1], sys.argv[2]
@@ -30,11 +30,11 @@ NAMES = {"IT": {"Valle d'Aosta": "Aostatal", "Piemonte": "Piemont", "Lombardia":
          "PH": {"Autonomous Region in Muslim Mindanao": "Bangsamoro", "Dinagat Islands": "Caraga", "National Capital Region": "Metro Manila"}}
 # Neuere Verwaltungsgrenzen und falsche oder doppelte Codes der Quelle.
 MERGE = {"NO-04": "NO-34", "NO-05": "NO-34", "NO-09": "NO-42", "NO-10": "NO-42", "NO-12": "NO-46", "NO-14": "NO-46", "NO-16": "NO-50", "NO-17": "NO-50",
-         "BW-GA": "BW-SE", "BW-LO": "BW-SE", "BW-FR": "BW-NE", "BW-SP": "BW-CE", "BW-ST": "BW-CE", "BW-JW": "BW-SO", "UA-40": "UA-43", "IS-0": "IS-1"}
+         "BW-GA": "BW-SE", "BW-LO": "BW-SE", "BW-FR": "BW-NE", "BW-SP": "BW-CE", "BW-ST": "BW-CE", "BW-JW": "BW-SO", "IS-0": "IS-1"}
 GERMAN = {"NO-34": "Innlandet", "NO-42": "Agder", "NO-46": "Vestland", "NO-50": "Trøndelag", "UA-43": "Krim", "UA-30": "Stadt Kiew", "UA-32": "Gebiet Kiew", 
-          "BG-22": "Stadt Sofia", "BG-23": "Gebiet Sofia", "HR-21": "Stadt Zagreb", "HR-01": "Umland Zagreb", "HR-11": "Požega-Slawonien", "CO-CUN": "Cundinamarca", "CZ-US": "Aussig (Ústí)", "CZ-LI": "Reichenberg (Liberec)", "CZ-KA": "Karlsbad (Karlovy Vary)", "CZ-PL": "Pilsen", "CZ-KR": "Königgrätz (Hradec Králové)", "CZ-OL": "Olmütz (Olomouc)", "CZ-PA": "Pardubice", "CZ-MO": "Mährisch-Schlesien", "CZ-ZL": "Zlín", "CZ-VY": "Vysočina", "CZ-ST": "Mittelböhmen", "DK-83": "Süddänemark", "DK-82": "Mitteljütland", "DK-81": "Nordjütland", "DK-85": "Seeland", "DK-84": "Hauptstadtregion", "DO-01": "Distrito Nacional",
-          "IE-D": "Dublin", "IE-G": "Galway", "IE-CO": "Cork", "IE-LK": "Limerick", "IE-WD": "Waterford", "IL-HA": "Haifa", "IL-JM": "Jerusalem", "IL-TA": "Tel Aviv", "JO-AT": "Tafila", "JO-BA": "Balqa", "JO-AJ": "Adschlun", "KG-Y": "Yssykköl", "LA-VI": "Vientiane", "LT-AL": "Alytus", "LK-21": "Kandy", "NG-FC": "Hauptstadtgebiet Abuja", "OM-BA": "Nord-Batina", "OM-SH": "Süd-Scharqiyya", "OM-SS": "Nord-Scharqiyya", "OM-BJ": "Süd-Batina", "OM-DA": "Dachiliyya", "OM-WU": "Wusta", "OM-ZA": "Zahira", "PL-WP": "Grosspolen", "PY-2": "San Pedro", "SK-ZI": "Žilina", "SK-PV": "Prešov", "SK-KI": "Košice", "SK-BL": "Bratislava", "SK-TA": "Trnava", "SK-TC": "Trenčín", "SK-BC": "Banská Bystrica", "SK-NI": "Nitra",
-          "TW-HSQ": "Landkreis Hsinchu", "TW-HSZ": "Stadt Hsinchu", "TW-CYQ": "Landkreis Chiayi", "TW-CYI": "Stadt Chiayi", "PE-LIM": "Lima", "KH-3": "Kampong Cham (mit Tboung Khmum)", "BD-C": "Dhaka (mit Mymensingh)", "PA-8": "Panamá (mit Panamá Oeste)", "BW-CE": "Central", "BW-NE": "North-East", "BW-SE": "South-East", "BW-SO": "Southern", "NG-NA": "Nasarawa", "PE-APU": "Apurímac", "HR-08": "Primorje-Gorski kotar", "TW-ILA": "Yilan", "IS-1": "Hauptstadtregion", "BE-BRU": "Brüssel"}
+          "BG-22": "Stadt Sofia", "BG-23": "Gebiet Sofia", "HR-21": "Stadt Zagreb", "HR-01": "Umland Zagreb", "HR-11": "Požega-Slawonien", "CO-CUN": "Cundinamarca", "CO-DC": "Bogotá", "TN-11": "Tunis (mit Ariana)", "BT-31": "Sarpang", "LA-VT": "Vientiane (Hauptstadt)", "LA-VI": "Vientiane (Provinz)", "PE-LMA": "Lima (Hauptstadt)", "UA-40": "Sewastopol", "DO-07": "Elías Piña", "CZ-US": "Aussig (Ústí)", "CZ-LI": "Reichenberg (Liberec)", "CZ-KA": "Karlsbad (Karlovy Vary)", "CZ-PL": "Pilsen", "CZ-KR": "Königgrätz (Hradec Králové)", "CZ-OL": "Olmütz (Olomouc)", "CZ-PA": "Pardubice", "CZ-MO": "Mährisch-Schlesien", "CZ-ZL": "Zlín", "CZ-VY": "Vysočina", "CZ-ST": "Mittelböhmen", "DK-83": "Süddänemark", "DK-82": "Mitteljütland", "DK-81": "Nordjütland", "DK-85": "Seeland", "DK-84": "Hauptstadtregion", "DO-01": "Distrito Nacional",
+          "IE-D": "Dublin", "IE-G": "Galway", "IE-CO": "Cork", "IE-LK": "Limerick", "IE-WD": "Waterford", "IL-HA": "Haifa", "IL-JM": "Jerusalem", "IL-TA": "Tel Aviv", "JO-AT": "Tafila", "JO-BA": "Balqa", "JO-AJ": "Adschlun", "KG-Y": "Yssykköl",  "LT-AL": "Alytus", "LK-21": "Kandy", "NG-FC": "Hauptstadtgebiet Abuja", "OM-BA": "Nord-Batina", "OM-SH": "Süd-Scharqiyya", "OM-SS": "Nord-Scharqiyya", "OM-BJ": "Süd-Batina", "OM-DA": "Dachiliyya", "OM-WU": "Wusta", "OM-ZA": "Zahira", "PL-WP": "Grosspolen", "PY-2": "San Pedro", "SK-ZI": "Žilina", "SK-PV": "Prešov", "SK-KI": "Košice", "SK-BL": "Bratislava", "SK-TA": "Trnava", "SK-TC": "Trenčín", "SK-BC": "Banská Bystrica", "SK-NI": "Nitra",
+          "TW-HSQ": "Landkreis Hsinchu", "TW-HSZ": "Stadt Hsinchu", "TW-CYQ": "Landkreis Chiayi", "TW-CYI": "Stadt Chiayi", "PE-LIM": "Lima (Region)", "KH-3": "Kampong Cham (mit Tboung Khmum)", "BD-C": "Dhaka (mit Mymensingh)", "PA-8": "Panamá (mit Panamá Oeste)", "BW-CE": "Central", "BW-NE": "North-East", "BW-SE": "South-East", "BW-SO": "Southern", "NG-NA": "Nasarawa", "PE-APU": "Apurímac", "HR-08": "Primorje-Gorski kotar", "TW-ILA": "Yilan", "IS-1": "Hauptstadtregion", "BE-BRU": "Brüssel"}
 PREFIX = re.compile(r"^(Kanton|Qark|Gespanschaft|Kreis|Woiwodschaft|Gouvernement|Bezirk|Gebiet|Landkreis|Präfektur|de[lr]) (?!(Kiew|Sofia|Hsinchu|Chiayi)$)")
 SUFFIX = re.compile(r"(-Aimag|s? län)$")
 # So steht der Name auf Schildern, wo er vom deutschen abweicht.
@@ -52,6 +52,8 @@ for item in reader.iterShapeRecords():
     if code in ("UA-43", "UA-40"): cc = "UA"  # Krim: völkerrechtlich Ukraine
     if code == "HR-12" and "Slavonija" in str(d["name_de"]) + str(d["gn_name"]) or "Slawonien" in str(d["name_de"]): code = "HR-11"
     code = {"RU-MOS": "RU-MOW", "RU-MOW": "RU-MOS"}.get(code, code)  # in der Quelle vertauscht
+    # Eigene Einheiten, die in der Quelle den Code des Umlands tragen.
+    code = {"COL-1399": "CO-DC", "LAO-3283": "LA-VT", "PER-587": "PE-LMA"}.get(d["adm1_code"], code)
     if cc not in LANDS or code in SKIP or "~" in code: continue
     geo = shape(item.shape.__geo_interface__).buffer(0)
     if cc in WINDOW: geo = geo.intersection(box(*WINDOW[cc]))
@@ -73,11 +75,21 @@ os.makedirs(OUT, exist_ok=True)
 for cc, regions in lands.items():
     codes = sorted(regions); shapes = [unary_union(regions[c]) for c in codes]
     x0, y0, x1, y1 = unary_union(shapes).bounds; tol = max(y1 - y0, min(x1 - x0, 60)) / 700
+    digits = 3 if tol < 0.02 else 2; simple = [sorted(g.geoms if isinstance(g, MultiPolygon) else [g], key=lambda p: -p.area) for g in coverage_simplify(shapes, tol)]
+    mains = [p[0].representative_point() for p in simple]
+    def ring(r, clockwise):
+        pts = []
+        for x, y in r.coords:
+            q = [round(x, digits), round(y, digits)]
+            if not pts or q != pts[-1]: pts.append(q)
+        return pts[::1 if r.is_ccw != clockwise else -1]
+    # Löcher bleiben, wenn darin ein anderes Gebiet liegt (Appenzell in St. Gallen), sonst deckt das äussere es zu.
+    hole = lambda r: Polygon(r).area > tol * tol * 12 or any(Polygon(r).contains(m) for m in mains)
     rows = []
-    for code, geo in zip(codes, coverage_simplify(shapes, tol)):
-        parts = sorted(geo.geoms if isinstance(geo, MultiPolygon) else [geo], key=lambda p: -p.area)
+    for code, parts in zip(codes, simple):
         parts = [p for i, p in enumerate(parts) if i == 0 or p.area > tol * tol * 12][:40]
-        rows.append({"code": code, "name": names[code], **({"sign": signs[code]} if code in signs else {}), "polys": [[[[round(x, 2), round(y, 2)] for x, y in p.exterior.coords][::-1 if p.exterior.is_ccw else 1]] for p in parts]})
+        polys = [[ring(p.exterior, True)] + [ring(r, False) for r in p.interiors if hole(r)] for p in parts]
+        rows.append({"code": code, "name": names[code], **({"sign": signs[code]} if code in signs else {}), "polys": [[r for r in p if len(r) > 3] for p in polys]})
     path = f"{OUT}/{cc}.json"
     json.dump(rows, open(path, "w"), ensure_ascii=False, separators=(",", ":"))
     print(cc, len(rows), os.path.getsize(path) // 1024, "KB", ", ".join(f"{r['code']}={r['name']}" for r in rows) if len(rows) < 60 else "")
