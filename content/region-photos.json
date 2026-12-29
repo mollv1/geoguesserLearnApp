@@ -3452,5 +3452,35 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Oil_andrewsTX.JPG",
   "shows": "Endloses Baumwollfeld auf roter Erde, mit einer Ölpumpe"
+ },
+ {
+  "file": "r-1fde01e8ed.webp",
+  "clue": "region:TR:landscape:ararat",
+  "region": "TR-04",
+  "author": "Radosław Botev",
+  "license": "CC BY 3.0 pl",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/pl/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Mount_Ararat_from_A%C4%9Fr%C4%B1_Province_(1).jpg",
+  "shows": "Strasse vor dem verschneiten grossen Kegel, rechts der kleine"
+ },
+ {
+  "file": "r-571ec4ba8f.webp",
+  "clue": "region:TR:landscape:ararat",
+  "region": "TR-04",
+  "author": "Ziegler175",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:OTGro%C3%9FerUndKleinerArarat3.jpg",
+  "shows": "Grosser Schneevulkan links, kleiner spitzer Kegel rechts"
+ },
+ {
+  "file": "r-5918f0627a.webp",
+  "clue": "region:TR:landscape:ararat",
+  "region": "TR-04",
+  "author": "Zorka Sojka",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Turecko_Meteor_Cukuru_(04).jpg",
+  "shows": "Beide Kegel hinter trockener, brauner Ebene"
  }
 ]

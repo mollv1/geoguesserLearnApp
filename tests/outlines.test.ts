@@ -13,7 +13,7 @@ const middle = (rings: Ring[]): [number, number] => {
   return [(best[0] + best[1]) / 2, y];
 };
 
-it("kein Gebiet wird von einem anderen zugedeckt (Appenzell in St. Gallen, Berlin in Brandenburg)", () => {
+it("kein Gebiet wird von einem anderen zugedeckt (St. Gallen umschliesst Appenzell, Brandenburg umschliesst Berlin)", () => {
   const wrong: string[] = [];
   for (const file of readdirSync("content/regions")) {
     const shapes = JSON.parse(readFileSync(`content/regions/${file}`, "utf8")) as { code: string; polys: Ring[][] }[];
