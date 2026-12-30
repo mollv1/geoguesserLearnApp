@@ -10,7 +10,7 @@ import { CHOICE, OFF, PICKED, PIN, showing, WorldMap, type Paint } from "../map/
 import { ClueMedia, Examples, Explanation, moreExamples, PhotoCredit, pickPhoto } from "../ui/ClueMedia";
 import { Gear } from "../ui/Gear";
 import { NameButtons } from "../ui/NameButtons";
-import { feedback } from "../ui/feedback";
+import { feedback, tick } from "../ui/feedback";
 import { useApp } from "../ui/state";
 import { Result, type Missed } from "./Result";
 
@@ -94,6 +94,7 @@ function Intro({ clueId, code, next }: { clueId: string; code: string; next: () 
 }
 
 function Ask({ q, answer, next }: { q: Question; answer: (q: Question, given: string, ms: number) => boolean; next: () => void }) {
+  const { progress } = useApp();
   const [given, setGiven] = useState<string | null>(null);
   const [ok, setOk] = useState(false);
   const [mark, setMark] = useState<string | null>(null);
@@ -120,7 +121,7 @@ function Ask({ q, answer, next }: { q: Question; answer: (q: Question, given: st
         {q.options.length > 0 && <p className="choices"><i style={{ background: CHOICE.fill }} />{t.play.choices(q.options.length)}</p>}
       </>}
       <div className="answer-map">
-        <WorldMap paint={paint} focus={focus} onPick={given ? undefined : (c) => { if (!q.options.length || q.options.includes(c)) setMark(c); }} label={t.play.map} />
+        <WorldMap paint={paint} focus={focus} onPick={given ? undefined : (c) => { if (!q.options.length || q.options.includes(c)) { setMark(c); tick(progress.settings); } }} label={t.play.map} />
         {!given && <NameButtons items={COUNTRIES.filter((c) => !q.options.length || q.options.includes(c.code))} pick={setMark} />}
         {!given && <button type="button" className="btn btn-main" disabled={!mark} onClick={() => mark && give(mark)}>{mark ? t.regions.confirm(country(mark).name) : t.play.pickFirst}</button>}
       </div>

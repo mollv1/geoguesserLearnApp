@@ -1,5 +1,10 @@
-import { Haptics, NotificationType } from "@capacitor/haptics";
+import { Haptics, ImpactStyle, NotificationType } from "@capacitor/haptics";
 import type { Settings } from "../engine/progress";
+
+/** Kurzes Tippen im Finger, sobald ein Gebiet gewählt ist. */
+export function tick(s: Settings): void {
+  if (s.vibration) void Haptics.impact({ style: ImpactStyle.Light }).catch(() => undefined);
+}
 
 let audio: AudioContext | undefined;
 /** Kurzer Ton und Vibration direkt nach der Antwort. */

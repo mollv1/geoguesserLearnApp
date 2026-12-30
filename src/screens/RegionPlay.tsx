@@ -7,7 +7,7 @@ import { CHOICE, OFF, PICKED, PIN, WorldMap, showing, type Paint } from "../map/
 import { Examples, PhotoCredit } from "../ui/ClueMedia";
 import { Gear } from "../ui/Gear";
 import { NameButtons } from "../ui/NameButtons";
-import { feedback } from "../ui/feedback";
+import { feedback, tick } from "../ui/feedback";
 import { useApp } from "../ui/state";
 import { bandColor, CityFacts, cityMark, cluePaint, PlaceFacts, regionImage, RegionMedia, regionName, RegionText, useRegionLayer, Where } from "./Regions";
 
@@ -96,6 +96,7 @@ function Intro({ code, clueId, layer, next }: { code: string; clueId: string; la
 }
 
 function Ask({ code, q, layer, answer, next }: { code: string; q: RegionQuestion; layer: Layer; answer: (q: RegionQuestion, given: string, ms: number) => boolean; next: () => void }) {
+  const { progress } = useApp();
   const [given, setGiven] = useState<string | null>(null);
   const [ok, setOk] = useState(false);
   const [mark, setMark] = useState<string | null>(null);
@@ -113,7 +114,7 @@ function Ask({ code, q, layer, answer, next }: { code: string; q: RegionQuestion
   const photo = clue.photos?.find((p) => p.src === q.photo) ?? (given ? clue.photos?.[0] : undefined);
   // Die Antwort oder alle Gebiete zur Wahl müssen im Bild sein.
   const inView = given ? [q.region, given] : q.options;
-  const map = layer && <WorldMap layer={layer} paint={paint} marks={marks} focus={showing(inView)} onPick={given ? undefined : (r) => { if (!q.options.length || q.options.includes(r)) setMark(r); }} label={t.regions.tap} />;
+  const map = layer && <WorldMap layer={layer} paint={paint} marks={marks} focus={showing(inView)} onPick={given ? undefined : (r) => { if (!q.options.length || q.options.includes(r)) { setMark(r); tick(progress.settings); } }} label={t.regions.tap} />;
   const typical = !given || clue.regions.includes(given);
 
   if (given) return (
