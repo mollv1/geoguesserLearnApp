@@ -1,5 +1,6 @@
 /** Prüft die Merkmale der Regionen und schreibt Karten und Texte nach src/generated. */
 import { createHash } from "node:crypto";
+import { RETIRED_REGIONS } from "../content/selection";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { REGION_DRAWINGS as OWN } from "../content/draw-region";
 import { WORLD_DRAWINGS } from "../content/draw-world";
@@ -69,7 +70,7 @@ for (const p of PHOTOS) if (!REGION_CLUES.some((c) => c.id === p.clue)) errors.p
 for (const id of Object.keys(REGION_DRAWINGS)) if (!REGION_CLUES.some((c) => c.id === `region:${id}`)) errors.push(`Zeichnung ${id}: Merkmal fehlt`);
 for (const c of clues) {
   const e = (m: string) => errors.push(`${c.id}: ${m}`), home = countries.find((x) => x.code === c.country);
-  if (ids.has(c.id)) e("ID doppelt"); ids.add(c.id);
+  if (ids.has(c.id)) e("ID doppelt"); if (RETIRED_REGIONS.has(c.id)) e("ID ist stillgelegt"); ids.add(c.id);
   if (!home) { e("Karte fehlt"); continue; }
   if (!c.regions.length) e("keine Region");
   for (const x of [...c.regions, ...c.alsoIn]) if (!home.regions.some((r) => r.code === x)) e(`unbekannte Region ${x}`);

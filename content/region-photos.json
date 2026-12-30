@@ -4552,5 +4552,95 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=162495249024922",
   "shows": "Strassennummer CM-3203 auf grünem Feld"
+ },
+ {
+  "file": "r-59ef9a0d27.webp",
+  "clue": "region:RU:pole:mesh",
+  "region": "RU-KR",
+  "author": "taranarmo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=311026570408024",
+  "shows": "Mast aus einem schmalen Metallgitter"
+ },
+ {
+  "file": "r-2770208b7d.webp",
+  "clue": "region:RU:pole:mesh",
+  "region": "RU-KR",
+  "author": "taranarmo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=308612410714921",
+  "shows": "Dunkler Mast aus Metallgitter mit abgehenden Leitungen"
+ },
+ {
+  "file": "r-431715ee9c.webp",
+  "clue": "region:RU:pole:mesh",
+  "region": "RU-KR",
+  "author": "taranarmo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2920069328270192",
+  "shows": "Gittermast, an dem eine Ampel hängt"
+ },
+ {
+  "file": "r-1b50367e23.webp",
+  "clue": "region:ID:pole:strut",
+  "region": "ID-NT",
+  "author": "coreagc",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1414620328923982",
+  "shows": "Zwei lange Streben stützen den Querarm wie ein Trichter"
+ },
+ {
+  "file": "r-efe550a54b.webp",
+  "clue": "region:ID:pole:strut",
+  "region": "ID-NT",
+  "author": "coreagc",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3992870747425847",
+  "shows": "Zwei lange Streben reichen vom Mast bis zu den Enden des Querarms"
+ },
+ {
+  "file": "r-692bd46d2a.webp",
+  "clue": "region:ID:pole:strut",
+  "region": "ID-NB",
+  "author": "Kaart_Local",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1580943647019657",
+  "shows": "Oberer Querarm auf zwei schrägen Streben, darunter ein zweiter Arm"
+ },
+ {
+  "file": "r-23f4605e70.webp",
+  "clue": "region:BR:pole:top-ce",
+  "region": "BR-CE",
+  "author": "kaart_1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=329273431906894",
+  "shows": "Betonmast, dessen Querarm nur nach einer Seite ragt"
+ },
+ {
+  "file": "r-8612871483.webp",
+  "clue": "region:MX:pole:lowbar",
+  "region": "MX-SON",
+  "author": "ccossio",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3901299176572499",
+  "shows": "Holzmast, der Querarm sitzt ein Stück unter der Spitze"
+ },
+ {
+  "file": "r-c63e8341c9.webp",
+  "clue": "region:MX:pole:lowbar",
+  "region": "MX-SIN",
+  "author": "punksolid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=817249352231771",
+  "shows": "Holzmast, der deutlich über den obersten langen Querarm hinausragt"
  }
 ]

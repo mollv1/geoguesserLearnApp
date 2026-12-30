@@ -51,8 +51,7 @@ const japan: RegionClue[] = [
 
 const india = [
   ...rows("IN", ["https://geotips.net/asia/"], [
-    ["pole", "trident-ka", "Mastspitze wie ein Dreizack", "Mastspitze wie ein Dreizack", "KA", "GA TN KL AP TG MH", "In Karnataka sieht der Mastkopf oft aus wie ein Dreizack.", "Karnataka hält den Dreizack."],
-    ["pole", "trapeze-ct", "Zusätzliche Stange oben bildet ein Trapez", "Trapez an der Mastspitze", "CT", "MP OR JH MH", "In Chhattisgarh bildet eine zusätzliche Stange nahe der Spitze ein Trapez. In Madhya Pradesh ist es ein Dreieck."],
+    ["pole", "trapeze-ct", "Zusätzliche Stange oben bildet ein Trapez", "Trapez an der Mastspitze", "CT", "MP OR JH MH ML TR GJ AP", "In Chhattisgarh bildet eine zusätzliche Stange nahe der Spitze ein Trapez. In Madhya Pradesh ist es ein Dreieck."],
     ["pole", "mesh-sk", "Mast aus Metallgitter", "Mast aus Metallgitter", "SK", "WB AS AR HP UT ML NL MN MZ TR JK LA", "In Sikkim sind Masten in Gitterbauweise häufig."],
   ]),
   ...rows("IN", [GP("asia/india"), "https://geo-guide.vercel.app/countries/IND"], [
@@ -70,10 +69,10 @@ const india = [
 ];
 
 const brazil = rows("BR", [GP("cs_america/brazil"), "https://docs.google.com/presentation/d/1EJntQ9r_2PI45N5EgLVqM9FchFJuy74mR6S6TZbijT0/htmlpresent"], [
-  ["pole", "plate-ma", "Gelbe Plakette, eingelassen im Betonmast", "Gelbe Plakette im Beton", "MA", "PA PI", "In Maranhão ist das gelbe Schild direkt in den Beton gesetzt."],
-  ["pole", "plate-rn", "Gelbe Plakette, mit Kabelbinder befestigt", "Gelbe Plakette mit Kabelbinder", "RN", "", "In Rio Grande do Norte hängt das gelbe Schild an einem dünnen Band um den Mast."],
-  ["pole", "top-ce", "Mastkopf nur auf einer Seite", "Schiefer Mastkopf", "CE", "", "In Ceará sitzen die Isolatoren am Mastkopf nicht symmetrisch."],
-  ["pole", "paint-go", "Gelb gemalter Fleck mit schwarzer Nummer", "Gelb gemalt, schwarze Nummer", "GO BA", "DF TO", "In Goiás und Bahia ist die Nummer auf gelbe Farbe gemalt. In Bahia steht zuerst ein Buchstabe."],
+  ["pole", "plate-ma", "Kleine gelbliche Plakette, eingelassen im Betonmast", "Gelbe Plakette im Beton", "MA", "PA PI", "In Maranhão ist das gelbe Schild direkt in den Beton gesetzt."],
+  ["pole", "plate-rn", "Gelbe Plakette, mit Kabelbinder befestigt", "Gelbe Plakette mit Kabelbinder", "RN", "PE", "In Rio Grande do Norte hängt das gelbe Schild an einem dünnen Band um den Mast. In Pernambuco gibt es das auch, dort hängt es meist viel höher."],
+  ["pole", "top-ce", "Mastkopf nur auf einer Seite", "Schiefer Mastkopf", "CE", "RO", "In Ceará sitzen die Isolatoren am Mastkopf nicht symmetrisch. Selten gibt es das auch in Rondônia, dort aus Metall."],
+  ["pole", "paint-go", "Gelb gemalter Fleck mit schwarzer Nummer", "Gelb gemalt, schwarze Nummer", "GO BA", "DF TO PE", "In Goiás und Bahia ist die Nummer auf gelbe Farbe gemalt, ähnlich in Pernambuco. In Bahia steht zuerst ein Buchstabe, in Goiás zuerst eine Zahl."],
   ["pole", "wrap-ms", "Schild, das um den Mast gewickelt ist", "Schild um den Mast gewickelt", "MS", "", "In Mato Grosso do Sul biegt sich das Schild um den runden Mast."],
   ["landscape", "terraroxa", "Kräftig rote Erde, auch auf der Strasse", "Kräftig rote Erde", "PR SP", "SC RS MS GO MG MT DF TO RO PA BA ES", "Die Terra Roxa aus vulkanischem Gestein färbt im Westen von Paraná und in São Paulo sogar den Asphalt."],
   ["landscape", "babassu", "Wälder aus Babassu-Palmen", "Babassu-Palmen", "MA PI TO", "PA CE MT GO", "Grosse Palmen mit steil aufragenden Wedeln, sehr häufig in Maranhão."],
@@ -111,11 +110,11 @@ const canada = rows("CA", [GP("n_america/canada")], [
   ["landscape", "pei", "Rostrote Erde neben grünen Feldern", "Rostrote Erde", "PE", "NS NB", "Prince Edward Island ist bekannt für rote Erde, Kartoffeln und Küste.", "Die rote Kartoffelinsel."],
   ["landscape", "canola", "Leuchtend gelbe Rapsfelder", "Gelber Raps", "SK AB MB", "ON BC QC PE", "Im Juli blühen die Prärieprovinzen gelb."],
   ["object", "pumpjack", "Nickende Ölpumpen auf den Feldern", "Ölpumpen", "AB SK", "BC MB ON", "Ölpumpen mitten im Feld sprechen für Alberta oder Saskatchewan."],
-  ["pole", "bollard-qc", "Dünner weisser Pfosten, oben dunkelrot", "Pfosten oben dunkelrot", "QC", "", "In Québec stehen schmale Leitpfosten mit dunkelrotem Kopf."],
+  ["pole", "bollard-qc", "Dünner weisser Pfosten, oben dunkelrot", "Pfosten oben dunkelrot", "QC", "", "In Québec stehen schmale Leitpfosten mit dunkelrotem Kopf, meist an Leitplanken."],
 ]);
 
 const australia = rows("AU", [GP("oceania/australia")], [
-  ["pole", "wrap-tas", "Grüner oder olivfarbener Streifen um den Holzmast", "Grünes Band am Mast", "TAS", "", "In Tasmanien ist um viele Holzmasten ein grünlicher Streifen gewickelt."],
+  ["pole", "wrap-tas", "Grüner oder olivfarbener Streifen um den Holzmast", "Grünes Band am Mast", "TAS", "", "In Tasmanien ist um viele Holzmasten ein olivgrüner Streifen gewickelt. Er hält Possums vom Klettern ab."],
   ["pole", "paint-qld", "Schwarz gemalte Nummer oder runde blaue Marke am Holzmast", "Schwarze Nummer, blauer Punkt", "QLD", "", "In Queensland sind die Nummern auf den Mast gemalt, dazu kommen kleine runde blaue Marken."],
   ["landscape", "boab", "Bäume mit dickem Flaschenbauch", "Flaschenbäume", "WA NT", "QLD", "Der Boab wächst nur in der Kimberley-Region und gleich daneben im Northern Territory."],
   ["landscape", "termite", "Hohe Termitenhügel am Strassenrand", "Termitenhügel", "NT", "WA QLD", "Im tropischen Norden stehen Termitenhügel wie kleine Türme."],

@@ -127,7 +127,7 @@ export const REGION_DRAWINGS: Record<string, string> = {
   "RU:pole:angled-bar": pole(line("M130,58H214L300,30", STEEL, 9, 'stroke-linejoin="round"') + [[136, 38], [186, 38], [252, 28], [294, 14]].map(([x, y]) => rect(x! - 4, y!, 8, 16, "#7b4a35", 'rx="3"')).join("")),
   "RU:pole:mesh": MESH,
   /* Indien */
-  "IN:pole:trident-ka": TRIDENT, "IN:pole:mesh-sk": MESH,
+  "IN:pole:mesh-sk": MESH,
   "IN:pole:trapeze-ct": pole(arm(92, 70) + line("M136,92L172,40H228L264,92", STEEL, 7)),
   "IN:object:holes": drawPole("holes"),
   "IN:object:ladder": file(ground() + line("M0,58Q200,40 400,58", "#2b3236", 1.6) + times(8, (i) => rect(180, 66 + i * 26, 40, 9, "#9a988f", 'stroke="#4a4f50"')) + [172, 214].map((x) => rect(x, 20, 14, 256, CONCRETE, 'stroke="#4a4f50" stroke-width="2"')).join("") + arm()),
@@ -194,7 +194,7 @@ export const REGION_DRAWINGS: Record<string, string> = {
   "AR:landscape:araucaria": land({ far: peaks("#8c9aa6", WHITE), ground: "#b5a878" }, araucaria(336, 280, 236) + araucaria(56, 262, 200) + araucaria(130, 186, 74) + araucaria(276, 180, 62)),
   "BR:pole:plate-ma": closePole(rect(152, 86, 96, 112, "#8d8b83", 'rx="4"') + rect(160, 94, 80, 96, "#f2c21a", 'rx="3"') + text("0 4 7", 200, 138, 28) + text("2 1 6", 200, 172, 28)),
   "BR:pole:plate-rn": closePole(rect(114, 128, 172, 7, "#2b3236") + plate(154, 92, 92, 80, "#f2c21a", text("B 52", 200, 142, 32) + dot(164, 131, 4, INK) + dot(236, 131, 4, INK))),
-  "BR:pole:paint-go": closePole(path("M140,92Q170,80 210,88T262,96Q270,140 260,186Q220,198 180,190T138,182Q130,130 140,92Z", "#f2c21a") + text("G 384", 200, 152, 42)),
+  "BR:pole:paint-go": closePole(path("M140,92Q170,80 210,88T262,96Q270,140 260,186Q220,198 180,190T138,182Q130,130 140,92Z", "#f2c21a") + text("3 8 4 1", 200, 152, 42)),
   "BR:pole:wrap-ms": closePole(path("M112,96Q200,122 288,96V176Q200,202 112,176Z", "#f2c21a", 'stroke="#7b6a1c" stroke-width="2.5"') + text("7 0 3 1", 200, 162, 36)),
   "BR:pole:top-ce": pole(rect(196, 44, 92, 9, STEEL) + [222, 252, 280].map((x) => rect(x - 4, 28, 8, 16, "#7b4a35", 'rx="3"')).join("") + line("M206,96L262,54", STEEL, 5)),
   "BR:landscape:cane": land({ verge: PINK_SOIL }, rows((x, y, s) => cane(x, y, 104 * s), 5, 6)),

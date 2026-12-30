@@ -1,16 +1,15 @@
 import { type Category, type Country } from "../../content/types";
-import { autoLevel, cardKey } from "./mastery";
-import type { CardState, Progress } from "./progress";
-import { closeness } from "./similar";
+import { autoLevel, cardKey, goalOf } from "./mastery";
+import { isLoose, isRepeat, nextDue, type CardState, type Progress } from "./progress";
+import { closeness, studyGroup } from "./similar";
 import { buildQuestion, categoryIndex, inLessons, isSafeDistractor, shuffle, tellsApart, type ClueRef, type Level, type Question, type Random } from "./questions";
-import { isDue } from "./srs";
+import { NEW_LEAST, NEW_MOST } from "./srs";
 
 export type Mode = "learn" | "quiz";
-export type SessionConfig = { mode: Mode; countries: string[]; category?: Category; /** Gewählter Kontinent: Nur Länder daraus stehen zur Wahl. Fehlt bei der ganzen Welt. */ area?: string[]; /** Nur diese Karten üben, zum Beispiel die Fehler der letzten Runde. */ cards?: string[] };
+export type SessionConfig = { mode: Mode; countries: string[]; category?: Category; /** Gewählter Kontinent: Nur Länder daraus stehen zur Wahl. Fehlt bei der ganzen Welt. */ area?: string[]; /** Nur diese Karten üben, zum Beispiel die Fehler der letzten Runde. */ cards?: string[]; /** Lernen: Aus diesen Ländern wählt jede Runde die nächste Gruppe. */ pool?: string[]; /** Freiwillig weiterüben, obwohl nichts Neues oder Fälliges da ist. */ extra?: boolean };
 export type Step = { kind: "intro"; country: string; clueId: string } | { kind: "question"; question: Question };
 
 export const ROUND = 10;
-const NEW_PER_ROUND = 5;
 /** Bis zu so vielen Ländern mischt eine Runde Vergleichsländer dazu. Sonst wäre die Antwort immer dieselbe. */
 const MIX_UP_TO = 3;
 const MIXED_IN = 5;
@@ -77,14 +76,17 @@ export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Da
   const fits = (x: Card) => FITS[p.settings.level][x.clue.difficulty - 1];
   const useful = (a: Card, b: Card) => proStep(a.clue) - proStep(b.clue) || fits(b) - fits(a) || b.clue.usefulness - a.clue.usefulness || a.clue.difficulty - b.clue.difficulty;
   const mix = !cfg.area && !only && cfg.countries.length <= MIX_UP_TO;
-  const size = mix ? ROUND - MIXED_IN : ROUND, fresher = mix ? 3 : NEW_PER_ROUND;
+  const size = mix ? ROUND - MIXED_IN : ROUND, most = mix ? size : NEW_MOST;
   let picked: Card[];
   if (cfg.mode === "learn") {
-    const due = mixed.filter((x) => x.card && isDue(x.card.srs, now)).sort((a, b) => a.card!.srs.dueAt.localeCompare(b.card!.srs.dueAt));
+    const due = mixed.filter((x) => isRepeat(x.card, now)).sort((a, b) => a.card!.srs.dueAt.localeCompare(b.card!.srs.dueAt));
     const fresh = mixed.filter((x) => !x.card).sort(useful);
-    const later = mixed.filter((x) => x.card && !isDue(x.card.srs, now)).sort((a, b) => a.card!.srs.dueAt.localeCompare(b.card!.srs.dueAt));
-    picked = [...due.slice(0, size - Math.min(fresher, fresh.length)), ...fresh.slice(0, fresher)];
-    for (const x of [...later, ...due, ...fresh]) { if (picked.length >= size) break; if (!picked.includes(x)) picked.push(x); }
+    const old = due.slice(0, size - Math.min(NEW_LEAST, fresh.length));
+    picked = [...old, ...fresh.slice(0, Math.min(most, size - old.length))];
+    // Die übrigen Plätze festigen, was erst wenige Male dran war.
+    picked.push(...mixed.filter((x) => isLoose(x.card, now, goalOf(p))).sort((a, b) => a.card!.history.length - b.card!.history.length).slice(0, size - picked.length));
+    // Was sitzt, kommt nur auf Wunsch vor seinem Termin.
+    if (cfg.extra || only) for (const x of mixed) { if (picked.length >= size) break; if (!picked.includes(x)) picked.push(x); }
   } else {
     // Nützliche Merkmale kommen häufiger dran.
     picked = mixed.map((x) => ({ x, w: random() ** (1 / (x.clue.usefulness * fits(x))) })).sort((a, b) => b.w - a.w).map(({ x }) => x);
@@ -136,6 +138,31 @@ export function questionFor(country: string, clue: ClueRef, mode: Mode, data: Da
   const ask = { clue, country, ...data, confusedWith, include, only, shot, random };
   // Gibt es weltweit zu wenige sichere falsche Länder, steht die ganze Karte zur Wahl. In einem Kontinent entfällt die Frage.
   return buildQuestion({ ...ask, level }) ?? (only ? null : buildQuestion({ ...ask, level: 4 }));
+}
+
+/** Zum Einstieg häufige, gut unterscheidbare Länder. */
+const START = ["CH", "DE", "FR", "IT", "ES", "PL", "JP", "BR", "US", "AU"];
+/** Stellt die nächste Lernrunde zusammen: das Land mit dem meisten zu Wiederholenden, dann Angefangenes, dann Neues, dazu die ähnlichsten Länder. Fertige Länder machen den nächsten Platz. extra: Es ist alles gelernt, next nennt den nächsten Termin. */
+export function nextLesson(pool: string[], data: Data, p: Progress, now: Date, random: Random, category?: Category, area?: string[]): { config: SessionConfig; next: Date | null } {
+  const inside = new Set(pool), stats = new Map(pool.map((c) => [c, { due: 0, fresh: 0, loose: 0, known: 0 }])), cards: CardState[] = [];
+  for (const clue of data.clues) {
+    if (clue.confidence === "unverified" || (category && clue.category !== category) || (area && !tellsApart(clue, area))) continue;
+    for (const code of clue.countries) {
+      if (!inside.has(code) || (!category && !inLessons(clue, code, data.clues))) continue;
+      const card = p.cards[cardKey(code, clue.id)], s = stats.get(code)!;
+      if (card) cards.push(card);
+      if (!card) s.fresh++; else { s.known++; if (isRepeat(card, now)) s.due++; else if (isLoose(card, now, goalOf(p))) s.loose++; }
+    }
+  }
+  const dueOrNew = pool.filter((c) => stats.get(c)!.due + stats.get(c)!.fresh > 0), open = dueOrNew.length ? dueOrNew : pool.filter((c) => stats.get(c)!.loose > 0), extra = !open.length;
+  const luck = new Map(pool.map((c) => [c, random()]));
+  const rank = (code: string) => {
+    const s = stats.get(code)!;
+    if (extra) return s.known ? luck.get(code)! : -1;
+    return s.due * 20 + (s.known && s.fresh ? 60 : 0) + (START.includes(code) ? 25 : 0) + Math.min(12, s.fresh + s.known);
+  };
+  const from = new Set(extra ? pool : open);
+  return { config: { mode: "learn", countries: studyGroup(data.countries.filter((c) => from.has(c.code)), rank, data.clues), category, area, pool, ...(extra && { extra }) }, next: extra ? nextDue(cards) : null };
 }
 
 /** Falsch beantwortete Fragen kommen in derselben Runde einmal neu gemischt zurück. */

@@ -74,7 +74,7 @@ export function App() {
         {base.name === "play" && <Play key={`${base.run}-${epoch}`} config={base.config} />}
         {base.name === "regions" && <Regions />}
         {base.name === "region" && <RegionScreen key={base.code} code={base.code} />}
-        {base.name === "region-play" && <RegionPlay key={`${base.run}-${epoch}`} code={base.code} mode={base.mode} topic={base.topic} kind={base.kind} />}
+        {base.name === "region-play" && <RegionPlay key={`${base.run}-${epoch}`} code={base.code} mode={base.mode} topic={base.topic} kind={base.kind} extra={base.extra} />}
         {base.name === "list" && <List />}
       </div>
       {screen.name === "settings" && <div className="over"><Settings /></div>}

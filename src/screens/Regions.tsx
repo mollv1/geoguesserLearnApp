@@ -3,7 +3,7 @@ import type { RegionClue } from "../../content/region-clue";
 import { REGION_SHORT } from "../../content/region-signs";
 import { country, loadRegionShapes, REGION_COUNTRIES, regionClues, regionCountry, regionTopics } from "../data";
 import { band, cardKey, cardPercent, goalOf } from "../engine/mastery";
-import { holdsIn, KINDS, ofKind, placeClue, regionMastery, regionScoreKey, TOPICS, type RegionKind, type RegionTopic } from "../engine/regions";
+import { holdsIn, KINDS, ofKind, placeClue, regionMastery, regionScoreKey, restUntil, TOPICS, type RegionKind, type RegionTopic } from "../engine/regions";
 import { t } from "../i18n";
 import { regionLayer, WorldMap, type Mark, type Paint } from "../map/WorldMap";
 import { BAND_COLOR } from "../ui/colors";
@@ -134,7 +134,7 @@ export function RegionScreen({ code }: { code: string }) {
   const opened = useRef<HTMLLIElement>(null);
   // Auf der Karte angetippt: Der aufgeklappte Eintrag kommt in der Liste in Sicht. Steht er schon da, bewegt sich nichts.
   useEffect(() => { opened.current?.scrollIntoView({ block: "nearest" }); }, [region]);
-  const now = new Date(), m = regionMastery(clues, progress, now), record = progress.highscores[regionScoreKey(code, topic, kind)]?.score;
+  const now = new Date(), rest = restUntil(clues, progress, now), m = regionMastery(clues, progress, now), record = progress.highscores[regionScoreKey(code, topic, kind)]?.score;
   const shown = clues.find((c) => c.id === open);
   const paint = useMemo(() => {
     if (shown) return cluePaint(code, shown, region ? { [region]: "#0a4fa3" } : undefined);
@@ -147,7 +147,7 @@ export function RegionScreen({ code }: { code: string }) {
   const byName = places ? [...home.regions].sort((a, b) => a.name.localeCompare(b.name, "de")) : [];
   const list = topic !== "clues" ? [] : region ? clues.filter((c) => holdsIn(c, region)) : clues;
   const groups = Object.entries(t.regions.categories).map(([k, name]) => ({ k, name, items: list.filter((c) => c.category === k) })).filter((g) => g.items.length);
-  const play = (mode: "learn" | "quiz") => go({ name: "region-play", code, mode, topic, kind, run: Date.now() });
+  const play = (mode: "learn" | "quiz") => go({ name: "region-play", code, mode, topic, kind, extra: mode === "learn" && !!rest, run: Date.now() });
   return (
     <main className="home">
       {layer ? <WorldMap layer={layer} paint={paint} focus="all" onPick={(r) => { setOpen(undefined); setRegion(r === region ? undefined : r); }} marks={marks} label={t.regions.mapLabel(country(code).name)} redraw={progress.settings.theme} /> : <div className="map" />}
@@ -161,8 +161,9 @@ export function RegionScreen({ code }: { code: string }) {
         <TopicPicker topics={regionTopics(code)} topic={topic} pick={(x) => { setTopic(x); setOpen(undefined); setRegion(undefined); }} />
         {kinds.length > 1 && <KindPicker kinds={kinds} kind={kind} count={(k) => ofKind(all, k).length} pick={(k) => { setKind(k); setOpen(undefined); }} />}
         <p className="muted">{t.levels.at(progress.settings.level)}: {places ? t.regions.placesLearned(m.learned, m.total) : cities ? t.regions.citiesLearned(m.learned, m.total) : t.country.learned(m.learned, m.total)}{record ? ` · ${t.country.record}: ${record} ${t.country.points}` : ""}</p>
+        {rest && <p className="note">{t.learn.done(rest)}</p>}
         <div className="dock-main">
-          <button type="button" className="btn btn-main" onClick={() => play("learn")}>{t.country.learn}</button>
+          <button type="button" className="btn btn-main" onClick={() => play("learn")}>{rest ? t.learn.extra : t.country.learn}</button>
           <button type="button" className="btn btn-alt" onClick={() => play("quiz")}>{t.country.quiz}</button>
         </div>
         <LevelPicker />

@@ -7,10 +7,10 @@ import { accuracy, autoLevel, band, cardKey, cardMastery, countryMastery } from 
 import { applyAnswer, emptyProgress, ImportError, parseProgress, resetProgress, switchLevel, topConfusion, type CardState } from "../src/engine/progress";
 import { appliesTo, buildQuestion, categoryIndex, isCorrect, isSafeDistractor, photosFrom, type ClueRef, type Level, type Question } from "../src/engine/questions";
 import { points } from "../src/engine/score";
-import { mistakes, planSession, practice, requeue, ROUND, scoreKey } from "../src/engine/session";
-import { newCard, retrievability, review } from "../src/engine/srs";
+import { mistakes, nextLesson, planSession, practice, requeue, ROUND, scoreKey } from "../src/engine/session";
+import { newCard, NEW_MOST, retrievability, review } from "../src/engine/srs";
 import type { RegionClue } from "../content/region-clue";
-import { applyRegionAnswer, cityClue, holdsIn, isRegionCorrect, KINDS, mapChoices, ofKind, placeClue, planRegions, regionMastery, regionQuestion, regionScoreKey, REGION_ROUND, type City, type Region } from "../src/engine/regions";
+import { applyRegionAnswer, cityClue, holdsIn, isRegionCorrect, KINDS, mapChoices, ofKind, placeClue, planRegions, regionMastery, regionQuestion, regionScoreKey, REGION_ROUND, restUntil, type City, type Region } from "../src/engine/regions";
 import { isNewer } from "../src/ui/update";
 import { validateContent } from "../scripts/validate";
 
@@ -259,6 +259,42 @@ describe("Fortschritt pro Stufe", () => {
   });
 });
 
+describe("Auswahl beim Lernen", () => {
+  const pool = countries.filter((c) => c.coverage === "full").map((c) => c.code);
+  const answered = (p: ReturnType<typeof emptyProgress>, steps: ReturnType<typeof planSession>, now: Date) => steps.reduce((q, s) => (s.kind === "question" ? applyAnswer(q, s.question, s.question.country, true, true, clues, now) : q), p);
+  it("bringt, was sitzt, nicht vor seinem Termin und geht von selbst zu neuen Ländern weiter", () => {
+    let p = emptyProgress(); const seen = new Set<string>();
+    for (let n = 0; n < 40; n++) {
+      const { config } = nextLesson(pool, data, p, NOW, seeded(n + 1)), steps = planSession(config, data, p, NOW, seeded(n + 1));
+      const asked = steps.flatMap((s) => (s.kind === "question" ? [cardKey(s.question.country, s.question.clueId)] : []));
+      expect(asked.length, String(n)).toBeGreaterThan(0);
+      for (const k of asked) expect(p.cards[k]?.history.length ?? 0, k).toBeLessThan(6);
+      expect(asked.filter((k) => !p.cards[k]).length, String(n)).toBeGreaterThan(0);
+      config.countries.forEach((c) => seen.add(c)); p = answered(p, steps, NOW);
+    }
+    expect(seen.size).toBeGreaterThan(20);
+  });
+  it("bringt Fehler und Fälliges wieder, und lässt Platz für Neues", () => {
+    const first = planSession({ mode: "learn", countries: ["PL", "CZ", "DE", "SK"], area: pool }, data, emptyProgress(), NOW, seeded(3));
+    let p = answered(emptyProgress(), first, NOW);
+    const q = first.flatMap((s) => (s.kind === "question" ? [s.question] : []))[0]!, key = cardKey(q.country, q.clueId);
+    p = applyAnswer(p, q, "BR", false, false, clues, NOW);
+    const keys = (now: Date) => planSession({ mode: "learn", countries: ["PL", "CZ", "DE", "SK"], area: pool }, data, p, now, seeded(4)).flatMap((s) => (s.kind === "question" ? [cardKey(s.question.country, s.question.clueId)] : []));
+    expect(keys(NOW)).toContain(key);
+    const late = keys(later(3000));
+    expect(late.some((k) => p.cards[k])).toBe(true);
+    expect(late.some((k) => !p.cards[k])).toBe(true);
+  });
+  it("sagt, wenn alles gelernt ist, und lässt freiwillig weiterüben", () => {
+    let p = emptyProgress(), n = 0;
+    while (!nextLesson(["CH", "AT"], data, p, NOW, seeded(1)).next && n++ < 60) p = answered(p, planSession(nextLesson(["CH", "AT"], data, p, NOW, seeded(n)).config, data, p, NOW, seeded(n)), NOW);
+    const done = nextLesson(["CH", "AT"], data, p, NOW, seeded(1));
+    expect(done.next!.getTime()).toBeGreaterThan(NOW.getTime());
+    for (const c of ["CH", "AT"]) expect(countryMastery(c, clues, p, NOW).percent, c).toBeGreaterThan(60);
+    expect(planSession(done.config, data, p, NOW, seeded(2)).length).toBeGreaterThan(3);
+  });
+});
+
 describe("Spielstand", () => {
   it("übersteht Speichern und Laden", () => {
     const p = applyAnswer(emptyProgress(), { clueId: "tld:.jp", country: "JP", level: 4, options: [], answer: "JP", shot: 0 }, "JP", true, true, clues, NOW);
@@ -398,7 +434,7 @@ describe("Regionen", () => {
   it("lehrt in Japan zuerst die Masten und fragt im Quiz höchstens zwei Zahlen", () => {
     const { clues: own, regions } = of("JP"), category = (id: string) => own.find((c) => c.id === id)!.category;
     const learn = planRegions("learn", own, regions, emptyProgress(), NOW, seeded(8));
-    expect(learn.flatMap((s) => (s.kind === "intro" ? [category(s.clueId)] : []))).toEqual(["pole", "pole", "pole", "pole"]);
+    expect(learn.flatMap((s) => (s.kind === "intro" ? [category(s.clueId)] : []))).toEqual(Array(NEW_MOST).fill("pole"));
     for (let n = 1; n < 20; n++) {
       const quiz = planRegions("quiz", own, regions, emptyProgress(), NOW, seeded(n));
       expect(quiz).toHaveLength(REGION_ROUND);
@@ -467,7 +503,7 @@ describe("Regionen", () => {
         expect(q.options.length ? q.options.filter((o) => isRegionCorrect(q, o, all)) : [q.region]).toEqual([q.region]);
       }
       const learn = planRegions("learn", all, regions, emptyProgress(), NOW, seeded(3)), intros = learn.flatMap((s) => (s.kind === "intro" ? [s.clueId] : []));
-      expect(intros).toEqual(all.slice(0, 4).map((c) => c.id));
+      expect(intros).toEqual(all.slice(0, NEW_MOST).map((c) => c.id));
     }
   });
 
@@ -497,6 +533,26 @@ describe("Regionen", () => {
     expect(regionMastery(own, p, NOW).percent).toBeLessThan(100);
   });
 
+  it("lernt Regionen, Städte, Merkmale und Unterkategorien bis 100 % und ruht dann bis zum Termin", () => {
+    const de = of("DE"), br = of("BR"), ch = of("CH"), cities = JSON.parse(readFileSync("src/generated/cities.json", "utf8")) as Record<string, City[]>;
+    const sets: [string, RegionClue[], Region[]][] = [["Regionen", de.regions.map((r) => placeClue("DE", r)), de.regions], ["Städte", cities.CH.map((c) => cityClue("CH", c)), ch.regions], ["Merkmale", de.clues, de.regions], ["Vorwahl", ofKind(br.clues, "phone"), br.regions]];
+    for (const [name, own, regions] of sets) for (const level of [0, 2] as const) {
+      const at = `${name} Stufe ${level}`, country = own[0]!.country; let p = emptyProgress(), rounds = 0;
+      p = { ...p, settings: { ...p.settings, level } };
+      while (!restUntil(own, p, NOW)) {
+        const asked = planRegions("learn", own, regions, p, NOW, seeded(rounds + 1)).flatMap((s) => (s.kind === "question" ? [s.question] : []));
+        expect(asked.length, at).toBeGreaterThan(0);
+        for (const q of asked) expect(p.cards[cardKey(country, q.clueId)]?.history.length ?? 0, at).toBeLessThan(6);
+        for (const q of asked) p = applyRegionAnswer(p, q, country, true, true, regions.length, NOW);
+        expect(++rounds, at).toBeLessThan(own.length + 5);
+      }
+      expect(regionMastery(own, p, NOW).percent, at).toBe(100);
+      expect(planRegions("learn", own, regions, p, NOW, seeded(1)), at).toEqual([]);
+      expect(planRegions("learn", own, regions, p, NOW, seeded(1), true), at).toHaveLength(Math.min(REGION_ROUND, own.length));
+      const q = regionQuestion(own[0]!, regions, 2, seeded(1)), miss = applyRegionAnswer(p, q, country, false, false, regions.length, NOW);
+      expect(planRegions("learn", own, regions, miss, NOW, seeded(1)), at).toHaveLength(1);
+    }
+  });
   it("fragt mit einer Unterkategorie nur diese ab, im Quiz bis zur vollen Runde", () => {
     const { clues: own, regions } = of("BR"), phones = ofKind(own, "phone");
     expect(ofKind(own)).toEqual(own);

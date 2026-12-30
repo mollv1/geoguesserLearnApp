@@ -1,8 +1,8 @@
 import { useMemo } from "react";
-import { clueRef, CLUES, country } from "../data";
+import { clueRef, CLUES, country, DATA } from "../data";
 import { band, cardKey, countryMastery } from "../engine/mastery";
 import type { Progress } from "../engine/progress";
-import { practice, type SessionConfig } from "../engine/session";
+import { nextLesson, practice, type SessionConfig } from "../engine/session";
 import { t } from "../i18n";
 import { WorldMap } from "../map/WorldMap";
 import { allMastery, BAND_COLOR, masteryPaint } from "../ui/colors";
@@ -31,6 +31,8 @@ export function Result({ config, before, score, best, right, asked, missed }: { 
     const perAnswer = 22 / Math.max(1, c.to.total);
     return { code: c.code, name, n: Math.max(1, Math.ceil((limit - c.to.percent) / perAnswer)) };
   }).sort((a, b) => a.n - b.n)[0];
+  // Beim Lernen geht es mit dem weiter, was jetzt dran ist, nicht nochmals mit denselben Ländern.
+  const lesson = useMemo(() => (config.pool ? nextLesson(config.pool, DATA, progress, new Date(), Math.random, config.category, config.area) : null), [config, progress]);
   const record = config.mode === "quiz" && score > best && score > 0;
   return (
     <main className="play result">
@@ -49,8 +51,9 @@ export function Result({ config, before, score, best, right, asked, missed }: { 
           <ul className="missed">{missed.map((m) => { const clue = clueRef(m.clueId); return (
             <li key={cardKey(m.country, m.clueId)}><ClueMedia clue={clue} alt="" small photo={pickPhoto(clue, m.country, 0)} /><span><b>{country(m.country).name}</b>{clue.title}<small>{t.result.tapped(country(m.given).name)}</small></span></li>); })}</ul>
         </>}
+        {lesson?.next && <p className="note">{t.learn.done(lesson.next)}</p>}
         <div className="dock-main">
-          <button type="button" className={missed.length ? "btn btn-alt" : "btn btn-main"} onClick={() => play(config, true)}>{t.result.again}</button>
+          <button type="button" className={missed.length ? "btn btn-alt" : "btn btn-main"} onClick={() => play(lesson?.config ?? config, true)}>{lesson ? (lesson.next ? t.learn.extra : t.home.continue) : t.result.again}</button>
           <button type="button" className="btn btn-alt" onClick={back}>{t.result.toMap}</button>
         </div>
       </section>

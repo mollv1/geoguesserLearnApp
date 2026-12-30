@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef } from "react";
 import type { Continent } from "../../content/types";
 import { COUNTRIES, SHAPES } from "../data";
 import { t } from "../i18n";
+import { distanceTo, pickTarget, type Point, type Target } from "./hit";
 
 export type Paint = { fill: string; alpha?: number; label?: string; /** Name des angetippten Gebiets, auf jeder Zoomstufe sichtbar. */ name?: string; ring?: string; /** Zur Wahl: kleine Gebiete bekommen immer einen Punkt zum Antippen. */ pin?: boolean };
 /** Farben einer Kartenfrage: steht zur Wahl, gewählt, steht nicht zur Wahl. */
@@ -27,7 +28,7 @@ export type Mark = { at: [number, number]; name?: string };
 const SIZE = 1000;
 const projection = geoMercator().scale(SIZE / (2 * Math.PI)).translate([SIZE / 2, SIZE / 2]);
 const toPath = geoPath(projection);
-export type Shape = { code: string; path: Path2D; area: number; box: [[number, number], [number, number]]; main: [[number, number], [number, number]] };
+export type Shape = { code: string; polys: number[][][][]; path: Path2D; area: number; box: [[number, number], [number, number]]; main: [[number, number], [number, number]] };
 
 type Box = [number, number, number, number];
 type Layer = { shapes: Shape[]; points: Map<string, [number, number]>; back: Shape[]; /** Ausschnitt für «ganzes Land». */ view: Box };
@@ -39,8 +40,11 @@ const project = (polygons: Record<string, number[][][][]>): Shape[] =>
     const box = toPath.bounds(geo);
     let main = box, area = 0;
     for (const p of polys) { const one = { type: "Polygon" as const, coordinates: p }, a = Math.abs(toPath.area(one)); if (a > area) { area = a; main = toPath.bounds(one); } }
-    return { code, path: new Path2D(toPath(geo) ?? ""), area, box, main };
+    return { code, polys, path: new Path2D(toPath(geo) ?? ""), area, box, main };
   });
+const ringCache = new WeakMap<Shape, Point[][]>();
+/** Umrisse als Punkte, erst beim ersten Antippen berechnet. */
+const rings = (s: Shape): Point[][] => { let r = ringCache.get(s); if (!r) { r = s.polys.flatMap((p) => p.map((ring) => ring.map((q) => projection(q as Point) as Point))); ringCache.set(s, r); } return r; };
 let cached: Shape[] | undefined;
 const shapes = () => (cached ??= project(SHAPES));
 /** Seen, der grösste zuerst. Sie werden nachgeladen und sind nur Bild: Antippen trifft das Gebiet darunter. */
@@ -193,24 +197,41 @@ export function WorldMap({ paint, focus = "all", onPick, label, redraw, layer, m
     });
     resize.observe(canvas);
 
+    /** Wählbar ist, was eine Farbe hat und nicht ausgegraut ist. Ein Tipp knapp daneben trifft das nächste wählbare Gebiet. */
     const hit = (mx: number, my: number): string | null => {
-      let best: string | null = null, dist = 20;
-      for (const [code, [px, py]] of points) {
-        if (!latest.current.paint.has(code) || !(isPin(code) || (tf.k > minK * 1.8 && isDot(code)))) continue;
-        const d = Math.hypot(px * tf.k + tf.x - mx, py * tf.k + tf.y - my);
-        if (d < dist) { dist = d; best = code; }
+      const { paint } = latest.current, entries = [...paint], narrowed = entries.some(([, p]) => p === OFF), asking = narrowed || entries.some(([, p]) => p === CHOICE);
+      const reach = narrowed ? 90 : asking ? 40 : 24;
+      if (!asking) {
+        // Beim Stöbern bleibt ein Land ohne Merkmale stumm, statt den Nachbarn zu öffnen.
+        const [x, y] = tf.invert([mx, my]), under = all.find((s) => x >= s.box[0][0] && x <= s.box[1][0] && y >= s.box[0][1] && y <= s.box[1][1] && distanceTo([x, y], rings(s)) === 0);
+        if (under && !paint.has(under.code)) return null;
       }
-      if (best) return best;
-      const [x, y] = tf.invert([mx, my]);
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      return all.find((s) => latest.current.paint.has(s.code) && x >= s.box[0][0] && x <= s.box[1][0] && y >= s.box[0][1] && y <= s.box[1][1] && ctx.isPointInPath(s.path, x, y))?.code ?? null;
+      const targets: Target[] = [];
+      for (const [code, p] of entries) {
+        if (p === OFF) continue;
+        const s = shapeOf.get(code), at = points.get(code), dot: Point | undefined = at && (isPin(code) || (tf.k > minK * 1.8 && isDot(code))) ? [at[0] * tf.k + tf.x, at[1] * tf.k + tf.y] : undefined;
+        const near = s && s.box[0][0] * tf.k + tf.x < mx + reach && s.box[1][0] * tf.k + tf.x > mx - reach && s.box[0][1] * tf.k + tf.y < my + reach && s.box[1][1] * tf.k + tf.y > my - reach;
+        if (dot || near) targets.push({ code, dot, rings: near ? rings(s).map((ring) => ring.map(([x, y]): Point => [x * tf.k + tf.x, y * tf.k + tf.y])) : [] });
+      }
+      return pickTarget([mx, my], targets, reach);
     };
-    const click = (e: MouseEvent) => { const r = canvas.getBoundingClientRect(), c = hit(e.clientX - r.left, e.clientY - r.top); if (c) latest.current.onPick?.(c); };
-    canvas.addEventListener("click", click);
+    // Eigene Erkennung statt «click»: Der Browser verwirft den Klick, sobald der Finger beim Tippen leicht wackelt.
+    let tap: { id: number; x: number; y: number; at: number } | null = null;
+    const fingers = new Set<number>();
+    const down = (e: PointerEvent) => { if (e.isPrimary) fingers.clear(); fingers.add(e.pointerId); tap = fingers.size === 1 && e.button === 0 ? { id: e.pointerId, x: e.clientX, y: e.clientY, at: e.timeStamp } : null; };
+    const up = (e: PointerEvent) => {
+      if (!fingers.delete(e.pointerId)) return;
+      const t0 = tap; tap = null;
+      if (e.type !== "pointerup" || !t0 || t0.id !== e.pointerId || e.timeStamp - t0.at > 700 || Math.hypot(e.clientX - t0.x, e.clientY - t0.y) > 12) return;
+      const r = canvas.getBoundingClientRect(), x = t0.x - r.left, y = t0.y - r.top;
+      // Kurz warten, sonst trifft der Klick des Browsers einen Knopf, der eben erst erscheint.
+      setTimeout(() => { const c = hit(x, y); if (c) latest.current.onPick?.(c); }, 20);
+    };
+    canvas.addEventListener("pointerdown", down); addEventListener("pointerup", up); addEventListener("pointercancel", up);
     api.current = { draw, fly, by: (k) => { shown = null; if (calm.matches) sel.call(z.scaleBy, k); else sel.transition().duration(200).call(z.scaleBy, k); } };
     void document.fonts?.ready.then(draw);
     void lakesReady.then(draw);
-    return () => { resize.disconnect(); cancelAnimationFrame(frame); canvas.removeEventListener("click", click); sel.on(".zoom", null); };
+    return () => { resize.disconnect(); cancelAnimationFrame(frame); canvas.removeEventListener("pointerdown", down); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); sel.on(".zoom", null); };
   }, [all, layer]);
 
   const focusRef = useRef<string>(focus);

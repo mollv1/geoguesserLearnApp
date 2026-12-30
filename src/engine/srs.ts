@@ -19,3 +19,6 @@ export function retrievability(card: SrsCard, now: Date): number {
   const days = Math.max(0, (now.getTime() - new Date(card.lastReviewAt).getTime()) / 86_400_000);
   return scheduler.model.forgettingCurve(unpack(card), days);
 }
+
+/** So viel Neues bringt eine Runde höchstens, und so viel mindestens, wenn viel zu wiederholen ist. */
+export const NEW_MOST = 7, NEW_LEAST = 3;
