@@ -4402,5 +4402,155 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://www.mapillary.com/app/?pKey=654793539384632",
   "shows": "Ananasfeld mit bläulichen Blättern rechts der Strasse"
+ },
+ {
+  "file": "r-30a3145b7d.webp",
+  "clue": "region:AU:object:metal",
+  "region": "AU-NT",
+  "author": "danyelle",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=471907944126473",
+  "shows": "Dunkler Metallmast mit Löchern"
+ },
+ {
+  "file": "r-2c14ecc042.webp",
+  "clue": "region:NZ:pole:holes",
+  "region": "NZ-STL",
+  "author": "roadroid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1045560550537430",
+  "shows": "Betonmast mit langen Löchern bis zum Boden"
+ },
+ {
+  "file": "r-f681687817.webp",
+  "clue": "region:NZ:pole:holes",
+  "region": "NZ-STL",
+  "author": "roadroid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=698026752211795",
+  "shows": "Betonmast mit langen Löchern bis zum Boden"
+ },
+ {
+  "file": "r-d60b4e1f69.webp",
+  "clue": "region:IN:pole:goa",
+  "region": "IN-GA",
+  "author": "Gannu03",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=326063560554426",
+  "shows": "Mast mit zwei waagrechten Querarmen übereinander"
+ },
+ {
+  "file": "r-1755482100.webp",
+  "clue": "region:MX:pole:hanging",
+  "region": "MX-YUC",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=306607707607661",
+  "shows": "Betonmast, die Isolatoren hängen unter dem Querarm"
+ },
+ {
+  "file": "r-819c6f42c4.webp",
+  "clue": "region:DE:pole:round-east",
+  "region": "DE-SN",
+  "author": "bejotel",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1868048573376385",
+  "shows": "Dicker, runder Betonmast"
+ },
+ {
+  "file": "r-f9b4d35558.webp",
+  "clue": "region:DE:pole:round-east",
+  "region": "DE-SN",
+  "author": "bejotel",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=134011335425886",
+  "shows": "Runder Betonmast am Strassenrand"
+ },
+ {
+  "file": "r-8cdf2b8521.webp",
+  "clue": "region:JP:pole:guy-spiral",
+  "region": "JP-01",
+  "author": "takayuki",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1182772630448985",
+  "shows": "Rechts am Mast ein Abspannseil mit gelb-schwarzer Spirale"
+ },
+ {
+  "file": "r-a5f8061358.webp",
+  "clue": "region:DE:pole:round-east",
+  "region": "DE-ST",
+  "author": "AlexSpritze",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1009391716699483",
+  "shows": "Dicker, runder Betonmast an der Strasse"
+ },
+ {
+  "file": "r-45cd3ca25a.webp",
+  "clue": "region:DE:pole:round-east",
+  "region": "DE-ST",
+  "author": "hotteliene",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1099807647414546",
+  "shows": "Runder Betonmast an der Strasse"
+ },
+ {
+  "file": "r-74ce0aa383.webp",
+  "clue": "region:MX:landscape:monterrey",
+  "region": "MX-NLE",
+  "author": "Kaart_Local",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1002132700750795",
+  "shows": "Schroffe graue Felswände hinter den Hochhäusern"
+ },
+ {
+  "file": "r-f2a8c2b69c.webp",
+  "clue": "region:AR:landscape:pampa",
+  "region": "AR-B",
+  "author": "nicfer",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=951886155568591",
+  "shows": "Völlig flache Felder bis zum Horizont"
+ },
+ {
+  "file": "r-e379fdc303.webp",
+  "clue": "region:AR:landscape:pampa",
+  "region": "AR-B",
+  "author": "ignaciolep",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1035152680564866",
+  "shows": "Flache, grüne Weiden mit einer Baumgruppe am Horizont"
+ },
+ {
+  "file": "r-55a3c83b02.webp",
+  "clue": "region:TR:landscape:redpine",
+  "region": "TR-07",
+  "author": "timurtm",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=914586429322681",
+  "shows": "Kiefern auf trockenem Boden, dahinter das Meer"
+ },
+ {
+  "file": "r-f19b29f0c6.webp",
+  "clue": "region:ES:road:CM",
+  "region": "ES-Kastilien-La Mancha",
+  "author": "fercema1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=162495249024922",
+  "shows": "Strassennummer CM-3203 auf grünem Feld"
  }
 ]

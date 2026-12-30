@@ -14120,5 +14120,445 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=749766308956454",
   "shows": "Verbotsschild an einem schwarz-weissen Pfosten"
+ },
+ {
+  "file": "ml-903103700541458.webp",
+  "clue": "pole:lb",
+  "country": "LB",
+  "author": "dielon",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=903103700541458",
+  "shows": "Mast aus Metallgitter mit drei Querträgern"
+ },
+ {
+  "file": "ml-185670103420822.webp",
+  "clue": "pole:lb",
+  "country": "LB",
+  "author": "laye",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=185670103420822",
+  "shows": "Gelb gestrichener Mast aus Metallgitter"
+ },
+ {
+  "file": "ml-473535677296588.webp",
+  "clue": "pole:lb",
+  "country": "LB",
+  "author": "ronfarra",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=473535677296588",
+  "shows": "Grauer Mast aus Metallgitter"
+ },
+ {
+  "file": "ml-294099755709500.webp",
+  "clue": "pole:mg",
+  "country": "MG",
+  "author": "thierryrth",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=294099755709500",
+  "shows": "Eckiger Mast mit einem V aus Metall und einer Strassenlampe"
+ },
+ {
+  "file": "ml-1031349921162891.webp",
+  "clue": "pole:mg",
+  "country": "MG",
+  "author": "andriambola",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1031349921162891",
+  "shows": "Mast mit einem V aus Metall und einer Strassenlampe"
+ },
+ {
+  "file": "ml-530056199306059.webp",
+  "clue": "pole:mg",
+  "country": "MG",
+  "author": "andriambola",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=530056199306059",
+  "shows": "Eckiger Betonmast mit einem V aus Metall"
+ },
+ {
+  "file": "ml-241142558372185.webp",
+  "clue": "pole:mg",
+  "country": "MG",
+  "author": "andriambola",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=241142558372185",
+  "shows": "Eckiger Betonmast mit einem V aus Metall"
+ },
+ {
+  "file": "ml-939966734816776.webp",
+  "clue": "pole:st",
+  "country": "ST",
+  "author": "roadroid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=939966734816776",
+  "shows": "Holzmast, unten blau gestrichen"
+ },
+ {
+  "file": "ml-1211900386523164.webp",
+  "clue": "pole:st",
+  "country": "ST",
+  "author": "roadroid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1211900386523164",
+  "shows": "Holzmast mit blauem Fuss"
+ },
+ {
+  "file": "ml-1888065022128503.webp",
+  "clue": "pole:mt",
+  "country": "MT",
+  "author": "richlv",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1888065022128503",
+  "shows": "Beiger Lampenmast vor einer Mauer aus Kalkstein"
+ },
+ {
+  "file": "ml-1436233140768615.webp",
+  "clue": "pole:mt",
+  "country": "MT",
+  "author": "richlv",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1436233140768615",
+  "shows": "Dünner, beiger Mast neben einer Mauer aus hellem Stein"
+ },
+ {
+  "file": "ml-187474156573800.webp",
+  "clue": "pole:ro",
+  "country": "RO",
+  "author": "truevadila",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=187474156573800",
+  "shows": "Betonmast mit breiten Löchern"
+ },
+ {
+  "file": "ml-1880487488802596.webp",
+  "clue": "pole:ro",
+  "country": "RO",
+  "author": "gyorgyjano",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1880487488802596",
+  "shows": "Betonmast mit breiten Löchern im unteren Teil"
+ },
+ {
+  "file": "ml-1177776535984595.webp",
+  "clue": "pole:ro",
+  "country": "RO",
+  "author": "tavi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1177776535984595",
+  "shows": "Betonmast mit Löchern wie eine Leiter"
+ },
+ {
+  "file": "ml-999238338655315.webp",
+  "clue": "pole:ro",
+  "country": "RO",
+  "author": "grozsa11",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=999238338655315",
+  "shows": "Betonmast mit breiten Löchern"
+ },
+ {
+  "file": "ml-469455254133120.webp",
+  "clue": "pole:cr",
+  "country": "CR",
+  "author": "kaartcam",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=469455254133120",
+  "shows": "Runder Betonmast, der Querarm sitzt unter der Spitze"
+ },
+ {
+  "file": "ml-717782119282586.webp",
+  "clue": "pole:cr",
+  "country": "CR",
+  "author": "pamonth",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=717782119282586",
+  "shows": "Querarm deutlich unter der Mastspitze, ein Isolator auf der einen, zwei auf der anderen Seite"
+ },
+ {
+  "file": "ml-1172171723697772.webp",
+  "clue": "pole:id",
+  "country": "ID",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1172171723697772",
+  "shows": "Mehrere dünne, schwarze Stahlmasten nebeneinander"
+ },
+ {
+  "file": "ml-2943353805910551.webp",
+  "clue": "sign:post-be",
+  "country": "BE",
+  "author": "filipc",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2943353805910551",
+  "shows": "Rechts ein Halteverbot auf orangem Pfosten"
+ },
+ {
+  "file": "ml-2835658473318652.webp",
+  "clue": "sign:post-be",
+  "country": "BE",
+  "author": "zors1843",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2835658473318652",
+  "shows": "Baustellenschild auf orangem Pfosten"
+ },
+ {
+  "file": "ml-2664003827229566.webp",
+  "clue": "bollard:se",
+  "country": "SE",
+  "author": "roadroid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2664003827229566",
+  "shows": "Weisser Pfosten mit schwarzem Feld und grauem Reflektor"
+ },
+ {
+  "file": "ml-1015393907803945.webp",
+  "clue": "bollard:ee",
+  "country": "EE",
+  "author": "ESTmapper1001",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1015393907803945",
+  "shows": "Schlanker weisser Pfosten mit rechteckigem, orangem Reflektor"
+ },
+ {
+  "file": "ml-490872783538585.webp",
+  "clue": "bollard:ee",
+  "country": "EE",
+  "author": "ESTmapper1001",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=490872783538585",
+  "shows": "Schlanker weisser Pfosten mit rechteckigem Reflektor"
+ },
+ {
+  "file": "ml-1930428770985587.webp",
+  "clue": "bollard:ee",
+  "country": "EE",
+  "author": "ESTmapper1001",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1930428770985587",
+  "shows": "Schlanker weisser Pfosten mit rechteckigem Reflektor"
+ },
+ {
+  "file": "ml-4595163420807418.webp",
+  "clue": "bollard:be",
+  "country": "BE",
+  "author": "rmic",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=4595163420807418",
+  "shows": "Weisser Pfosten ohne schwarzes Band, mit gelbem Reflektor"
+ },
+ {
+  "file": "ml-1143991850986103.webp",
+  "clue": "bollard:ph",
+  "country": "PH",
+  "author": "Kaart---FRONT",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1143991850986103",
+  "shows": "Eckiger, gelber Strassenstein"
+ },
+ {
+  "file": "ml-1344498421164293.webp",
+  "clue": "bollard:jp",
+  "country": "JP",
+  "author": "parond",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1344498421164293",
+  "shows": "Schlanker weisser Pfosten, ganz oben ein runder Reflektor"
+ },
+ {
+  "file": "ml-1016810223486777.webp",
+  "clue": "bollard:se",
+  "country": "SE",
+  "author": "masterofnoroad",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1016810223486777",
+  "shows": "Weisser Pfosten mit schwarzem Rechteck und grauem Reflektor"
+ },
+ {
+  "file": "ml-3508938636057056.webp",
+  "clue": "bollard:ee",
+  "country": "EE",
+  "author": "roadexplorer001",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3508938636057056",
+  "shows": "Schlanker weisser Pfosten, vorne ein rechteckiger Reflektor"
+ },
+ {
+  "file": "ml-1207175466493045.webp",
+  "clue": "bollard:ee",
+  "country": "EE",
+  "author": "jorrarro",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1207175466493045",
+  "shows": "Schlanker weisser Pfosten mit rechteckigem, orangem Reflektor"
+ },
+ {
+  "file": "ml-1319678608511120.webp",
+  "clue": "bollard:ee",
+  "country": "EE",
+  "author": "roadexplorer001",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1319678608511120",
+  "shows": "Die Rückseite mit zwei runden Reflektoren"
+ },
+ {
+  "file": "ml-1004365598757742.webp",
+  "clue": "bollard:ee",
+  "country": "EE",
+  "author": "ESTmapper1001",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1004365598757742",
+  "shows": "Schlanker weisser Pfosten, vorne ein rechteckiger Reflektor"
+ },
+ {
+  "file": "ml-1509538140473946.webp",
+  "clue": "bollard:lt",
+  "country": "LT",
+  "author": "RimantasC_Rytu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1509538140473946",
+  "shows": "Keilförmiger Pfosten mit orangem Reflektor"
+ },
+ {
+  "file": "ml-1362948672424033.webp",
+  "clue": "bollard:lt",
+  "country": "LT",
+  "author": "DariusD_Siaures",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1362948672424033",
+  "shows": "Keilförmiger Pfosten mit orangem Reflektor"
+ },
+ {
+  "file": "ml-1023844843315102.webp",
+  "clue": "bollard:lt",
+  "country": "LT",
+  "author": "SigitasV_Vakaru",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1023844843315102",
+  "shows": "Keilförmiger Pfosten mit orangem Reflektor"
+ },
+ {
+  "file": "ml-1547749629477616.webp",
+  "clue": "bollard:cz",
+  "country": "SK",
+  "author": "czecko",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1547749629477616",
+  "shows": "Zwei orange Reflektoren übereinander"
+ },
+ {
+  "file": "ml-1642763470318964.webp",
+  "clue": "bollard:at",
+  "country": "SI",
+  "author": "ZigaD",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1642763470318964",
+  "shows": "Heller Pfosten mit leuchtend rotem Reflektor"
+ },
+ {
+  "file": "ml-802715674825942.webp",
+  "clue": "bollard:at",
+  "country": "SI",
+  "author": "bct",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=802715674825942",
+  "shows": "Leuchtend roter Reflektor unter dem schwarzen Kopf"
+ },
+ {
+  "file": "ml-1563011874998369.webp",
+  "clue": "bollard:at",
+  "country": "SI",
+  "author": "ZigaD",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1563011874998369",
+  "shows": "Roter Reflektor unter dem schwarzen Kopf"
+ },
+ {
+  "file": "ml-415590380126415.webp",
+  "clue": "bollard:jp",
+  "country": "JP",
+  "author": "drivephotograph",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=415590380126415",
+  "shows": "Schlanker Pfosten mit rundem Reflektor an der Spitze"
+ },
+ {
+  "file": "ml-684570379321731.webp",
+  "clue": "bollard:se",
+  "country": "SE",
+  "author": "roadroid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=684570379321731",
+  "shows": "Weisser Pfosten mit grauem Reflektor, das schwarze Feld hat hier schräge Kanten"
+ },
+ {
+  "file": "ml-866226228410296.webp",
+  "clue": "bollard:se",
+  "country": "SE",
+  "author": "alexander2010",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=866226228410296",
+  "shows": "Weisser Pfosten mit grauem Reflektor, das schwarze Feld hat hier schräge Kanten"
+ },
+ {
+  "file": "ml-1070709071542604.webp",
+  "clue": "bollard:hu",
+  "country": "HR",
+  "author": "tomislavzen12",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1070709071542604",
+  "shows": "Kroatischer Pfosten mit rotem Reflektor im schwarzen Feld"
+ },
+ {
+  "file": "ml-714559589979318.webp",
+  "clue": "bollard:red-front",
+  "country": "AU",
+  "author": "skillsy",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=714559589979318",
+  "shows": "Weisser Pfosten mit rotem Reflektor, ohne schwarzes Band"
  }
 ]

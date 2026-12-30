@@ -411,7 +411,7 @@ const posts: VisualClue[] = [
 
 /* ================= Weitere Poller ================= */
 const morePosts: VisualClue[] = [
-  c("bollard", "se", "SE", "Schwarzes Feld, grauer Reflektor", "Weisser Pfosten mit schwarzem Rechteck und grauem Reflektor. Bei Kreuzungen ist der Reflektor manchmal orange.",
+  c("bollard", "se", "SE", "Schwarzes Feld, grauer Reflektor", "Weisser Pfosten mit schwarzem Feld und grauem Reflektor. Das Feld ist ein Rechteck oder hat schräge Kanten. Bei Kreuzungen ist der Reflektor manchmal orange.",
     { svg: drawBollard({ shape: "wedge", marks: [band(0.13, 0.22, INK), rect(0.17, 0.14, SOFT, 0.34)] }), also: "FI NO DE LU CH LI AT EE LV LT RU KZ BE BR IL KR UA", d: 3, u: 2, conf: "high", src: [TIPS("europe"), ...GEOM("sweden")] }),
   c("bollard", "no", "NO", "Dünn und gebogen, schräges schwarzes Feld", "Schmaler, leicht gebogener Pfosten. Der Reflektor sitzt in einem schwarzen Feld mit schrägen Kanten.",
     { svg: drawBollard({ shape: "baton", marks: [band(0.12, 0.22, INK, 0.22), rect(0.17, 0.12, SOFT, 0.4)] }), also: "SE FI DE LU CH EE LV LT RU KZ BE IL KR UA", d: 3, u: 2, src: META("NO") }),
