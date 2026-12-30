@@ -17,3 +17,9 @@ export const RETIRED = new Set([
   "plate:eu", "plate:ru", "warning-sign:white", "road-line:edge-only",
   ...["br", "us", "gt", "rw", "tn", "kg", "my"].map((x) => `bollard:${x}`),
 ]);
+
+/**
+ * Stillgelegte Merkmale der Regionen, ebenfalls reserviert.
+ * - Dreizack in Karnataka: So sieht der häufigste Mast in ganz Indien aus.
+ */
+export const RETIRED_REGIONS = new Set(["region:IN:pole:trident-ka"]);

@@ -306,7 +306,7 @@ const TWG = ["https://wiki.osgeo.org/wiki/Taiwan_Power_Company_grid"];
 /** Feld des Netzes von Taipower, 80 mal 50 Kilometer: Anteile der Kreise aus den Karten der App berechnet. */
 const TW_GRID: [letter: string, regions: string, also: string, where: string][] = [
   ["B", "TPQ TAO TPE", "KEE HSQ ILA", "im Nordwesten um Taipeh"], ["C", "TPQ ILA", "KEE TPE", "ganz im Nordosten"], ["D", "MIA HSZ", "HSQ TXG", "an der Westküste bei Hsinchu und Miaoli"], ["E", "ILA HSQ TAO MIA", "TPQ TXG HSZ HUA", "in den Bergen des Nordens"],
-  ["G", "TXG CHA NAN MIA", "YUN", "rund um Taichung"], ["H", "HUA NAN TXG", "ILA MIA", "in den Bergen bis zur Küste von Hualien"], ["J", "YUN PEN", "CYQ TNN CHA", "an der Küste von Yunlin und auf Penghu"], ["K", "NAN YUN CYQ CHA", "CYI TNN KHH", "in der Mitte des Westens"],
+  ["G", "TXG CHA NAN MIA", "YUN", "rund um Taichung"], ["H", "HUA NAN TXG", "ILA MIA", "in den Bergen bis zur Küste von Hualien"], ["J", "YUN", "CYQ TNN CHA", "an der Küste von Yunlin"], ["K", "NAN YUN CYQ CHA", "CYI TNN KHH", "in der Mitte des Westens"],
   ["L", "HUA NAN", "TTT KHH", "an der mittleren Ostküste"], ["M", "TNN CYQ", "", "an der Küste nördlich von Tainan"], ["N", "TNN KHH CYQ", "TTT CYI NAN HUA", "im Hinterland von Tainan und Kaohsiung"], ["O", "HUA TTT", "KHH NAN", "an der Ostküste zwischen Hualien und Taitung"],
   ["P", "TNN KHH", "", "an der Küste bei Tainan"], ["Q", "KHH PIF TTT TNN", "", "rund um Kaohsiung"], ["R", "TTT", "", "um Taitung"], ["T", "PIF TTT", "KHH", "im Süden von Pingtung"], ["V", "PIF", "", "an der Südspitze"],
 ];
