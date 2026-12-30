@@ -14859,5 +14859,195 @@
   "source": "https://commons.wikimedia.org/wiki/File:FOTO_55_CN_02.JPG",
   "shows": "Weisser, eckiger Stein, schwarze Linien trennen den Kilometer 2 und die Strassennummer",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ {
+  "file": "ml-132240662188593.webp",
+  "clue": "road-line:fi-mixed",
+  "country": "FI",
+  "author": "joonas",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=132240662188593",
+  "shows": "Weisse Striche in der Mitte, daneben die gelbe Sperrlinie"
+ },
+ {
+  "file": "ml-1010926262644490.webp",
+  "clue": "road-line:fi-mixed",
+  "country": "FI",
+  "author": "temykk",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1010926262644490",
+  "shows": "Gelbe Linie neben weissen Strichen, die Ränder sind weiss"
+ },
+ {
+  "file": "ml-325466582297958.webp",
+  "clue": "road-line:my-double",
+  "country": "MY",
+  "author": "zainabr",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=325466582297958",
+  "shows": "Doppelte weisse Mittellinie, am Rand Ölpalmen"
+ },
+ {
+  "file": "ml-1124890475624178.webp",
+  "clue": "road-line:my-double",
+  "country": "MY",
+  "author": "YikQin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1124890475624178",
+  "shows": "Doppelte weisse Mittellinie zwischen weissen Rändern"
+ },
+ {
+  "file": "ml-627317873017279.webp",
+  "clue": "road-line:my-double",
+  "country": "MY",
+  "author": "YikQin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=627317873017279",
+  "shows": "Doppelte weisse Mittellinie, Linksverkehr"
+ },
+ {
+  "file": "ml-1647561373041235.webp",
+  "clue": "road-line:asia-yellow",
+  "country": "TH",
+  "author": "ThailandCambodia",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1647561373041235",
+  "shows": "Gelbe Striche in der Mitte, weisse Ränder"
+ },
+ {
+  "file": "ml-2968027123439311.webp",
+  "clue": "road-line:asia-yellow",
+  "country": "KR",
+  "author": "xma",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2968027123439311",
+  "shows": "Doppelte gelbe Mittellinie, weisser Rand"
+ },
+ {
+  "file": "ml-3858898334192410.webp",
+  "clue": "road-line:ke-yellow",
+  "country": "KE",
+  "author": "jozef020",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3858898334192410",
+  "shows": "Gelber Strich in der Mitte, weisser Rand, man fährt links"
+ },
+ {
+  "file": "ml-1397301728317660.webp",
+  "clue": "road-line:ke-yellow",
+  "country": "KE",
+  "author": "cmwainaina",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1397301728317660",
+  "shows": "Durchgezogene gelbe Mitte, weisse Ränder, man fährt links"
+ },
+ {
+  "file": "ml-1022437484954740.webp",
+  "clue": "road-line:gb-studs",
+  "country": "GB",
+  "author": "locator",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1022437484954740",
+  "shows": "Ein Reflektor sitzt in der Lücke zwischen zwei Strichen"
+ },
+ {
+  "file": "ml-993942286893103.webp",
+  "clue": "road-line:gb-studs",
+  "country": "GB",
+  "author": "swinetown",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=993942286893103",
+  "shows": "Reflektoren zwischen der doppelten Mittellinie"
+ },
+ {
+  "file": "ml-778587350842378.webp",
+  "clue": "road-line:ua-bare",
+  "country": "PL",
+  "author": "masterofnoroad",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=778587350842378",
+  "shows": "Nur die Mitte ist gestrichelt, eine Randlinie fehlt"
+ },
+ {
+  "file": "ml-1370500939986293.webp",
+  "clue": "road-line:kerb-yb",
+  "country": "OM",
+  "author": "wassaf",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1370500939986293",
+  "shows": "Randsteine abwechselnd schwarz und gelb"
+ },
+ {
+  "file": "ml-320935029540664.webp",
+  "clue": "road-line:kerb-yb",
+  "country": "OM",
+  "author": "vbombaerts",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=320935029540664",
+  "shows": "Randsteine abwechselnd schwarz und gelb"
+ },
+ {
+  "file": "ml-902803110501888.webp",
+  "clue": "road-line:kerb-yb",
+  "country": "OM",
+  "author": "galilu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=902803110501888",
+  "shows": "Randsteine abwechselnd schwarz und gelb"
+ },
+ {
+  "file": "ml-1632554177378313.webp",
+  "clue": "road-line:tw-red",
+  "country": "TW",
+  "author": "irvinfly",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1632554177378313",
+  "shows": "Rote Linie am rechten Rand, in der Mitte doppelt gelb"
+ },
+ {
+  "file": "ml-1445227420307944.webp",
+  "clue": "pole:th-lamp",
+  "country": "TH",
+  "author": "ThailandCambodia",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1445227420307944",
+  "shows": "Fuss der Lampe rot und schwarz gestreift"
+ },
+ {
+  "file": "ml-888998767221493.webp",
+  "clue": "pole:th-lamp",
+  "country": "TH",
+  "author": "ThailandCambodia",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=888998767221493",
+  "shows": "Fuss der Lampe rot und schwarz gestreift"
+ },
+ {
+  "file": "ml-1052894817156040.webp",
+  "clue": "pole:th-lamp",
+  "country": "TH",
+  "author": "ThailandCambodia",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1052894817156040",
+  "shows": "Vorne eine Lampe mit rot-schwarzem Fuss, rechts eine mit schwarz-weissem"
  }
 ]
