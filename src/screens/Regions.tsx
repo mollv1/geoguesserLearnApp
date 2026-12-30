@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { RegionClue } from "../../content/region-clue";
 import { REGION_SHORT } from "../../content/region-signs";
 import { country, loadRegionShapes, REGION_COUNTRIES, regionClues, regionCountry, regionTopics } from "../data";
 import { band, cardKey, cardPercent } from "../engine/mastery";
-import { holdsIn, placeClue, regionMastery, regionScoreKey, TOPICS, type RegionTopic } from "../engine/regions";
+import { holdsIn, KINDS, ofKind, placeClue, regionMastery, regionScoreKey, TOPICS, type RegionKind, type RegionTopic } from "../engine/regions";
 import { t } from "../i18n";
 import { regionLayer, WorldMap, type Mark, type Paint } from "../map/WorldMap";
 import { BAND_COLOR } from "../ui/colors";
@@ -30,22 +30,36 @@ function TopicPicker({ topics, topic, pick }: { topics: RegionTopic[]; topic: Re
   return <div className="seg seg-wide" role="group" aria-label={t.regions.topicLabel}>{topics.map((x) => <button key={x} type="button" aria-pressed={topic === x} onClick={() => { savedTopic = x; pick(x); }}>{t.regions.topics[x]}</button>)}</div>;
 }
 
+/** Bleibt wie das Thema gewählt. Ohne Wert sind alle Merkmale dabei. */
+let savedKind: RegionKind | undefined;
+const allKinds = KINDS.filter((k) => REGION_COUNTRIES.some((c) => ofKind(regionClues(c.code), k).length));
+
+/** Unterkategorie der Merkmale, zum Beispiel nur Vorwahlen. */
+function KindPicker({ kinds, kind, pick, count }: { kinds: RegionKind[]; kind?: RegionKind; pick: (k?: RegionKind) => void; count?: (k?: RegionKind) => number }) {
+  const row = useRef<HTMLDivElement>(null);
+  // Der gewählte Knopf steht immer im sichtbaren Teil der Reihe.
+  useEffect(() => { const el = row.current, on = el?.querySelector<HTMLElement>('[aria-pressed="true"]'); if (el && on) el.scrollLeft = on.offsetLeft - el.offsetLeft - (el.clientWidth - on.offsetWidth) / 2; }, [kind]);
+  return <div ref={row} className="chips chips-kind" role="group" aria-label={t.regions.kindLabel}>{[undefined, ...kinds].map((k) => <button key={k ?? "all"} type="button" className="chip" aria-pressed={kind === k} onClick={() => { savedKind = k; pick(k); }}>{k ? t.regions.kinds[k] : t.regions.allKinds}{count && <small> {count(k)}</small>}</button>)}</div>;
+}
+
 const plain = (s: string) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 /** Länderwahl für die Regionen. */
 export function Regions() {
   const { progress, go } = useApp();
-  const [topic, setTopic] = useState(savedTopic), [find, setFind] = useState("");
+  const [topic, setTopic] = useState(savedTopic), [chosen, setKind] = useState(savedKind), [find, setFind] = useState("");
+  const kind = topic === "clues" ? chosen : undefined;
   const rows = useMemo(() => {
     const now = new Date();
-    return REGION_COUNTRIES.filter((c) => regionClues(c.code, topic).length).map((c) => ({ c, name: country(c.code).name, m: regionMastery(regionClues(c.code, topic), progress, now) })).sort((a, b) => a.name.localeCompare(b.name, "de"));
-  }, [topic, progress]);
+    return REGION_COUNTRIES.map((c) => ({ c, clues: ofKind(regionClues(c.code, topic), kind) })).filter((x) => x.clues.length).map(({ c, clues }) => ({ c, name: country(c.code).name, m: regionMastery(clues, progress, now) })).sort((a, b) => a.name.localeCompare(b.name, "de"));
+  }, [topic, kind, progress]);
   const shown = rows.filter((r) => plain(r.name).includes(plain(find.trim())));
   return (
     <main className="page regions">
       <header className="page-head page-head-plain"><h1>{t.regions.title}</h1></header>
       <div className="page-body">
         <TopicPicker topics={TOPICS} topic={topic} pick={setTopic} />
+        {topic === "clues" && <KindPicker kinds={allKinds} kind={kind} pick={setKind} />}
         <p>{t.regions.intros[topic]}</p>
         {topic === "clues" && <details className="pro"><summary>{t.regions.pro.title}</summary><ol>{t.regions.pro.steps.map(([a, b]) => <li key={a}><b>{a}</b> {b}</li>)}</ol></details>}
         {rows.length > 30 && <input className="find" type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder={t.regions.search} aria-label={t.regions.search} />}
@@ -109,23 +123,26 @@ export function PlaceFacts({ code, region }: { code: string; region: string }) {
 /** Karte eines Landes mit seinen Regionen, dazu Lernen, Quiz und alle Merkmale zum Nachschlagen. */
 export function RegionScreen({ code }: { code: string }) {
   const { progress, go, back } = useApp();
-  const layer = useRegionLayer(code), home = regionCountry(code), [topic, setTopic] = useState(() => topicFor(code)), places = topic === "places", cities = topic === "cities", clues = regionClues(code, topic);
+  const layer = useRegionLayer(code), home = regionCountry(code), [topic, setTopic] = useState(() => topicFor(code)), places = topic === "places", cities = topic === "cities", all = regionClues(code, topic);
+  const [chosen, setKind] = useState(savedKind), kinds = topic === "clues" ? KINDS.filter((k) => ofKind(all, k).length) : [];
+  // Fehlt die gewählte Unterkategorie in diesem Land, gelten alle Merkmale.
+  const kind = chosen && kinds.includes(chosen) ? chosen : undefined, clues = useMemo(() => ofKind(all, kind), [all, kind]);
   const [region, setRegion] = useState<string>();
   const [open, setOpen] = useState<string>();
-  const now = new Date(), m = regionMastery(clues, progress, now), record = progress.highscores[regionScoreKey(code, topic)]?.score;
+  const now = new Date(), m = regionMastery(clues, progress, now), record = progress.highscores[regionScoreKey(code, topic, kind)]?.score;
   const shown = clues.find((c) => c.id === open);
   const paint = useMemo(() => {
     if (shown) return cluePaint(code, shown, region ? { [region]: "#0a4fa3" } : undefined);
     const at = new Date();
     return new Map<string, Paint>(home.regions.map((r) => { const x = regionMastery(clues.filter((c) => (cities ? c.regions[0] === r.code : holdsIn(c, r.code))), progress, at); return [r.code, { fill: bandColor(x.percent, x.learned), ring: r.code === region ? "#0a4fa3" : undefined, label: topic !== "clues" && r.code === region ? r.name : undefined }]; }));
-    // clues hängt nur vom Land ab
-  }, [code, topic, shown, region, progress]);
+    // clues hängt nur von Land, Thema und Unterkategorie ab
+  }, [code, topic, clues, shown, region, progress]);
   const marks = useMemo(() => (cities ? shown ? [cityMark(shown)] : clues.filter((c) => c.regions[0] === region).map(cityMark) : undefined), [cities, clues, shown, region]);
   const cityList = cities ? clues.filter((c) => !region || c.regions[0] === region) : [];
   const byName = places ? [...home.regions].sort((a, b) => a.name.localeCompare(b.name, "de")) : [];
   const list = topic !== "clues" ? [] : region ? clues.filter((c) => holdsIn(c, region)) : clues;
   const groups = Object.entries(t.regions.categories).map(([k, name]) => ({ k, name, items: list.filter((c) => c.category === k) })).filter((g) => g.items.length);
-  const play = (mode: "learn" | "quiz") => go({ name: "region-play", code, mode, topic, run: Date.now() });
+  const play = (mode: "learn" | "quiz") => go({ name: "region-play", code, mode, topic, kind, run: Date.now() });
   return (
     <main className="home">
       {layer ? <WorldMap layer={layer} paint={paint} focus="all" onPick={(r) => { setOpen(undefined); setRegion(r === region ? undefined : r); }} marks={marks} label={t.regions.mapLabel(country(code).name)} redraw={progress.settings.theme} /> : <div className="map" />}
@@ -136,6 +153,7 @@ export function RegionScreen({ code }: { code: string }) {
           <button type="button" className="icon-btn" aria-label={t.country.close} onClick={back}>×</button>
         </div>
         <TopicPicker topics={regionTopics(code)} topic={topic} pick={(x) => { setTopic(x); setOpen(undefined); setRegion(undefined); }} />
+        {kinds.length > 1 && <KindPicker kinds={kinds} kind={kind} count={(k) => ofKind(all, k).length} pick={(k) => { setKind(k); setOpen(undefined); }} />}
         <p className="muted">{places ? t.regions.placesLearned(m.learned, m.total) : cities ? t.regions.citiesLearned(m.learned, m.total) : t.country.learned(m.learned, m.total)}{record ? ` · ${t.country.record}: ${record} ${t.country.points}` : ""}</p>
         <div className="dock-main">
           <button type="button" className="btn btn-main" onClick={() => play("learn")}>{t.country.learn}</button>

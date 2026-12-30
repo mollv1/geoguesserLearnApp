@@ -10,7 +10,7 @@ import { points } from "../src/engine/score";
 import { mistakes, planSession, practice, requeue, ROUND, scoreKey } from "../src/engine/session";
 import { newCard, retrievability, review } from "../src/engine/srs";
 import type { RegionClue } from "../content/region-clue";
-import { applyRegionAnswer, cityClue, holdsIn, isRegionCorrect, mapChoices, placeClue, planRegions, regionMastery, regionQuestion, REGION_ROUND, type City, type Region } from "../src/engine/regions";
+import { applyRegionAnswer, cityClue, holdsIn, isRegionCorrect, KINDS, mapChoices, ofKind, placeClue, planRegions, regionMastery, regionQuestion, regionScoreKey, REGION_ROUND, type City, type Region } from "../src/engine/regions";
 import { isNewer } from "../src/ui/update";
 import { validateContent } from "../scripts/validate";
 
@@ -462,6 +462,18 @@ describe("Regionen", () => {
     expect(regionMastery(own, p, later(1)).percent).toBe(100);
     p.cards[cardKey("DE", own[0]!.id)] = card([[true, 4, 16]]);
     expect(regionMastery(own, p, NOW).percent).toBeLessThan(100);
+  });
+
+  it("fragt mit einer Unterkategorie nur diese ab, im Quiz bis zur vollen Runde", () => {
+    const { clues: own, regions } = of("BR"), phones = ofKind(own, "phone");
+    expect(ofKind(own)).toEqual(own);
+    expect(KINDS.flatMap((k) => ofKind(own, k)).length).toBe(own.length);
+    for (const mode of ["learn", "quiz"] as const) {
+      const steps = planRegions(mode, phones, regions, emptyProgress(), NOW, seeded(6)), ids = steps.map((s) => (s.kind === "intro" ? s.clueId : s.question.clueId));
+      expect(ids.every((id) => phones.some((c) => c.id === id))).toBe(true);
+      if (mode === "quiz") expect(steps.length).toBe(REGION_ROUND);
+    }
+    expect(new Set([undefined, ...KINDS].map((k) => regionScoreKey("BR", "clues", k))).size).toBe(KINDS.length + 1);
   });
 
   it("verbucht Antworten, ohne die Beherrschung des Landes zu verändern", () => {

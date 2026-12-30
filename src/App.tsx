@@ -68,7 +68,7 @@ export function App() {
       {screen.name === "play" && <Play key={screen.run} config={screen.config} />}
       {screen.name === "regions" && <Regions />}
       {screen.name === "region" && <RegionScreen key={screen.code} code={screen.code} />}
-      {screen.name === "region-play" && <RegionPlay key={screen.run} code={screen.code} mode={screen.mode} topic={screen.topic} />}
+      {screen.name === "region-play" && <RegionPlay key={screen.run} code={screen.code} mode={screen.mode} topic={screen.topic} kind={screen.kind} />}
       {screen.name === "list" && <List />}
       {screen.name === "settings" && <Settings />}
       {screen.name === "formula" && <Formula />}
