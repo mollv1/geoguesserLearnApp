@@ -51,9 +51,8 @@ export function Result({ config, before, score, best, right, asked, missed }: { 
           <ul className="missed">{missed.map((m) => { const clue = clueRef(m.clueId); return (
             <li key={cardKey(m.country, m.clueId)}><ClueMedia clue={clue} alt="" small photo={pickPhoto(clue, m.country, 0)} /><span><b>{country(m.country).name}</b>{clue.title}<small>{t.result.tapped(country(m.given).name)}</small></span></li>); })}</ul>
         </>}
-        {lesson?.next && <p className="note">{t.learn.done(lesson.next)}</p>}
         <div className="dock-main">
-          <button type="button" className={missed.length ? "btn btn-alt" : "btn btn-main"} onClick={() => play(lesson?.config ?? config, true)}>{lesson ? (lesson.next ? t.learn.extra : t.home.continue) : t.result.again}</button>
+          <button type="button" className={missed.length ? "btn btn-alt" : "btn btn-main"} onClick={() => play(lesson ?? config, true)}>{lesson ? t.home.continue : t.result.again}</button>
           <button type="button" className="btn btn-alt" onClick={back}>{t.result.toMap}</button>
         </div>
       </section>

@@ -4,8 +4,9 @@ import { CATEGORIES, CLUES, COUNTRIES, country, DATA } from "../data";
 import { mistakes, nextLesson, practice } from "../engine/session";
 import { t } from "../i18n";
 import { WorldMap } from "../map/WorldMap";
-import { allMastery, BAND_COLOR, masteryPaint } from "../ui/colors";
+import { allMastery, masteryPaint } from "../ui/colors";
 import { Gear } from "../ui/Gear";
+import { Legend } from "../ui/Legend";
 import { LevelPicker } from "../ui/LevelPicker";
 import { useApp } from "../ui/state";
 import { Tabs } from "../ui/Tabs";
@@ -32,7 +33,6 @@ export function Home({ selected }: { selected?: string }) {
   const wrong = useMemo(() => mistakes(progress, inArea.map((c) => c.code), CLUES, category || undefined), [progress, area, category]);
   const cat = category || undefined, scope = area === "all" ? undefined : inArea.map((c) => c.code);
   const lesson = () => nextLesson(inArea.map((c) => c.code), DATA, progress, new Date(), Math.random, cat, scope);
-  const rest = useMemo(() => lesson().next, [progress, area, category]);
 
   return (
     <main className="home">
@@ -48,10 +48,9 @@ export function Home({ selected }: { selected?: string }) {
       </header>
       {selected && mastery.has(selected) ? <CountrySheet key={selected} country={country(selected)} category={cat} mastery={mastery.get(selected)!} /> : (
         <section className="dock">
-          <div className="legend">{Object.values(BAND_COLOR).map((c, i) => <span key={c}><i style={{ background: c }} />{t.home.legend[i]}</span>)}</div>
-          {rest && <p className="note">{t.learn.done(rest)}</p>}
+          <Legend />
           <div className="dock-main">
-            <button type="button" className="btn btn-main" disabled={!inArea.length} onClick={() => play(lesson().config)}>{rest ? t.learn.extra : t.home.continue}</button>
+            <button type="button" className="btn btn-main" disabled={!inArea.length} onClick={() => play(lesson())}>{t.home.continue}</button>
             <button type="button" className="btn btn-alt" disabled={!inArea.length} onClick={() => play({ mode: "quiz", countries: inArea.map((c) => c.code), category: cat, area: scope })}>{t.home.quiz}</button>
           </div>
           {wrong.length > 0 && <button type="button" className="btn btn-alt" onClick={() => play({ ...practice(wrong, scope), category: cat })}>{t.home.mistakes(wrong.length)}</button>}
