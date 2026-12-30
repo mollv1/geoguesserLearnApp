@@ -1,10 +1,7 @@
 import { useMemo, useState } from "react";
 import type { Category, Continent } from "../../content/types";
-import { CATEGORIES, clueRef, CLUES, COUNTRIES, country, isClue } from "../data";
-import { inLessons } from "../engine/questions";
-import { studyGroup } from "../engine/similar";
-import { mistakes, practice } from "../engine/session";
-import { isDue } from "../engine/srs";
+import { CATEGORIES, CLUES, COUNTRIES, country, DATA } from "../data";
+import { mistakes, nextLesson, practice } from "../engine/session";
 import { t } from "../i18n";
 import { WorldMap } from "../map/WorldMap";
 import { allMastery, BAND_COLOR, masteryPaint } from "../ui/colors";
@@ -32,17 +29,10 @@ export function Home({ selected }: { selected?: string }) {
   const inArea = COUNTRIES.filter((c) => (area === "all" || c.continent === area) && mastery.has(c.code) && (progress.settings.partial || c.coverage === "full"));
   const started = inArea.filter((c) => mastery.get(c.code)!.learned > 0).length;
 
-  /** Das wichtigste Land (Fälliges, dann Angefangenes, dann Neues) und dazu die Länder, die ihm am ähnlichsten sehen. */
-  const best = (): string[] => {
-    const now = new Date();
-    const due = new Map<string, number>();
-    for (const [k, c] of Object.entries(progress.cards)) if (country(k.split("|")[0]) && isDue(c.srs, now) && isClue(k.split("|")[1]) && inLessons(clueRef(k.split("|")[1]), k.split("|")[0], CLUES)) { const code = k.split("|")[0]; due.set(code, (due.get(code) ?? 0) + 1); }
-    const start = ["CH", "DE", "FR", "IT", "ES", "PL", "JP", "BR", "US", "AU"];
-    const rank = (code: string) => { const m = mastery.get(code)!; return (due.get(code) ?? 0) * 20 + (m.learned && m.learned < m.total ? 60 - m.percent / 2 : 0) + (start.includes(code) ? 25 : 0) + Math.min(12, m.total); };
-    return studyGroup(inArea, rank, CLUES);
-  };
   const wrong = useMemo(() => mistakes(progress, inArea.map((c) => c.code), CLUES, category || undefined), [progress, area, category]);
   const cat = category || undefined, scope = area === "all" ? undefined : inArea.map((c) => c.code);
+  const lesson = () => nextLesson(inArea.map((c) => c.code), DATA, progress, new Date(), Math.random, cat, scope);
+  const rest = useMemo(() => lesson().next, [progress, area, category]);
 
   return (
     <main className="home">
@@ -59,8 +49,9 @@ export function Home({ selected }: { selected?: string }) {
       {selected && mastery.has(selected) ? <CountrySheet key={selected} country={country(selected)} category={cat} mastery={mastery.get(selected)!} /> : (
         <section className="dock">
           <div className="legend">{Object.values(BAND_COLOR).map((c, i) => <span key={c}><i style={{ background: c }} />{t.home.legend[i]}</span>)}</div>
+          {rest && <p className="note">{t.learn.done(rest)}</p>}
           <div className="dock-main">
-            <button type="button" className="btn btn-main" disabled={!inArea.length} onClick={() => play({ mode: "learn", countries: best(), category: cat, area: scope })}>{t.home.continue}</button>
+            <button type="button" className="btn btn-main" disabled={!inArea.length} onClick={() => play(lesson().config)}>{rest ? t.learn.extra : t.home.continue}</button>
             <button type="button" className="btn btn-alt" disabled={!inArea.length} onClick={() => play({ mode: "quiz", countries: inArea.map((c) => c.code), category: cat, area: scope })}>{t.home.quiz}</button>
           </div>
           {wrong.length > 0 && <button type="button" className="btn btn-alt" onClick={() => play({ ...practice(wrong, scope), category: cat })}>{t.home.mistakes(wrong.length)}</button>}

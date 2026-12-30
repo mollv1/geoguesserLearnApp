@@ -1,6 +1,6 @@
 import type { ClueRef, Level, Question } from "./questions";
-import { cardKey } from "./mastery";
-import { newCard, review, type SrsCard } from "./srs";
+import { cardKey, WEIGHTS } from "./mastery";
+import { isDue, newCard, review, type SrsCard } from "./srs";
 
 export type CardState = { srs: SrsCard; history: { ok: boolean; level: Level; options: number }[] };
 export type Settings = { theme: "system" | "light" | "dark"; sound: boolean; vibration: boolean; percentages: boolean; updateCheck: boolean; partial: boolean; level: 0 | Level };
@@ -40,6 +40,19 @@ export function resetProgress(p: Progress, all: boolean): Progress {
   const { moved, ...rest } = p, keep = !all && moved !== undefined && moved !== p.settings.level;
   return { ...rest, ...levelState({}), others: all ? {} : p.others, ...(keep && { moved }) };
 }
+
+/** Wiederholen: fällig oder zuletzt falsch. Was sitzt, bleibt bis zu seinem Termin in Ruhe. */
+export const isRepeat = (card: CardState | undefined, now: Date): boolean => !!card && (isDue(card.srs, now) || card.history.at(-1)?.ok === false);
+/** Noch zu festigen: Volle Punkte gibt es erst nach 4 Antworten und mit einer richtigen auf der Zielstufe. */
+export const isLoose = (card: CardState | undefined, now: Date, goal: Level): boolean =>
+  !!card && !isRepeat(card, now) && (card.history.length < WEIGHTS.evidenceAnswers || !card.history.some((h) => h.ok && h.level >= goal));
+/** Gibt es hier etwas zu lernen: neu, zu wiederholen oder zu festigen? */
+export const isOpen = (card: CardState | undefined, now: Date, goal: Level): boolean => !card || isRepeat(card, now) || isLoose(card, now, goal);
+/** Wann die nächste dieser Karten fällig ist. */
+export const nextDue = (cards: (CardState | undefined)[]): Date | null => {
+  const at = cards.flatMap((c) => (c ? [c.srs.dueAt] : [])).sort()[0];
+  return at ? new Date(at) : null;
+};
 
 const HISTORY = 8;
 const push = (card: CardState, entry: CardState["history"][number]): CardState["history"] => [...card.history, entry].slice(-HISTORY);

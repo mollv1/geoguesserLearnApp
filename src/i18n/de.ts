@@ -13,6 +13,10 @@ export const de = {
     mapLabel: "Weltkarte. Tippe auf ein Land. Alle Länder findest du auch in der Länderliste.", summary: (a: number, b: number) => `${a} von ${b} Ländern begonnen`,
     legend: ["neu", "ab 0 %", "ab 20 %", "ab 40 %", "ab 60 %", "ab 80 %", "gemeistert"], zoomIn: "Vergrössern", zoomOut: "Verkleinern",
   },
+  learn: {
+    extra: "Trotzdem üben",
+    done: (at: Date) => { const h = (at.getTime() - Date.now()) / 3_600_000, d = Math.round(h / 24); return `Alles gelernt, im Moment ist nichts zu wiederholen. Das Nächste ist ${h < 1 ? "in weniger als einer Stunde" : h < 24 ? `in ${Math.ceil(h)} Stunden` : d <= 1 ? "in einem Tag" : `in ${d} Tagen`} dran.`; },
+  },
   country: {
     learn: "Lernen", quiz: "Quiz", weakest: "Schwächstes Merkmal", confusion: "Oft verwechselt mit", none: "noch nichts", record: "Rekord", learned: (a: number, b: number) => `${a} von ${b} Merkmalen gelernt`,
     partial: "Street View gibt es hier nur an einzelnen Orten.", clues: "Merkmale", close: "Schliessen", points: "Punkte", where: "Lernen und Quiz startest du auf der Karte für die ganze Welt oder einen Kontinent.", tell: "So unterscheidest du sie", fading: "Schon länger nicht geübt. Eine kurze Runde frischt es auf.",
