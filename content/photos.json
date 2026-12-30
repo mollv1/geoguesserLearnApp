@@ -14839,5 +14839,25 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1298249335103959",
   "shows": "Roter Pfeil auf Weiss am Strassenrand"
+ },
+ {
+  "file": "wm-stone-lk1.webp",
+  "clue": "milestone:lk",
+  "country": "LK",
+  "author": "Adbar",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Marker_on_Highway_B147_in_Sri_Lanka.JPG",
+  "shows": "Hoher weisser Stein mit dunklem Fuss, die Nummer B147 steht gelb in einem dunklen, vertieften Feld",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ {
+  "file": "wm-stone-co1.webp",
+  "clue": "milestone:co-white",
+  "country": "CO",
+  "author": "Nemequene",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:FOTO_55_CN_02.JPG",
+  "shows": "Weisser, eckiger Stein, schwarze Linien trennen den Kilometer 2 und die Strassennummer",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
  }
 ]

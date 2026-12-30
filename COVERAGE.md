@@ -2,7 +2,7 @@
 
 Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdeckung laut [Wikipedia](https://en.wikipedia.org/wiki/Google_Street_View_coverage).
 
-- 104 Länder, 522 Merkmale in 18 Kategorien
+- 104 Länder, 523 Merkmale in 18 Kategorien
 - «Grund» umfasst Internet-Endung, Fahrseite und Sonnenstand. Die Spalte «Strasse» zählt alles andere.
 - Merkmale für Regionen innerhalb eines Landes stehen in `content/regions.ts` und sind hier nicht mitgezählt.
 
@@ -74,7 +74,7 @@ Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdec
 | Katar | voll | 8 | 6 | 10 | Flache Wüste, sandfarbene Mauern; T-förmiger Mast mit kleinem Querträger darunter; Weisser Pick-up unter dir; Arabische Schrift; Schmal und weiss mit rotem Kopf; «WOQOD» |
 | Singapur | voll | 6 | 4 | 17 | Tropisch, makellos sauber, Hochhäuser; Zwei gelbe Linien am Rand; Randsteine schwarz und weiss bemalt; Dicker Betonpfosten, gelb-schwarz gestreift |
 | Südkorea | voll | 8 | 6 | 37 | Kreise in der Schrift, Wohntürme, gelbe Mittellinie; Schräges schwarzes Feld, grosser runder Reflektor; Rotes Dreieck, gelb gefüllt; Gelbe Mitte, weisse Ränder in Asien; Gelb-schwarze Streifen, nicht bis zum Boden; Koreanische Schrift |
-| Sri Lanka | voll | 11 | 9 | 25 | Runde Schrift neben eckiger, gepflegte Strassen; Kurz und breit, schwarzer Fuss; Alles weiss in Asien; Schilderpfosten schwarz-weiss gestreift; Grosse Löcher in der unteren Hälfte; Blau, weiss und rot vorne am Auto; Kamera auffallend tief; Singhalesische Schrift; Hoher weisser Stein mit gelbem Feld unten |
+| Sri Lanka | voll | 11 | 9 | 26 | Runde Schrift neben eckiger, gepflegte Strassen; Kurz und breit, schwarzer Fuss; Alles weiss in Asien; Schilderpfosten schwarz-weiss gestreift; Grosse Löcher in der unteren Hälfte; Blau, weiss und rot vorne am Auto; Kamera auffallend tief; Singhalesische Schrift; Hoher weisser Stein, Strassennummer gelb in einem vertieften Feld |
 | Taiwan | voll | 10 | 8 | 55 | Dichte chinesische Schriftzeichen, Roller, rote Randlinien; Grüne Strassenschilder mit chinesischen Zeichen; Mehrere runde Reflektoren auf Schwarz; Schwarze Pfeile auf Gelb; Doppelte gelbe Mittellinie; Rote Randlinie; Gelb-schwarze Streifen bis zum Boden; Traditionelle chinesische Zeichen |
 | Thailand | voll | 10 | 8 | 23 | Breite Strassen, Kabelgewirr, Betonmasten; Eckig, schwarz-weiss gestreift; Gelbe Mitte, weisse Ränder in Asien; Weisser Schilderpfosten mit schwarzem Fuss; Eckiger Beton mit Reihe winziger Löcher; Thailändische Schrift; Weisser, eckiger Stein mit Schrift auf mehreren Seiten; Strassenlampe mit gestreiftem Fuss |
 | Türkei | voll | 8 | 6 | 27 | Türkische Sonderzeichen, trockene Hügel, Wohnblocks; Schlicht weiss, roter Reflektor vorne; Rote Pfeile auf Weiss; DUR; Metallmast mit grossen Löchern; Türkische Zeichen |
@@ -105,7 +105,7 @@ Automatisch erzeugt mit `npm run content`. Stand der Prüfung: 2026-12-27. Abdec
 | Bolivien | voll | 9 | 7 | 65 | Rote Backsteinhäuser im Hochland; PARE; Eine gelbe Mitte, weisse Ränder in Lateinamerika; Schilder auf Holzpfosten; Weisses Heck mit rotem Bremslicht; Spanische Zeichen; Sehr krummer Holzmast |
 | Brasilien | voll | 9 | 7 | 91 | Portugiesisch, rote Erde, schwarze Schildrückseiten; Gelbe Pfeile auf Schwarz; PARE; Doppelte gelbe Mittellinie; Unten Leiter, oben kleine Löcher; Kurze, dicke Antenne; Portugiesische Zeichen |
 | Chile | voll | 11 | 8 | 86 | Weisse Mittellinien, Anden im Osten; Gelb-oranger Reflektor vorne; Schwarze Pfeile auf Gelb; PARE; Alles weiss in Südamerika; Viereckig mit langer Rille; Weisses Heck mit rotem Bremslicht; Spanische Zeichen |
-| Kolumbien | voll | 11 | 9 | 73 | Gelbe Kennzeichen, Kreuz auf der Schildrückseite; Metallkreuz auf der Rückseite der Schilder; Ganz gelb, ohne Streifen; PARE; Eine gelbe Mitte, weisse Ränder in Lateinamerika; Achteckiger Betonmast; Kurze, dicke Antenne; Spanische Zeichen; Hoch und grün, oben steht «PR» |
+| Kolumbien | voll | 12 | 10 | 75 | Gelbe Kennzeichen, Kreuz auf der Schildrückseite; Metallkreuz auf der Rückseite der Schilder; Ganz gelb, ohne Streifen; PARE; Eine gelbe Mitte, weisse Ränder in Lateinamerika; Achteckiger Betonmast; Kurze, dicke Antenne; Spanische Zeichen; Hoch und grün, oben steht «PR»; Weisser, eckiger Stein mit schwarzen Linien |
 | Ecuador | voll | 9 | 7 | 69 | Sehr grün, Vulkane, gelbe Mittellinien; Rund, unter dem Kopf rot; PARE; Eine gelbe Mitte, weisse Ränder in Lateinamerika; Rund mit vielen kleinen Stufen; Kurze, dicke Antenne; Spanische Zeichen |
 | Paraguay | voll | 7 | 5 | 69 | Rote Erde und kleine Wahltafeln; PARE; Eine gelbe Mitte, weisse Ränder in Lateinamerika; Unten Leiter, oben kleine Löcher; Spanische Zeichen |
 | Peru | voll | 12 | 10 | 78 | Wüste an der Küste, unfertige Backsteinhäuser; Betonkeil in Rot oder Gelb; Weisser Pfosten mit gelbem Kopf; PARE; Eine gelbe Mitte, weisse Ränder in Lateinamerika; Schilderpfosten schwarz-weiss gestreift; Weisses Heck mit rotem Bremslicht; Spanische Zeichen; Betonpfosten in Schwarz und Weiss; Schilderpfosten in einem Betonklotz |
