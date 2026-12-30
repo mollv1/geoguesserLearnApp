@@ -14560,5 +14560,304 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=714559589979318",
   "shows": "Weisser Pfosten mit rotem Reflektor, ohne schwarzes Band"
+ },
+ {
+  "file": "wm-stone-ro1.webp",
+  "clue": "milestone:ro",
+  "country": "RO",
+  "author": "AleXXw",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Drum_na%C8%9Bional_39.jpg",
+  "shows": "Weisser Stein neben der Strasse, oben und unten rot",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ {
+  "file": "wm-stone-ro2.webp",
+  "clue": "milestone:ro",
+  "country": "RO",
+  "author": "Draceane",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pasul_T%C4%83rt%C4%83r%C4%83u,_20210827_160007.jpg",
+  "shows": "Roter Kopf mit Nummer 67 und roter Fuss",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ {
+  "file": "wm-stone-ro3.webp",
+  "clue": "milestone:ro",
+  "country": "RO",
+  "author": "Pudelek (Marcin Szala)",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Milestone_in_Sighi%C5%9Foara.JPG",
+  "shows": "Roter Kopf mit Nummer 115 und roter Fuss",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ {
+  "file": "wm-stone-ro4.webp",
+  "clue": "milestone:ro",
+  "country": "RO",
+  "author": "Draceane",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Calan,_20210830_102723.jpg",
+  "shows": "Hier die blaue Ausführung, sie steht auf einem weissen Sockel",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ {
+  "file": "wm-stone-kh1.webp",
+  "clue": "milestone:red-top",
+  "country": "KH",
+  "author": "Wikirictor",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mile_stone_Sihanoukville.jpg",
+  "shows": "Roter Kopf mit Kilometer 209, der Rest ist weiss",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ {
+  "file": "wm-stone-mg1.webp",
+  "clue": "milestone:red-top",
+  "country": "MG",
+  "author": "Bernard Gagnon",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Borne_routi%C3%A8re_Madagascar.jpg",
+  "shows": "Roter Kopf mit der Strassennummer N7",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ {
+  "file": "wm-stone-mg3.webp",
+  "clue": "milestone:red-top",
+  "country": "MG",
+  "author": "Smiley.toerist",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:RN7_milestone_in_Madagascar.JPG",
+  "shows": "Verblasster roter Kopf mit der Strassennummer N7",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ {
+  "file": "wm-stone-mg4.webp",
+  "clue": "milestone:red-top",
+  "country": "MG",
+  "author": "Z thomas",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Meilenstein_baobaballee_2019-10-06_2.jpg",
+  "shows": "Roter Kopf mit der Strassennummer T8, darunter Orte mit Kilometern",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ {
+  "file": "wm-stone-in7.webp",
+  "clue": "milestone:in",
+  "country": "IN",
+  "author": "Alfrieak",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Distance_stone.jpg",
+  "shows": "Gelber Kopf mit der Nummer 316: eine Nationalstrasse",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ {
+  "file": "wm-stone-in4.webp",
+  "clue": "milestone:in",
+  "country": "IN",
+  "author": "Maskaravivek",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Shirdi_milestone.jpg",
+  "shows": "Grüner Kopf, der Stein steht am Randstein",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ {
+  "file": "wm-stone-bt1.webp",
+  "clue": "milestone:in",
+  "country": "BT",
+  "author": "Bernard Gagnon",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chuzom_milestone,_Bhutan.jpg",
+  "shows": "Gelber Kopf mit der Strassennummer AH-48, darunter zwei Schriften",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ {
+  "file": "wm-stone-fr1.webp",
+  "clue": "milestone:fr",
+  "country": "FR",
+  "author": "Vinckie",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Wavborne.jpg",
+  "shows": "Alter Stein mit abgenutztem gelbem Kopf",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ {
+  "file": "wm-stone-fr2.webp",
+  "clue": "milestone:fr",
+  "country": "FR",
+  "author": "Téplileur",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Borne_kilom%C3%A9trique_sur_la_d%C3%A9partementale_D28.jpg",
+  "shows": "Gelber Kopf mit der Nummer D 28, der Stein ist niedrig und rund",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ {
+  "file": "wm-stone-fr4.webp",
+  "clue": "milestone:fr",
+  "country": "FR",
+  "author": "GerritR",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kilometerstein_mit_H%C3%B6henangabe_auf_der_Causse_M%C3%A9jean_bei_Meyrueis.jpg",
+  "shows": "Gelber Kopf im hohen Gras, auf der Seite der Kilometer 6",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ {
+  "file": "wm-stone-th5.webp",
+  "clue": "milestone:th",
+  "country": "TH",
+  "author": "Love Krittaya",
+  "license": "Gemeinfrei",
+  "source": "https://commons.wikimedia.org/wiki/File:%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81%E0%B8%81%E0%B8%B4%E0%B9%82%E0%B8%A5%E0%B9%80%E0%B8%A1%E0%B8%95%E0%B8%A3.jpg",
+  "shows": "Weisser, eckiger Stein auf einem hellen Sockel, beschriftet auf zwei sichtbaren Seiten"
+ },
+ {
+  "file": "wm-stone-my4.webp",
+  "clue": "milestone:my",
+  "country": "MY",
+  "author": "SNN95",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jalan_Broga_B34_kilometric_point.jpg",
+  "shows": "Blaue Felder mit Orten und Kilometern, oben das gelbe Sechseck",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ {
+  "file": "wm-stone-my5.webp",
+  "clue": "milestone:my",
+  "country": "MY",
+  "author": "Taufik",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sandakan_19km_milestone_20250615_162707.jpg",
+  "shows": "Schräger Kopf, gelbes Sechseck und blaue Felder, der Stein ist verwittert",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ {
+  "file": "wm-stone-pt1.webp",
+  "clue": "milestone:pt",
+  "country": "PT",
+  "author": "Jsobral",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Marco_EN114.jpg",
+  "shows": "Schwarze Linien trennen die Nummer N 114 und den Kilometer 86",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ {
+  "file": "wm-stone-pt2.webp",
+  "clue": "milestone:pt",
+  "country": "PT",
+  "author": "Joseolgon",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:EN2_Vila_Pouca_de_Aguiar_(2).jpg",
+  "shows": "Schwarze Linien über und unter der Nummer N 2, die Seite ist schwarz bemalt",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ {
+  "file": "wm-stone-pt3.webp",
+  "clue": "milestone:pt",
+  "country": "PT",
+  "author": "Joseolgon",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:EN101.jpg",
+  "shows": "Weisser Stein mit schwarzer Schrift und Linie, dieser hat einen gelben Fuss",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ {
+  "file": "wm-stone-pt4.webp",
+  "clue": "milestone:pt",
+  "country": "PT",
+  "author": "Kolforn",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2017-11-30_Roadside_stone,_N395_road,_Purgat%C3%B3rio,_Paderne.JPG",
+  "shows": "Weisser Stein mit schwarzer Schrift, der Fuss ist schwarz",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ {
+  "file": "wm-stone-id1.webp",
+  "clue": "milestone:id",
+  "country": "ID",
+  "author": "っ",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kilometer_stone_of_Bali_200507.jpg",
+  "shows": "Verblasster gelber Stein, die Kante zeigt nach vorne und oben ist das Feld mit der 47 ausgeschnitten",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ {
+  "file": "wm-stone-id2.webp",
+  "clue": "milestone:id",
+  "country": "ID",
+  "author": "Devitapra",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sarinagen,_Cipongkor,_West_Bandung_Regency,_West_Java,_Indonesia_-_panoramio.jpg",
+  "shows": "Dieser Stein ist rot, schwarz und weiss, die Kante zeigt nach vorne",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ {
+  "file": "ml-1017911201256512.webp",
+  "clue": "sign:nz-shield",
+  "country": "NZ",
+  "author": "ralley",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1017911201256512",
+  "shows": "Rotes Wappen mit weisser Nummer auf grünem Wegweiser"
+ },
+ {
+  "file": "ml-214404596843302.webp",
+  "clue": "sign:my-hex",
+  "country": "MY",
+  "author": "roadroid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=214404596843302",
+  "shows": "Zwei gelbe Sechsecke mit schwarzer Nummer auf dem Wegweiser"
+ },
+ {
+  "file": "ml-570094372303265.webp",
+  "clue": "sign:green-road",
+  "country": "PL",
+  "author": "misi3k",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=570094372303265",
+  "shows": "Grüner Wegweiser mit weissem Rand an einer normalen Strasse"
+ },
+ {
+  "file": "ml-207776848134545.webp",
+  "clue": "sign:co-cross",
+  "country": "CO",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=207776848134545",
+  "shows": "Schild von hinten, die hellen Metallstreben bilden ein Kreuz"
+ },
+ {
+  "file": "ml-1298249335103959.webp",
+  "clue": "chevron:red-white",
+  "country": "RO",
+  "author": "doriel",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1298249335103959",
+  "shows": "Roter Pfeil auf Weiss am Strassenrand"
+ },
+ {
+  "file": "wm-stone-lk1.webp",
+  "clue": "milestone:lk",
+  "country": "LK",
+  "author": "Adbar",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Marker_on_Highway_B147_in_Sri_Lanka.JPG",
+  "shows": "Hoher weisser Stein mit dunklem Fuss, die Nummer B147 steht gelb in einem dunklen, vertieften Feld",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ {
+  "file": "wm-stone-co1.webp",
+  "clue": "milestone:co-white",
+  "country": "CO",
+  "author": "Nemequene",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:FOTO_55_CN_02.JPG",
+  "shows": "Weisser, eckiger Stein, schwarze Linien trennen den Kilometer 2 und die Strassennummer",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
  }
 ]
