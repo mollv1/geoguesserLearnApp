@@ -11,7 +11,7 @@ import { RegionPlay } from "./screens/RegionPlay";
 import { RegionScreen, Regions } from "./screens/Regions";
 import { Credits, Formula, Settings } from "./screens/Settings";
 import { load, save } from "./storage/storage";
-import { AppContext, type Screen } from "./ui/state";
+import { AppContext, isOverlay, type Screen } from "./ui/state";
 import { isApple, isInstalled } from "./ui/webapp";
 import { newerVersion, RELEASES } from "./ui/update";
 
@@ -22,6 +22,8 @@ const HINT = "metamap-install-hint";
 export function App() {
   const [progress, setProgress] = useState<Progress | null>(null);
   const [screen, setScreen] = useState<Screen>(HOME);
+  const [base, setBase] = useState<Screen>(HOME);
+  const [epoch, setEpoch] = useState(0);
   const [failed, setFailed] = useState(false);
   const [update, setUpdate] = useState<string | null>(null);
   const [hint, setHint] = useState(() => !native && isApple && !isInstalled() && !localStorage.getItem(HINT));
@@ -30,14 +32,16 @@ export function App() {
 
   useEffect(() => { void load().then((p) => { current.current = p; setProgress(p); if (native && p.settings.updateCheck) void newerVersion().then(setUpdate); }); }, []);
 
+  const show = useCallback((s: Screen) => { setScreen(s); if (!isOverlay(s)) setBase(s); }, []);
+
   // Jede Ansicht ist ein Eintrag im Verlauf. So funktionieren Zurück-Taste und Zurück-Geste überall gleich.
   useEffect(() => {
     history.replaceState(HOME, "");
-    const pop = (e: PopStateEvent) => setScreen((e.state as Screen | null) ?? HOME);
+    const pop = (e: PopStateEvent) => show((e.state as Screen | null) ?? HOME);
     addEventListener("popstate", pop);
     const sub = native ? Native.addListener("backButton", ({ canGoBack }) => { if (canGoBack && (history.state as Screen).name !== "home") history.back(); else void Native.exitApp(); }) : null;
     return () => { removeEventListener("popstate", pop); void sub?.then((s) => s.remove()); };
-  }, []);
+  }, [show]);
 
   const theme = progress?.settings.theme ?? "system";
   useEffect(() => {
@@ -51,28 +55,31 @@ export function App() {
     return () => dark.removeEventListener("change", apply);
   }, [theme]);
 
-  const change = useCallback((fn: (p: Progress) => Progress) => {
+  const change = useCallback((fn: (p: Progress) => Progress, restart?: boolean) => {
     if (!current.current) return;
     current.current = fn(current.current);
     setProgress(current.current);
+    if (restart) setEpoch((n) => n + 1);
     save(current.current).then(() => setFailed(false), () => setFailed(true));
   }, []);
-  const go = useCallback((s: Screen, replace?: boolean) => { if (replace) history.replaceState(s, ""); else history.pushState(s, ""); setScreen(s); }, []);
+  const go = useCallback((s: Screen, replace?: boolean) => { if (replace) history.replaceState(s, ""); else history.pushState(s, ""); show(s); }, [show]);
   const back = useCallback(() => history.back(), []);
   const play = useCallback((config: SessionConfig, replace?: boolean) => go({ name: "play", config, run: Date.now() }, replace), [go]);
 
   if (!progress) return null;
   return (
-    <AppContext value={{ progress, update: change, go, back, play }}>
-      {(screen.name === "home" || screen.name === "country") && <Home selected={screen.name === "country" ? screen.code : undefined} />}
-      {screen.name === "play" && <Play key={screen.run} config={screen.config} />}
-      {screen.name === "regions" && <Regions />}
-      {screen.name === "region" && <RegionScreen key={screen.code} code={screen.code} />}
-      {screen.name === "region-play" && <RegionPlay key={screen.run} code={screen.code} mode={screen.mode} topic={screen.topic} kind={screen.kind} />}
-      {screen.name === "list" && <List />}
-      {screen.name === "settings" && <Settings />}
-      {screen.name === "formula" && <Formula />}
-      {screen.name === "credits" && <Credits />}
+    <AppContext value={{ progress, screen, update: change, go, back, play, inRound: base.name === "play" || base.name === "region-play" }}>
+      <div className="under" inert={isOverlay(screen)}>
+        {(base.name === "home" || base.name === "country") && <Home selected={base.name === "country" ? base.code : undefined} />}
+        {base.name === "play" && <Play key={`${base.run}-${epoch}`} config={base.config} />}
+        {base.name === "regions" && <Regions />}
+        {base.name === "region" && <RegionScreen key={base.code} code={base.code} />}
+        {base.name === "region-play" && <RegionPlay key={`${base.run}-${epoch}`} code={base.code} mode={base.mode} topic={base.topic} kind={base.kind} />}
+        {base.name === "list" && <List />}
+      </div>
+      {screen.name === "settings" && <div className="over"><Settings /></div>}
+      {screen.name === "formula" && <div className="over"><Formula /></div>}
+      {screen.name === "credits" && <div className="over"><Credits /></div>}
       {failed && <p className="toast" role="alert">{t.settings.saveFail}</p>}
       {update && screen.name === "home" && <div className="toast" role="status"><span>{t.update.available(update)}</span><a href={RELEASES} target="_blank" rel="noreferrer">{t.update.open}</a><button type="button" className="link" onClick={() => setUpdate(null)}>{t.update.later}</button></div>}
       {hint && screen.name === "home" && <div className="toast" role="status"><span>{t.webapp.install}</span><button type="button" className="link" onClick={() => { closeHint(); go({ name: "settings" }); }}>{t.webapp.how}</button><button type="button" className="link" onClick={closeHint}>{t.webapp.later}</button></div>}

@@ -8,6 +8,7 @@ import { isDue } from "../engine/srs";
 import { t } from "../i18n";
 import { WorldMap } from "../map/WorldMap";
 import { allMastery, BAND_COLOR, masteryPaint } from "../ui/colors";
+import { Gear } from "../ui/Gear";
 import { LevelPicker } from "../ui/LevelPicker";
 import { useApp } from "../ui/state";
 import { Tabs } from "../ui/Tabs";
@@ -50,10 +51,10 @@ export function Home({ selected }: { selected?: string }) {
         <div className="chips" role="group">
           {CONTINENTS.map((c) => <button key={c} type="button" className="chip" aria-pressed={area === c} onClick={() => setArea(c)}>{t.continents[c]}</button>)}
         </div>
-        <select className="select" aria-label={t.home.categoryLabel} value={category} onChange={(e) => setCategory(e.target.value as Category | "")}>
+        <div className="home-row"><select className="select" aria-label={t.home.categoryLabel} value={category} onChange={(e) => setCategory(e.target.value as Category | "")}>
           <option value="">{t.home.allCategories}</option>
           {CATEGORIES.map((c) => <option key={c} value={c}>{t.categories[c]}</option>)}
-        </select>
+        </select>{!selected && <Gear />}</div>
       </header>
       {selected && mastery.has(selected) ? <CountrySheet key={selected} country={country(selected)} category={cat} mastery={mastery.get(selected)!} /> : (
         <section className="dock">
@@ -67,7 +68,6 @@ export function Home({ selected }: { selected?: string }) {
           <div className="dock-foot">
             <span>{t.home.summary(started, inArea.length)}</span>
             <button type="button" className="link" onClick={() => go({ name: "list" })}>{t.home.list}</button>
-            <button type="button" className="link" onClick={() => go({ name: "settings" })}>{t.home.settings}</button>
           </div>
           <Tabs active="home" />
         </section>

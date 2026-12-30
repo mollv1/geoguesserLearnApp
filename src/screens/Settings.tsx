@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { COVERAGE_SOURCE, PHOTOS, VERSION } from "../data";
-import { emptyProgress, ImportError, parseProgress, type Settings as S } from "../engine/progress";
+import { ImportError, parseProgress, resetProgress, type Settings as S } from "../engine/progress";
 import { t } from "../i18n";
 import { exportProgress } from "../storage/storage";
 import { PhotoCredit } from "../ui/ClueMedia";
@@ -41,7 +41,7 @@ function WebApp() {
 }
 
 export function Settings() {
-  const { progress, update, go } = useApp();
+  const { progress, update, go, inRound } = useApp();
   const s = progress.settings, x = t.settings;
   const set = (part: Partial<S>) => update((p) => ({ ...p, settings: { ...p.settings, ...part } }));
   const file = useRef<HTMLInputElement>(null);
@@ -49,14 +49,14 @@ export function Settings() {
   const [ask, setAsk] = useState(false);
   const read = async (f: File | undefined) => {
     if (!f) return;
-    try { const p = parseProgress(await f.text()); update(() => p); setMsg(x.imported); }
+    try { const p = parseProgress(await f.text()); update(() => p, true); setMsg(x.imported); }
     catch (e) { setMsg(e instanceof ImportError ? x.importFail[e.message as keyof typeof x.importFail] : x.importFail.other); }
   };
   return (
     <Page title={x.title}>
       <section>
         <div className="setting"><span>{x.theme}</span><div className="seg">{(["system", "light", "dark"] as const).map((v) => <button key={v} type="button" aria-pressed={s.theme === v} onClick={() => set({ theme: v })}>{x.themes[v]}</button>)}</div></div>
-        <div className="setting setting-wide"><span>{x.level}</span><LevelPicker /></div>
+        <div className="setting setting-wide"><span>{x.level}</span><LevelPicker /><p className="muted">{t.levels.own}{inRound && ` ${t.levels.restarts}`}</p>{progress.moved !== undefined && <p className="muted">{t.levels.moved(progress.moved)}</p>}</div>
         <Toggle label={x.sound} value={s.sound} set={(sound) => set({ sound })} />
         {canVibrate && <Toggle label={x.vibration} value={s.vibration} set={(vibration) => set({ vibration })} />}
         <Toggle label={x.percentages} hint={x.percentagesHint} value={s.percentages} set={(percentages) => set({ percentages })} />
@@ -72,7 +72,7 @@ export function Settings() {
           <button type="button" className="btn btn-alt" onClick={() => file.current?.click()}>{x.import}</button>
           <button type="button" className="btn btn-alt" onClick={() => setAsk(true)}>{x.reset}</button>
         </div>
-        {ask && <div className="note"><p>{x.resetConfirm}</p><div className="row-btns"><button type="button" className="btn btn-danger" onClick={() => { update((p) => ({ ...emptyProgress(), settings: p.settings })); setAsk(false); }}>{x.reset}</button><button type="button" className="btn btn-alt" onClick={() => setAsk(false)}>{x.cancel}</button></div></div>}
+        {ask && <div className="note"><p>{x.resetConfirm}</p><div className="row-btns">{([false, true] as const).map((all) => <button key={String(all)} type="button" className="btn btn-danger" onClick={() => { update((p) => resetProgress(p, all), true); setAsk(false); }}>{all ? x.resetAll : x.resetLevel(t.levels.names[s.level])}</button>)}<button type="button" className="btn btn-alt" onClick={() => setAsk(false)}>{x.cancel}</button></div></div>}
         <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => { void read(e.target.files?.[0]); e.target.value = ""; }} />
         <p role="status">{msg}</p>
       </section>

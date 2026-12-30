@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { Clue, Country } from "../content/types";
 import { studyGroup } from "../src/engine/similar";
 import { accuracy, autoLevel, band, cardKey, cardMastery, countryMastery } from "../src/engine/mastery";
-import { applyAnswer, emptyProgress, ImportError, parseProgress, topConfusion, type CardState } from "../src/engine/progress";
+import { applyAnswer, emptyProgress, ImportError, parseProgress, resetProgress, switchLevel, topConfusion, type CardState } from "../src/engine/progress";
 import { appliesTo, buildQuestion, categoryIndex, isCorrect, isSafeDistractor, photosFrom, type ClueRef, type Level, type Question } from "../src/engine/questions";
 import { points } from "../src/engine/score";
 import { mistakes, planSession, practice, requeue, ROUND, scoreKey } from "../src/engine/session";
@@ -226,6 +226,39 @@ describe("Runde", () => {
   });
 });
 
+describe("Fortschritt pro Stufe", () => {
+  const answer = (p: ReturnType<typeof emptyProgress>, level: Level) => applyAnswer(p, { clueId: "tld:.jp", country: "JP", level, options: ["JP", "KR", "CN", "TH"], answer: "JP", shot: 0 }, "JP", true, false, clues, NOW);
+  it("trennt Karten und Rekorde und verliert beim Wechseln nichts", () => {
+    const easy = answer(switchLevel(emptyProgress(), 1), 1); easy.highscores = { x: { score: 5, date: "" } };
+    const pro = switchLevel(easy, 4);
+    expect([pro.cards, pro.highscores, pro.settings.level]).toEqual([{}, {}, 4]);
+    const both = answer(pro, 4), back = switchLevel(both, 1);
+    expect([back.cards, back.highscores]).toEqual([easy.cards, easy.highscores]);
+    expect(switchLevel(back, 4).cards).toEqual(both.cards);
+    expect(parseProgress(JSON.stringify(back))).toEqual(back);
+  });
+  it("ordnet einen alten Spielstand der gewählten Stufe zu", () => {
+    const { others: _, ...old } = answer(emptyProgress(), 2);
+    for (const level of [0, 3] as const) {
+      const p = parseProgress(JSON.stringify({ ...old, version: 1, settings: { ...old.settings, level } }));
+      expect([p.cards, p.moved, p.others]).toEqual([old.cards, level, {}]);
+      expect(switchLevel(p, 1).others[level]?.cards).toEqual(old.cards);
+    }
+  });
+  it("erreicht auf jeder Stufe 100 %", () => {
+    for (const level of [0, 1, 2, 3, 4] as const) {
+      const p = switchLevel(emptyProgress(), level);
+      for (const c of clues.filter((x) => x.countries.includes("CH"))) p.cards[cardKey("CH", c.id)] = card(Array(8).fill([true, level || 4, 20]));
+      expect(countryMastery("CH", clues, p, NOW).percent, String(level)).toBe(100);
+    }
+  });
+  it("löscht nur die gewählte oder alle Stufen", () => {
+    const p = switchLevel(answer(switchLevel(emptyProgress(), 1), 1), 2), q = answer(p, 2);
+    expect(resetProgress(q, false)).toMatchObject({ cards: {}, others: { 1: { cards: p.others[1]!.cards } } });
+    expect(resetProgress(q, true)).toMatchObject({ cards: {}, others: {} });
+  });
+});
+
 describe("Spielstand", () => {
   it("übersteht Speichern und Laden", () => {
     const p = applyAnswer(emptyProgress(), { clueId: "tld:.jp", country: "JP", level: 4, options: [], answer: "JP", shot: 0 }, "JP", true, true, clues, NOW);
@@ -237,7 +270,7 @@ describe("Spielstand", () => {
     expect(p.highscores).toEqual({});
   });
   it("lehnt fremde und zu neue Dateien ab", () => {
-    for (const bad of ["kein json", "{}", "null", JSON.stringify({ version: 2, cards: {} })]) expect(() => parseProgress(bad)).toThrow(ImportError);
+    for (const bad of ["kein json", "{}", "null", JSON.stringify({ version: 3, cards: {} })]) expect(() => parseProgress(bad)).toThrow(ImportError);
   });
 });
 

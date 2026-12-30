@@ -192,3 +192,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .for-reader { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
 .feedback > .zoom, .feedback > .media { flex: none; height: 130px; }
 .chips-kind { min-height: 50px; } .chip small { font-weight: 400; color: inherit; opacity: .8; }
+.under { display: contents; } .over { position: fixed; inset: 0; z-index: 4; background: var(--paper); }
+.page-head h1 { margin-right: auto; } .result-head { display: flex; align-items: center; justify-content: space-between; } .play-empty .gear { position: absolute; top: calc(4px + var(--top)); right: calc(6px + var(--right)); }
+.play-head { padding-right: 6px; }
+.home-top > .home-row { display: flex; justify-content: space-between; gap: 8px; width: 100%; pointer-events: none; } .home-row > * { pointer-events: auto; min-width: 0; } .home-row .gear { background: var(--card); border: 1px solid var(--line); }

@@ -17,17 +17,20 @@ export function accuracy(history: CardState["history"]): number {
   return total ? Math.max(0, sum / total) : 0;
 }
 
-export function cardMastery(card: CardState | undefined, now: Date): number {
+/** Volle Punkte für die Stufe gibt es auf der gewählten Stufe, bei «Auto» erst auf der höchsten. */
+export const goalOf = (p: Progress): Level => p.settings.level || 4;
+
+export function cardMastery(card: CardState | undefined, now: Date, goal: Level = 4): number {
   if (!card || !card.history.length) return 0;
   const evidence = Math.min(1, card.history.length / WEIGHTS.evidenceAnswers);
-  const level = Math.max(0, ...card.history.filter((h) => h.ok).map((h) => h.level)) / 4;
+  const level = Math.min(1, Math.max(0, ...card.history.filter((h) => h.ok).map((h) => h.level)) / goal);
   return evidence * (WEIGHTS.accuracy * accuracy(card.history) + WEIGHTS.memory * (level ? retrievability(card.srs, now) : 0) + WEIGHTS.difficulty * level);
 }
 
 /** Ab 95 % gilt etwas als gemeistert. Genau 100 % wären sonst unerreichbar, weil die Erinnerung schon kurz nach der Antwort leicht sinkt. Schwache Teile verhindern es. */
 export const fullAt = (percent: number, solid: boolean): number => Math.floor(percent >= 95 && solid ? 100 : Math.min(99, percent));
 export const SOLID = 85;
-export const cardPercent = (card: CardState | undefined, now: Date): number => fullAt(cardMastery(card, now) * 100, true);
+export const cardPercent = (card: CardState | undefined, now: Date, goal: Level): number => fullAt(cardMastery(card, now, goal) * 100, true);
 
 export const cardKey = (country: string, clueId: string) => `${country}|${clueId}`;
 
@@ -38,7 +41,7 @@ export function countryMastery(country: string, clues: ClueRef[], progress: Prog
   const cat = new Map<Clue["category"], [number, number]>();
   for (const c of clues) {
     if (!c.countries.includes(country) || (category ? c.category !== category : !inLessons(c, country, clues))) continue;
-    const card = progress.cards[cardKey(country, c.id)], m = cardMastery(card, now);
+    const card = progress.cards[cardKey(country, c.id)], m = cardMastery(card, now, goalOf(progress));
     sum += m * c.usefulness; weight += c.usefulness; total++;
     if (card?.history.length) { learned++; mem += retrievability(card.srs, now); }
     const [a, b] = cat.get(c.category) ?? [0, 0];

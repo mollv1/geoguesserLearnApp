@@ -4,19 +4,42 @@ import { newCard, review, type SrsCard } from "./srs";
 
 export type CardState = { srs: SrsCard; history: { ok: boolean; level: Level; options: number }[] };
 export type Settings = { theme: "system" | "light" | "dark"; sound: boolean; vibration: boolean; percentages: boolean; updateCheck: boolean; partial: boolean; level: 0 | Level };
+/** Lernstand einer Schwierigkeitsstufe. */
+export type LevelState = Pick<Progress, "cards" | "confusions" | "highscores">;
+/** cards, confusions und highscores gehören immer zur gewählten Stufe (settings.level). Die anderen Stufen liegen in others. */
 export type Progress = {
-  version: 1;
+  version: 2;
   cards: Record<string, CardState>;
   /** «DE>AT»: Wie oft wurde AT getippt, obwohl DE richtig war. */
   confusions: Record<string, number>;
   highscores: Record<string, { score: number; date: string }>;
+  /** Lernstand der gerade nicht gewählten Stufen. */
+  others: Partial<Record<0 | Level, LevelState>>;
+  /** Stufe, bei der ein Lernstand aus der Zeit vor den Stufen zählt. */
+  moved?: 0 | Level;
   settings: Settings;
 };
 
 export const emptyProgress = (): Progress => ({
-  version: 1, cards: {}, confusions: {}, highscores: {},
+  version: 2, cards: {}, confusions: {}, highscores: {}, others: {},
   settings: { theme: "system", sound: true, vibration: true, percentages: false, updateCheck: true, partial: false, level: 0 },
 });
+
+const levelState = (p: Partial<LevelState>): LevelState => ({ cards: p.cards ?? {}, confusions: p.confusions ?? {}, highscores: p.highscores ?? {} });
+
+/** Wechselt die Stufe. Jede Stufe hat ihren eigenen Lernstand, der jetzige bleibt aufbewahrt. */
+export function switchLevel(p: Progress, level: 0 | Level): Progress {
+  const now = p.settings.level;
+  if (level === now) return p;
+  const { [level]: next, ...rest } = p.others;
+  return { ...p, ...levelState(next ?? {}), others: { ...rest, [now]: levelState(p) }, settings: { ...p.settings, level } };
+}
+
+/** Löscht den Lernstand der gewählten Stufe oder aller Stufen. Die Einstellungen bleiben. */
+export function resetProgress(p: Progress, all: boolean): Progress {
+  const { moved, ...rest } = p, keep = !all && moved !== undefined && moved !== p.settings.level;
+  return { ...rest, ...levelState({}), others: all ? {} : p.others, ...(keep && { moved }) };
+}
 
 const HISTORY = 8;
 const push = (card: CardState, entry: CardState["history"][number]): CardState["history"] => [...card.history, entry].slice(-HISTORY);
@@ -56,8 +79,13 @@ export function parseProgress(text: string): Progress {
   let raw: Partial<Progress>;
   try { raw = JSON.parse(text); } catch { throw new ImportError("not-json"); }
   if (!raw || typeof raw !== "object" || typeof raw.cards !== "object" || !raw.cards) throw new ImportError("not-metamap");
-  if (typeof raw.version !== "number" || raw.version > 1) throw new ImportError("too-new");
+  if (typeof raw.version !== "number" || raw.version > 2) throw new ImportError("too-new");
   const base = emptyProgress();
-  const cards = Object.fromEntries(Object.entries(raw.cards).filter(([, c]) => c && typeof c.srs?.dueAt === "string" && Array.isArray(c.history)));
-  return { version: 1, cards, confusions: raw.confusions ?? {}, highscores: raw.highscores ?? {}, settings: { ...base.settings, ...raw.settings } };
+  const clean = (s: Partial<LevelState>): LevelState => levelState({ ...s, cards: Object.fromEntries(Object.entries(s.cards ?? {}).filter(([, c]) => c && typeof c.srs?.dueAt === "string" && Array.isArray(c.history))) });
+  const settings = { ...base.settings, ...raw.settings }, own = clean(raw);
+  const others: Progress["others"] = {};
+  for (const l of [0, 1, 2, 3, 4] as const) if (l !== settings.level && raw.others?.[l]) others[l] = clean(raw.others[l]);
+  // Bis 0.20.0 gab es nur einen Lernstand. Er zählt bei der Stufe weiter, die gerade gewählt ist.
+  const moved = raw.version < 2 ? (Object.keys(own.cards).length ? settings.level : undefined) : raw.moved;
+  return { version: 2, ...own, others, ...(moved !== undefined && { moved }), settings };
 }

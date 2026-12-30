@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import type { Category, Clue, Country } from "../../content/types";
 import { clueRef, country as byCode, loadClues, lookalikesOf } from "../data";
-import { band, cardKey, cardMastery, type CountryMastery } from "../engine/mastery";
+import { band, cardKey, cardMastery, goalOf, type CountryMastery } from "../engine/mastery";
 import { photosFrom } from "../engine/questions";
 import { topConfusion } from "../engine/progress";
 import { t } from "../i18n";
 import { ClueMedia, Examples, Explanation, pickPhoto } from "../ui/ClueMedia";
 import { BAND_COLOR } from "../ui/colors";
+import { Gear } from "../ui/Gear";
 import { useApp } from "../ui/state";
 
 export function CountrySheet({ country, category, mastery }: { country: Country; category?: Category; mastery: CountryMastery }) {
@@ -15,7 +16,7 @@ export function CountrySheet({ country, category, mastery }: { country: Country;
   useEffect(() => { let on = true; void loadClues(country.code).then((c) => on && setClues(c)); return () => { on = false; }; }, [country.code]);
   const now = new Date();
   const mine = clues.filter((c) => !category || c.category === category);
-  const learned = mine.map((c) => ({ c, m: cardMastery(progress.cards[cardKey(country.code, c.id)], now), seen: !!progress.cards[cardKey(country.code, c.id)] })).filter((x) => x.seen);
+  const learned = mine.map((c) => ({ c, m: cardMastery(progress.cards[cardKey(country.code, c.id)], now, goalOf(progress)), seen: !!progress.cards[cardKey(country.code, c.id)] })).filter((x) => x.seen);
   const weakest = learned.sort((a, b) => a.m - b.m)[0]?.c;
   const confusion = topConfusion(progress, country.code);
   const group = lookalikesOf(country.code);
@@ -26,9 +27,10 @@ export function CountrySheet({ country, category, mastery }: { country: Country;
       <div className="sheet-head">
         <h1 className="town">{country.name}</h1>
         <span className="percent" style={{ ["--c" as string]: color(mastery.percent, mastery.learned) }}>{mastery.percent}%</span>
+        <Gear />
         <button type="button" className="icon-btn" aria-label={t.country.close} onClick={back}>×</button>
       </div>
-      <p className="muted">{t.country.learned(mastery.learned, mastery.total)}</p>
+      <p className="muted">{t.levels.at(progress.settings.level)}: {t.country.learned(mastery.learned, mastery.total)}</p>
       {country.coverage === "partial" && <p className="note">{t.country.partial}</p>}
       {mastery.learned > 0 && mastery.memory < 0.8 && <p className="note">{t.country.fading}</p>}
       <p className="note">{t.country.where}</p>

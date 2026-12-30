@@ -1,5 +1,5 @@
 import type { RegionClue } from "../../content/region-clue";
-import { autoLevel, cardKey, cardMastery, fullAt, SOLID } from "./mastery";
+import { autoLevel, cardKey, cardMastery, fullAt, goalOf, SOLID } from "./mastery";
 import type { CardState, Progress } from "./progress";
 import { shuffle, type Level, type Random } from "./questions";
 import { isDue, newCard, review } from "./srs";
@@ -110,7 +110,7 @@ export function applyRegionAnswer(p: Progress, q: RegionQuestion, country: strin
 
 export type RegionMastery = { percent: number; learned: number; total: number };
 export function regionMastery(clues: RegionClue[], p: Progress, now: Date): RegionMastery {
-  const cards = clues.map((c) => p.cards[cardKey(c.country, c.id)]), values = cards.map((c) => cardMastery(c, now) * 100);
+  const cards = clues.map((c) => p.cards[cardKey(c.country, c.id)]), values = cards.map((c) => cardMastery(c, now, goalOf(p)) * 100);
   const percent = clues.length ? values.reduce((n, v) => n + v, 0) / clues.length : 0;
   return { percent: fullAt(percent, values.every((v) => v >= SOLID)), learned: cards.filter((c) => c?.history.length).length, total: clues.length };
 }

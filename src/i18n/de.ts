@@ -25,7 +25,9 @@ export const de = {
     image: "Bild zur Frage", photo: "Foto", examples: "Weitere Beispiele", shows: "Auf diesem Foto", typical: "Typisch im Land", zoom: "Bild vergrössern", zoomTitle: "Grosses Bild", zoomIn: "Näher heran", zoomOut: "Weiter weg", zoomClose: "Grosses Bild schliessen",
   },
   levels: {
-    names: ["Auto", "Leicht", "Mittel", "Schwer", "Profi"],
+    names: ["Auto", "Leicht", "Mittel", "Schwer", "Profi"], at: (l: number) => ["Auto", "Stufe Leicht", "Stufe Mittel", "Stufe Schwer", "Stufe Profi"][l],
+    own: "Jede Stufe hat ihren eigenen Fortschritt, mit eigenen Prozentzahlen, Kartenfarben und Rekorden.", restarts: "Wechselst du jetzt die Stufe, beginnt die laufende Runde neu.",
+    moved: (l: number) => `Was du vor Version 0.21.0 gelernt hast, zählt bei «${["Auto", "Leicht", "Mittel", "Schwer", "Profi"][l]}».`,
     hint: ["Wird schwieriger, je besser du ein Merkmal kennst.", "Auf der Karte stehen nur 4 Gebiete zur Wahl. Bei Ländern sind es ähnliche, und eindeutige Merkmale kommen häufiger.", "Auf der Karte stehen bis zu 8 Gebiete zur Wahl. Bei Ländern kommen ähnliche zuerst.", "Auf der Karte stehen bis zu 16 Gebiete zur Wahl. Bei Ländern kommen schwierige Merkmale häufiger.", "Die ganze Karte steht zur Wahl. Bei Ländern kommen vor allem schwierige Merkmale."],
   },
   tabs: { home: "Länder", regions: "Regionen", label: "Bereich wählen" },
@@ -54,9 +56,9 @@ export const de = {
     title: "Einstellungen", theme: "Darstellung", themes: { system: "Wie Handy", light: "Hell", dark: "Dunkel" }, level: "Schwierigkeit", sound: "Ton", vibration: "Vibration",
     percentages: "Prozentzahlen auf der Karte", percentagesHint: "Hilft, wenn Farben schwer zu unterscheiden sind.",
     partial: "Länder mit Teilabdeckung mischen", partialHint: "Betrifft «Weiter lernen» und Quiz über mehrere Länder.", updateCheck: "Nach neuer Version suchen", updateCheckHint: "Fragt beim Start GitHub. Installiert wird nichts automatisch.",
-    data: "Spielstand", export: "Exportieren", import: "Importieren", imported: "Spielstand importiert.", reset: "Zurücksetzen", resetConfirm: "Wirklich alles löschen?", cancel: "Abbrechen",
+    data: "Spielstand", export: "Exportieren", import: "Importieren", imported: "Spielstand importiert.", reset: "Zurücksetzen", resetConfirm: "Welchen Fortschritt willst du löschen? Das lässt sich nicht rückgängig machen.", resetLevel: (l: string) => `Nur «${l}»`, resetAll: "Alle Stufen", cancel: "Abbrechen",
     importFail: { "not-json": "Die Datei ist kein Spielstand. Wähle eine JSON-Datei, die du aus MetaMap exportiert hast.", "not-metamap": "Die Datei enthält keinen MetaMap-Spielstand.", "too-new": "Der Spielstand stammt aus einer neueren Version. Aktualisiere zuerst die App.", other: "Die Datei liess sich nicht lesen." },
-    importReplace: "Der Import ersetzt deinen jetzigen Spielstand.", about: "Über die App", formula: "So wird Beherrschung berechnet", credits: "Bildnachweise und Quellen", version: "Version", back: "Zurück",
+    importReplace: "Der Import ersetzt deinen jetzigen Spielstand, auf allen Stufen.", about: "Über die App", formula: "So wird Beherrschung berechnet", credits: "Bildnachweise und Quellen", version: "Version", back: "Zurück",
     saveFail: "Der Spielstand konnte nicht gespeichert werden. Exportiere ihn zur Sicherheit.",
   },
   webapp: {
@@ -68,8 +70,8 @@ export const de = {
   },
   update: { available: (v: string) => `Version ${v} ist da.`, open: "Ansehen", later: "Später" },
   formula: {
-    intro: "Jedes Merkmal eines Landes hat einen Wert von 0 bis 100 %. Er besteht aus drei Teilen:",
-    parts: ["50 % Trefferquote deiner letzten 8 Antworten. Neuere zählen mehr. Fehler ziehen etwas ab, damit Raten nichts bringt.", "25 % Erinnerung: Wie wahrscheinlich weisst du es jetzt noch? Das berechnet das Lernverfahren FSRS.", "25 % höchste Stufe, auf der du es richtig hattest."],
+    intro: "Jede Schwierigkeitsstufe rechnet für sich. Jedes Merkmal eines Landes hat einen Wert von 0 bis 100 %. Er besteht aus drei Teilen:",
+    parts: ["50 % Trefferquote deiner letzten 8 Antworten. Neuere zählen mehr. Fehler ziehen etwas ab, damit Raten nichts bringt.", "25 % Erinnerung: Wie wahrscheinlich weisst du es jetzt noch? Das berechnet das Lernverfahren FSRS.", "25 % Stufe: Auf der gewählten Stufe gibt es dafür die vollen Punkte. Bei «Auto» zählt, wie hoch du gekommen bist, die vollen Punkte gibt es auf «Profi»."],
     evidence: "Der volle Wert ist erst nach 4 Antworten möglich. Eine einzelne richtige Antwort bringt also wenig.",
     country: "Der Wert eines Landes ist der Durchschnitt aller Merkmale. Merkmale, die du im Spiel oft siehst, zählen bis zu dreimal so viel. Ab 95 % zeigt die App 100 %, sofern jede Kategorie mindestens 85 % hat. Bei den Regionen und Städten muss dafür jede einzelne Frage mindestens 85 % haben.",
     confusion: "Verwechselst du zwei Länder, zählt der Fehler bei beiden.", fade: "Übst du ein Land lange nicht, sinkt die Erinnerung und das Land verblasst auf der Karte.",

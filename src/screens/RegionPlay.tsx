@@ -5,6 +5,7 @@ import { points, SPEED_WINDOW_MS } from "../engine/score";
 import { t } from "../i18n";
 import { CHOICE, OFF, PICKED, PIN, WorldMap, showing, type Paint } from "../map/WorldMap";
 import { Examples, PhotoCredit } from "../ui/ClueMedia";
+import { Gear } from "../ui/Gear";
 import { NameButtons } from "../ui/NameButtons";
 import { feedback } from "../ui/feedback";
 import { useApp } from "../ui/state";
@@ -30,7 +31,7 @@ export function RegionPlay({ code, mode, topic = "clues", kind }: { code: string
     return (
       <main className="play result">
         <section className="result-body region-result">
-          <h1>{record ? t.result.record : t.result.title}</h1>
+          <div className="result-head"><h1>{record ? t.result.record : t.result.title}</h1><Gear /></div>
           {mode === "quiz" && <p className={`big${record ? " is-record" : ""}`}><b>{score}</b> {t.result.points}</p>}
           <p>{t.result.correct(right, asked)}</p>
           <ul className="changes"><li><i style={{ background: bandColor(to.percent, to.learned) }} /><span>{kind ? t.regions.categories[kind] : topic === "clues" ? t.regions.title : t.regions.topics[topic]}: {country(code).name}</span><b>{from.percent}% → {to.percent}%</b></li></ul>
@@ -65,6 +66,7 @@ export function RegionPlay({ code, mode, topic = "clues", kind }: { code: string
         <button type="button" className="icon-btn" aria-label={t.play.stop} onClick={back}>×</button>
         <div className="play-bar" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={at} aria-label={t.play.progress(Math.min(asked + 1, total), total)}><i style={{ transform: `scaleX(${at / steps.length})` }} /></div>
         {mode === "quiz" && <output className="score">{score}</output>}
+        <Gear />
       </header>
       {step.kind === "intro"
         ? <Intro key={at} code={code} clueId={step.clueId} layer={layer} next={() => setAt(at + 1)} />
