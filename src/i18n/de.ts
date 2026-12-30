@@ -11,11 +11,7 @@ export const de = {
   home: {
     continue: "Weiter lernen", quiz: "Quiz", mistakes: (n: number) => (n === 1 ? "1 Fehler üben" : `${n} Fehler üben`), list: "Länderliste", settings: "Einstellungen", allCategories: "Alle Merkmale", categoryLabel: "Merkmal wählen",
     mapLabel: "Weltkarte. Tippe auf ein Land. Alle Länder findest du auch in der Länderliste.", summary: (a: number, b: number) => `${a} von ${b} Ländern begonnen`,
-    legend: ["neu", "ab 0 %", "ab 20 %", "ab 40 %", "ab 60 %", "ab 80 %", "gemeistert"], zoomIn: "Vergrössern", zoomOut: "Verkleinern",
-  },
-  learn: {
-    extra: "Trotzdem üben",
-    done: (at: Date) => { const h = (at.getTime() - Date.now()) / 3_600_000, d = Math.round(h / 24); return `Alles gelernt, im Moment ist nichts zu wiederholen. Das Nächste ist ${h < 1 ? "in weniger als einer Stunde" : h < 24 ? `in ${Math.ceil(h)} Stunden` : d <= 1 ? "in einem Tag" : `in ${d} Tagen`} dran.`; },
+    legend: ["neu", "ab 0 %", "ab 20 %", "ab 40 %", "ab 60 %", "ab 80 %", "gemeistert"], legendLabel: "Farben des Lernfortschritts", zoomIn: "Vergrössern", zoomOut: "Verkleinern",
   },
   country: {
     learn: "Lernen", quiz: "Quiz", weakest: "Schwächstes Merkmal", confusion: "Oft verwechselt mit", none: "noch nichts", record: "Rekord", learned: (a: number, b: number) => `${a} von ${b} Merkmalen gelernt`,
@@ -36,6 +32,7 @@ export const de = {
   },
   tabs: { home: "Länder", regions: "Regionen", label: "Bereich wählen" },
   regions: {
+    empty: "hier nichts zu lernen", legendHolds: "gilt hier", legendAlso: "kommt hier auch vor",
     title: "Regionen", intros: { clues: "Du kennst das Land schon? An diesen Merkmalen erkennst du, in welchem Teil du stehst.", places: "Du liest den Namen eines Bundesstaats, Kantons oder einer Provinz und tippst das Gebiet auf der Karte an.", cities: "Du liest den Namen einer Stadt und tippst an, in welcher Region sie liegt." },
     clueCount: { clues: (n: number, r: number) => `${n} Merkmale, ${r} Regionen`, places: (n: number) => `${n} Regionen`, cities: (n: number, r: number) => `${n} Städte, ${r} Regionen` }, search: "Land suchen", noCountry: "Kein Land mit diesem Namen.",
     pro: { title: "So gehen Profis vor", steps: [

@@ -46,13 +46,8 @@ export const isRepeat = (card: CardState | undefined, now: Date): boolean => !!c
 /** Noch zu festigen: Volle Punkte gibt es erst nach 4 Antworten und mit einer richtigen auf der Zielstufe. */
 export const isLoose = (card: CardState | undefined, now: Date, goal: Level): boolean =>
   !!card && !isRepeat(card, now) && (card.history.length < WEIGHTS.evidenceAnswers || !card.history.some((h) => h.ok && h.level >= goal));
-/** Gibt es hier etwas zu lernen: neu, zu wiederholen oder zu festigen? */
-export const isOpen = (card: CardState | undefined, now: Date, goal: Level): boolean => !card || isRepeat(card, now) || isLoose(card, now, goal);
-/** Wann die nächste dieser Karten fällig ist. */
-export const nextDue = (cards: (CardState | undefined)[]): Date | null => {
-  const at = cards.flatMap((c) => (c ? [c.srs.dueAt] : [])).sort()[0];
-  return at ? new Date(at) : null;
-};
+/** Am längsten nicht geübt zuerst. So geht das Lernen immer weiter, und jede Karte kommt erst wieder, wenn alle anderen dran waren. */
+export const byRest = (a: CardState | undefined, b: CardState | undefined): number => (a?.srs.lastReviewAt ?? "").localeCompare(b?.srs.lastReviewAt ?? "") || (a?.srs.dueAt ?? "").localeCompare(b?.srs.dueAt ?? "");
 
 const HISTORY = 8;
 const push = (card: CardState, entry: CardState["history"][number]): CardState["history"] => [...card.history, entry].slice(-HISTORY);

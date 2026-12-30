@@ -1,6 +1,6 @@
 import type { RegionClue } from "../../content/region-clue";
 import { autoLevel, cardKey, cardMastery, fullAt, goalOf, SOLID } from "./mastery";
-import { isLoose, isOpen, isRepeat, nextDue, type CardState, type Progress } from "./progress";
+import { byRest, isLoose, isRepeat, type CardState, type Progress } from "./progress";
 import { shuffle, type Level, type Random } from "./questions";
 import { newCard, NEW_LEAST, NEW_MOST, review } from "./srs";
 
@@ -73,8 +73,8 @@ export function regionQuestionFor(clue: RegionClue, regions: Region[], p: Progre
   return regionQuestion(clue, regions, level, random);
 }
 
-/** Lernen: Fälliges und Fehler, dann bis zu sieben neue Merkmale mit Einführung. Freie Plätze festigen, was erst wenige Male dran war. Was sitzt, kommt vor seinem Termin nur mit extra. Quiz: gemischt aus allem. */
-export function planRegions(mode: RegionMode, clues: RegionClue[], regions: Region[], p: Progress, now: Date, random: Random, extra = false): RegionStep[] {
+/** Lernen: Fälliges und Fehler, dann bis zu sieben neue Merkmale mit Einführung. Freie Plätze festigen, was erst wenige Male dran war. Was sitzt, kommt vor seinem Termin nur, wenn es nichts Neues mehr gibt. Quiz: gemischt aus allem. */
+export function planRegions(mode: RegionMode, clues: RegionClue[], regions: Region[], p: Progress, now: Date, random: Random): RegionStep[] {
   const ask = (c: RegionClue): RegionStep => ({ kind: "question", question: regionQuestionFor(c, regions, p, now, random, mode) });
   const mixed = shuffle(clues, random), cardOf = (c: RegionClue) => p.cards[cardKey(c.country, c.id)];
   if (mode === "quiz") {
@@ -90,7 +90,8 @@ export function planRegions(mode: RegionMode, clues: RegionClue[], regions: Regi
   if (unseen[0]?.category === "city") unseen.sort((a, b) => clues.indexOf(a) - clues.indexOf(b));
   const repeats = mixed.filter((c) => isRepeat(cardOf(c), now)).sort(byDue).slice(0, REGION_ROUND - Math.min(NEW_LEAST, unseen.length));
   const fresh = unseen.slice(0, Math.min(NEW_MOST, REGION_ROUND - repeats.length));
-  const old = extra ? [...repeats, ...mixed.filter((c) => cardOf(c) && !repeats.includes(c))].slice(0, REGION_ROUND - fresh.length) : [...repeats, ...mixed.filter((c) => isLoose(cardOf(c), now, goalOf(p))).sort((a, b) => cardOf(a).history.length - cardOf(b).history.length).slice(0, REGION_ROUND - fresh.length - repeats.length)];
+  const old = [...repeats, ...mixed.filter((c) => isLoose(cardOf(c), now, goalOf(p))).sort((a, b) => cardOf(a).history.length - cardOf(b).history.length).slice(0, REGION_ROUND - fresh.length - repeats.length)];
+  if (fresh.length === unseen.length) old.push(...mixed.filter((c) => cardOf(c) && !old.includes(c)).sort((a, b) => byRest(cardOf(a), cardOf(b))).slice(0, REGION_ROUND - fresh.length - old.length));
   const out: RegionStep[] = [], known = old.map(ask);
   for (let i = 0; i < fresh.length; i += 2) {
     const pair = fresh.slice(i, i + 2);
@@ -100,12 +101,6 @@ export function planRegions(mode: RegionMode, clues: RegionClue[], regions: Regi
   // Neues kommt am Schluss nochmals dran, damit es sitzt.
   for (const c of shuffle(fresh, random)) if (out.filter((s) => s.kind === "question").length < REGION_ROUND) out.push(ask(c));
   return out;
-}
-
-/** Ist hier alles gelernt und nichts fällig? Dann der nächste Termin, sonst null. */
-export function restUntil(clues: RegionClue[], p: Progress, now: Date): Date | null {
-  const cards = clues.map((c) => p.cards[cardKey(c.country, c.id)]);
-  return cards.some((c) => isOpen(c, now, goalOf(p))) ? null : nextDue(cards);
 }
 
 export function applyRegionAnswer(p: Progress, q: RegionQuestion, country: string, ok: boolean, fast: boolean, regionCount: number, now: Date): Progress {
