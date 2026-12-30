@@ -1,6 +1,6 @@
 /** Datenmodell der Inhalte. Ausgangspunkt: Kapitel 7 im Master-Prompt. */
 export type Category =
-  | "scene" | "sign" | "bollard" | "plate" | "chevron" | "crossing-sign" | "warning-sign" | "stop-sign"
+  | "scene" | "sign" | "milestone" | "bollard" | "plate" | "chevron" | "crossing-sign" | "warning-sign" | "stop-sign"
   | "road-line" | "pole" | "car" | "taxi" | "script" | "street-word"
   | "tld" | "side" | "sun";
 

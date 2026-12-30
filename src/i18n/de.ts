@@ -3,7 +3,7 @@ export const de = {
   appName: "MetaMap",
   continents: { all: "Welt", europe: "Europa", asia: "Asien", africa: "Afrika", "north-america": "Nordamerika", "south-america": "Südamerika", oceania: "Ozeanien" },
   categories: {
-    scene: "Strassenbild", sign: "Wegweiser und Schilder",
+    scene: "Strassenbild", sign: "Wegweiser und Schilder", milestone: "Kilometersteine",
     bollard: "Poller", plate: "Kennzeichen", chevron: "Kurvenpfeile", "crossing-sign": "Fussgängerschild", "warning-sign": "Warnschild", "stop-sign": "Stoppschild",
     "road-line": "Strassenlinien", pole: "Strommasten", car: "Car Meta", taxi: "Taxis", script: "Schrift", "street-word": "Wort für Strasse",
     tld: "Internet-Endung", side: "Fahrseite", sun: "Sonnenstand",

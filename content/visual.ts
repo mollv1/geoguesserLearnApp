@@ -1,5 +1,6 @@
 import { type LineSpec, C, drawBollard, drawChevron, drawCrossing, drawPlate, drawPole, drawPost, drawRoad, drawStop, drawTaxi, drawWarning } from "./draw";
 import { drawEuroPole, drawEyeSign, drawStone } from "./draw-pole";
+import { drawStoneKind } from "./draw-stone";
 import { drawCar, type CarSpec } from "./draw-car";
 import type { Category, Clue } from "./types";
 
@@ -181,8 +182,8 @@ const chevrons: VisualClue[] = [
     { svg: drawChevron(WHITE, INK), also: "AU NZ HU LI IM JE GI SM AD MT CY RS SI IE FR HK SG LK BA XK PT TN", u: 2, src: pk("switzerland", "united-kingdom", "albania", "israel-west-bank") }),
   c("chevron", "black-white", "RS ME", "Schwarze Pfeile auf Weiss", "Schwarze Pfeile auf weissem Grund. In Europa nur auf dem Balkan üblich.",
     { svg: drawChevron(INK, WHITE), also: "SI MK CH HU GR LI BA XK GB IT AL ES", d: 3, src: pk("serbia", "montenegro") }),
-  c("chevron", "red-white", "PL LV LT CZ SK SI BG BE AR JO PH", "Rote Pfeile auf Weiss", "Rote Pfeile auf weissem Grund. In Amerika fast nur in Argentinien.",
-    { svg: drawChevron(RED, WHITE), also: redWhiteMix, u: 3, src: [...pk("poland", "latvia", "lithuania", "czechia", "argentina", "jordan"), "https://metaguessr.io/en/country/BG", "https://metaguessr.io/en/country/BE", "https://metaguessr.io/en/country/PH"] }),
+  c("chevron", "red-white", "PL LV LT CZ SK SI BG BE AR JO PH RO TR", "Rote Pfeile auf Weiss", "Rote Pfeile auf weissem Grund. In Amerika fast nur in Argentinien. In Rumänien ist der Rand oft gelb.",
+    { svg: drawChevron(RED, WHITE), also: redWhiteMix, u: 3, src: [...pk("poland", "latvia", "lithuania", "czechia", "argentina", "jordan"), "https://metaguessr.io/en/country/BG", "https://metaguessr.io/en/country/BE", "https://metaguessr.io/en/country/PH", "https://metaguessr.io/en/country/RO", "https://metaguessr.io/en/country/TR"] }),
   c("chevron", "white-red", "EE RU UA HU AT", "Weisse Pfeile auf Rot", "Weisse Pfeile auf rotem Grund. Damit lässt sich Estland von Lettland und Litauen trennen.",
     { svg: drawChevron(WHITE, RED), also: redWhiteMix + " PL LV LT CZ SK SI AR JO BY MN KG", u: 3, memo: "Estland macht es umgekehrt wie die baltischen Nachbarn.", src: pk("estonia", "ukraine", "hungary", "austria") }),
   c("chevron", "yellow-black", "IE PT FI LU BR KH IS NO", "Gelbe Pfeile auf Schwarz", "Gelbe Pfeile auf schwarzem Grund. In Südamerika nur in Brasilien, am Mittelmeer nur in Portugal.",
@@ -387,8 +388,8 @@ const euroPoles: VisualClue[] = [
 
 /* ================= Schilderpfosten ================= */
 const posts: VisualClue[] = [
-  c("sign", "post-bw", "MY IN LK BT JO AE GH", "Schilderpfosten schwarz-weiss gestreift", "Der Pfosten unter dem Verkehrsschild ist abwechselnd schwarz und weiss. In Malaysia fast überall, häufig auch in Indien, Sri Lanka, Bhutan, Jordanien, den Emiraten und den Städten Ghanas.",
-    { svg: drawPost([INK, WHITE]), also: "JO AE OM QA PS IL LB SG BD NP PK BT KE UG RW NG ZA BW NA LS SZ NZ TH KH LA ID VN PH MN BR", d: 2, u: 3, conf: "high", src: [...META("MY", "IN", "GH", "BT"), TIPS("asia")] }),
+  c("sign", "post-bw", "MY IN LK BT JO AE GH PE", "Schilderpfosten schwarz-weiss gestreift", "Der Pfosten unter dem Verkehrsschild ist abwechselnd schwarz und weiss. In Malaysia fast überall, häufig auch in Indien, Sri Lanka, Bhutan, Jordanien, den Emiraten und den Städten Ghanas. In Südamerika hat sie nur Peru.",
+    { svg: drawPost([INK, WHITE]), also: "JO AE OM QA PS IL LB SG BD NP PK BT KE UG RW NG ZA BW NA LS SZ NZ TH KH LA ID VN PH MN BR", d: 2, u: 3, conf: "high", src: [...META("MY", "IN", "GH", "BT", "PE"), TIPS("asia")] }),
   c("sign", "post-blue", "FI SE EE", "Schilderpfosten blau-weiss gestreift", "Blaue und weisse Ringe am Pfosten, oft auf Verkehrsinseln unter dem blauen Pfeil. In Finnland, Schweden und Estland.",
     { svg: drawPost([BLUE, WHITE], { low: true }), also: "LV LT NO DK IS", memo: "Blau und Weiss: rund um die Ostsee.", d: 2, u: 3, conf: "high", src: [...META("FI"), ...GEOM("estonia")] }),
   c("sign", "post-ph", "PH", "Schilderpfosten rot, orange oder gelb", "Die Pfosten der Verkehrsschilder sind kräftig gestrichen, oft ganz in Rot, Orange oder Gelb.",
@@ -719,4 +720,47 @@ const thin: VisualClue[] = [
   sw("makpetrol", "MK", "Макпетрол", "Tankstellen in Nordmazedonien, oft auch lateinisch als «Makpetrol» angeschrieben.", [...geoCountry("north-macedonia"), "https://www.makpetrol.com.mk/?p=244644"], { u: 2, d: 1, memo: "Mak steht für Makedonija." }),
   sw("jovena", "MG", "Jovena", "Tankstellen in Madagaskar. Häufig ist auch «Galana».", geoCountry("madagascar"), { u: 2 }),
 ];
-export const VISUAL: VisualClue[] = [...bollards, ...plates, ...chevrons, ...crossing, ...warning, ...stops, ...lines, ...moreLines, ...posts, ...morePosts, ...poles, ...euroPoles, ...taxis, ...cars, ...scripts, ...words, ...thin];
+
+/* ================= Kilometersteine und weitere Schilder ================= */
+const MILES = "https://www.geometas.com/metas/categories/milestones/", PAINT = "https://www.orissapost.com/why-do-roads-in-india-have-colored-milestones";
+const stones: VisualClue[] = [
+  c("milestone", "ro", "RO", "Runder Kopf und Fuss in Rot", "Grosser weisser Stein, oben und unten rot bemalt. Oben steht die Strassennummer. Manche sind blau statt rot. In Rumänien stehen sie sehr häufig.",
+    { svg: drawStoneKind("red-foot"), also: "KH VN LA MG FR BG", memo: "Rot oben und unten: Rumänien.", d: 1, u: 3, conf: "high", src: [MILES, ...META("RO")] }),
+  c("milestone", "red-top", "KH VN MG", "Weisser Stein mit rotem, rundem Kopf", "Nur der Kopf ist farbig, der Rest ist weiss. In Vietnam ist er rot oder blau. In Madagaskar steht oben die Nummer der Nationalstrasse, zum Beispiel N7. In Rumänien ist auch der Fuss farbig.",
+    { svg: drawStoneKind("red"), also: "RO LA FR TN SN GH NG", d: 2, u: 3, src: [MILES, ...META("KH", "VN")] }),
+  c("milestone", "in", "IN BT", "Weisser Stein mit gelbem oder grünem Kopf", "In Indien zeigt die Farbe des Kopfs die Art der Strasse: Gelb steht für die Nationalstrasse, Grün für die Strasse eines Bundesstaates. In Bhutan ist der Kopf ebenfalls gelb.",
+    { svg: drawStoneKind("yellow"), also: "FR NP BD LK PK LU TN SN MG", memo: "Gelb fährt durchs ganze Land, Grün bleibt im Bundesstaat.", d: 2, u: 3, src: [PAINT, "https://commons.wikimedia.org/wiki/File:Chuzom_milestone,_Bhutan.jpg"] }),
+  c("milestone", "fr", "FR", "Niedriger weisser Stein mit gelbem oder rotem Kopf", "Gelb mit dem Buchstaben D ist eine Strasse des Departements, Rot mit N eine Nationalstrasse. Der Stein ist niedrig und oben rund.",
+    { svg: drawStoneKind("french"), also: "IN BT LU BE AD TN SN MG KH VN LA RO", d: 2, u: 3, src: [...META("FR"), "https://fr.wikipedia.org/wiki/Borne_kilom%C3%A9trique"] }),
+  c("milestone", "th", "TH", "Weisser, eckiger Stein mit Schrift auf mehreren Seiten", "Die Zahlen stehen vorne und auf den beiden Seiten. Vorne sitzt oft der Garuda, ein Vogelwesen, über der Strassennummer. In Kambodscha ist der Stein flach und hat einen roten Kopf.",
+    { svg: drawStoneKind("thai"), also: "LA KH ID", d: 2, u: 3, src: [MILES, "https://commons.wikimedia.org/wiki/File:%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81%E0%B8%81%E0%B8%B4%E0%B9%82%E0%B8%A5%E0%B9%80%E0%B8%A1%E0%B8%95%E0%B8%A3.jpg"] }),
+  c("milestone", "my", "MY", "Weisser Stein mit blauen Feldern", "Der Kopf ist schräg. Auf blauen Feldern stehen Orte und Kilometer, darüber die Strassennummer in einem gelben Sechseck.",
+    { svg: drawStoneKind("malay"), also: "SG", memo: "Blaue Felder, gelbes Sechseck: Malaysia.", d: 1, u: 3, conf: "high", src: [...META("MY"), "https://commons.wikimedia.org/wiki/File:Jalan_Broga_B34_kilometric_point.jpg"] }),
+  c("milestone", "pt", "PT", "Weisser Stein mit schwarzen Linien", "Runder Kopf, schwarze Schrift und oft schwarze Linien zwischen Strassennummer und Kilometer. Einen farbigen Kopf wie in Frankreich gibt es nicht.",
+    { svg: drawStoneKind("portugal"), also: "ES AD FR MX PE", d: 2, u: 3, src: [...META("PT"), "https://commons.wikimedia.org/wiki/File:Marco_EN114.jpg"] }),
+  c("milestone", "id", "ID", "Kantiger Stein, meist gelb, mit der Kante zur Strasse", "Der Stein steht schräg zur Strasse, so sieht man zwei Seiten zugleich. Nahe der Spitze ist eine Ecke für den Kilometer ausgeschnitten.",
+    { svg: drawStoneKind("indonesia"), also: "MY", memo: "Er dreht dir die Ecke zu: Indonesien.", d: 2, u: 3, src: [...META("ID"), "https://commons.wikimedia.org/wiki/File:Kilometer_stone_of_Bali_200507.jpg"] }),
+  c("milestone", "pe", "PE", "Betonpfosten in Schwarz und Weiss", "Die Kilometerpfosten sind aus Beton und schwarz-weiss gestrichen. In Kolumbien gibt es hohe grüne.",
+    { svg: drawStoneKind("peru"), also: "BO EC CL PT CO AR", d: 2, u: 3, src: META("PE") }),
+  c("milestone", "co", "CO", "Hoch und grün, oben steht «PR»", "Die grüne Tafel ist hoch und schmal, zuoberst steht «PR» für Punto de Referencia. Daneben gibt es in Kolumbien noch eine zweite, herkömmliche Art.",
+    { svg: drawStoneKind("colombia"), also: "EC PA", memo: "PR auf Grün: Kolumbien.", d: 1, u: 3, conf: "high", src: [MILES, ...META("CO"), ...geoCountry("colombia")] }),
+  c("milestone", "hu", "HU", "Grüne Kilometerzeichen", "An den meisten Strassen in Ungarn sind die Kilometerzeichen grün. Die Zeichnung ist vereinfacht, wichtig ist die Farbe.",
+    { svg: drawStoneKind("hungary"), also: "AT SK SI HR RS RO CZ PL IT", d: 2, u: 3, src: [MILES, ...META("HU")] }),
+  c("milestone", "baltic", "LT LV EE", "Blaue Kilometerzeichen im Baltikum", "Alle drei baltischen Länder haben das gleiche blaue Kilometerzeichen mit weisser Zahl. Die Zeichnung ist vereinfacht, wichtig ist die Farbe.",
+    { svg: drawStoneKind("baltic"), also: "FI SE NO RU BY UA PL KZ GE TR BG RS GR DE", d: 3, u: 2, src: META("LT") }),
+  c("milestone", "mx", "MX", "Weisse Tafel mit schwarzer Schrift und schwarzem Rand", "Kilometertafeln in Mexiko sind weiss, Schrift und Rand sind schwarz. In den USA sind sie grün.",
+    { svg: drawStoneKind("mexico"), also: "GT PE EC BO CL AR PT ES DO", d: 2, u: 3, src: META("MX") }),
+  c("milestone", "lk", "LK", "Hoher weisser Stein mit gelbem Feld unten", "Der Betonstein ist hoch und weiss. Weit unten liegt ein vertieftes gelbes Feld mit der Strassennummer. In Indien ist dagegen der Kopf farbig.",
+    { svg: drawStoneKind("ceylon"), also: "IN BT BD", d: 2, u: 3, src: META("LK") }),
+  c("sign", "ca-check", "CA", "Schwarz-gelbes Schachbrett am Ende der Strasse", "Wo eine Strasse in eine andere mündet, steht gegenüber eine schwarz-gelb karierte Tafel. In Québec fehlt sie.",
+    { svg: drawStoneKind("check"), memo: "Schachbrett am Strassenende: Kanada.", d: 2, u: 3, src: [...GEOM("canada"), ...META("CA")] }),
+  c("sign", "pe-block", "PE", "Schilderpfosten in einem Betonklotz", "Der Metallpfosten steckt unten in einem sichtbaren Klotz aus Beton.",
+    { svg: drawStoneKind("block"), also: "BO EC CL CO AR MX TN", d: 3, u: 2, src: [...GEOM("peru"), ...META("PE")] }),
+  c("sign", "ro-town", "RO", "Gelbes Ortsschild mit Häusern und Tempolimit", "Am Ortseingang steht eine gelbe Tafel. Sie zeigt eine Reihe von Häusern und oft gleich das Tempolimit, unten steht der Ort.",
+    { svg: drawStoneKind("town"), memo: "Ort, Häuser und Tempo auf einer Tafel: Rumänien.", d: 2, u: 3, src: [...GEOM("romania"), ...META("RO")] }),
+  c("pole", "my-sticker", "MY", "Schwarz-weisse Kleber am Strommast", "Um den Mast läuft in Augenhöhe ein Band aus schwarzen und weissen Streifen.",
+    { svg: drawStoneKind("sticker"), also: "SG ID TH PH LK IN", d: 2, u: 3, src: [...GEOM("malaysia"), ...META("MY"), GMP] }),
+  c("pole", "th-lamp", "TH", "Strassenlampe mit gestreiftem Fuss", "Der untere Teil der Lampe ist rot-schwarz oder schwarz-weiss gestreift.",
+    { svg: drawStoneKind("lamp"), also: "LA KH VN MY ID PH IN LK BD", d: 3, u: 2, src: [...GEOM("thailand"), ...META("TH")] }),
+];
+export const VISUAL: VisualClue[] = [...bollards, ...plates, ...chevrons, ...crossing, ...warning, ...stops, ...lines, ...moreLines, ...posts, ...morePosts, ...poles, ...euroPoles, ...taxis, ...cars, ...scripts, ...words, ...thin, ...stones];
