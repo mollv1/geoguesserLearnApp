@@ -139,7 +139,7 @@ export function RegionScreen({ code }: { code: string }) {
   const paint = useMemo(() => {
     if (shown) return cluePaint(code, shown, region ? { [region]: "#0a4fa3" } : undefined);
     const at = new Date();
-    return new Map<string, Paint>(home.regions.map((r) => { const x = regionMastery(clues.filter((c) => (cities ? c.regions[0] === r.code : holdsIn(c, r.code))), progress, at); return [r.code, { fill: bandColor(x.percent, x.learned), ring: r.code === region ? "#0a4fa3" : undefined }]; }));
+    return new Map<string, Paint>(home.regions.map((r) => { const x = regionMastery(clues.filter((c) => (cities ? c.regions[0] === r.code : holdsIn(c, r.code))), progress, at); return [r.code, { fill: bandColor(x.percent, x.learned), ring: r.code === region ? "#0a4fa3" : undefined, name: r.code === region ? r.name : undefined }]; }));
     // clues hängt nur von Land, Thema und Unterkategorie ab
   }, [code, topic, clues, shown, region, progress]);
   const marks = useMemo(() => (cities ? shown ? [cityMark(shown)] : clues.filter((c) => c.regions[0] === region).map(cityMark) : undefined), [cities, clues, shown, region]);

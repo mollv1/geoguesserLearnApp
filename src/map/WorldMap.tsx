@@ -7,7 +7,7 @@ import type { Continent } from "../../content/types";
 import { COUNTRIES, SHAPES } from "../data";
 import { t } from "../i18n";
 
-export type Paint = { fill: string; alpha?: number; label?: string; ring?: string; /** Zur Wahl: kleine Gebiete bekommen immer einen Punkt zum Antippen. */ pin?: boolean };
+export type Paint = { fill: string; alpha?: number; label?: string; /** Name des angetippten Gebiets, auf jeder Zoomstufe sichtbar. */ name?: string; ring?: string; /** Zur Wahl: kleine Gebiete bekommen immer einen Punkt zum Antippen. */ pin?: boolean };
 /** Farben einer Kartenfrage: steht zur Wahl, gewählt, steht nicht zur Wahl. */
 export const CHOICE: Paint = { fill: "#6f9fd0" }, PIN: Paint = { ...CHOICE, pin: true }, PICKED: Paint = { fill: "#ffc81f", ring: "#0a4fa3", pin: true }, OFF: Paint = { fill: "#a9b2b3", alpha: 0.35 };
 type Props = {
@@ -118,6 +118,19 @@ export function WorldMap({ paint, focus = "all", onPick, label, redraw, layer, m
             ctx.lineWidth = 3; ctx.strokeStyle = v("--paper"); ctx.strokeText(p.label, cx, cy); ctx.fillStyle = ink; ctx.fillText(p.label, cx, cy);
           }
         }
+      }
+      for (const [code, [px, py]] of points) {
+        const name = latest.current.paint.get(code)?.name;
+        if (!name) continue;
+        const [[l, o], [r, u]] = shapeOf.get(code)?.main ?? [[px, py], [px, py]];
+        const x0 = l * tf.k + tf.x, x1 = r * tf.k + tf.x, y0 = o * tf.k + tf.y, y1 = u * tf.k + tf.y;
+        if (x1 < 0 || y1 < 0 || x0 > w || y0 > h) continue;
+        ctx.font = "700 14px 'Overpass Variable', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        const half = ctx.measureText(name).width / 2 + 4, inside = x1 - x0 > half * 2 && y1 - y0 > 24;
+        // Passt der Name nicht ins Gebiet, steht er darüber, am oberen Rand darunter.
+        const cy = inside ? (y0 + y1) / 2 : Math.min(y0, y1 - 16) > 24 ? Math.min(y0, y1 - 16) - 10 : Math.max(y1, y0 + 16) + 12;
+        const cx = Math.min(w - half, Math.max(half, (x0 + x1) / 2)), at = Math.min(h - 12, Math.max(12, cy));
+        ctx.lineWidth = 4; ctx.strokeStyle = v("--paper"); ctx.strokeText(name, cx, at); ctx.fillStyle = ink; ctx.fillText(name, cx, at);
       }
       for (const m of latest.current.marks ?? []) {
         const [px, py] = projection(m.at)!, x = px * tf.k + tf.x, y = py * tf.k + tf.y;
