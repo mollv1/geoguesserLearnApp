@@ -5,12 +5,12 @@ import type { Clue, Country } from "../content/types";
 import { studyGroup } from "../src/engine/similar";
 import { accuracy, autoLevel, band, cardKey, cardMastery, countryMastery } from "../src/engine/mastery";
 import { applyAnswer, emptyProgress, ImportError, parseProgress, resetProgress, switchLevel, topConfusion, type CardState } from "../src/engine/progress";
-import { appliesTo, buildQuestion, categoryIndex, isCorrect, isSafeDistractor, photosFrom, type ClueRef, type Level, type Question } from "../src/engine/questions";
+import { appliesTo, buildQuestion, categoryIndex, isCorrect, isSafeDistractor, photosFrom, tellsApart, type ClueRef, type Level, type Question } from "../src/engine/questions";
 import { points } from "../src/engine/score";
 import { mistakes, nextLesson, planSession, practice, requeue, ROUND, scoreKey } from "../src/engine/session";
 import { newCard, NEW_MOST, retrievability, review } from "../src/engine/srs";
 import type { RegionClue } from "../content/region-clue";
-import { applyRegionAnswer, cityClue, holdsIn, isRegionCorrect, KINDS, mapChoices, ofKind, placeClue, planRegions, regionMastery, regionQuestion, regionQuestionFor, regionScoreKey, REGION_ROUND, type City, type Region } from "../src/engine/regions";
+import { applyRegionAnswer, cityClue, holdsIn, isRegionCorrect, KINDS, mapChoices, ofKind, placeClue, planRegions, regionMastery, regionMistakes, regionQuestion, regionQuestionFor, regionScoreKey, REGION_ROUND, type City, type Region } from "../src/engine/regions";
 import { isNewer } from "../src/ui/update";
 import { validateContent } from "../scripts/validate";
 
@@ -616,5 +616,44 @@ describe("Fehler üben", () => {
     const right = applyAnswer(wrong, start[0], start[0].country, true, false, clues, later(1));
     expect(mistakes(right, codes, clues)).not.toContain(keys[0]);
     expect(mistakes(wrong, ["BR"], clues)).toEqual([]);
+  });
+});
+
+describe("Fortschritt und Runden im Kontinent", () => {
+  const areas = ["europe", "asia", "africa", "north-america", "south-america", "oceania"].map((a) => countries.filter((c) => c.continent === a && c.coverage === "full").map((c) => c.code));
+
+  it("erreicht 100 %, wenn alles richtig ist, was im Kontinent gefragt wird", () => {
+    for (const area of areas) for (const code of area) {
+      const p = emptyProgress();
+      for (const c of clues) if (c.countries.includes(code) && tellsApart(c, area)) p.cards[cardKey(code, c.id)] = card([[true, 4, 9], [true, 4, 9], [true, 4, 9], [true, 4, 9]]);
+      expect(countryMastery(code, clues, p, NOW, undefined, area).percent, code).toBe(100);
+    }
+  });
+
+  it("stellt in jeder Kategorie Fragen, die es im Kontinent gibt", () => {
+    for (const area of areas) for (const category of new Set(clues.map((c) => c.category))) {
+      if (!clues.some((c) => c.category === category && c.countries.some((x) => area.includes(x)) && tellsApart(c, area))) continue;
+      expect(planSession({ mode: "quiz", countries: area, category, area }, data, emptyProgress(), NOW, seeded(3)).length, `${category} ${area[0]}`).toBeGreaterThan(0);
+    }
+  });
+
+  it("übt Fehler auch bei der Internet-Endung und lässt weg, was im Kontinent nie gefragt wird", () => {
+    const quiz = planSession({ mode: "quiz", countries: ["CH", "DE"], category: "tld" }, data, emptyProgress(), NOW, seeded(2)).flatMap((s) => (s.kind === "question" ? [s.question] : []));
+    expect(planSession(practice(quiz.map((q) => cardKey(q.country, q.clueId))), data, emptyProgress(), NOW, seeded(2)).length).toBeGreaterThan(0);
+    const south = areas[4], common = clues.find((c) => c.countries.includes("PY") && !tellsApart(c, south))!, p = emptyProgress();
+    p.cards[cardKey("PY", common.id)] = card([[false, 1, 4]]);
+    expect(mistakes(p, ["PY"], clues, common.category)).toHaveLength(1);
+    expect(mistakes(p, ["PY"], clues, common.category, south)).toHaveLength(0);
+  });
+
+  it("füllt ein Quiz auch, wenn eine Kategorie nur zwei Merkmale hat", () => {
+    expect(planSession({ mode: "quiz", countries: countries.map((c) => c.code), category: "side" }, data, emptyProgress(), NOW, seeded(5))).toHaveLength(ROUND);
+  });
+
+  it("findet die Fehler in den Regionen, das Älteste zuerst", () => {
+    const region = JSON.parse(readFileSync("src/generated/regions.json", "utf8")).clues.filter((c: RegionClue) => c.country === "BR").slice(0, 3) as RegionClue[], p = emptyProgress();
+    p.cards[cardKey("BR", region[0].id)] = card([[true, 1, 4]]);
+    p.cards[cardKey("BR", region[1].id)] = card([[true, 1, 4], [false, 1, 4]]);
+    expect(regionMistakes(region, p)).toEqual([region[1].id]);
   });
 });

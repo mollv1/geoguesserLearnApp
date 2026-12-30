@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import type { Category, Continent } from "../../content/types";
-import { CATEGORIES, CLUES, COUNTRIES, country, DATA } from "../data";
+import { CATEGORIES, CLUES, COUNTRIES, countriesIn, country, DATA, hasLessons } from "../data";
 import { mistakes, nextLesson, practice } from "../engine/session";
 import { t } from "../i18n";
 import { WorldMap } from "../map/WorldMap";
@@ -13,14 +13,20 @@ import { Tabs } from "../ui/Tabs";
 import { CountrySheet } from "./CountrySheet";
 
 const CONTINENTS = ["all", "europe", "asia", "africa", "north-america", "south-america", "oceania"] as const;
-const saved: { area: Continent | "all"; category: Category | "" } = { area: "all", category: "" };
+/** Bleibt gewählt, solange die App offen ist. */
+export const saved: { area: Continent | "all"; category: Category | "" } = { area: "all", category: "" };
 
 export function Home({ selected }: { selected?: string }) {
   const { progress, go, play } = useApp();
   const [area, setArea] = useState(saved.area);
-  const [category, setCategory] = useState(saved.category);
-  saved.area = area; saved.category = category;
-  const mastery = useMemo(() => allMastery(progress, new Date(), category || undefined), [progress, category]);
+  const [chosen, setCategory] = useState(saved.category);
+  const partial = progress.settings.partial;
+  const scope = useMemo(() => (area === "all" ? undefined : countriesIn(area, partial)), [area, partial]);
+  const categories = useMemo(() => CATEGORIES.filter((c) => hasLessons(c, scope)), [scope]);
+  // Hat die gewählte Kategorie in diesem Kontinent nichts zu unterscheiden, gelten alle Merkmale.
+  const category = chosen && categories.includes(chosen) ? chosen : "";
+  saved.area = area; saved.category = chosen;
+  const mastery = useMemo(() => allMastery(progress, new Date(), category || undefined, scope), [progress, category, scope]);
   const paint = useMemo(() => {
     const m = masteryPaint(mastery, progress.settings.percentages);
     if (selected && m.has(selected)) m.set(selected, { ...m.get(selected)!, alpha: 1, ring: "#0a4fa3" });
@@ -30,8 +36,8 @@ export function Home({ selected }: { selected?: string }) {
   const inArea = COUNTRIES.filter((c) => (area === "all" || c.continent === area) && mastery.has(c.code) && (progress.settings.partial || c.coverage === "full"));
   const started = inArea.filter((c) => mastery.get(c.code)!.learned > 0).length;
 
-  const wrong = useMemo(() => mistakes(progress, inArea.map((c) => c.code), CLUES, category || undefined), [progress, area, category]);
-  const cat = category || undefined, scope = area === "all" ? undefined : inArea.map((c) => c.code);
+  const wrong = useMemo(() => mistakes(progress, inArea.map((c) => c.code), CLUES, category || undefined, scope), [progress, scope, category, mastery]);
+  const cat = category || undefined;
   const lesson = () => nextLesson(inArea.map((c) => c.code), DATA, progress, new Date(), Math.random, cat, scope);
 
   return (
@@ -43,7 +49,7 @@ export function Home({ selected }: { selected?: string }) {
         </div>
         <div className="home-row"><select className="select" aria-label={t.home.categoryLabel} value={category} onChange={(e) => setCategory(e.target.value as Category | "")}>
           <option value="">{t.home.allCategories}</option>
-          {CATEGORIES.map((c) => <option key={c} value={c}>{t.categories[c]}</option>)}
+          {categories.map((c) => <option key={c} value={c}>{t.categories[c]}</option>)}
         </select>{!selected && <Gear />}</div>
       </header>
       {selected && mastery.has(selected) ? <CountrySheet key={selected} country={country(selected)} category={cat} mastery={mastery.get(selected)!} /> : (

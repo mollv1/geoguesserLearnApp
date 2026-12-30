@@ -109,6 +109,10 @@ export function applyRegionAnswer(p: Progress, q: RegionQuestion, country: strin
   return { ...p, cards: { ...p.cards, [key]: { srs: review(old.srs, ok, fast, now), history: [...old.history, entry].slice(-HISTORY) } } };
 }
 
+/** Was zuletzt falsch war, das Älteste zuerst. */
+export const regionMistakes = (clues: RegionClue[], p: Progress): string[] =>
+  clues.map((c) => ({ id: c.id, card: p.cards[cardKey(c.country, c.id)] })).filter((x) => x.card?.history.at(-1)?.ok === false).sort((a, b) => a.card.srs.dueAt.localeCompare(b.card.srs.dueAt)).map((x) => x.id);
+
 export type RegionMastery = { percent: number; learned: number; total: number };
 export function regionMastery(clues: RegionClue[], p: Progress, now: Date): RegionMastery {
   const cards = clues.map((c) => p.cards[cardKey(c.country, c.id)]), values = cards.map((c) => cardMastery(c, now, goalOf(p)) * 100);

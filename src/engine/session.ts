@@ -70,7 +70,7 @@ const FITS: Record<0 | Level, [number, number, number]> = { 0: [1, 1, 1], 1: [2.
 export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Date, random: Random): Step[] {
   const only = cfg.cards && new Set(cfg.cards);
   const pool: Card[] = cfg.countries.flatMap((country) => data.clues
-    .filter((c) => c.countries.includes(country) && (!only || only.has(cardKey(country, c.id))) && (cfg.category ? c.category === cfg.category : inLessons(c, country, data.clues)) && c.confidence !== "unverified" && (!cfg.area || tellsApart(c, cfg.area)))
+    .filter((c) => c.countries.includes(country) && (!only || only.has(cardKey(country, c.id))) && (only || (cfg.category ? c.category === cfg.category : inLessons(c, country, data.clues))) && c.confidence !== "unverified" && (!cfg.area || tellsApart(c, cfg.area)))
     .map((clue) => ({ country, clue, card: p.cards[cardKey(country, clue.id)] })));
   const mixed = shuffle(pool, random);
   const fits = (x: Card) => FITS[p.settings.level][x.clue.difficulty - 1];
@@ -90,6 +90,9 @@ export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Da
   } else {
     // Nützliche Merkmale kommen häufiger dran.
     picked = mixed.map((x) => ({ x, w: random() ** (1 / (x.clue.usefulness * fits(x))) })).sort((a, b) => b.w - a.w).map(({ x }) => x);
+    // Jedes Merkmal zuerst einmal. Gibt es davon zu wenige, kommt es für weitere Länder nochmals, zum Beispiel die Fahrseite.
+    const once = new Set<string>(), first = picked.filter((x) => !once.has(x.clue.id) && !!once.add(x.clue.id));
+    if (!mix && first.length < ROUND) picked = [...first, ...picked.filter((x) => !first.includes(x))].slice(0, ROUND);
   }
 
   if (mix) {
@@ -179,11 +182,11 @@ export function requeue(steps: Step[], at: number, q: Question, data: Data, p: P
 }
 
 /** Was zuletzt falsch war, das Älteste zuerst. Eine richtige Antwort nimmt die Karte wieder heraus. */
-export function mistakes(p: Progress, countries: string[], clues: ClueRef[], category?: Category): string[] {
+export function mistakes(p: Progress, countries: string[], clues: ClueRef[], category?: Category, area?: string[]): string[] {
   const inside = new Set(countries), byId = new Map(clues.map((c) => [c.id, c]));
   return Object.entries(p.cards).filter(([key, card]) => {
     const [country, id] = key.split("|"), clue = byId.get(id);
-    return clue && inside.has(country) && clue.countries.includes(country) && clue.confidence !== "unverified" && (category ? clue.category === category : inLessons(clue, country, clues)) && card.history.at(-1)?.ok === false;
+    return clue && inside.has(country) && clue.countries.includes(country) && clue.confidence !== "unverified" && (!area || tellsApart(clue, area)) && (category ? clue.category === category : inLessons(clue, country, clues)) && card.history.at(-1)?.ok === false;
   }).sort(([, a], [, b]) => a.srs.dueAt.localeCompare(b.srs.dueAt)).map(([key]) => key);
 }
 

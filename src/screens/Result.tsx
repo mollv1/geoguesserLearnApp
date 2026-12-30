@@ -17,9 +17,9 @@ export function Result({ config, before, score, best, right, asked, missed }: { 
   const { progress, play, back } = useApp();
   const { changes, paint, focus } = useMemo(() => {
     const now = new Date();
-    const changes = config.countries.map((c) => ({ code: c, from: countryMastery(c, CLUES, before, now), to: countryMastery(c, CLUES, progress, now) }))
+    const changes = config.countries.map((c) => ({ code: c, from: countryMastery(c, CLUES, before, now, undefined, config.area), to: countryMastery(c, CLUES, progress, now, undefined, config.area) }))
       .filter((x) => x.to.percent !== x.from.percent).sort((a, b) => Math.abs(b.to.percent - b.from.percent) - Math.abs(a.to.percent - a.from.percent));
-    const paint = masteryPaint(allMastery(progress, now), false);
+    const paint = masteryPaint(allMastery(progress, now, undefined, config.area), false);
     for (const c of changes) if (paint.has(c.code)) paint.set(c.code, { ...paint.get(c.code)!, alpha: 1, ring: c.to.percent > c.from.percent ? "#0a4fa3" : "#7c1f16" });
     const areas = new Set(config.countries.map((c) => country(c).continent));
     return { changes, paint, focus: config.countries.length === 1 ? config.countries[0] : areas.size === 1 ? [...areas][0] : "all" };
