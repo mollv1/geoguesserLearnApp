@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { country, regionClue, regionClues, regionCountry } from "../data";
-import { applyRegionAnswer, isRegionCorrect, planRegions, regionMastery, regionQuestionFor, regionScoreKey, type RegionMode, type RegionQuestion, type RegionStep, type RegionTopic } from "../engine/regions";
+import { applyRegionAnswer, isRegionCorrect, ofKind, planRegions, regionMastery, regionQuestionFor, regionScoreKey, type RegionKind, type RegionMode, type RegionQuestion, type RegionStep, type RegionTopic } from "../engine/regions";
 import { points, SPEED_WINDOW_MS } from "../engine/score";
 import { t } from "../i18n";
 import { CHOICE, OFF, PICKED, PIN, WorldMap, showing, type Paint } from "../map/WorldMap";
 import { Examples, PhotoCredit } from "../ui/ClueMedia";
+import { Gear } from "../ui/Gear";
 import { NameButtons } from "../ui/NameButtons";
 import { feedback } from "../ui/feedback";
 import { useApp } from "../ui/state";
@@ -13,16 +14,16 @@ import { bandColor, CityFacts, cityMark, cluePaint, PlaceFacts, regionImage, Reg
 type Layer = ReturnType<typeof useRegionLayer>;
 const MAX_STEPS = 24;
 
-export function RegionPlay({ code, mode, topic = "clues" }: { code: string; mode: RegionMode; topic?: RegionTopic }) {
+export function RegionPlay({ code, mode, topic = "clues", kind }: { code: string; mode: RegionMode; topic?: RegionTopic; kind?: RegionKind }) {
   const { progress, update, back, go } = useApp();
-  const clues = useMemo(() => regionClues(code, topic), [code, topic]), regions = regionCountry(code).regions, layer = useRegionLayer(code);
+  const clues = useMemo(() => ofKind(regionClues(code, topic), kind), [code, topic, kind]), regions = regionCountry(code).regions, layer = useRegionLayer(code);
   const start = useRef(progress);
   const [steps, setSteps] = useState<RegionStep[]>(() => planRegions(mode, clues, regions, progress, new Date(), Math.random));
   const [at, setAt] = useState(0);
   const [score, setScore] = useState(0);
   const [right, setRight] = useState(0);
   const [asked, setAsked] = useState(0);
-  const key = regionScoreKey(code, topic), best = start.current.highscores[key]?.score ?? 0;
+  const key = regionScoreKey(code, topic, kind), best = start.current.highscores[key]?.score ?? 0;
   const total = steps.filter((s) => s.kind === "question").length;
 
   if (at >= steps.length) {
@@ -30,12 +31,12 @@ export function RegionPlay({ code, mode, topic = "clues" }: { code: string; mode
     return (
       <main className="play result">
         <section className="result-body region-result">
-          <h1>{record ? t.result.record : t.result.title}</h1>
+          <div className="result-head"><h1>{record ? t.result.record : t.result.title}</h1><Gear /></div>
           {mode === "quiz" && <p className={`big${record ? " is-record" : ""}`}><b>{score}</b> {t.result.points}</p>}
           <p>{t.result.correct(right, asked)}</p>
-          <ul className="changes"><li><i style={{ background: bandColor(to.percent, to.learned) }} /><span>{topic === "clues" ? t.regions.title : t.regions.topics[topic]}: {country(code).name}</span><b>{from.percent}% → {to.percent}%</b></li></ul>
+          <ul className="changes"><li><i style={{ background: bandColor(to.percent, to.learned) }} /><span>{kind ? t.regions.categories[kind] : topic === "clues" ? t.regions.title : t.regions.topics[topic]}: {country(code).name}</span><b>{from.percent}% → {to.percent}%</b></li></ul>
           <div className="dock-main">
-            <button type="button" className="btn btn-main" onClick={() => go({ name: "region-play", code, mode, topic, run: Date.now() }, true)}>{t.result.again}</button>
+            <button type="button" className="btn btn-main" onClick={() => go({ name: "region-play", code, mode, topic, kind, run: Date.now() }, true)}>{t.result.again}</button>
             <button type="button" className="btn btn-alt" onClick={back}>{t.regions.back}</button>
           </div>
         </section>
@@ -65,6 +66,7 @@ export function RegionPlay({ code, mode, topic = "clues" }: { code: string; mode
         <button type="button" className="icon-btn" aria-label={t.play.stop} onClick={back}>×</button>
         <div className="play-bar" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={at} aria-label={t.play.progress(Math.min(asked + 1, total), total)}><i style={{ transform: `scaleX(${at / steps.length})` }} /></div>
         {mode === "quiz" && <output className="score">{score}</output>}
+        <Gear />
       </header>
       {step.kind === "intro"
         ? <Intro key={at} code={code} clueId={step.clueId} layer={layer} next={() => setAt(at + 1)} />

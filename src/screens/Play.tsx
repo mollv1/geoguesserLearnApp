@@ -8,6 +8,7 @@ import { planSession, requeue, scoreKey, type SessionConfig, type Step } from ".
 import { listNames, t } from "../i18n";
 import { CHOICE, OFF, PICKED, PIN, showing, WorldMap, type Paint } from "../map/WorldMap";
 import { ClueMedia, Examples, Explanation, moreExamples, PhotoCredit, pickPhoto } from "../ui/ClueMedia";
+import { Gear } from "../ui/Gear";
 import { NameButtons } from "../ui/NameButtons";
 import { feedback } from "../ui/feedback";
 import { useApp } from "../ui/state";
@@ -25,7 +26,7 @@ export function Play({ config }: { config: SessionConfig }) {
   const key = scoreKey(config), best = start.current.highscores[key]?.score ?? 0;
   const total = steps.filter((s) => s.kind === "question").length;
 
-  if (!steps.length) return <main className="play play-empty"><p>{t.result.empty}</p><button type="button" className="btn btn-main" onClick={back}>{t.result.toMap}</button></main>;
+  if (!steps.length) return <main className="play play-empty"><Gear /><p>{t.result.empty}</p><button type="button" className="btn btn-main" onClick={back}>{t.result.toMap}</button></main>;
   if (at >= steps.length) return <Result config={config} before={start.current} score={score} best={best} right={right} asked={asked} missed={missed} />;
 
   const step = steps[at];
@@ -49,6 +50,7 @@ export function Play({ config }: { config: SessionConfig }) {
         <button type="button" className="icon-btn" aria-label={t.play.stop} onClick={back}>×</button>
         <div className="play-bar" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={at} aria-label={t.play.progress(Math.min(asked + 1, total), total)}><i style={{ transform: `scaleX(${at / steps.length})` }} /></div>
         {config.mode === "quiz" && <output className="score">{score}</output>}
+        <Gear />
       </header>
       {config.mode === "quiz" && best > 0 && <p className="record">{left > 0 ? t.play.toRecord(left) : t.play.overRecord}</p>}
       {step.kind === "intro"

@@ -7,6 +7,7 @@ import { t } from "../i18n";
 import { WorldMap } from "../map/WorldMap";
 import { allMastery, BAND_COLOR, masteryPaint } from "../ui/colors";
 import { ClueMedia, pickPhoto } from "../ui/ClueMedia";
+import { Gear } from "../ui/Gear";
 import { useApp } from "../ui/state";
 
 export type Missed = { country: string; clueId: string; given: string };
@@ -35,7 +36,7 @@ export function Result({ config, before, score, best, right, asked, missed }: { 
     <main className="play result">
       <div className="result-map"><WorldMap paint={paint} focus={focus} label={t.home.mapLabel} /></div>
       <section className="result-body">
-        <h1>{record ? t.result.record : t.result.title}</h1>
+        <div className="result-head"><h1>{record ? t.result.record : t.result.title}</h1><Gear /></div>
         {config.mode === "quiz" && <p className={`big${record ? " is-record" : ""}`}><b>{score}</b> {t.result.points}</p>}
         <p>{t.result.correct(right, asked)}</p>
         <ul className="changes">{changes.slice(0, 4).map((c) => (

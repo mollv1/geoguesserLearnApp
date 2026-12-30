@@ -1,5 +1,5 @@
 import type { RegionClue } from "../../content/region-clue";
-import { autoLevel, cardKey, cardMastery, fullAt, SOLID } from "./mastery";
+import { autoLevel, cardKey, cardMastery, fullAt, goalOf, SOLID } from "./mastery";
 import type { CardState, Progress } from "./progress";
 import { shuffle, type Level, type Random } from "./questions";
 import { isDue, newCard, review } from "./srs";
@@ -8,6 +8,10 @@ export type Region = { code: string; name: string; center: [number, number]; /**
 /** clues: Merkmale. places: Lage der Regionen auf der Karte. cities: In welcher Region liegt die Stadt? */
 export type RegionTopic = "clues" | "places" | "cities";
 export const TOPICS: RegionTopic[] = ["clues", "places", "cities"];
+/** Unterkategorien der Merkmale in der Reihenfolge der Auswahl. */
+export type RegionKind = Exclude<RegionClue["category"], "place" | "city">;
+export const KINDS: RegionKind[] = ["phone", "script", "pole", "landscape", "object", "road"];
+export const ofKind = (clues: RegionClue[], kind?: RegionKind) => (kind ? clues.filter((c) => c.category === kind) : clues);
 /** Aus content/cities.json. de: deutscher Name, sign: Landesschrift, also: Regionen mit gleichnamigen Orten. */
 export type City = { id: number; name: string; de?: string; sign?: string; region: string; also?: string[]; at: [number, number] };
 /** Die Lage einer Region wird wie ein Merkmal gelernt, das nur in dieser Region gilt. */
@@ -106,8 +110,9 @@ export function applyRegionAnswer(p: Progress, q: RegionQuestion, country: strin
 
 export type RegionMastery = { percent: number; learned: number; total: number };
 export function regionMastery(clues: RegionClue[], p: Progress, now: Date): RegionMastery {
-  const cards = clues.map((c) => p.cards[cardKey(c.country, c.id)]), values = cards.map((c) => cardMastery(c, now) * 100);
+  const cards = clues.map((c) => p.cards[cardKey(c.country, c.id)]), values = cards.map((c) => cardMastery(c, now, goalOf(p)) * 100);
   const percent = clues.length ? values.reduce((n, v) => n + v, 0) / clues.length : 0;
   return { percent: fullAt(percent, values.every((v) => v >= SOLID)), learned: cards.filter((c) => c?.history.length).length, total: clues.length };
 }
-export const regionScoreKey = (country: string, topic: RegionTopic = "clues") => `region:${country}${topic === "clues" ? "" : `:${topic}`}`;
+/** Jede Unterkategorie hat ihren eigenen Rekord. */
+export const regionScoreKey = (country: string, topic: RegionTopic = "clues", kind?: RegionKind) => `region:${country}${topic !== "clues" ? `:${topic}` : kind ? `:${kind}` : ""}`;

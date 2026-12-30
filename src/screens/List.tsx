@@ -3,6 +3,7 @@ import { COUNTRIES } from "../data";
 import { band } from "../engine/mastery";
 import { t } from "../i18n";
 import { allMastery, BAND_COLOR } from "../ui/colors";
+import { LevelPicker } from "../ui/LevelPicker";
 import { Page } from "../ui/Page";
 import { useApp } from "../ui/state";
 
@@ -12,6 +13,7 @@ export function List() {
   const areas = (["europe", "asia", "africa", "north-america", "south-america", "oceania"] as const);
   return (
     <Page title={t.home.list}>
+      <LevelPicker short />
       {areas.map((a) => (
         <section key={a}><h2>{t.continents[a]}</h2><ul className="rows">
           {COUNTRIES.filter((c) => c.continent === a).sort((x, y) => x.name.localeCompare(y.name, "de")).map((c) => {
