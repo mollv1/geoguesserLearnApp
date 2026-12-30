@@ -188,7 +188,6 @@ button { cursor: pointer; touch-action: manipulation; }
 .choices { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px 8px; font-size: .92rem; } .choices i { width: 14px; height: 14px; border-radius: 4px; }
 .seg-wide { width: 100%; min-height: 48px; } .seg-wide button { flex: 1; }
 .stage-sign .media-text { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; } .stage-sign small { font-size: 1rem; font-weight: 600; color: var(--muted); }
-.region-card { display: grid; gap: 6px; padding: 12px 14px; border-radius: 12px; border: 2px solid #0a4fa3; background: var(--card); } .sheet .region-card h2 { font-size: 1.15rem; }
 .for-reader { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
 .feedback > .zoom, .feedback > .media { flex: none; height: 130px; }
 .chips-kind { min-height: 50px; } .chip small { font-weight: 400; color: inherit; opacity: .8; }

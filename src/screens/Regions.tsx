@@ -131,12 +131,15 @@ export function RegionScreen({ code }: { code: string }) {
   const kind = chosen && kinds.includes(chosen) ? chosen : undefined, clues = useMemo(() => ofKind(all, kind), [all, kind]);
   const [region, setRegion] = useState<string>();
   const [open, setOpen] = useState<string>();
+  const opened = useRef<HTMLLIElement>(null);
+  // Auf der Karte angetippt: Der aufgeklappte Eintrag kommt in der Liste in Sicht. Steht er schon da, bewegt sich nichts.
+  useEffect(() => { opened.current?.scrollIntoView({ block: "nearest" }); }, [region]);
   const now = new Date(), m = regionMastery(clues, progress, now), record = progress.highscores[regionScoreKey(code, topic, kind)]?.score;
   const shown = clues.find((c) => c.id === open);
   const paint = useMemo(() => {
     if (shown) return cluePaint(code, shown, region ? { [region]: "#0a4fa3" } : undefined);
     const at = new Date();
-    return new Map<string, Paint>(home.regions.map((r) => { const x = regionMastery(clues.filter((c) => (cities ? c.regions[0] === r.code : holdsIn(c, r.code))), progress, at); return [r.code, { fill: bandColor(x.percent, x.learned), ring: r.code === region ? "#0a4fa3" : undefined, label: topic !== "clues" && r.code === region ? r.name : undefined }]; }));
+    return new Map<string, Paint>(home.regions.map((r) => { const x = regionMastery(clues.filter((c) => (cities ? c.regions[0] === r.code : holdsIn(c, r.code))), progress, at); return [r.code, { fill: bandColor(x.percent, x.learned), ring: r.code === region ? "#0a4fa3" : undefined }]; }));
     // clues hängt nur von Land, Thema und Unterkategorie ab
   }, [code, topic, clues, shown, region, progress]);
   const marks = useMemo(() => (cities ? shown ? [cityMark(shown)] : clues.filter((c) => c.regions[0] === region).map(cityMark) : undefined), [cities, clues, shown, region]);
@@ -165,10 +168,10 @@ export function RegionScreen({ code }: { code: string }) {
         <LevelPicker />
         {places && <p className="muted">{t.regions.placesHint}</p>}
         {cities && <p className="muted">{t.regions.citiesHint}</p>}
-        {places && region && <section className="region-card"><h2>{regionName(code, region)}</h2><PlaceFacts code={code} region={region} /></section>}
         {places && <section className="region-group"><h2>{t.regions.placesList}</h2><ul>{byName.map((r) => {
           const card = progress.cards[cardKey(code, placeClue(code, r).id)];
-          return <li key={r.code}><button type="button" aria-pressed={r.code === region} onClick={() => setRegion(r.code === region ? undefined : r.code)}><i style={{ background: bandColor(cardPercent(card, now, goalOf(progress)), card ? 1 : 0) }} /><span>{r.name}{r.sign && <small lang="und">{r.sign}</small>}</span>{r.short && <b>{r.short}</b>}</button></li>;
+          const on = r.code === region;
+          return <li key={r.code} ref={on ? opened : undefined}><button type="button" aria-expanded={on} onClick={() => setRegion(on ? undefined : r.code)}><i style={{ background: bandColor(cardPercent(card, now, goalOf(progress)), card ? 1 : 0) }} /><span>{r.name}{r.sign && <small lang="und">{r.sign}</small>}</span>{r.short && <b>{r.short}</b>}</button>{on && <div className="region-more"><PlaceFacts code={code} region={r.code} /></div>}</li>;
         })}</ul></section>}
         {cities && region && <div className="region-head"><h2>{regionName(code, region)}</h2><button type="button" className="link" onClick={() => { setOpen(undefined); setRegion(undefined); }}>{t.regions.all}</button></div>}
         {cities && !cityList.length && <p>{t.regions.noCity}</p>}
