@@ -5,7 +5,7 @@ import { band, cardKey, cardMastery, goalOf, type CountryMastery } from "../engi
 import { photosFrom } from "../engine/questions";
 import { topConfusion } from "../engine/progress";
 import { t } from "../i18n";
-import { ClueMedia, Examples, Explanation, pickPhoto } from "../ui/ClueMedia";
+import { ClueMedia, Examples, Explanation, Letters, pickPhoto } from "../ui/ClueMedia";
 import { BAND_COLOR } from "../ui/colors";
 import { Gear } from "../ui/Gear";
 import { useApp } from "../ui/state";
@@ -47,7 +47,7 @@ export function CountrySheet({ country, category, mastery }: { country: Country;
       {group && <section className="tells"><h2>{t.country.tell}</h2><ul className="tell">{Object.entries(group.tell).map(([c, text]) => <li key={c}><b>{byCode(c).name}:</b> {text}</li>)}</ul></section>}
       <h2>{t.country.clues} ({mine.length})</h2>
       <ul className="clues">{mine.map((c) => (
-        <li key={c.id}><ClueMedia clue={clueRef(c.id)} alt={c.title} small marked photo={pickPhoto(clueRef(c.id), country.code, 0)} /><div><h2>{c.title}</h2><p className="muted">{t.categories[c.category]}</p><Explanation text={c.explanation} photo={pickPhoto(clueRef(c.id), country.code, 0)} /></div><Examples alt={c.title} items={photosFrom(clueRef(c.id), country.code).slice(1, 9)} /></li>
+        <li key={c.id}><ClueMedia clue={clueRef(c.id)} alt={c.title} small marked photo={pickPhoto(clueRef(c.id), country.code, 0)} /><div><h2>{c.title}</h2><p className="muted">{t.categories[c.category]}</p><Letters clue={clueRef(c.id)} photo={pickPhoto(clueRef(c.id), country.code, 0)} /><Explanation text={c.explanation} photo={pickPhoto(clueRef(c.id), country.code, 0)} /></div><Examples alt={c.title} items={photosFrom(clueRef(c.id), country.code).slice(1, 9)} /></li>
       ))}</ul>
     </section>
   );

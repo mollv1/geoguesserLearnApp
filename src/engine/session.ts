@@ -56,12 +56,11 @@ function repeatPhotos(cards: Card[], size: number, random: Random): Card[] {
 }
 
 /**
- * In dieser Folge lesen Profis ein Bild: zuerst Schrift und Fahrseite, dann Poller, Masten und Linien, dann das Strassenbild.
+ * In dieser Folge lesen Profis ein Bild: zuerst die Schrift, dann Poller, Masten und Linien, dann das Strassenbild.
  * Neues wird in vier Stufen eingeführt, Internet-Endung zuletzt.
  */
-const PRO_STEPS: Category[][] = [["script", "side", "sun"], ["bollard", "pole", "road-line", "car", "chevron", "milestone"], ["scene", "plate", "sign", "crossing-sign", "warning-sign", "stop-sign", "taxi", "street-word"]];
-/** Rechtsverkehr gilt fast überall und hilft kaum. Er kommt darum erst am Schluss. */
-export const proStep = (c: Pick<ClueRef, "category" | "usefulness">) => { const i = PRO_STEPS.findIndex((s) => s.includes(c.category)); return i < 0 || (c.category === "side" && c.usefulness === 1) ? PRO_STEPS.length : i; };
+const PRO_STEPS: Category[][] = [["script"], ["bollard", "pole", "road-line", "car", "chevron", "milestone"], ["scene", "plate", "sign", "crossing-sign", "warning-sign", "stop-sign", "taxi", "street-word"]];
+export const proStep = (c: Pick<ClueRef, "category">) => { const i = PRO_STEPS.findIndex((s) => s.includes(c.category)); return i < 0 ? PRO_STEPS.length : i; };
 
 /** Auf «Leicht» kommen eindeutige Merkmale häufiger dran, auf «Schwer» und «Profi» die kniffligen. Reihenfolge: Schwierigkeit 1 bis 3 des Merkmals. */
 const FITS: Record<0 | Level, [number, number, number]> = { 0: [1, 1, 1], 1: [2.5, 1.2, 0.5], 2: [1, 1, 1], 3: [0.5, 1, 1.5], 4: [0.25, 1, 2] };
@@ -90,7 +89,7 @@ export function planSession(cfg: SessionConfig, data: Data, p: Progress, now: Da
   } else {
     // Nützliche Merkmale kommen häufiger dran.
     picked = mixed.map((x) => ({ x, w: random() ** (1 / (x.clue.usefulness * fits(x))) })).sort((a, b) => b.w - a.w).map(({ x }) => x);
-    // Jedes Merkmal zuerst einmal. Gibt es davon zu wenige, kommt es für weitere Länder nochmals, zum Beispiel die Fahrseite.
+    // Jedes Merkmal zuerst einmal. Gibt es davon zu wenige, kommt es für weitere Länder nochmals.
     const once = new Set<string>(), first = picked.filter((x) => !once.has(x.clue.id) && !!once.add(x.clue.id));
     if (!mix && first.length < ROUND) picked = [...first, ...picked.filter((x) => !first.includes(x))].slice(0, ROUND);
   }

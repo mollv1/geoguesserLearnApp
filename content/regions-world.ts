@@ -191,10 +191,10 @@ const northEurope = [
     ["landscape", "grain", "Breite Getreidefelder auf sanften Hügeln", "Breite Getreidefelder", "34 02 01", "07 50 06 08", "Der Südosten hat den besten Ackerboden. An der Westküste ist es dafür zu steil.", "m:wheat", [wp("Hedmarken"), wp("Akershus")]],
   ]),
   ...rows("DK", [
-    ["object", "smokehouse", "Hohe, weisse Schornsteine einer Räucherei", "Weisse Schornsteine", "84", "", "Auf der Insel Bornholm räuchert man Heringe. Die Insel gehört zur Hauptstadtregion.", "m:smokehouse", [wp("Bornholm")]],
+    ["object", "smokehouse", "Hohe, weisse Schornsteine einer Räucherei", "Weisse Schornsteine", "84", "", "Auf der Insel Bornholm räuchert man Heringe. Die Insel gehört zur Region Ostdänemark (Østdanmark), auch wenn sie weit draussen vor Schweden liegt.", "m:smokehouse", [wp("Bornholm"), wp("Region_of_Eastern_Denmark")]],
     ["landscape", "dunes", "Grosse Sanddünen mit hartem Gras", "Grosse Dünen", "81", "82 83", "Die Dünen an der Nordseeküste Jütlands sind im Norden am höchsten.", "m:dunes-sea", [wp("R%C3%A5bjerg_Mile")]],
     ["landscape", "heath", "Heide und Nadelwald auf Sand", "Heide auf Sand", "82", "81 83", "Der Westen Jütlands hat sandigen Boden. Die Inseln im Osten sind fruchtbarer.", "m:heath", [wp("Jutland")]],
-    ["landscape", "chalk", "Weisse Felsen am Meer", "Weisse Felsen", "85", "81", "Die Kreideklippen von Møn und Stevns liegen in der Region Seeland.", "m:chalk", [wp("M%C3%B8ns_Klint"), wp("Stevns_Klint")]],
+    ["landscape", "chalk", "Weisse Felsen am Meer", "Weisse Felsen", "84", "81", "Die Kreideklippen von Møn und Stevns liegen in der Region Ostdänemark. Sie ist seit 2027 aus der Hauptstadtregion und Seeland zusammengelegt.", "m:chalk", [wp("M%C3%B8ns_Klint"), wp("Stevns_Klint"), wp("Region_of_Eastern_Denmark")]],
   ]),
   ...rows("IS", [
     ["landscape", "blacksand", "Schwarze Sandebene mit Gletscher dahinter", "Schwarze Sandebene", "8", "7", "Flüsse aus dem Vatnajökull haben im Süden riesige Ebenen aus schwarzem Sand gebildet.", "m:blacksand", [wp("Skei%C3%B0ar%C3%A1rsandur"), wp("Vatnaj%C3%B6kull")]],

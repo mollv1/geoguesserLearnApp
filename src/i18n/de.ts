@@ -6,7 +6,7 @@ export const de = {
     scene: "Strassenbild", sign: "Wegweiser und Schilder", milestone: "Kilometersteine",
     bollard: "Poller", plate: "Kennzeichen", chevron: "Kurvenpfeile", "crossing-sign": "Fussgängerschild", "warning-sign": "Warnschild", "stop-sign": "Stoppschild",
     "road-line": "Strassenlinien", pole: "Strommasten", car: "Car Meta", taxi: "Taxis", script: "Schrift", "street-word": "Wort für Strasse",
-    tld: "Internet-Endung", side: "Fahrseite", sun: "Sonnenstand",
+    tld: "Internet-Endung",
   },
   home: {
     continue: "Weiter lernen", quiz: "Quiz", mistakes: (n: number) => (n === 1 ? "1 Fehler üben" : `${n} Fehler üben`), list: "Länderliste", settings: "Einstellungen", allCategories: "Alle Merkmale", categoryLabel: "Merkmal wählen",
@@ -22,7 +22,7 @@ export const de = {
     map: "Tippe das Land auf der Karte an", intro: "Neu", introNext: "Verstanden", next: "Weiter",
     right: "Richtig", wrong: "Falsch", itWas: (c: string) => `Falsch, richtig ist ${c}`, choices: (n: number) => `Zur Wahl: ${n} blaue Gebiete`, pickFirst: "Zuerst ein Land antippen", alsoIn: "Gilt auch für", memo: "Eselsbrücke", tell: "Unterschied",
     stop: "Runde beenden", progress: (a: number, b: number) => `Frage ${a} von ${b}`, toRecord: (n: number) => `Noch ${n} Punkte bis zum Rekord`, overRecord: "Neuer Rekord",
-    image: "Bild zur Frage", photo: "Foto", examples: "Weitere Beispiele", shows: "Auf diesem Foto", typical: "Typisch im Land", zoom: "Bild vergrössern", zoomTitle: "Grosses Bild", zoomIn: "Näher heran", zoomOut: "Weiter weg", zoomClose: "Grosses Bild schliessen",
+    image: "Bild zur Frage", photo: "Foto", examples: "Weitere Beispiele", shows: "Auf diesem Foto", letters: "Diese Zeichen suchen", typical: "Typisch im Land", zoom: "Bild vergrössern", zoomTitle: "Grosses Bild", zoomIn: "Näher heran", zoomOut: "Weiter weg", zoomClose: "Grosses Bild schliessen",
   },
   levels: {
     names: ["Auto", "Leicht", "Mittel", "Schwer", "Profi"], at: (l: number) => ["Auto", "Stufe Leicht", "Stufe Mittel", "Stufe Schwer", "Stufe Profi"][l],
@@ -36,7 +36,7 @@ export const de = {
     title: "Regionen", intros: { clues: "Du kennst das Land schon? An diesen Merkmalen erkennst du, in welchem Teil du stehst.", places: "Du liest den Namen eines Bundesstaats, Kantons oder einer Provinz und tippst das Gebiet auf der Karte an.", cities: "Du liest den Namen einer Stadt und tippst an, in welcher Region sie liegt." },
     clueCount: { clues: (n: number, r: number) => `${n} Merkmale, ${r} Regionen`, places: (n: number) => `${n} Regionen`, cities: (n: number, r: number) => `${n} Städte, ${r} Regionen` }, search: "Land suchen", noCountry: "Kein Land mit diesem Namen.",
     pro: { title: "So gehen Profis vor", steps: [
-      ["Schrift und Fahrseite:", "Sie schliessen in einer Sekunde die meisten Länder aus."], ["Poller, Masten und Linien:", "Sie stehen an fast jeder Strasse und verraten das Land am sichersten."], ["Pflanzen, Erde und Häuser:", "Damit findest du den Teil des Landes."],
+      ["Schrift:", "Sie schliesst in einer Sekunde die meisten Länder aus."], ["Poller, Masten und Linien:", "Sie stehen an fast jeder Strasse und verraten das Land am sichersten."], ["Pflanzen, Erde und Häuser:", "Damit findest du den Teil des Landes."],
       ["Plaketten und Mastköpfe:", "In Japan, Indien und Brasilien zeigen sie das Gebiet der Stromfirma."], ["Strassenschilder:", "Nummern und Schilderformen grenzen die Region ein."], ["Vorwahl:", "Fast eindeutig. In Brasilien und Russland lohnt es sich, sie auswendig zu lernen."]] },
     categories: { script: "Schrift und Sprache", pole: "Masten und Plaketten", landscape: "Landschaft und Pflanzen", object: "Häuser, Strasse und Fahrzeuge", road: "Strassennummer", phone: "Vorwahl", place: "Lage", city: "Stadt" },
     topics: { clues: "Merkmale", places: "Regionen", cities: "Städte" }, topicLabel: "Was lernen?", kindLabel: "Unterkategorie wählen", allKinds: "Alle", kinds: { phone: "Vorwahl", script: "Schrift", pole: "Masten", landscape: "Landschaft", object: "Häuser und Strasse", road: "Strassennummer" }, placesHint: "Du liest einen Namen auf einem Schild. Wo liegt diese Region?", placesLearned: (a: number, b: number) => `${a} von ${b} Regionen gelernt`,

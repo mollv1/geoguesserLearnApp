@@ -14,6 +14,8 @@ export const RETIRED = new Set([
   ...["th", "la", "kh", "tw", "hk", "jp", "kr", "mn", "ar", "stop"].map((x) => `stop-sign:${x}`),
   // Nur an einzelnen Orten zu sehen.
   "car:za-camo", "car:mg-ox", "car:vn-moto", "car:vi-truck",
+  // Fahrseite und Sonnenstand will Vale nicht mehr lernen (31.12.2026).
+  "side:left", "side:right", "sun:north",
   "plate:eu", "plate:ru", "warning-sign:white", "road-line:edge-only",
   ...["br", "us", "gt", "rw", "tn", "kg", "my"].map((x) => `bollard:${x}`),
 ]);

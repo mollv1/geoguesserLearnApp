@@ -15,7 +15,7 @@ export function validateContent(countries: Country[], clues: Clue[], ids: string
     if (!c.sources.length || c.sources.some((s) => !/^https:\/\//.test(s))) e("Quelle fehlt");
     if (!/^\d{4}-\d\d-\d\d$/.test(c.checkedAt)) e("Prüfdatum fehlt");
     if (!c.title || !c.explanation) e("Titel oder Erklärung fehlt");
-    if (/ß/.test(c.explanation.replace(/\b(Das|das|kein) ß/gi, ""))) e("ß im Text");
+    if (/ß/.test(c.explanation.replace(/\b(Das|das|kein) ß|«[^»]*»/gi, ""))) e("ß im Text");
     if (!c.media.length && !c.text) e("weder Bild noch Text");
     for (const m of c.media) {
       if (!m.license || !m.author || !m.source) e("Bild ohne Lizenz, Urheber oder Quelle");

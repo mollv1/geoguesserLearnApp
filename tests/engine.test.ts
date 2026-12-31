@@ -1,3 +1,4 @@
+import { RETIRED } from "../content/selection";
 import { TERRITORIES } from "../content/countries";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -114,7 +115,7 @@ describe("Beherrschung", () => {
     const mine = clues.filter((c) => c.countries.includes("CH"));
     for (const c of mine) p.cards[cardKey("CH", c.id)] = perfect;
     expect(countryMastery("CH", clues, p, NOW).percent).toBe(100);
-    delete p.cards[cardKey("CH", "side:right")];
+    delete p.cards[mine.map((c) => cardKey("CH", c.id)).find((k) => k.includes("bollard"))!];
     const m = countryMastery("CH", clues, p, NOW);
     expect(m.percent).toBeLessThan(100);
     expect(band(m.percent, m.learned)).not.toBe("gold");
@@ -172,9 +173,9 @@ describe("Runde", () => {
   });
   it("nimmt fällige Karten zuerst", () => {
     let p = emptyProgress();
-    p = applyAnswer(p, { clueId: "side:right", country: "PL", level: 1, options: ["PL", "BR", "JP"], answer: "PL", shot: 0 }, "PL", true, false, clues, NOW);
+    p = applyAnswer(p, { clueId: "script:pl", country: "PL", level: 1, options: ["PL", "BR", "JP"], answer: "PL", shot: 0 }, "PL", true, false, clues, NOW);
     const steps = planSession({ mode: "learn", countries: ["PL"] }, data, p, later(60), seeded(6));
-    expect(steps.some((s) => s.kind === "question" && s.question.clueId === "side:right")).toBe(true);
+    expect(steps.some((s) => s.kind === "question" && s.question.clueId === "script:pl")).toBe(true);
   });
   it("liefert für jedes Land eine spielbare Runde", () => {
     for (const c of countries) for (const mode of ["learn", "quiz"] as const)
@@ -204,13 +205,9 @@ describe("Runde", () => {
     expect(kinds("CH", "tld").has("tld")).toBe(true);
     for (const c of countries) expect(planSession({ mode: "learn", countries: [c.code] }, data, emptyProgress(), NOW, seeded(5)).length, c.code).toBeGreaterThan(3);
   });
-  it("kennt den Sonnenstand jedes Landes", () => {
-    const sun = clues.find((c) => c.id === "sun:north")!;
-    const shapes = JSON.parse(readFileSync("src/generated/map.json", "utf8")) as Record<string, number[][][][]>;
-    for (const c of countries) {
-      const lat = shapes[c.code]?.flat(2).map((p) => p[1]) ?? [c.center[1]];
-      if (!appliesTo(sun, c.code)) expect(Math.min(...lat), c.code).toBeGreaterThan(23.4);
-    }
+  it("fragt weder Fahrseite noch Sonnenstand ab", () => {
+    expect(clues.filter((c) => /^(side|sun):/.test(c.id))).toEqual([]);
+    for (const id of ["side:left", "side:right", "sun:north"]) expect(RETIRED.has(id)).toBe(true);
   });
   it("mischt bei grosser Auswahl nichts dazu", () => {
     const some = countries.slice(0, 12).map((c) => c.code);
@@ -654,8 +651,8 @@ describe("Fortschritt und Runden im Kontinent", () => {
     expect(mistakes(p, ["PY"], clues, common.category, south)).toHaveLength(0);
   });
 
-  it("füllt ein Quiz auch, wenn eine Kategorie nur zwei Merkmale hat", () => {
-    expect(planSession({ mode: "quiz", countries: countries.map((c) => c.code), category: "side" }, data, emptyProgress(), NOW, seeded(5))).toHaveLength(ROUND);
+  it("füllt ein Quiz auch, wenn eine Kategorie nur wenige Merkmale hat", () => {
+    expect(planSession({ mode: "quiz", countries: countries.map((c) => c.code), category: "taxi" }, data, emptyProgress(), NOW, seeded(5))).toHaveLength(ROUND);
   });
 
   it("findet die Fehler in den Regionen, das Älteste zuerst", () => {
