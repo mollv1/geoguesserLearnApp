@@ -63,7 +63,14 @@ jobs:
           "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify "MetaMap-${{ steps.version.outputs.version }}.apk"
       - name: Release anlegen
         if: steps.version.outputs.new == 'true'
-        run: gh release create "v${{ steps.version.outputs.version }}" "MetaMap-${{ steps.version.outputs.version }}.apk" --target "$GITHUB_SHA" --title "MetaMap ${{ steps.version.outputs.version }}" --notes "Installation und Update - siehe INSTALL.md im Repository."
+        env:
+          V: ${{ steps.version.outputs.version }}
+        run: |
+          apk="MetaMap-$V.apk"
+          # update.json sagt der App, was es Neues gibt (src/ui/update.ts).
+          jq -n --arg v "$V" --arg n "$apk" --arg d "sha256:$(sha256sum "$apk" | cut -d' ' -f1)" --argjson s "$(stat -c %s "$apk")" --arg u "https://github.com/$GITHUB_REPOSITORY/releases/download/v$V/$apk" \
+            '{tag_name: "v\($v)", assets: [{name: $n, size: $s, digest: $d, browser_download_url: $u}]}' > update.json
+          gh release create "v$V" "$apk" update.json --target "$GITHUB_SHA" --title "MetaMap $V" --notes "Installation und Update - siehe INSTALL.md im Repository."
       - name: Schlüssel löschen
         if: always()
         run: rm -f "$RUNNER_TEMP/metamap.p12"

@@ -107,13 +107,15 @@ def settle(seconds: int = 90) -> None:
 
 
 def github_answers() -> bool:
-    """GitHub begrenzt Anfragen pro Adresse. Der Emulator teilt sie mit dem Rechner, auf dem der Test läuft."""
-    try:
-        with urllib.request.urlopen("https://api.github.com/repos/mollv1/geoguesserlearnapp/releases/latest", timeout=20) as r:
-            return r.status == 200
-    except OSError as e:
-        print(f"::warning::Update in der App nicht getestet, GitHub antwortet nicht: {e}")
-        return False
+    """update.json gibt es ab Release 0.26.0. Vorher fragt die App die API, und die begrenzt Anfragen pro Adresse."""
+    for url in ("https://github.com/mollv1/geoguesserLearnApp/releases/latest/download/update.json", "https://api.github.com/repos/mollv1/geoguesserlearnapp/releases/latest"):
+        try:
+            with urllib.request.urlopen(url, timeout=20) as r:
+                return r.status == 200
+        except OSError as e:
+            print(f"{url}: {e}")
+    print("::warning::Update in der App nicht getestet, GitHub antwortet nicht")
+    return False
 
 
 def update_in_app() -> None:

@@ -1,6 +1,8 @@
-import { registerPlugin, type PluginListenerHandle } from "@capacitor/core";
+import { CapacitorHttp, registerPlugin, type PluginListenerHandle } from "@capacitor/core";
 import { VERSION } from "../data";
 
+/** Liegt bei jedem Release ab 0.26.0. Die API erlaubt pro Adresse nur 60 Anfragen in der Stunde, im Mobilfunk teilen sich viele eine Adresse. */
+const FILE = "https://github.com/mollv1/geoguesserLearnApp/releases/latest/download/update.json";
 const API = "https://api.github.com/repos/mollv1/geoguesserlearnapp/releases/latest";
 const ASKED = "metamap-update-later";
 
@@ -21,7 +23,7 @@ export function isNewer(a: string, b: string): boolean {
 }
 
 type Answer = { tag_name?: string; assets?: { name: string; size: number; digest?: string | null; browser_download_url: string }[] };
-/** Das APK aus der Antwort von GitHub, oder null, wenn es nichts Neueres gibt. */
+/** Das APK aus der Antwort von GitHub (update.json hat dieselben Felder), oder null, wenn es nichts Neueres gibt. */
 export function pickRelease(answer: Answer, current: string): Release | null {
   const version = answer.tag_name?.replace(/^v/, "");
   const apk = answer.assets?.find((a) => a.name.endsWith(".apk"));
@@ -31,6 +33,10 @@ export function pickRelease(answer: Answer, current: string): Release | null {
 
 /** Wirft einen Fehler, wenn GitHub nicht erreichbar ist. */
 export async function findUpdate(): Promise<Release | null> {
+  try {
+    const f = await CapacitorHttp.get({ url: FILE, responseType: "json", connectTimeout: 8000, readTimeout: 8000 });
+    if (f.status === 200) return pickRelease((typeof f.data === "string" ? JSON.parse(f.data) : f.data) as Answer, VERSION);
+  } catch { /* dann die API fragen */ }
   const r = await fetch(API, { signal: AbortSignal.timeout(8000), cache: "no-store" });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return pickRelease(await r.json() as Answer, VERSION);
