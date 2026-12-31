@@ -11,7 +11,7 @@ import { mistakes, nextLesson, planSession, practice, requeue, ROUND, scoreKey }
 import { newCard, NEW_MOST, retrievability, review } from "../src/engine/srs";
 import type { RegionClue } from "../content/region-clue";
 import { applyRegionAnswer, cityClue, holdsIn, isRegionCorrect, KINDS, mapChoices, ofKind, placeClue, planRegions, regionMastery, regionMistakes, regionQuestion, regionQuestionFor, regionScoreKey, REGION_ROUND, type City, type Region } from "../src/engine/regions";
-import { isNewer } from "../src/ui/update";
+import { isNewer, pickRelease } from "../src/ui/update";
 import { validateContent } from "../scripts/validate";
 
 const index = JSON.parse(readFileSync("src/generated/index.json", "utf8")) as { countries: Country[]; clues: ClueRef[] };
@@ -337,6 +337,14 @@ it("vergleicht Versionen", () => {
   expect(isNewer("v0.10.0", "0.9.3")).toBe(true);
   expect(isNewer("0.1.0", "0.1.0")).toBe(false);
   expect(isNewer("0.1.0", "0.2.0")).toBe(false);
+});
+
+it("findet das APK der neuen Version nur mit Prüfsumme", () => {
+  const apk = { name: "MetaMap-0.2.0.apk", size: 84_400_000, digest: `sha256:${"a".repeat(64)}`, browser_download_url: "https://github.com/mollv1/x.apk" };
+  expect(pickRelease({ tag_name: "v0.2.0", assets: [apk] }, "0.1.0")).toEqual({ version: "0.2.0", url: apk.browser_download_url, sha256: "a".repeat(64), megabytes: 84 });
+  expect(pickRelease({ tag_name: "v0.2.0", assets: [apk] }, "0.2.0")).toBeNull();
+  expect(pickRelease({ tag_name: "v0.2.0", assets: [{ ...apk, digest: null }] }, "0.1.0")).toBeNull();
+  expect(pickRelease({}, "0.1.0")).toBeNull();
 });
 
 describe("Auswahl nach dem Vorbild der Profis", () => {

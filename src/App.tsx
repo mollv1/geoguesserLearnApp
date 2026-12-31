@@ -13,7 +13,8 @@ import { Credits, Formula, Settings } from "./screens/Settings";
 import { load, save } from "./storage/storage";
 import { AppContext, isOverlay, type Screen } from "./ui/state";
 import { isApple, isInstalled } from "./ui/webapp";
-import { newerVersion, RELEASES } from "./ui/update";
+import { findUpdate, isPostponed, type Release } from "./ui/update";
+import { UpdateDialog } from "./ui/UpdateDialog";
 
 const HOME: Screen = { name: "home" };
 const native = Capacitor.isNativePlatform();
@@ -25,12 +26,13 @@ export function App() {
   const [base, setBase] = useState<Screen>(HOME);
   const [epoch, setEpoch] = useState(0);
   const [failed, setFailed] = useState(false);
-  const [update, setUpdate] = useState<string | null>(null);
+  const [update, setUpdate] = useState<Release | null>(null);
+  const [asking, setAsking] = useState(false);
   const [hint, setHint] = useState(() => !native && isApple && !isInstalled() && !localStorage.getItem(HINT));
   const closeHint = () => { localStorage.setItem(HINT, "1"); setHint(false); };
   const current = useRef<Progress | null>(null);
 
-  useEffect(() => { void load().then((p) => { current.current = p; setProgress(p); if (native && p.settings.updateCheck) void newerVersion().then(setUpdate); }); }, []);
+  useEffect(() => { void load().then((p) => { current.current = p; setProgress(p); if (native && p.settings.updateCheck) void findUpdate().then((r) => { if (r && !isPostponed(r)) setUpdate(r); }, () => undefined); }); }, []);
 
   const show = useCallback((s: Screen) => { setScreen(s); if (!isOverlay(s)) setBase(s); }, []);
 
@@ -39,9 +41,12 @@ export function App() {
     history.replaceState(HOME, "");
     const pop = (e: PopStateEvent) => show((e.state as Screen | null) ?? HOME);
     addEventListener("popstate", pop);
-    const sub = native ? Native.addListener("backButton", ({ canGoBack }) => { if (canGoBack && (history.state as Screen).name !== "home") history.back(); else void Native.exitApp(); }) : null;
+    const sub = native ? Native.addListener("backButton", ({ canGoBack }) => { if (canGoBack && ((history.state as Screen).name !== "home" || (history.state as { dialog?: boolean }).dialog)) history.back(); else void Native.exitApp(); }) : null;
     return () => { removeEventListener("popstate", pop); void sub?.then((s) => s.remove()); };
   }, [show]);
+
+  // Eine laufende Runde nie unterbrechen: Die Frage nach dem Update kommt nur auf der Startseite.
+  useEffect(() => { if (update && screen.name === "home") setAsking(true); }, [update, screen]);
 
   const theme = progress?.settings.theme ?? "system";
   useEffect(() => {
@@ -81,7 +86,7 @@ export function App() {
       {screen.name === "formula" && <div className="over"><Formula /></div>}
       {screen.name === "credits" && <div className="over"><Credits /></div>}
       {failed && <p className="toast" role="alert">{t.settings.saveFail}</p>}
-      {update && screen.name === "home" && <div className="toast" role="status"><span>{t.update.available(update)}</span><a href={RELEASES} target="_blank" rel="noreferrer">{t.update.open}</a><button type="button" className="link" onClick={() => setUpdate(null)}>{t.update.later}</button></div>}
+      {update && asking && <UpdateDialog release={update} onClose={() => { setAsking(false); setUpdate(null); }} />}
       {hint && screen.name === "home" && <div className="toast" role="status"><span>{t.webapp.install}</span><button type="button" className="link" onClick={() => { closeHint(); go({ name: "settings" }); }}>{t.webapp.how}</button><button type="button" className="link" onClick={closeHint}>{t.webapp.later}</button></div>}
     </AppContext>
   );

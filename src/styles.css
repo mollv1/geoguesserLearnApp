@@ -195,3 +195,4 @@ button { cursor: pointer; touch-action: manipulation; }
 .page-head h1 { margin-right: auto; } .result-head { display: flex; align-items: center; justify-content: space-between; } .play-empty .gear { position: absolute; top: calc(4px + var(--top)); right: calc(6px + var(--right)); }
 .play-head { padding-right: 6px; }
 .home-top > .home-row { display: flex; justify-content: space-between; gap: 8px; width: 100%; pointer-events: none; } .home-row > * { pointer-events: auto; min-width: 0; } .home-row .gear { background: var(--card); border: 1px solid var(--line); }
+.ask { width: min(420px, calc(100vw - 32px)); padding: 18px; border: 0; border-radius: 14px; background: var(--card); color: var(--ink); } .ask::backdrop { background: rgb(0 0 0 / .55); } .ask h2 { margin: 0 0 8px; } .ask .row-btns { margin: 16px 0 0; } .ask .btn { flex: 1 1 auto; }

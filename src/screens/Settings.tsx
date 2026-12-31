@@ -8,6 +8,8 @@ import { Page } from "../ui/Page";
 import { LevelPicker } from "../ui/LevelPicker";
 import { useApp } from "../ui/state";
 import { canStoreOffline, canVibrate, isApple, isInstalled, isWeb, offlineState, storeOffline } from "../ui/webapp";
+import { findUpdate, type Release } from "../ui/update";
+import { UpdateDialog } from "../ui/UpdateDialog";
 import srcs from "../generated/sources.json";
 
 function Toggle({ label, hint, value, set }: { label: string; hint?: string; value: boolean; set: (v: boolean) => void }) {
@@ -38,6 +40,22 @@ function WebApp() {
       {failed && <p role="alert">{w.failed}</p>}
     </section>
   );
+}
+
+/** Nur in der Android-App: von Hand nach einer neuen Version suchen. */
+function UpdateCheck() {
+  const u = t.update;
+  const [state, setState] = useState<"" | "checking" | "current" | "offline">("");
+  const [release, setRelease] = useState<Release | null>(null);
+  const check = async () => {
+    setState("checking");
+    try { const r = await findUpdate(); setRelease(r); setState(r ? "" : "current"); } catch { setState("offline"); }
+  };
+  return <>
+    <div className="row-btns"><button type="button" className="btn btn-alt" disabled={state === "checking"} onClick={() => void check()}>{u.check}</button></div>
+    <p role="status">{state && u[state]}</p>
+    {release && <UpdateDialog release={release} onClose={() => setRelease(null)} />}
+  </>;
 }
 
 export function Settings() {
@@ -80,6 +98,7 @@ export function Settings() {
         <h2>{x.about}</h2>
         <ul className="rows"><li><button type="button" onClick={() => go({ name: "formula" })}><span>{x.formula}</span></button></li><li><button type="button" onClick={() => go({ name: "credits" })}><span>{x.credits}</span></button></li></ul>
         <p className="muted">{x.version} {VERSION}</p>
+        {!isWeb && <UpdateCheck />}
       </section>
     </Page>
   );

@@ -29,7 +29,6 @@ jobs:
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 21, cache: gradle }
       - run: npm ci
-      - run: npm run android:sync
       - name: Wegwerf-Schlüssel erzeugen
         run: |
           bash scripts/create-signing-key.sh "$RUNNER_TEMP/key"
@@ -39,9 +38,13 @@ jobs:
       - name: Zwei Versionen bauen
         run: |
           mkdir -p apk
+          # Die alte heisst 0.0.1. So bietet sie das echte Release von GitHub als Update an.
+          npm version 0.0.1 --no-git-tag-version
+          npm run android:sync
           (cd android && ./gradlew --no-daemon assembleRelease)
           cp android/app/build/outputs/apk/release/app-release.apk apk/old.apk
-          npm version patch --no-git-tag-version
+          git checkout package.json package-lock.json
+          npm run android:sync
           (cd android && ./gradlew --no-daemon assembleRelease)
           cp android/app/build/outputs/apk/release/app-release.apk apk/new.apk
           "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs apk/new.apk

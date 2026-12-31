@@ -56,7 +56,7 @@ export const de = {
   settings: {
     title: "Einstellungen", theme: "Darstellung", themes: { system: "Wie Handy", light: "Hell", dark: "Dunkel" }, level: "Schwierigkeit", sound: "Ton", vibration: "Vibration",
     percentages: "Prozentzahlen auf der Karte", percentagesHint: "Hilft, wenn Farben schwer zu unterscheiden sind.",
-    partial: "Länder mit Teilabdeckung mischen", partialHint: "Betrifft «Weiter lernen» und Quiz über mehrere Länder.", updateCheck: "Nach neuer Version suchen", updateCheckHint: "Fragt beim Start GitHub. Installiert wird nichts automatisch.",
+    partial: "Länder mit Teilabdeckung mischen", partialHint: "Betrifft «Weiter lernen» und Quiz über mehrere Länder.", updateCheck: "Nach neuer Version suchen", updateCheckHint: "Fragt beim Start bei GitHub nach. Geladen und installiert wird nur, wenn du zustimmst.",
     data: "Spielstand", export: "Exportieren", import: "Importieren", imported: "Spielstand importiert.", reset: "Zurücksetzen", resetConfirm: "Welchen Fortschritt willst du löschen? Das lässt sich nicht rückgängig machen.", resetLevel: (l: string) => `Nur «${l}»`, resetAll: "Alle Stufen", cancel: "Abbrechen",
     importFail: { "not-json": "Die Datei ist kein Spielstand. Wähle eine JSON-Datei, die du aus MetaMap exportiert hast.", "not-metamap": "Die Datei enthält keinen MetaMap-Spielstand.", "too-new": "Der Spielstand stammt aus einer neueren Version. Aktualisiere zuerst die App.", other: "Die Datei liess sich nicht lesen." },
     importReplace: "Der Import ersetzt deinen jetzigen Spielstand, auf allen Stufen.", about: "Über die App", formula: "So wird Beherrschung berechnet", credits: "Bildnachweise und Quellen", version: "Version", back: "Zurück",
@@ -69,7 +69,13 @@ export const de = {
     ready: "Alle Bilder sind auf dem Gerät. MetaMap läuft auch ohne Netz.", failed: "Das Laden wurde unterbrochen. Prüfe die Verbindung und tippe nochmals auf «Alle Bilder laden», es geht dort weiter.",
     install: "MetaMap als App: Leg es auf den Home-Bildschirm, bevor du lernst.", how: "So geht es", later: "Später",
   },
-  update: { available: (v: string) => `Version ${v} ist da.`, open: "Ansehen", later: "Später" },
+  update: {
+    title: (v: string) => `Version ${v} ist da`, question: (mb: number) => `Jetzt herunterladen und installieren? Das sind etwa ${mb} MB. Dein Spielstand bleibt erhalten.`,
+    yes: "Ja, aktualisieren", later: "Später", cancel: "Abbrechen", loading: (p: number) => `Wird geladen: ${p} %`,
+    ready: "Die neue Version ist geladen. Bestätige die Installation. Fragt Android nach der Erlaubnis für unbekannte Apps, erlaube sie für MetaMap.", install: "Installieren",
+    failed: "Das hat nicht geklappt. Prüfe die Verbindung und den freien Speicher und versuche es nochmals.", retry: "Nochmals versuchen",
+    check: "Jetzt nach neuer Version suchen", checking: "Suche läuft …", current: "Du hast die neuste Version.", offline: "GitHub ist gerade nicht erreichbar. Versuche es später nochmals.",
+  },
   formula: {
     intro: "Jede Schwierigkeitsstufe rechnet für sich. Jedes Merkmal eines Landes hat einen Wert von 0 bis 100 %. Er besteht aus drei Teilen:",
     parts: ["50 % Trefferquote deiner letzten 8 Antworten. Neuere zählen mehr. Fehler ziehen etwas ab, damit Raten nichts bringt.", "25 % Erinnerung: Wie wahrscheinlich weisst du es jetzt noch? Das berechnet das Lernverfahren FSRS.", "25 % Stufe: Auf der gewählten Stufe gibt es dafür die vollen Punkte. Bei «Auto» zählt, wie hoch du gekommen bist, die vollen Punkte gibt es auf «Profi»."],

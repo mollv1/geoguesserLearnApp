@@ -5,6 +5,7 @@ import struct
 import subprocess
 import sys
 import time
+import urllib.request
 
 APP = "io.github.mollv1.metamap"
 OLD, NEW = sys.argv[1:3]
@@ -105,9 +106,41 @@ def settle(seconds: int = 90) -> None:
             return
 
 
+def github_answers() -> bool:
+    """GitHub begrenzt Anfragen pro Adresse. Der Emulator teilt sie mit dem Rechner, auf dem der Test läuft."""
+    try:
+        with urllib.request.urlopen("https://api.github.com/repos/mollv1/geoguesserlearnapp/releases/latest", timeout=20) as r:
+            return r.status == 200
+    except OSError as e:
+        print(f"::warning::Update in der App nicht getestet, GitHub antwortet nicht: {e}")
+        return False
+
+
+def update_in_app() -> None:
+    """Lädt das echte Release und geht bis zur Frage des Installers. Installieren geht hier nicht: Es hat einen anderen Schlüssel."""
+    find("^Version .* ist da$", 120)
+    shot("0a-update-frage")
+    tap("^Ja, aktualisieren$")
+    installer = "want to update this app|Update this app"
+    if not re.search(installer, find(f"unknown apps|{installer}", 300)[0]):
+        shot("0b-erlaubnis")
+        tap("^Settings$|^SETTINGS$")
+        tap("^Allow from this source$")
+        adb("shell", "input", "keyevent", "BACK")
+        find(installer)
+    shot("0c-installer")
+    adb("shell", "input", "keyevent", "BACK")
+    start()
+    tap("^Später$")
+    print("Update in der App geladen, der Installer fragt nach")
+
+
 adb("install", OLD)
 settle()
+online = github_answers()
 start()
+if online:
+    update_in_app()
 find("Weiter lernen", 120)
 shot("1-start")
 tap("^Weiter lernen$")

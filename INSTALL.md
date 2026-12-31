@@ -9,7 +9,7 @@ Du brauchst Android 8 oder neuer.
 3. Öffne die heruntergeladene Datei. Beim ersten Mal fragt Android, ob dein Browser Apps installieren darf. Erlaube es unter «Aus dieser Quelle zulassen» und geh zurück.
 4. Tippe auf «Installieren».
 
-**Aktualisieren:** gleich vorgehen. Die neue Version ersetzt die alte, dein Spielstand bleibt. Deinstalliere die alte Version nicht, sonst ist der Spielstand weg. Zur Sicherheit kannst du ihn in den Einstellungen exportieren.
+**Aktualisieren:** Ab Version 0.26.0 fragt die App beim Start, ob sie die neue Version laden soll. Tippe auf «Ja, aktualisieren» und danach im Fenster von Android auf «Aktualisieren». Beim ersten Mal fragt Android, ob MetaMap Apps installieren darf. Von Hand suchst du unter Einstellungen › Über die App. Ältere Versionen aktualisierst du wie oben beschrieben. Die neue Version ersetzt die alte, dein Spielstand bleibt. Deinstalliere die alte Version nicht, sonst ist der Spielstand weg. Zur Sicherheit kannst du ihn in den Einstellungen exportieren.
 
 ### Falls Android die Installation blockiert
 
