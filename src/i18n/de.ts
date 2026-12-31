@@ -32,7 +32,7 @@ export const de = {
   },
   tabs: { home: "Länder", regions: "Regionen", label: "Bereich wählen" },
   regions: {
-    empty: "hier nichts zu lernen", legendHolds: "gilt hier", legendAlso: "kommt hier auch vor",
+    empty: "hier nichts zu lernen", inRegions: (n: number) => `${n} Regionen`, legendHolds: "gilt hier", legendAlso: "kommt hier auch vor",
     title: "Regionen", intros: { clues: "Du kennst das Land schon? An diesen Merkmalen erkennst du, in welchem Teil du stehst.", places: "Du liest den Namen eines Bundesstaats, Kantons oder einer Provinz und tippst das Gebiet auf der Karte an.", cities: "Du liest den Namen einer Stadt und tippst an, in welcher Region sie liegt." },
     clueCount: { clues: (n: number, r: number) => `${n} Merkmale, ${r} Regionen`, places: (n: number) => `${n} Regionen`, cities: (n: number, r: number) => `${n} Städte, ${r} Regionen` }, search: "Land suchen", noCountry: "Kein Land mit diesem Namen.",
     pro: { title: "So gehen Profis vor", steps: [

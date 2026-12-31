@@ -9,8 +9,9 @@ export const BAND_COLOR: Record<Exclude<Band, "none">, string> = { new: "#a9b2b3
 /** Gebiet, zu dem es beim gewählten Thema nichts zu lernen gibt. */
 export const EMPTY = "#dfe3e1";
 
-export const allMastery = (p: Progress, now: Date, category?: Category): Map<string, CountryMastery> =>
-  new Map(COUNTRIES.map((c) => [c.code, countryMastery(c.code, CLUES, p, now, category)] as const).filter(([, m]) => m.total > 0));
+/** area: gewählter Kontinent. In seinen Ländern zählt nur, was dort auch gefragt wird. */
+export const allMastery = (p: Progress, now: Date, category?: Category, area?: string[]): Map<string, CountryMastery> =>
+  new Map(COUNTRIES.map((c) => [c.code, countryMastery(c.code, CLUES, p, now, category, area?.includes(c.code) ? area : undefined)] as const).filter(([, m]) => m.total > 0));
 
 export function masteryPaint(m: Map<string, CountryMastery>, labels: boolean): Map<string, Paint> {
   return new Map([...m].map(([code, x]) => {

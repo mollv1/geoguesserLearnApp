@@ -14,15 +14,16 @@ import { bandColor, CityFacts, cityMark, cluePaint, PlaceFacts, regionImage, Reg
 type Layer = ReturnType<typeof useRegionLayer>;
 const MAX_STEPS = 24;
 
-export function RegionPlay({ code, mode, topic = "clues", kind }: { code: string; mode: RegionMode; topic?: RegionTopic; kind?: RegionKind }) {
+export function RegionPlay({ code, mode, topic = "clues", kind, cards }: { code: string; mode: RegionMode; topic?: RegionTopic; kind?: RegionKind; cards?: string[] }) {
   const { progress, update, back, go } = useApp();
   const clues = useMemo(() => ofKind(regionClues(code, topic), kind), [code, topic, kind]), regions = regionCountry(code).regions, layer = useRegionLayer(code);
   const start = useRef(progress);
-  const [steps, setSteps] = useState<RegionStep[]>(() => planRegions(mode, clues, regions, progress, new Date(), Math.random));
+  const [steps, setSteps] = useState<RegionStep[]>(() => planRegions(mode, cards ? clues.filter((c) => cards.includes(c.id)) : clues, regions, progress, new Date(), Math.random));
   const [at, setAt] = useState(0);
   const [score, setScore] = useState(0);
   const [right, setRight] = useState(0);
   const [asked, setAsked] = useState(0);
+  const [missed, setMissed] = useState<{ id: string; given: string }[]>([]);
   const key = regionScoreKey(code, topic, kind), best = start.current.highscores[key]?.score ?? 0;
   const total = steps.filter((s) => s.kind === "question").length;
 
@@ -35,8 +36,14 @@ export function RegionPlay({ code, mode, topic = "clues", kind }: { code: string
           {mode === "quiz" && <p className={`big${record ? " is-record" : ""}`}><b>{score}</b> {t.result.points}</p>}
           <p>{t.result.correct(right, asked)}</p>
           <ul className="changes"><li><i style={{ background: bandColor(to.percent, to.learned) }} /><span>{kind ? t.regions.categories[kind] : topic === "clues" ? t.regions.title : t.regions.topics[topic]}: {country(code).name}</span><b>{from.percent}% → {to.percent}%</b></li></ul>
+          {missed.length > 0 && <>
+            <h2>{t.result.missed}</h2>
+            <button type="button" className="btn btn-main" onClick={() => go({ name: "region-play", code, mode: "learn", topic, kind, cards: missed.map((m) => m.id), run: Date.now() }, true)}>{t.result.practice(missed.length)}</button>
+            <ul className="missed">{missed.map((m) => { const c = regionClue(m.id), own = regionName(code, c.regions[0]); return (
+              <li key={m.id}><RegionMedia clue={c} alt="" small /><span><b>{c.title}</b>{c.title !== own && (c.regions.length === 1 ? own : t.regions.inRegions(c.regions.length))}<small>{t.result.tapped(regionName(code, m.given)!)}</small></span></li>); })}</ul>
+          </>}
           <div className="dock-main">
-            <button type="button" className="btn btn-main" onClick={() => go({ name: "region-play", code, mode, topic, kind, run: Date.now() }, true)}>{mode === "quiz" ? t.result.again : t.home.continue}</button>
+            <button type="button" className={missed.length ? "btn btn-alt" : "btn btn-main"} onClick={() => go({ name: "region-play", code, mode, topic, kind, run: Date.now() }, true)}>{mode === "quiz" ? t.result.again : t.home.continue}</button>
             <button type="button" className="btn btn-alt" onClick={back}>{t.regions.back}</button>
           </div>
         </section>
@@ -54,7 +61,8 @@ export function RegionPlay({ code, mode, topic = "clues", kind }: { code: string
     update(() => next);
     setScore(s); setAsked(asked + 1);
     if (ok) setRight(right + 1);
-    else if (mode === "learn" && steps.length < MAX_STEPS) {
+    else setMissed((m) => (m.some((x) => x.id === q.clueId) ? m : [...m, { id: q.clueId, given }]));
+    if (!ok && mode === "learn" && steps.length < MAX_STEPS) {
       const again = regionQuestionFor(regionClue(q.clueId), regions, next, now, Math.random, mode), pos = Math.min(steps.length, at + 3);
       setSteps([...steps.slice(0, pos), { kind: "question", question: again }, ...steps.slice(pos)]);
     }

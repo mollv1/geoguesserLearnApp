@@ -1,5 +1,5 @@
 import type { Clue } from "../../content/types";
-import { inLessons, type ClueRef, type Level } from "./questions";
+import { inLessons, tellsApart, type ClueRef, type Level } from "./questions";
 import { retrievability } from "./srs";
 import type { CardState, Progress } from "./progress";
 
@@ -36,11 +36,12 @@ export const cardKey = (country: string, clueId: string) => `${country}|${clueId
 
 export type CountryMastery = { percent: number; byCategory: Map<Clue["category"], number>; learned: number; total: number; memory: number };
 
-export function countryMastery(country: string, clues: ClueRef[], progress: Progress, now: Date, category?: Clue["category"]): CountryMastery {
+/** area: gewählter Kontinent. Was dort nie gefragt wird, weil es fast überall gleich ist, zählt dann auch nicht. Sonst wären 100 % unerreichbar. */
+export function countryMastery(country: string, clues: ClueRef[], progress: Progress, now: Date, category?: Clue["category"], area?: string[]): CountryMastery {
   let sum = 0, weight = 0, learned = 0, total = 0, mem = 0;
   const cat = new Map<Clue["category"], [number, number]>();
   for (const c of clues) {
-    if (!c.countries.includes(country) || (category ? c.category !== category : !inLessons(c, country, clues))) continue;
+    if (!c.countries.includes(country) || (category ? c.category !== category : !inLessons(c, country, clues)) || (area && !tellsApart(c, area))) continue;
     const card = progress.cards[cardKey(country, c.id)], m = cardMastery(card, now, goalOf(progress));
     sum += m * c.usefulness; weight += c.usefulness; total++;
     if (card?.history.length) { learned++; mem += retrievability(card.srs, now); }

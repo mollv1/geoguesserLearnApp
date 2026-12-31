@@ -3,7 +3,7 @@ import type { RegionClue } from "../../content/region-clue";
 import { REGION_SHORT } from "../../content/region-signs";
 import { country, loadRegionShapes, REGION_COUNTRIES, regionClues, regionCountry, regionTopics } from "../data";
 import { band, cardKey, cardPercent, goalOf } from "../engine/mastery";
-import { holdsIn, KINDS, ofKind, placeClue, regionMastery, regionScoreKey, TOPICS, type RegionKind, type RegionTopic } from "../engine/regions";
+import { holdsIn, KINDS, ofKind, placeClue, regionMastery, regionMistakes, regionScoreKey, TOPICS, type RegionKind, type RegionTopic } from "../engine/regions";
 import { t } from "../i18n";
 import { regionLayer, WorldMap, type Mark, type Paint } from "../map/WorldMap";
 import { BAND_COLOR, EMPTY } from "../ui/colors";
@@ -13,6 +13,7 @@ import { Examples } from "../ui/ClueMedia";
 import { Gear } from "../ui/Gear";
 import { Legend, Swatches } from "../ui/Legend";
 import { LevelPicker } from "../ui/LevelPicker";
+import { plain } from "../ui/plain";
 import { Tabs } from "../ui/Tabs";
 
 export const bandColor = (percent: number, learned: number) => BAND_COLOR[band(percent, learned) as keyof typeof BAND_COLOR];
@@ -43,8 +44,6 @@ function KindPicker({ kinds, kind, pick, count }: { kinds: RegionKind[]; kind?: 
   useEffect(() => { const el = row.current, on = el?.querySelector<HTMLElement>('[aria-pressed="true"]'); if (el && on) el.scrollLeft = on.offsetLeft - el.offsetLeft - (el.clientWidth - on.offsetWidth) / 2; }, [kind]);
   return <div ref={row} className="chips chips-kind" role="group" aria-label={t.regions.kindLabel}>{[undefined, ...kinds].map((k) => <button key={k ?? "all"} type="button" className="chip" aria-pressed={kind === k} onClick={() => { savedKind = k; pick(k); }}>{k ? t.regions.kinds[k] : t.regions.allKinds}{count && <small> {count(k)}</small>}</button>)}</div>;
 }
-
-const plain = (s: string) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 /** Länderwahl für die Regionen. */
 export function Regions() {
@@ -149,6 +148,7 @@ export function RegionScreen({ code }: { code: string }) {
   const byName = places ? [...home.regions].sort((a, b) => a.name.localeCompare(b.name, "de")) : [];
   const list = topic !== "clues" ? [] : region ? clues.filter((c) => holdsIn(c, region)) : clues;
   const groups = Object.entries(t.regions.categories).map(([k, name]) => ({ k, name, items: list.filter((c) => c.category === k) })).filter((g) => g.items.length);
+  const wrong = regionMistakes(clues, progress);
   const play = (mode: "learn" | "quiz") => go({ name: "region-play", code, mode, topic, kind, run: Date.now() });
   return (
     <main className="home">
@@ -167,6 +167,7 @@ export function RegionScreen({ code }: { code: string }) {
           <button type="button" className="btn btn-main" onClick={() => play("learn")}>{t.country.learn}</button>
           <button type="button" className="btn btn-alt" onClick={() => play("quiz")}>{t.country.quiz}</button>
         </div>
+        {wrong.length > 0 && <button type="button" className="btn btn-alt" onClick={() => go({ name: "region-play", code, mode: "learn", topic, kind, cards: wrong, run: Date.now() })}>{t.home.mistakes(wrong.length)}</button>}
         <LevelPicker />
         {shown ? <Swatches label={shown.title} items={[[HOLDS, t.regions.legendHolds], ...(shown.alsoIn.length ? [[ALSO, t.regions.legendAlso] as [string, string]] : [])]} /> : <Legend empty={[...paint.values()].some((x) => x.fill === EMPTY)} />}
         {places && <p className="muted">{t.regions.placesHint}</p>}

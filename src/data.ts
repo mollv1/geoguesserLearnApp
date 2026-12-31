@@ -1,5 +1,5 @@
-import type { Category, Clue, Country, Media } from "../content/types";
-import type { ClueRef } from "./engine/questions";
+import type { Category, Clue, Continent, Country, Media } from "../content/types";
+import { tellsApart, type ClueRef } from "./engine/questions";
 import index from "./generated/index.json";
 import lookalikes from "./generated/lookalikes.json";
 import mapShapes from "./generated/map.json";
@@ -26,6 +26,10 @@ export const clueRef = (id: string): ClueRef => clueById.get(id)!;
 /** Alte Spielstände können Merkmale enthalten, die es nicht mehr gibt. */
 export const isClue = (id: string) => clueById.has(id);
 export const CATEGORIES = [...new Set(CLUES.map((c) => c.category))] as Category[];
+/** Alle Länder eines Kontinents, auf Wunsch samt denen mit wenig Street View. */
+export const countriesIn = (area: Continent, partial: boolean): string[] => COUNTRIES.filter((c) => c.continent === area && (partial || c.coverage === "full")).map((c) => c.code);
+/** Gibt es in dieser Kategorie etwas, das die Länder des Kontinents unterscheidet? */
+export const hasLessons = (category: Category, area?: string[]): boolean => !area || CLUES.some((c) => c.category === category && c.confidence !== "unverified" && c.countries.some((x) => area.includes(x)) && tellsApart(c, area));
 
 
 const files = import.meta.glob<{ default: Clue[] }>("./generated/countries/*.json");
