@@ -5,6 +5,7 @@ import struct
 import subprocess
 import sys
 import time
+import urllib.request
 
 APP = "io.github.mollv1.metamap"
 OLD, NEW = sys.argv[1:3]
@@ -105,9 +106,49 @@ def settle(seconds: int = 90) -> None:
             return
 
 
+def github_answers() -> bool:
+    """update.json gibt es ab Release 0.26.0. Vorher fragt die App die API, und die begrenzt Anfragen pro Adresse."""
+    for url in ("https://github.com/mollv1/geoguesserLearnApp/releases/latest/download/update.json", "https://api.github.com/repos/mollv1/geoguesserlearnapp/releases/latest"):
+        try:
+            with urllib.request.urlopen(url, timeout=20) as r:
+                return r.status == 200
+        except OSError as e:
+            print(f"{url}: {e}")
+    print("::warning::Update in der App nicht getestet, GitHub antwortet nicht")
+    return False
+
+
+def update_in_app() -> None:
+    """Lädt das echte Release und geht bis zur Frage des Installers. Installieren geht hier nicht: Es hat einen anderen Schlüssel."""
+    find("^Version .* ist da$", 120)
+    shot("0a-update-frage")
+    tap("^Ja, aktualisieren$")
+    installer = "want to update this app|Update this app"
+    if not re.search(installer, find(f"unknown apps|{installer}", 300)[0]):
+        shot("0b-erlaubnis")
+        tap("^Settings$|^SETTINGS$")
+        tap("^Allow from this source$")
+        # Meist kommt der Installer nach der Erlaubnis von selbst nach vorn. Ein Zurück würde ihn dann schliessen.
+        for _ in range(8):
+            if any(re.search(installer, n[0]) for n in nodes()):
+                break
+            time.sleep(1)
+        else:
+            adb("shell", "input", "keyevent", "BACK")
+        find(installer)
+    shot("0c-installer")
+    adb("shell", "input", "keyevent", "BACK")
+    start()
+    tap("^Später$")
+    print("Update in der App geladen, der Installer fragt nach")
+
+
 adb("install", OLD)
 settle()
+online = github_answers()
 start()
+if online:
+    update_in_app()
 find("Weiter lernen", 120)
 shot("1-start")
 tap("^Weiter lernen$")

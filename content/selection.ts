@@ -21,5 +21,6 @@ export const RETIRED = new Set([
 /**
  * Stillgelegte Merkmale der Regionen, ebenfalls reserviert.
  * - Dreizack in Karnataka: So sieht der häufigste Mast in ganz Indien aus.
+ * - Ganz gelbes Rohr am Halteseil: kommt in ganz Japan vor, nicht nur rund um Tokio.
  */
-export const RETIRED_REGIONS = new Set(["region:IN:pole:trident-ka"]);
+export const RETIRED_REGIONS = new Set(["region:IN:pole:trident-ka", "region:JP:pole:guy-yellow"]);

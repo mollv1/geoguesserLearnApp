@@ -4642,5 +4642,225 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=817249352231771",
   "shows": "Holzmast, der deutlich über den obersten langen Querarm hinausragt"
+ },
+ {
+  "file": "r-c262e60432.webp",
+  "clue": "region:GB:landscape:fens",
+  "region": "GB-Ostengland",
+  "author": "adam2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=821347912096081",
+  "shows": "Schnurgerade Strasse durch völlig flache, dunkle Äcker"
+ },
+ {
+  "file": "r-67e25c779c.webp",
+  "clue": "region:GB:landscape:fens",
+  "region": "GB-Ostengland",
+  "author": "pluckystructure",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=288045989620811",
+  "shows": "Flaches Feld bis zum Horizont"
+ },
+ {
+  "file": "r-baa248f6d5.webp",
+  "clue": "region:NL:landscape:hills",
+  "region": "NL-LI",
+  "author": "madel",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=460991895202640",
+  "shows": "Strasse führt über einen Hügel mit Weiden"
+ },
+ {
+  "file": "r-25d2c86a95.webp",
+  "clue": "region:NL:landscape:hills",
+  "region": "NL-LI",
+  "author": "madel",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1249705859068647",
+  "shows": "Schmale Strasse führt einen Hang mit Weiden hinauf"
+ },
+ {
+  "file": "r-b47f9371a8.webp",
+  "clue": "region:TN:landscape:olives",
+  "region": "TN-61",
+  "author": "chokriaz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=301076958267465",
+  "shows": "Olivenbäume mit grossem Abstand auf heller, sandiger Erde"
+ },
+ {
+  "file": "r-08ae0fb179.webp",
+  "clue": "region:TN:landscape:olives",
+  "region": "TN-61",
+  "author": "chokriaz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1854031221441324",
+  "shows": "Olivenbäume in Reihen beidseits eines Feldwegs"
+ },
+ {
+  "file": "r-4c1aee7dcd.webp",
+  "clue": "region:TN:landscape:olives",
+  "region": "TN-61",
+  "author": "miladiahmed",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=844332072824036",
+  "shows": "Reihen von Olivenbäumen auf heller Erde neben der Strasse"
+ },
+ {
+  "file": "r-6de1484d61.webp",
+  "clue": "region:SE:object:windmill",
+  "region": "SE-H",
+  "author": "jopparn",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=3767019756740006",
+  "shows": "Kleine Bockwindmühle aus Holz direkt an der Strasse"
+ },
+ {
+  "file": "r-6bf9448cc3.webp",
+  "clue": "region:GE:object:towers",
+  "region": "GE-SZ",
+  "author": "eneerhut",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=173771814646416",
+  "shows": "Alter Wehrturm aus Stein neben der Dorfstrasse"
+ },
+ {
+  "file": "r-9782806c1e.webp",
+  "clue": "region:GR:object:whitehouses",
+  "region": "GR-L",
+  "author": "jthnz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=462148548413086",
+  "shows": "Weisse Kirche mit blauer Kuppel und blauem Tor"
+ },
+ {
+  "file": "r-d8d44e389f.webp",
+  "clue": "region:GR:object:whitehouses",
+  "region": "GR-L",
+  "author": "pppetros",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=141529334657390",
+  "shows": "Weisse Häuser wie Würfel am trockenen Hang"
+ },
+ {
+  "file": "r-43671c661a.webp",
+  "clue": "region:RO:object:turbines",
+  "region": "RO-CT",
+  "author": "tavi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=317514066458692",
+  "shows": "Mehrere Windräder auf trockenen, gelben Feldern"
+ },
+ {
+  "file": "r-aefd46f42f.webp",
+  "clue": "region:HR:landscape:plain",
+  "region": "HR-14",
+  "author": "Sarmafanboy",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=27369362202670225",
+  "shows": "Gerade Strasse zwischen grossen, flachen Äckern"
+ },
+ {
+  "file": "r-dec6648155.webp",
+  "clue": "region:CZ:landscape:vines",
+  "region": "CZ-JM",
+  "author": "rootie",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=952230992273318",
+  "shows": "Reihe kleiner Weinkeller, links Reben"
+ },
+ {
+  "file": "r-9cfbc3922b.webp",
+  "clue": "region:CZ:landscape:hops",
+  "region": "CZ-US",
+  "author": "vladac",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=219569677145400",
+  "shows": "Rechts hinter dem Bach hohe Stangen mit Drähten"
+ },
+ {
+  "file": "r-d7a6caf57f.webp",
+  "clue": "region:CZ:landscape:hops",
+  "region": "CZ-US",
+  "author": "vladac",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=5851667104924862",
+  "shows": "Links stehen hohe Stangen für den Hopfen, vor dem Austrieb"
+ },
+ {
+  "file": "r-5faf16b723.webp",
+  "clue": "region:SI:landscape:karst",
+  "region": "SI-Obalno-kraška",
+  "author": "veverica",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=340770324248245",
+  "shows": "Haus aus hellem Kalkstein mit Dach aus Steinplatten"
+ },
+ {
+  "file": "r-b70809b745.webp",
+  "clue": "region:BD:landscape:tea",
+  "region": "BD-G",
+  "author": "azmaeen91",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=688063813120933",
+  "shows": "Rechts ein Hügel voller Teesträucher mit einzelnen Bäumen"
+ },
+ {
+  "file": "r-04da0e00df.webp",
+  "clue": "region:BO:landscape:soy",
+  "region": "BO-S",
+  "author": "Rodrigo2023",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1325066751692791",
+  "shows": "Flache, grüne Felder bis zum Horizont"
+ },
+ {
+  "file": "r-d8194eaded.webp",
+  "clue": "region:AT:landscape:plain",
+  "region": "AT-1",
+  "author": "suriv",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1069980076866115",
+  "shows": "Windräder neben der Autobahn im flachen Land"
+ },
+ {
+  "file": "r-1502fcd1bb.webp",
+  "clue": "region:SK:landscape:plain",
+  "region": "SK-NI",
+  "author": "michalp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=303829064680261",
+  "shows": "Schmale Strasse durch weite, flache Felder"
+ },
+ {
+  "file": "r-8f714c5514.webp",
+  "clue": "region:SK:landscape:plain",
+  "region": "SK-TA",
+  "author": "istefanos",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=1021548392970872",
+  "shows": "Flache Getreidefelder bis zum Horizont"
  }
 ]

@@ -30,13 +30,13 @@ const mexico = rows("MX", [GP("n_america/mexico"), MG("MX")], [
   ["pole", "lowbar", "Holzmast mit tief sitzendem Querarm", "Querarm tief am Holzmast", "SIN SON", "BCN BCS NAY CHH", "In Sinaloa und Sonora sitzt der Querarm ein gutes Stück unter der Mastspitze.", [GEOMASTR, MG("MX")]],
   ["pole", "mesh", "Mast aus einem Gitter", "Mast aus Gitter", "SLP GUA QUE", "AGU ZAC HID JAL MIC", "Der ganze Mast ist ein schmales Gitter aus Metall. So stehen sie in San Luis Potosí, Guanajuato und Querétaro.", [MG("MX")]],
   ["object", "bollard-red", "Weisser Poller mit rotem Band oben", "Poller mit rotem Band", "NAY", "", "Ein rotes Band nahe der Spitze ist ein Zeichen für Nayarit.", [GEOMASTR, MG("MX")]],
-  ["object", "bollard-crown", "Poller mit einer Krone", "Poller mit Krone", "JAL", "", "Auf den Pollern in Jalisco sind eine Krone und der Name des Bundesstaats aufgemalt. In der Zeichnung fehlt der Name.", [MG("MX")]],
-  ["object", "sign-cross", "Dickes Kreuz auf der Rückseite von Schildern", "Kreuz auf der Rückseite", "CHH", "", "Schau zurück: In Chihuahua ist hinten auf vielen Schildern ein dickes Kreuz.", [MG("MX")]],
+  ["object", "bollard-crown", "Poller mit einer Krone", "Poller mit Krone", "JAL", "", "Auf den Pollern in Jalisco sind eine Krone und der Name des Bundesstaats aufgemalt. In der Zeichnung fehlt der Name.", [MG("MX"), "https://learnablemeta.com/maps/6748ebd3ed709aab5ee74207"]],
+  ["object", "sign-cross", "Dickes Kreuz auf der Rückseite von Schildern", "Kreuz auf der Rückseite", "CHH", "", "Schau zurück: In Chihuahua ist hinten auf vielen Schildern ein dickes Kreuz.", [MG("MX"), "https://learnablemeta.com/maps/6748ebd3ed709aab5ee74207"]],
   ["object", "taxi-pink", "Taxi: oben pink, unten weiss", "Taxi pink und weiss", "DIF", "MEX", "So sind die Taxis in Mexiko-Stadt lackiert.", [MG("MX"), wp("Taxicabs_in_Mexico")]],
   ["object", "white-line", "Weisse statt gelbe Mittellinie", "Weisse Mittellinie", "TAB", "", "In Mexiko ist die Mittellinie gelb. In Tabasco ist sie oft weiss.", [MG("MX")]],
   ["object", "tar", "Schwarzer Teer auf beiden Seiten der gelben Mittellinie", "Teer neben der Mittellinie", "SIN DUR GRO", "NAY", "Ein schwarzer Streifen links und rechts der gelben Linie kommt in Sinaloa, Durango und Guerrero vor.", [MG("MX")]],
   ["object", "hex-paving", "Pflaster aus Sechsecken", "Sechseckiges Pflaster", "PUE TLA", "", "Dorfstrassen aus sechseckigen Steinen gibt es vor allem in Puebla und Tlaxcala.", [MG("MX")], "Wabenpflaster: Puebla und Tlaxcala."],
-  ["object", "three-lines", "Betonstrasse mit drei Streifen aus Kopfsteinen", "Drei Streifen aus Steinen", "OAX", "", "In Dörfern von Oaxaca laufen drei Streifen aus Kopfsteinen durch die Betonstrasse.", [MG("MX")]],
+  ["object", "three-lines", "Betonstrasse mit drei Streifen aus Kopfsteinen", "Drei Streifen aus Steinen", "OAX", "", "In Dörfern von Oaxaca laufen drei Streifen aus Kopfsteinen durch die Betonstrasse.", [MG("MX"), "https://learnablemeta.com/maps/6748ebd3ed709aab5ee74207"]],
   ["object", "thatch", "Häuser mit Dächern aus Palmblättern", "Dächer aus Palmblättern", "YUC", "ROO CAM SLP VER CHP TAB HID", "Die Häuser der Maya haben runde Ecken und ein Dach aus Palmblättern. Am meisten sieht man sie in Yucatán.", [MG("MX")]],
   ["landscape", "red-fields", "Rostrote Äcker auf trockenem Hochland", "Rostrote Äcker", "ZAC", "DUR JAL AGU MIC CAM GUA SLP", "Zacatecas hat auffällig rote Felder, dazu den Süden von Durango. Bei Jalisco stehen meist blaue Agaven darauf.", [MG("MX")]],
   ["landscape", "dark-fields", "Sehr dunkle, flache Äcker", "Sehr dunkle Äcker", "GUA", "MIC QUE JAL", "Der Bajío in Guanajuato hat fast schwarze, fruchtbare Erde.", [MG("MX"), wp("Baj%C3%ADo")]],
@@ -60,7 +60,7 @@ const indonesia = rows("ID", [GP("asia/indonesia"), MG("ID")], [
   ["landscape", "batak", "Hohe Häuser mit geschwungenem Dach am Toba-See", "Batak-Haus", "SU", "", "Die Häuser der Batak stehen in Nordsumatra. Das Dach ist ein einziger Bogen. In Westsumatra sitzen mehrere Hörner hintereinander."],
   ["landscape", "sumba", "Strohdach mit hohem Turm in der Mitte", "Strohdach mit Turm", "NT", "", "Auf der Insel Sumba wächst das Dach in der Mitte steil nach oben."],
   ["landscape", "tin", "Weisse Sandflächen und türkise Teiche alter Zinnminen", "Zinnminen", "BB", "KR RI", "Auf Bangka und Belitung hat der Zinnabbau helle Narben und Teiche hinterlassen."],
-  ["pole", "trident", "Mastspitze wie ein Dreizack", "Spitze wie ein Dreizack", "JT YO", "JI JB", "Drei Zacken oben am Mast kommen vor allem in Zentraljava und Yogyakarta vor.", [MG("ID")]],
+  ["pole", "trident", "Mastspitze wie ein Dreizack", "Spitze wie ein Dreizack", "JT YO", "JI JB SB", "Drei Zacken oben am Mast kommen vor allem in Zentraljava und Yogyakarta vor, dazu im Westen Sumatras.", [MG("ID")]],
 ]);
 
 const turkey = rows("TR", [GP("middle_east/turkey"), MG("TR")], [

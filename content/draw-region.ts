@@ -176,7 +176,6 @@ export const REGION_DRAWINGS: Record<string, string> = {
   "JP:pole:arm-chugoku": top([178, 192, 208, 222].map((x) => line(`M${x},112L${200 + (x - 200) * 0.5},40`, STEEL, 4)).join("") + rect(184, 32, 32, 9, STEEL) + dot(200, 26, 6, "#2b3236")),
   "JP:pole:arm-hokuriku": top(path("M188,112V40H262V66H212V112Z", STEEL) + dot(200, 80, 7, "#d3e0e6") + dot(236, 53, 7, "#d3e0e6")),
   "JP:pole:wires-hokkaido": file(rect(0, 0, 400, 300, "#dbe5ea") + [70, 130, 190].map((y) => line(`M0,${y}Q200,${y + 40} 400,${y}`, "#2b3236", 3) + times(9, (i) => { const x = 24 + i * 44, t = x / 400; return rect(x - 6, y + 80 * t * (1 - t) - 7, 12, 14, "#39444a", 'rx="2"'); })).join("") + rect(0, 276, 400, 24, "#eef3f5")),
-  "JP:pole:guy-yellow": guy(line(GUY, "#f5c71d", 17)),
   "JP:pole:guy-spiral": guy(line(GUY, "#f5c71d", 8) + line(GUY, INK, 8, 'stroke-dasharray="5 9"')),
   "JP:pole:guy-block": guy(line(GUY, "#f5c71d", 19) + line(GUY, INK, 19, 'stroke-dasharray="24 24"')),
   "JP:object:roof-metal": land({ ground: "#9db47a", far: hills("#8aa391", 30) }, [[12, 262, 120, "#a63a34"], [292, 256, 104, "#2f6f9e"], [130, 186, 40, "#3d8060"], [246, 184, 38, "#a63a34"]].map(([x, y, w, c]) => house(+x, +y, +w, "#e9e5d9", `${c}`) + times(6, (i) => line(`M${n(+x + +w * (0.25 + i * 0.1))},${n(+y - +w * 0.82)}L${n(+x + +w * (0.02 + i * 0.19))},${n(+y - +w * 0.5)}`, "#0003", 2))).join("")),
