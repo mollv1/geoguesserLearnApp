@@ -126,7 +126,13 @@ def update_in_app() -> None:
         shot("0b-erlaubnis")
         tap("^Settings$|^SETTINGS$")
         tap("^Allow from this source$")
-        adb("shell", "input", "keyevent", "BACK")
+        # Meist kommt der Installer nach der Erlaubnis von selbst nach vorn. Ein Zurück würde ihn dann schliessen.
+        for _ in range(8):
+            if any(re.search(installer, n[0]) for n in nodes()):
+                break
+            time.sleep(1)
+        else:
+            adb("shell", "input", "keyevent", "BACK")
         find(installer)
     shot("0c-installer")
     adb("shell", "input", "keyevent", "BACK")
