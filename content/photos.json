@@ -1232,15 +1232,6 @@
   "source": "https://www.mapillary.com/app/?pKey=1089349067455845"
  },
  {
-  "file": "ml-1139184430861445.webp",
-  "clue": "bollard:is",
-  "country": "IS",
-  "author": "laye",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=1139184430861445"
- },
- {
   "file": "ml-1195409141916793.webp",
   "clue": "bollard:is",
   "country": "IS",
@@ -1248,15 +1239,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1195409141916793"
- },
- {
-  "file": "ml-1280638153462761.webp",
-  "clue": "bollard:is",
-  "country": "IS",
-  "author": "kjartan",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=1280638153462761"
  },
  {
   "file": "ml-1409271757608160.webp",
@@ -1311,15 +1293,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1003015937796583"
- },
- {
-  "file": "ml-420026934168323.webp",
-  "clue": "bollard:it",
-  "country": "AL",
-  "author": "soepzi",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=420026934168323"
  },
  {
   "file": "ml-498282176021926.webp",
@@ -1655,15 +1628,6 @@
   "source": "https://www.mapillary.com/app/?pKey=814987125780613"
  },
  {
-  "file": "ml-1149803790395264.webp",
-  "clue": "bollard:red-front",
-  "country": "NL",
-  "author": "thewizard",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=1149803790395264"
- },
- {
   "file": "ml-1633720073652737.webp",
   "clue": "bollard:red-front",
   "country": "TR",
@@ -1689,15 +1653,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=123281556967230"
- },
- {
-  "file": "ml-2063244897151368.webp",
-  "clue": "bollard:th",
-  "country": "TH",
-  "author": "jrcarlsen",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=2063244897151368"
  },
  {
   "file": "ml-286169263167278.webp",
@@ -2249,15 +2204,6 @@
   "source": "https://www.mapillary.com/app/?pKey=993585767843381"
  },
  {
-  "file": "ml-183937516822473.webp",
-  "clue": "chevron:yellow-black",
-  "country": "IS",
-  "author": "kaartcam",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=183937516822473"
- },
- {
   "file": "ml-298454931892304.webp",
   "clue": "chevron:yellow-black",
   "country": "IS",
@@ -2499,15 +2445,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=378171796713923"
- },
- {
-  "file": "ml-468035347638229.webp",
-  "clue": "crossing-sign:4",
-  "country": "SE",
-  "author": "zxmon21",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=468035347638229"
  },
  {
   "file": "ml-1314938846652399.webp",
@@ -8589,16 +8526,6 @@
   "shows": "Linksverkehr, Hügel im Hintergrund"
  },
  {
-  "file": "ml-140987628045840.webp",
-  "clue": "scene:sz",
-  "country": "SZ",
-  "author": "ankeric",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=140987628045840",
-  "shows": "Hügel mit dunklem Kiefernwald"
- },
- {
   "file": "ml-1710505805807736.webp",
   "clue": "scene:ls",
   "country": "LS",
@@ -13572,16 +13499,6 @@
   "shows": "Weisse Mittelstriche und weisse Ränder"
  },
  {
-  "file": "ml-2244034045734038.webp",
-  "clue": "road-line:cl-white",
-  "country": "CL",
-  "author": "dalacost",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=2244034045734038",
-  "shows": "Weisse Mitte und weisser Rand rechts"
- },
- {
   "file": "ml-1197354937388863.webp",
   "clue": "road-line:fr-wide",
   "country": "FR",
@@ -14202,16 +14119,6 @@
   "shows": "Holzmast, unten blau gestrichen"
  },
  {
-  "file": "ml-1211900386523164.webp",
-  "clue": "pole:st",
-  "country": "ST",
-  "author": "roadroid",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=1211900386523164",
-  "shows": "Holzmast mit blauem Fuss"
- },
- {
   "file": "ml-1888065022128503.webp",
   "clue": "pole:mt",
   "country": "MT",
@@ -14320,16 +14227,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=2835658473318652",
   "shows": "Baustellenschild auf orangem Pfosten"
- },
- {
-  "file": "ml-2664003827229566.webp",
-  "clue": "bollard:se",
-  "country": "SE",
-  "author": "roadroid",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=2664003827229566",
-  "shows": "Weisser Pfosten mit schwarzem Feld und grauem Reflektor"
  },
  {
   "file": "ml-1015393907803945.webp",
@@ -14472,16 +14369,6 @@
   "shows": "Keilförmiger Pfosten mit orangem Reflektor"
  },
  {
-  "file": "ml-1547749629477616.webp",
-  "clue": "bollard:cz",
-  "country": "SK",
-  "author": "czecko",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=1547749629477616",
-  "shows": "Zwei orange Reflektoren übereinander"
- },
- {
   "file": "ml-1642763470318964.webp",
   "clue": "bollard:at",
   "country": "SI",
@@ -14520,16 +14407,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=415590380126415",
   "shows": "Schlanker Pfosten mit rundem Reflektor an der Spitze"
- },
- {
-  "file": "ml-684570379321731.webp",
-  "clue": "bollard:se",
-  "country": "SE",
-  "author": "roadroid",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=684570379321731",
-  "shows": "Weisser Pfosten mit grauem Reflektor, das schwarze Feld hat hier schräge Kanten"
  },
  {
   "file": "ml-866226228410296.webp",
@@ -14831,16 +14708,6 @@
   "shows": "Schild von hinten, die hellen Metallstreben bilden ein Kreuz"
  },
  {
-  "file": "ml-1298249335103959.webp",
-  "clue": "chevron:red-white",
-  "country": "RO",
-  "author": "doriel",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=1298249335103959",
-  "shows": "Roter Pfeil auf Weiss am Strassenrand"
- },
- {
   "file": "wm-stone-lk1.webp",
   "clue": "milestone:lk",
   "country": "LK",
@@ -15049,5 +14916,1690 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1052894817156040",
   "shows": "Vorne eine Lampe mit rot-schwarzem Fuss, rechts eine mit schwarz-weissem"
+ },
+ {
+  "file": "ml-2498594160350473.webp",
+  "clue": "bollard:se",
+  "country": "SE",
+  "author": "NikHen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2498594160350473",
+  "shows": "Weisser Pfosten, schwarzes Feld mit hellem Reflektor, daneben Kies und Wald"
+ },
+ {
+  "file": "ml-1538771428210941.webp",
+  "clue": "bollard:se",
+  "country": "SE",
+  "author": "fa30",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1538771428210941",
+  "shows": "Pfosten vor einem Feld, das schwarze Feld hat schräge Kanten"
+ },
+ {
+  "file": "ml-1391476765930552.webp",
+  "clue": "bollard:se",
+  "country": "SE",
+  "author": "bruno360",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1391476765930552",
+  "shows": "Pfosten am Waldrand, schwarzes Feld mit schrägen Kanten und grauem Reflektor"
+ },
+ {
+  "file": "ml-133386225445658.webp",
+  "clue": "chevron:red-white",
+  "country": "RO",
+  "author": "murmidon",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=133386225445658",
+  "shows": "Drei rote Pfeile auf Weiss an einem Kreisel, der Rand ist hier nicht gelb"
+ },
+ {
+  "file": "ml-3020134794856526.webp",
+  "clue": "chevron:white-blue",
+  "country": "ES",
+  "author": "seraq",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3020134794856526",
+  "shows": "Weisse Pfeile auf einer langen blauen Tafel hinter der Leitplanke"
+ },
+ {
+  "file": "ml-472950598903076.webp",
+  "clue": "chevron:white-blue",
+  "country": "ES",
+  "author": "Albergarri788",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=472950598903076",
+  "shows": "Zwei weisse Pfeile auf einer kurzen blauen Tafel"
+ },
+ {
+  "file": "ml-1261225640939930.webp",
+  "clue": "chevron:red-white",
+  "country": "SK",
+  "author": "moon4",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1261225640939930",
+  "shows": "Lange weisse Tafel mit roten Pfeilen"
+ },
+ {
+  "file": "ml-3807658846009837.webp",
+  "clue": "chevron:red-white",
+  "country": "TR",
+  "author": "yercizenler",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3807658846009837",
+  "shows": "Lange weisse Tafel mit roten Pfeilen am Strassenrand"
+ },
+ {
+  "file": "wm-979461f9cd.webp",
+  "clue": "script:cz",
+  "country": "CZ",
+  "author": "Tadeáš Bednarz",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ludge%C5%99ovice_05-2025%2C_R%C5%AF%C5%BEov%C3%A1_%289%29.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit ů: «Růžová»"
+ },
+ {
+  "file": "wm-6bda3e7cd9.webp",
+  "clue": "script:cz",
+  "country": "CZ",
+  "author": "Palickap",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Vizovice%2C_D%C4%9Blnick%C3%A1%2C_tabule.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit ě: «Dělnická»"
+ },
+ {
+  "file": "wm-df07991e38.webp",
+  "clue": "script:cz",
+  "country": "CZ",
+  "author": "Palickap",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lipn%C3%ADk_nad_Be%C4%8Dvou%2C_N%C3%A1r._hrdin%C5%AF%2C_tabule.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "shows": "Strassenschild mit ů am Ende: «hrdinů»"
+ },
+ {
+  "file": "wm-d0ecd13c09.webp",
+  "clue": "script:cz",
+  "country": "CZ",
+  "author": "Palickap",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:P%C5%99erov%2C_Bo%C5%BEeny_N%C4%9Bmcov%C3%A9%2C_tabule.jpg",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "shows": "Strassenschild mit ě: «Němcové»"
+ },
+ {
+  "file": "wm-0fea90f435.webp",
+  "clue": "script:cz",
+  "country": "CZ",
+  "author": "Palickap",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:M%C4%9Bsto_Tou%C5%A1kov%2C_St%C5%99edn%C3%AD%2C_tabule.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "shows": "Strassenschild mit ř: «Střední»"
+ },
+ {
+  "file": "wm-2d454852de.webp",
+  "clue": "script:sk",
+  "country": "SK",
+  "author": "Rl91",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Po%C4%BEsk%C3%A1_ulica_7.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Altes Strassenschild mit ľ: «Poľská ulica»"
+ },
+ {
+  "file": "wm-7f2b0c6d65.webp",
+  "clue": "script:sk",
+  "country": "SK",
+  "author": "Kelovy",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mand%C4%BEov%C3%A1_street_sign%2C_Jarovce%2C_Bratislava.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit Ľ: «Mandľová ulica»"
+ },
+ {
+  "file": "wm-023dfa84ab.webp",
+  "clue": "script:sk",
+  "country": "SK",
+  "author": "Ulancanka84",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Vitajte_v_U%C4%BEanke.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Ortstafel mit ť und Ľ"
+ },
+ {
+  "file": "wm-9c2c3fe496.webp",
+  "clue": "script:hu",
+  "country": "HU",
+  "author": "Zello",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:S%C3%A1ndor_M%C3%B3ric_l%C3%A9pcs%C5%91_utcan%C3%A9vt%C3%A1bla.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Treppe mit ő am Wortende: «lépcső»"
+ },
+ {
+  "file": "wm-bfa0a8f53d.webp",
+  "clue": "script:hu",
+  "country": "HU",
+  "author": "Globetrotter19",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:D%C3%B3zsa_Gy%C3%B6rgy_Stra%C3%9Fe_und_Feh%C3%A9rk%C5%91_Stra%C3%9Fe%2C_Stra%C3%9Fenschild%2C_2021_S%C3%BCmeg.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Strassenschild mit ő: «Fehérkő utca»"
+ },
+ {
+  "file": "wm-024cd36f16.webp",
+  "clue": "script:hu",
+  "country": "HU",
+  "author": "Globetrotter19",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dobog%C3%B3k%C5%91i_%28Dobog%C3%B3%C5%A1ska%29_Stra%C3%9Fe%2C_2022_Pilisszentkereszt.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Strassenschild mit ő: «Dobogókői út»"
+ },
+ {
+  "file": "wm-07649b5b04.webp",
+  "clue": "script:hu",
+  "country": "HU",
+  "author": "Globetrotter19",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:B%C3%B6l%C3%B6mbika_Gasse%2C_Pet%C5%91fi_Stra%C3%9Fe_2021_Balatonf%C3%B6ldv%C3%A1r.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Strassenschild mit ő: «Petőfi Sándor utca»"
+ },
+ {
+  "file": "wm-2a341af586.webp",
+  "clue": "script:pl",
+  "country": "PL",
+  "author": "Adrian Grycuk",
+  "license": "CC BY-SA 3.0 pl",
+  "source": "https://commons.wikimedia.org/wiki/File:Tablica_MSI_Aleje_Jerozolimskie_r%C3%B3g_Marsza%C5%82kowskiej.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+  "shows": "Strassenschild mit ł, ó und ś: «Marszałkowska»"
+ },
+ {
+  "file": "wm-4c10dc5374.webp",
+  "clue": "script:pl",
+  "country": "PL",
+  "author": "This file was added by User Joymaster Ten plik został dodany przez Wikipedystę J",
+  "license": "Gemeinfrei",
+  "source": "https://commons.wikimedia.org/wiki/File:Ulica_Kazimierza_Pu%C5%82askiego_-_000.JPG",
+  "shows": "Strassenschild mit Ł: «Pułaskiego»"
+ },
+ {
+  "file": "wm-776ac4bc46.webp",
+  "clue": "script:pl",
+  "country": "PL",
+  "author": "Niegodzisie",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Szczyba%C5%82y_Or%C5%82owskie%2C_tablica.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Grüne Ortstafel mit ł: «Szczybały Orłowskie»"
+ },
+ {
+  "file": "wm-e79fea3078.webp",
+  "clue": "script:pl",
+  "country": "PL",
+  "author": "Grzegorz W. Tężycki",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Inowroc%C5%82aw_~24sclqqk.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "shows": "Strassenschild mit ń: «Daszyńskiego»"
+ },
+ {
+  "file": "wm-77a86bda81.webp",
+  "clue": "script:ro",
+  "country": "RO",
+  "author": "Neoclassicism Enthusiast",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Street_sign_of_Strada_St%C4%83nile%C8%99i_in_Bucharest%2C_Romania.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit ă und ș: «Stănilești»"
+ },
+ {
+  "file": "wm-7b6789c1fc.webp",
+  "clue": "script:ro",
+  "country": "RO",
+  "author": "Dorieo",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bulevardul_Na%C5%A3iunile_Unite.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit ț: «Națiunile Unite»"
+ },
+ {
+  "file": "wm-6febf0ec31.webp",
+  "clue": "script:ro",
+  "country": "RO",
+  "author": "Joe Mabel",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bucharest_-_street_sign%2C_Strada_Logof%C4%83tul_Udri%C8%99te.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit ă und ș: «Logofăt Udriște»"
+ },
+ {
+  "file": "wm-d733aad8fc.webp",
+  "clue": "script:ro",
+  "country": "RO",
+  "author": "Neoclassicism Enthusiast",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Street_sign_of_Pia%C8%9Ba_C.A._Rosetti_in_Bucharest.jpg",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "shows": "Platz mit ț: «Piața»"
+ },
+ {
+  "file": "wm-a9acbc6f5b.webp",
+  "clue": "script:ro",
+  "country": "RO",
+  "author": "Aisano",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cad_%C8%9Bigle_1.jpeg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Warntafel mit ț: «Atenție! Cad țigle!»"
+ },
+ {
+  "file": "wm-be9fdb6425.webp",
+  "clue": "script:ro",
+  "country": "RO",
+  "author": "Aisano",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Se_blocheaz%C4%83_ro%C8%9Bile%2C_3.jpeg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Parkverbot mit ț und ă: «Se blochează roțile»"
+ },
+ {
+  "file": "wm-507f253beb.webp",
+  "clue": "script:tr",
+  "country": "TR",
+  "author": "Satirdan kahraman",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:A%C3%A7elya_Soka%C4%9F%C4%B1.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit Ç und Ğ: «Açelya Sokağı»"
+ },
+ {
+  "file": "wm-3c3a31b07c.webp",
+  "clue": "script:tr",
+  "country": "TR",
+  "author": "Adem",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dr._Ne%C5%9Fet_Usman_St.%2C_Kad%C4%B1k%C3%B6y.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "shows": "Rotes Strassenschild mit Ş und Ğ: «Neşet Usman Sokağı»"
+ },
+ {
+  "file": "wm-2df6ad7f6c.webp",
+  "clue": "script:tr",
+  "country": "TR",
+  "author": "Adem",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tanzimat_St.%2C_Kad%C4%B1k%C3%B6y.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "shows": "Rotes Strassenschild mit İ und Ğ: «Tanzimat Sokağı»"
+ },
+ {
+  "file": "wm-143fdb2f03.webp",
+  "clue": "script:is",
+  "country": "IS",
+  "author": "Dickelbers",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Road_signs_in_Iceland_01.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Schild vor einer schmalen Brücke mit ð: «Einbreið brú»"
+ },
+ {
+  "file": "wm-c28eee6880.webp",
+  "clue": "script:is",
+  "country": "IS",
+  "author": "Pietro",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:F902-F903.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Gelbe Wegweiser mit ð: «Möðrudalur»"
+ },
+ {
+  "file": "wm-a86d7c6566.webp",
+  "clue": "script:se",
+  "country": "SE",
+  "author": "Mestos",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:T%C3%A4r%C3%A4nt%C3%B6._Pajala%2C_Sweden.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Wegweiser mit Å: «Återvinningscentral»"
+ },
+ {
+  "file": "wm-bf025148e1.webp",
+  "clue": "script:se",
+  "country": "SE",
+  "author": "Holger.Ellgaard",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Juringe_%C3%A5v%C3%A4g_2013.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Strassenschild mit å und ä: «åväg»"
+ },
+ {
+  "file": "wm-e39ac85b28.webp",
+  "clue": "script:se",
+  "country": "SE",
+  "author": "Holger.Ellgaard",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%C3%96sterl%C3%A5nggatan_43-47.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Strassenschild mit Ö und å: «Österlånggatan»"
+ },
+ {
+  "file": "wm-6778db2144.webp",
+  "clue": "script:se",
+  "country": "SE",
+  "author": "Holger.Ellgaard",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:M%C3%A5nsk%C3%A4rsv%C3%A4gen_2012.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Strassenschild mit å und ä: «Månskärsvägen»"
+ },
+ {
+  "file": "wm-bfbbfc6f72.webp",
+  "clue": "script:se",
+  "country": "SE",
+  "author": "Vogler",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Curt_Weibulls_G%C3%A5ngv%C3%A4g_street_sign.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit å und ä: «Gångväg»"
+ },
+ {
+  "file": "wm-635dba8a09.webp",
+  "clue": "script:se",
+  "country": "SE",
+  "author": "Holger.Ellgaard",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:S%C3%B6derby_g%C3%A5rd%2C_L%C3%B6v%C3%B6n%2C_2007.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Privatweg, das Schild trägt Ö und Å: «Söderby gård»"
+ },
+ {
+  "file": "wm-3e953ffb92.webp",
+  "clue": "script:dk",
+  "country": "DK",
+  "author": "Hjart",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pr%C3%A6stegade%2C_Ribe_skilt.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit æ: «Præstegade»"
+ },
+ {
+  "file": "wm-ba5255a59d.webp",
+  "clue": "script:dk",
+  "country": "DK",
+  "author": "Hjart",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gi%C3%B8rtz_Plads%2C_Ribe_skilt.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit ø: «Giørtz Plads»"
+ },
+ {
+  "file": "wm-05844e09fc.webp",
+  "clue": "script:dk",
+  "country": "DK",
+  "author": "Kent Madsen",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:H%C3%B8jvangs_Parkvej%2C_Esbjerg.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit ø: «Højvangs Parkvej»"
+ },
+ {
+  "file": "wm-1d37eb82ad.webp",
+  "clue": "script:dk",
+  "country": "NO",
+  "author": "zbylon",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Brattv%C3%A5g_20130223_140127.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Gelbe Wegweiser mit ø: «Harøya», «Fjørtofta»"
+ },
+ {
+  "file": "wm-e20461eb8d.webp",
+  "clue": "script:dk",
+  "country": "NO",
+  "author": "Ian Cochrane from Melbourne, Australia",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:R%C3%B8st_DSCF2287_Norway.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "shows": "Gemeindetafel mit ø und å: «Røst Kommune», «Kårøya»"
+ },
+ {
+  "file": "wm-c4fa1fb92d.webp",
+  "clue": "script:al",
+  "country": "AL",
+  "author": "Sailko",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tirana%2C_piazza_tra_via_sulejman_delvina_e_deshmoret_e_4_shkurtit_03.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit Ë: «Dëshmorët»"
+ },
+ {
+  "file": "wm-dedf2462de.webp",
+  "clue": "script:al",
+  "country": "AL",
+  "author": "Wolfgang Sauber",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gjirokast%C3%ABr_-_Sokaku_i_te_Mar%C3%ABve-Sttra%C3%9Fe_1_Stra%C3%9Fenschild.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit Ë: «Marëve»"
+ },
+ {
+  "file": "wm-142fa38215.webp",
+  "clue": "script:sharp-s",
+  "country": "DE",
+  "author": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster%2C_Frauenstra%C3%9Fe%2C_Korkfigur_--_2026_--_0599.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit ß: «Frauenstraße»"
+ },
+ {
+  "file": "wm-3861f24ca4.webp",
+  "clue": "script:sharp-s",
+  "country": "DE",
+  "author": "PantheraLeo1359531",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Stra%C3%9Fenschild_Gorch-Fock-Stra%C3%9Fe_Hof_20210425_DSC08835.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "shows": "Weisses Strassenschild mit ß"
+ },
+ {
+  "file": "wm-3ba3df329b.webp",
+  "clue": "script:sharp-s",
+  "country": "DE",
+  "author": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster%2C_Winkelstra%C3%9Fe%2C_Korkm%C3%A4nnchen_--_2022_--_4229.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit ß: «Winkelstraße»"
+ },
+ {
+  "file": "wm-a6bdaad8c1.webp",
+  "clue": "script:sharp-s",
+  "country": "DE",
+  "author": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster%2C_Salzstra%C3%9Fe%2C_Korkm%C3%A4nnchen_--_2022_--_4226.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit ß: «Salzstraße»"
+ },
+ {
+  "file": "wm-f66b3985ba.webp",
+  "clue": "script:sharp-s",
+  "country": "AT",
+  "author": "Aisano",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Seefeld_in_Tirol%2C_Stra%C3%9Fenlaterne_2012_1.jpeg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Strassenschild an einer Laterne, am Ende ein ß"
+ },
+ {
+  "file": "wm-80927dc7ea.webp",
+  "clue": "script:sharp-s",
+  "country": "AT",
+  "author": "Johann Jaritz",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Villach_Fellach_V%C3%B6lkendorf_Ludwig-Assmann-Stra%C3%9Fe_Stra%C3%9Fenschild_05052021_1027.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit ß: «Ludwig-Assmann-Straße»"
+ },
+ {
+  "file": "wm-caeefd1d5f.webp",
+  "clue": "script:sharp-s",
+  "country": "AT",
+  "author": "Johann Jaritz",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Klagenfurt_Innere_Stadt_Wiesbadener_Stra%C3%9Fe_Stra%C3%9Fenschild_und_Gedenktafel_06092020_7985.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Blaues Emailschild mit ß"
+ },
+ {
+  "file": "wm-77cc138f59.webp",
+  "clue": "script:pt",
+  "country": "PT",
+  "author": "Kolforn",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tile_sign%2C_Beco_Jo%C3%A3o_Gaspar_Sim%C3%B5es%2C_2_April_2016.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Bemalte Kacheln mit ã und õ: «João», «Simões»"
+ },
+ {
+  "file": "wm-39d3dd575b.webp",
+  "clue": "script:pt",
+  "country": "PT",
+  "author": "Kolforn",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tile_Sign_Rua_Jo%C3%A3n_Bailote_25_March_2015.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Bemalte Kacheln mit ã: «João»"
+ },
+ {
+  "file": "wm-8e5afb66cc.webp",
+  "clue": "script:pt",
+  "country": "BR",
+  "author": "Igor Eliezer Borges",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Placa_de_rua_no_Largo_S%C3%A3o_Benedito%2C_Laranjal_Paulista_-_esquina_com_a_Rua_Ordele.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Blaues Strassenschild mit ã: «São Benedito»"
+ },
+ {
+  "file": "wm-fae7774ccc.webp",
+  "clue": "script:pt",
+  "country": "BR",
+  "author": "Paul R. Burley",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Maragogipe_and_S%C3%A3o_F%C3%A9lix_Boundary_Sign_0039.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Tafel an der Gemeindegrenze mit ã: «São Félix»"
+ },
+ {
+  "file": "wm-99f62b6ace.webp",
+  "clue": "script:es",
+  "country": "CL",
+  "author": "Carlos Figueroa Rojas",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Letrero_Avenida_Due%C3%B1as%2C_San_Pedro%2C_Quillota_20240223.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Holztafel mit ñ: «Avenida Dueñas»"
+ },
+ {
+  "file": "wm-d93e982b03.webp",
+  "clue": "script:es",
+  "country": "CL",
+  "author": "Carlos Figueroa Rojas",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Letrero_Eche%C3%B1ique_y_Carlos_Ossand%C3%B3n%2C_La_Reina%2C_Santiago_20260228.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Schwarzes Strassenschild mit ñ: «Echeñique»"
+ },
+ {
+  "file": "wm-1e7bcad43f.webp",
+  "clue": "script:es",
+  "country": "AR",
+  "author": "Horacio Cambeiro",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cartel_Arroyo_Cu%C3%B1a_Pir%C3%BA%2C_cerca_de_Ruiz_de_Montoya_%28Provincia_de_Misiones%2C_Argentina%29%2C_por_Ruta_Provincial_223.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "shows": "Grüne Tafel an einem Bach mit ñ: «Cuña»"
+ },
+ {
+  "file": "wm-47c71ad2bc.webp",
+  "clue": "script:es",
+  "country": "ES",
+  "author": "Fernando Losada Rodríguez",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Corredoira_das_Vi%C3%B1as.001_-_Oleiros.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Schild mit ñ: «Viñas», der Rest ist Galicisch"
+ },
+ {
+  "file": "wm-4858450d07.webp",
+  "clue": "script:es",
+  "country": "ES",
+  "author": "Fernando Losada Rodríguez",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Estrada_Ba%C3%B1os_de_Arteixo.001_-_A_Coru%C3%B1a.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Schild mit ñ: «Baños»"
+ },
+ {
+  "file": "wm-fb905768b8.webp",
+  "clue": "script:es",
+  "country": "PE",
+  "author": "AgainErick",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Street_sign_Cusco_-_Portal_de_la_Compa%C3%B1ia_-_no_arrow.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Kachelschild mit ñ: «Compañia»"
+ },
+ {
+  "file": "wm-9bdd595644.webp",
+  "clue": "script:mt",
+  "country": "MT",
+  "author": "Pygar1954",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Malta_-_Marsa_-_Triq_Dr._%C4%A0u%C5%BCeppi_%C5%BBammit-1.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Kachelschild mit Ġ und ż: «Ġużeppi»"
+ },
+ {
+  "file": "wm-4199376642.webp",
+  "clue": "script:mt",
+  "country": "MT",
+  "author": "Pygar1954",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Malta_-_Marsa_-_Telg%C4%A7a_tal-%C4%A0i%C5%BCwiti-1.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Kachelschild mit ħ, Ġ und ż: «Telgħa tal-Ġiżwiti»"
+ },
+ {
+  "file": "wm-8217de8bb3.webp",
+  "clue": "script:mt",
+  "country": "MT",
+  "author": "Pygar1954",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Malta_-_Marsa_-_Triq_il-Kapu%C4%8B%C4%8Bini-1.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Kachelschild mit ċ: «Kapuċċini»"
+ },
+ {
+  "file": "wm-d82a39fa7f.webp",
+  "clue": "script:mt",
+  "country": "MT",
+  "author": "Panek",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Triq_i%C5%BC-%C5%BBew%C4%A1_Mini_tabliczka.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit Ż und Ġ: «Iż-Żewġ Mini»"
+ },
+ {
+  "file": "wm-2e3f54c1dd.webp",
+  "clue": "script:mt",
+  "country": "MT",
+  "author": "Pygar1954",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Malta_-_Marsa_-_Triq_L-G%C4%A7abex-1.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Kachelschild mit ħ: «Għabex»"
+ },
+ {
+  "file": "wm-e795c8bf39.webp",
+  "clue": "script:lv",
+  "country": "LV",
+  "author": "Андрей Романенко",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:J%C5%ABras_iela_%28Salacgr%C4%ABva%29%2C_the_street_sign.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Rostiges Strassenschild mit ū: «Jūras iela»"
+ },
+ {
+  "file": "wm-dc7fce4dfe.webp",
+  "clue": "script:lv",
+  "country": "LV",
+  "author": "Turaids",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:M%C5%ABrnieku_iela%2C_%D0%9C%D1%83%D1%80%D0%BD%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C_Maurer_Stra%C3%9Fe%2C_Muhrneeku_eela.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit ū: «Mūrnieku iela»"
+ },
+ {
+  "file": "wm-8406524493.webp",
+  "clue": "script:lv",
+  "country": "LV",
+  "author": "Olgerts V",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:L%C4%81%C4%8Dpl%C4%93%C5%A1a_iela_%28pl%C4%81ksne%29.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit ā und č: «Lāčplēša iela»"
+ },
+ {
+  "file": "wm-0bd30f0a8f.webp",
+  "clue": "script:lt",
+  "country": "LT",
+  "author": "Vilensija",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gulb%C4%97s-kaimas.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Ortstafel mit ė: «Gulbės»"
+ },
+ {
+  "file": "wm-4eaf1a4237.webp",
+  "clue": "script:lt",
+  "country": "LT",
+  "author": "Vilensija",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Po%C5%A1up%C4%97s%2C_%C5%BEenklas.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Ortstafel mit ė und š: «Pošupės»"
+ },
+ {
+  "file": "wm-77adc2692a.webp",
+  "clue": "script:lt",
+  "country": "LT",
+  "author": "Vilensija",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ra%C5%A1%C4%97s_up%C4%97%2C_%C5%BEenklas.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Tafel an einem Bach mit ė: «upė Rašė»"
+ },
+ {
+  "file": "wm-eb3f424f8c.webp",
+  "clue": "script:lt",
+  "country": "LT",
+  "author": "Vilensija",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pilv%C4%97_Pliopliuose.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Tafel an einem Bach mit ė: «Pilvė»"
+ },
+ {
+  "file": "wm-f54161fc89.webp",
+  "clue": "script:lt",
+  "country": "LT",
+  "author": "Vilensija",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bikav%C4%97nai%2C_%C5%BEenklas.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Ortstafel mit ė: «Bikavėnai»"
+ },
+ {
+  "file": "wm-c82db05b5d.webp",
+  "clue": "script:lt",
+  "country": "LT",
+  "author": "Pagulbi74",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Girel%C4%97s_%C4%AFva%C5%BE..JPG",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "shows": "Strassenschild mit ė: «Girelės g.»"
+ },
+ {
+  "file": "wm-dd321ea957.webp",
+  "clue": "script:ee",
+  "country": "EE",
+  "author": "Ave Maria Mõistlik",
+  "license": "CC BY-SA 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Kuressaare-Kuivastu_maanteel_K%C3%B5ljala_silt.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+  "shows": "Wegweiser mit õ: «Kõljala»"
+ },
+ {
+  "file": "wm-727e5f3941.webp",
+  "clue": "script:ee",
+  "country": "EE",
+  "author": "Mark Vegas",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:P%C3%BCssi_and_Kivi%C3%B5li_Traffic_Sign.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "shows": "Wegweiser mit õ und ü: «Kiviõli», «Püssi»"
+ },
+ {
+  "file": "wm-4a83a65be3.webp",
+  "clue": "script:ee",
+  "country": "EE",
+  "author": "Gerdo Virkkunen",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:S%C3%B5dim%C3%A4e_tee.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit õ und ä: «Sõdimäe tee»"
+ },
+ {
+  "file": "wm-7997e0f669.webp",
+  "clue": "script:ua",
+  "country": "UA",
+  "author": "Елвіс",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%B4%D0%BC%D1%96%D0%BD%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81_%D1%94%D0%B2%D1%80%D0%B5%D0%B9%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D0%BB%D1%96%D0%BA%D0%B0%D1%80%D0%BD%D1%96_%28%D0%9E%D0%B4%D0%B5%D1%81%D0%B0%29.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Blaues Hausschild mit ї und і: «вулиця М’ясоїдівська»"
+ },
+ {
+  "file": "wm-6f3d7c6c11.webp",
+  "clue": "script:ru",
+  "country": "RU",
+  "author": "Mark Nakoykher",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D1%8B%D0%B5_%D0%9E%D1%80%D0%BB%D1%8B_%E2%80%94_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BD%D1%8F_%D0%B2_%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%BC_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5_%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B9_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D0%B8.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Ortstafel mit ы: «Красные Орлы»"
+ },
+ {
+  "file": "wm-e57dde599c.webp",
+  "clue": "script:ru",
+  "country": "RU",
+  "author": "Саид Мисарбиев",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%BE%D0%B2%D1%8B%D0%B9_%D0%A8%D0%B0%D1%80%D0%BE%D0%B9_%281%29.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Wegweiser mit ы: «Новый Шарой»"
+ },
+ {
+  "file": "wm-bdd52ddd2c.webp",
+  "clue": "script:ru",
+  "country": "RU",
+  "author": "Александр Ромашенко",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%9F._%D0%92%D1%8B%D0%B5%D0%B7%D0%B6%D0%B8%D0%B9_%D0%9B%D0%BE%D0%B3%2C_%D0%9C%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%80-%D0%BD%2C_%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D1%8F%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9%2C_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F%2C_663518._-_panoramio_%285%29.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "shows": "Ortstafel mit ы: «Выезжий Лог»"
+ },
+ {
+  "file": "wm-69d76b5060.webp",
+  "clue": "script:bg",
+  "country": "BG",
+  "author": "Zde",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Anaximanders_street_in_Sozopol_Bulgaria_Sozo04.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Strassenschild mit ъ mitten im Wort: «Анаксимандър»"
+ },
+ {
+  "file": "wm-0aeed1e43f.webp",
+  "clue": "script:bg",
+  "country": "BG",
+  "author": "Михал Орела",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%A8%D0%B8%D1%80%D0%BE%D0%BA%D0%B0_%D0%BB%D1%8A%D0%BA%D0%B0_%283217895557%29.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "shows": "Strassenschild mit ъ mitten im Wort: «Кръстьо Гайдев»"
+ },
+ {
+  "file": "wm-967ff9d288.webp",
+  "clue": "script:rs",
+  "country": "RS",
+  "author": "BrankaVV",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Donja_Crnu%C4%87a_kod_Gornjeg_Milanovca_03.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Gelbe Ortstafel mit ћ: «Доња Црнућа»"
+ },
+ {
+  "file": "wm-0a912f4fe7.webp",
+  "clue": "script:rs",
+  "country": "RS",
+  "author": "Marija Daković",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:54.Jelena_Cetkovic.MarijaD.2.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit Ћ: «Јелене Ћетковић», darunter in lateinischer Schrift"
+ },
+ {
+  "file": "wm-7b205bf294.webp",
+  "clue": "script:hr",
+  "country": "HR",
+  "author": "DesertFox4",
+  "license": "Gemeinfrei",
+  "source": "https://commons.wikimedia.org/wiki/File:Tabla_na_ulasku_u_Mahi%C4%87no_u_listopadu_2015.jpg",
+  "shows": "Gelbe Ortstafel mit ć: «Mahićno»"
+ },
+ {
+  "file": "wm-9288a68fe7.webp",
+  "clue": "script:hr",
+  "country": "HR",
+  "author": "Rl91",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:D414_Orebi%C4%87_1.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Ortstafel mit ć: «Orebić»"
+ },
+ {
+  "file": "wm-e8f6f29875.webp",
+  "clue": "script:hr",
+  "country": "HR",
+  "author": "Bernard Gagnon",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gunduli%C4%87eva_Ulica%2C_Zagreb.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Blaues Strassenschild mit ć: «Gundulićeva ulica»"
+ },
+ {
+  "file": "wm-10956ca74f.webp",
+  "clue": "script:hr",
+  "country": "BA",
+  "author": "Quahadi Añtó 13:59, 17 April 2010 (UTC)",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Skretanje_za_Amhi%C4%87e09277.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Gelber Wegweiser mit ć: «Ahmići»"
+ },
+ {
+  "file": "wm-eb320e3189.webp",
+  "clue": "script:hr",
+  "country": "BA",
+  "author": "http://www.caprazlije.net/",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%C4%8Caprazlije-Grani%C4%87i-plo%C4%8Da.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Gelbe Ortstafeln mit Č und ć: «Čaprazlije», «Granići»"
+ },
+ {
+  "file": "wm-072fd72553.webp",
+  "clue": "script:hr",
+  "country": "ME",
+  "author": "Niegodzisie",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:20250920_113310586_Bliziku%C4%87e_tablica.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "shows": "Ortstafel mit ć: «Blizikuće»"
+ },
+ {
+  "file": "wm-483b87ac7a.webp",
+  "clue": "script:kz",
+  "country": "KZ",
+  "author": "Ds02006",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:ALASarsenbaevStreet.jpg",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "shows": "Strassenschild mit Ә: «Ә. Сарсенбаев көшесі»"
+ },
+ {
+  "file": "wm-3ceb81eead.webp",
+  "clue": "script:kz",
+  "country": "KZ",
+  "author": "ElenaLitera",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B5%D0%BB%D0%BE_%D0%9A%D1%8B%D1%80%D0%B3%D0%B0%D1%83%D1%8B%D0%BB%D0%B4%D1%8B%2C_%D1%83%D0%BB%D0%B8%D1%86%D0%B0_%D0%91%D0%B8%D1%80%D0%BB%D0%B8%D0%BA%2C_%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C_%D1%83%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C_%281%29.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Ortsschild mit Қ, Ғ und ы: «Қырғауылды»"
+ },
+ {
+  "file": "wm-7991549b13.webp",
+  "clue": "script:mn",
+  "country": "MN",
+  "author": "Jonashtand",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:202408_View_from_car_on_the_way_from_Ulaanbaatar_to_Kharkhorin%2C_Mongolia_61.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Blaue Tafel mit Ө: «Өгийнуур»"
+ },
+ {
+  "file": "wm-32041e2feb.webp",
+  "clue": "script:mn",
+  "country": "KG",
+  "author": "Bgag",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Street_sign_in_Yrdyk%2C_Kyrgyzstan.jpg",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "shows": "Strassenschild mit ө und ү: «көчөсү»"
+ },
+ {
+  "file": "wm-1dd079dc09.webp",
+  "clue": "script:mn",
+  "country": "KG",
+  "author": "Bgag",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Street_sign_in_Karakol.jpg",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "shows": "Strassenschild mit ө und ү: «көчөсү»"
+ },
+ {
+  "file": "wm-aa7afedaf8.webp",
+  "clue": "script:vn",
+  "country": "VN",
+  "author": "源義信",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2023-12-10_Junction_of_Nguy%E1%BB%85n_Hu%E1%BB%87_Boulevard_and_L%C3%AA_Th%C3%A1nh_T%C3%B4n_Street%2C_Ho_Chi_Minh_City.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild mit Đ, Ư, ễ und ệ: «Đường Nguyễn Huệ»"
+ },
+ {
+  "file": "wm-6ad7ad8cbe.webp",
+  "clue": "script:vn",
+  "country": "VN",
+  "author": "Donald Trung",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sign_warning_of_larger_vehicles%2C_B%C3%A1t_Tr%C3%A0ng_%282018%29_02.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Warntafel mit vielen Zeichen über den Buchstaben"
+ },
+ {
+  "file": "wm-4c9f2e966b.webp",
+  "clue": "script:vn",
+  "country": "VN",
+  "author": "MinhVN1863",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Vietnam_Expressway_Keep_Safe_Distance_Sign.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Gelbe Tafel: «Giữ khoảng cách an toàn»"
+ },
+ {
+  "file": "wm-9d5b9645e3.webp",
+  "clue": "script:vn",
+  "country": "VN",
+  "author": "Nam-ho Park",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Nha_Chung_street_signs.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "shows": "Strassenschild: «Phố Nhà Chung»"
+ },
+ {
+  "file": "wm-3231aa30f1.webp",
+  "clue": "script:greek",
+  "country": "GR",
+  "author": "Bernard Gagnon",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Street_sign_in_Chania.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Strassenschild auf Griechisch, darunter in lateinischer Schrift"
+ },
+ {
+  "file": "wm-dd22cfd540.webp",
+  "clue": "script:greek",
+  "country": "GR",
+  "author": "Tony Esopi",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fare_Achaia.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Wegweiser mit gelber griechischer Schrift auf Blau"
+ },
+ {
+  "file": "wm-b406ded085.webp",
+  "clue": "script:greek",
+  "country": "GR",
+  "author": "Benoît Prieur",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Panneau_d%27entr%C3%A9e_dans_Kefalas_%28Cr%C3%A8te%29.jpg",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "shows": "Ortstafel auf Griechisch und in lateinischer Schrift"
+ },
+ {
+  "file": "wm-cf61e0d421.webp",
+  "clue": "script:greek",
+  "country": "GR",
+  "author": "Doris Antony, Berlin",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Georgioupoli_road_sign.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Wegweiser: Griechisch gelb, lateinische Schrift weiss"
+ },
+ {
+  "file": "wm-440c2fb1c4.webp",
+  "clue": "script:greek",
+  "country": "CY",
+  "author": "Xaris333",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Agios_Tychonas_Road_Sign.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Wegweiser mit gelber griechischer Schrift auf Blau"
+ },
+ {
+  "file": "wm-d934eead33.webp",
+  "clue": "script:greek",
+  "country": "CY",
+  "author": "Xaris333",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pano_Polemidhia_Road_Sign_2.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Wegweiser mit gelber griechischer Schrift auf Blau"
+ },
+ {
+  "file": "wm-88248f9386.webp",
+  "clue": "script:hebrew",
+  "country": "IL",
+  "author": "Utilisateur:Djampa",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Old_Jerusalem_Shvut_road_sign_P1060476.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Kachelschild mit Hebräisch, Arabisch und lateinischer Schrift"
+ },
+ {
+  "file": "wm-a28e5ebc21.webp",
+  "clue": "script:hebrew",
+  "country": "IL",
+  "author": "יעל י",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:YAD_BEN_ZVI_VIEW_54_20120912_140348.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Schwarzes Schild: oben gross Hebräisch, darunter Arabisch und lateinische Schrift"
+ },
+ {
+  "file": "wm-3e315d3f79.webp",
+  "clue": "script:arabic",
+  "country": "TN",
+  "author": "Habib M'henni",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Plaque_rue_Sidi_Ammar%2C_Sayada_Tunisie_2013.jpg",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "shows": "Blaues Strassenschild: oben Arabisch, darunter Französisch"
+ },
+ {
+  "file": "wm-2fe298aac9.webp",
+  "clue": "script:arabic",
+  "country": "TN",
+  "author": "Yamen",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rue_Abou_Barakat_Abderrahmane_Abnari.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Blaues Strassenschild: oben Arabisch, darunter Französisch"
+ },
+ {
+  "file": "wm-2c6538f511.webp",
+  "clue": "script:arabic",
+  "country": "TN",
+  "author": "Sami Mlouhi",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rue_du_persan_%28El_Fares%29_%D9%86%D9%87%D8%AC_%D8%A7%D9%84%D9%81%D8%A7%D8%B1%D8%B3.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild: oben Arabisch, darunter Französisch"
+ },
+ {
+  "file": "wm-543dedfe00.webp",
+  "clue": "script:arabic",
+  "country": "LB",
+  "author": "RomanDeckert",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Shimlan_Lebanon_RomanDeckert18082019.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Blaue Ortstafel: oben Arabisch, darunter lateinische Schrift"
+ },
+ {
+  "file": "wm-a06f200194.webp",
+  "clue": "script:arabic",
+  "country": "OM",
+  "author": "Toppazz",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hajar_Mountains%2C_Musandam%2C_Oman_-_panoramio_%288%29.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "shows": "Blaue Tafel auf schwarz-weissen Pfosten: oben Arabisch, darunter lateinische Schrift"
+ },
+ {
+  "file": "wm-90fe935d6d.webp",
+  "clue": "script:arabic",
+  "country": "OM",
+  "author": "Toppazz",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hajar_Mountains%2C_Musandam%2C_Oman_-_panoramio.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "shows": "Blaue Wegweiser in den Bergen: oben Arabisch, darunter lateinische Schrift"
+ },
+ {
+  "file": "wm-5b3f988bed.webp",
+  "clue": "script:hangul",
+  "country": "KR",
+  "author": "Bernard Gagnon",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Street_sign_in_Daejeon.jpg",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "shows": "Strassenschild auf Koreanisch, darunter in lateinischer Schrift"
+ },
+ {
+  "file": "wm-1f019ce5ba.webp",
+  "clue": "script:hangul",
+  "country": "KR",
+  "author": "P.Ctnt",
+  "license": "Gemeinfrei",
+  "source": "https://commons.wikimedia.org/wiki/File:Korean_Sign_-_Yield_1.jpg",
+  "shows": "Schild «Vorfahrt gewähren» auf Koreanisch und Englisch"
+ },
+ {
+  "file": "wm-9bce8860c6.webp",
+  "clue": "script:hangul",
+  "country": "KR",
+  "author": "P.Ctnt",
+  "license": "Gemeinfrei",
+  "source": "https://commons.wikimedia.org/wiki/File:Korean_Sign_-_No_Parking_and_Tow_Away_zone_1.jpg",
+  "shows": "Tafel zum Halteverbot auf Koreanisch"
+ },
+ {
+  "file": "wm-f2d5859cd5.webp",
+  "clue": "script:hangul",
+  "country": "KR",
+  "author": "Jhcbs1019",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Haemi_IC_1.4km_Ahead_Sign_in_Seohaean_Expwy%28Seoul_Dir%29.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Blaue Wegweiser auf Koreanisch und Englisch"
+ },
+ {
+  "file": "wm-338be378ce.webp",
+  "clue": "script:kana",
+  "country": "JP",
+  "author": "Hirho",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Yoshich%C5%8D_D%C5%8Dri_the_street_name_sign_Nakasu_3-ch%C5%8Dme_Hakata-ku_Fukuoka_20250131_164121.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Grünes Schild: Kanji, dazwischen Silbenzeichen wie り, の und ゼロ"
+ },
+ {
+  "file": "wm-ac502f052e.webp",
+  "clue": "script:kana",
+  "country": "JP",
+  "author": "小石川人晃",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sign_of_the_Kairakuen-onarimon_street_%28Ibaraki_prefectural_road_route_178%29.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Blaues Strassenschild: Kanji, am Ende das Silbenzeichen り"
+ },
+ {
+  "file": "wm-8e0691d5ee.webp",
+  "clue": "script:hant",
+  "country": "TW",
+  "author": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Taiwan_Traffic-signs_No-Parking-Signs-01.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Halteverbot mit Zusatztafel in traditionellen Zeichen wie 廣 und 機"
+ },
+ {
+  "file": "wm-bde8a02c82.webp",
+  "clue": "script:hant",
+  "country": "TW",
+  "author": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Taiwan_Traffic-signs_Warning-Signs-01.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Warnung vor Krabben, darunter traditionelle Zeichen"
+ },
+ {
+  "file": "wm-d1f7bb8bff.webp",
+  "clue": "script:hant",
+  "country": "TW",
+  "author": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Taroko-Gorge_Hualien_Taiwan_Prohibition-sign-01.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Halteverbot mit Zusatztafel in traditionellen Zeichen wie 臨 und 車"
+ },
+ {
+  "file": "wm-95888ad8d4.webp",
+  "clue": "script:hant",
+  "country": "TW",
+  "author": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Road-Sign-Hydrant-01.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Tafeln in traditionellen Zeichen wie 騎樓 und 車"
+ },
+ {
+  "file": "wm-c63af32b3f.webp",
+  "clue": "script:thai",
+  "country": "TH",
+  "author": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Thailand_Traffic-signs_Warning-sign-02a.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Gelbe Warntafel auf Thailändisch und Englisch"
+ },
+ {
+  "file": "wm-96c57ed6b5.webp",
+  "clue": "script:thai",
+  "country": "TH",
+  "author": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Thailand_Traffic-signs_Regulatory-sign-01a.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Stoppschild auf Thailändisch"
+ },
+ {
+  "file": "wm-6edff66d01.webp",
+  "clue": "script:thai",
+  "country": "TH",
+  "author": "CHAMRAT CHAROENKHET",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Traffic_Hang_SaKhon_-_panoramio.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "shows": "Blaue Tafel an einer Kreuzung auf Thailändisch und Englisch"
+ },
+ {
+  "file": "wm-68d34b142d.webp",
+  "clue": "script:thai",
+  "country": "TH",
+  "author": "natee18000G",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%E0%B8%A3%E0%B8%B0%E0%B8%A7%E0%B8%B1%E0%B8%87%E0%B9%80%E0%B8%95%E0%B9%88%E0%B8%B2_-_panoramio.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "shows": "Warnung vor Schildkröten, darunter Thailändisch"
+ },
+ {
+  "file": "wm-71a24962c5.webp",
+  "clue": "script:lao",
+  "country": "LA",
+  "author": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Luang-Prabang_Laos_Stop-Sign-01.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Stoppschild auf Laotisch"
+ },
+ {
+  "file": "wm-da49d94ce3.webp",
+  "clue": "script:lao",
+  "country": "LA",
+  "author": "User:Mattes",
+  "license": "Gemeinfrei",
+  "source": "https://commons.wikimedia.org/wiki/File:Fari-Wechsel.jpg",
+  "shows": "Gelbe Bautafel auf Laotisch und Englisch"
+ },
+ {
+  "file": "wm-831ccf7e6f.webp",
+  "clue": "script:lao",
+  "country": "LA",
+  "author": "Dragfyre",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lao_stop_sign.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Stoppschild auf Laotisch"
+ },
+ {
+  "file": "wm-47c23946d5.webp",
+  "clue": "script:khmer",
+  "country": "KH",
+  "author": "Dickelbers",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Parking_sign_Cambodia.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Blaues Parkschild auf Khmer und Englisch"
+ },
+ {
+  "file": "wm-5a646b20ac.webp",
+  "clue": "script:khmer",
+  "country": "KH",
+  "author": "Dickelbers",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:STOP_in_Cambodia.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Stoppschild auf Khmer und Englisch"
+ },
+ {
+  "file": "wm-1ea2c8519a.webp",
+  "clue": "script:khmer",
+  "country": "KH",
+  "author": "Dmitry Makeev",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Road_signs_-_Cambodia.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "shows": "Grüner Wegweiser auf Khmer und Englisch"
+ },
+ {
+  "file": "wm-59c361e954.webp",
+  "clue": "script:bengali",
+  "country": "BD",
+  "author": "Moheen Reeyad",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Directional_road_sign_of_girl%27s_halls%2C_CU_%2801%29.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Gemalter Wegweiser auf Bengalisch"
+ },
+ {
+  "file": "wm-1c569f6b19.webp",
+  "clue": "script:bengali",
+  "country": "BD",
+  "author": "Moheen Reeyad",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Directional_road_sign_of_Directorial_of_Deshnetri_Begum_Khaleda_Zia_Hall%2C_CU_%2801%29.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Gelber gemalter Wegweiser auf Bengalisch"
+ },
+ {
+  "file": "wm-9efd91d96b.webp",
+  "clue": "script:bengali",
+  "country": "BD",
+  "author": "Mh Sumon",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%A8%E0%A6%97%E0%A6%B0_%E0%A6%A6%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BF%E0%A6%A3_%E0%A6%AA%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A6%B8%E0%A6%BE_%E0%A6%B8%E0%A6%A1%E0%A6%BC%E0%A6%95_-_panoramio.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Gelbe Tafel mit einer Entfernung auf Bengalisch, auch die Ziffern"
+ },
+ {
+  "file": "wm-faf1f91d86.webp",
+  "clue": "script:bengali",
+  "country": "BD",
+  "author": "Moheen Reeyad",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Directional_road_sign_of_Chittagong_University_Museum_%2801%29.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Grüne Tafel auf Bengalisch"
+ },
+ {
+  "file": "wm-b225b62018.webp",
+  "clue": "script:bengali",
+  "country": "BD",
+  "author": "Wasiul Bahar",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Road_sign_in_Bangladesh.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Überholverbot mit Zusatz auf Bengalisch"
+ },
+ {
+  "file": "wm-f9f5fe30df.webp",
+  "clue": "script:devanagari",
+  "country": "NP",
+  "author": "Uray1130",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Maru_tol_street_sign.jpg",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "shows": "Grünes Strassenschild: oben Newari, in der Mitte Devanagari"
+ },
+ {
+  "file": "wm-ee77b89805.webp",
+  "clue": "script:devanagari",
+  "country": "NP",
+  "author": "Uray1130",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kel_tol_sign.jpg",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "shows": "Grünes Strassenschild: oben Newari, in der Mitte Devanagari"
+ },
+ {
+  "file": "wm-2ad72314f6.webp",
+  "clue": "script:devanagari",
+  "country": "NP",
+  "author": "Kamal Ratna Tuladhar",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tyoura_street_sign.jpg",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "shows": "Grünes Strassenschild: oben Newari, in der Mitte Devanagari"
+ },
+ {
+  "file": "wm-55afdd9924.webp",
+  "clue": "script:sinhala",
+  "country": "LK",
+  "author": "No machine-readable author provided. Jolle~commonswiki assumed (based on copyrig",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Adams_peak.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Weisser Wegweiser: oben Singhalesisch, darunter Tamil"
+ },
+ {
+  "file": "wm-e24f2b7ceb.webp",
+  "clue": "script:sinhala",
+  "country": "LK",
+  "author": "Николай Максимович",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pahalakadugannawa%2C_Sri_Lanka_-_panoramio_%281%29.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "shows": "Rote Warntafel vor Kurven auf Singhalesisch"
+ },
+ {
+  "file": "wm-d8b9d6985b.webp",
+  "clue": "script:tibetan",
+  "country": "BT",
+  "author": "Bernard Gagnon",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rinpung_Dzong_milestone%2C_Bhutan.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Kilometerstein: unter dem gelben Kopf eine Zeile Dzongkha"
+ },
+ {
+  "file": "wm-a4eb17c89f.webp",
+  "clue": "script:tibetan",
+  "country": "BT",
+  "author": "Bernard Gagnon",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Watsa_milestone%2C_Bhutan.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Kilometerstein: unter dem gelben Kopf ein Name auf Dzongkha"
+ },
+ {
+  "file": "wm-ad9b987754.webp",
+  "clue": "script:is",
+  "country": "IS",
+  "author": "cogdogblog",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Month_in_Iceland_%283065471401%29.jpg",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "shows": "Gelber Wegweiser mit þ: «Þingvellir»"
+ },
+ {
+  "file": "wm-5e3a699288.webp",
+  "clue": "script:ua",
+  "country": "UA",
+  "author": "Nikolai Osipenko",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BF%D1%96%D1%97%D0%B2%D0%BA%D0%B0_%28%D0%86%D0%BB%D0%BB%D1%96%D0%BD%D0%B5%D1%86%D1%8C%D0%BA%D0%B8%D0%B9_%D1%80-%D0%BD%29._%D0%92%27%D1%97%D0%B7%D0%B4_%D1%83_%D1%81%D0%B5%D0%BB%D0%BE.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Kleine alte Ortstafel mit ї und і: «Копіївка»"
+ },
+ {
+  "file": "wm-8b496dd1f6.webp",
+  "clue": "script:hr",
+  "country": "HR",
+  "author": "Quahadi Añtó",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Skretanje_za_Bu%C5%A1i%C4%87e%2CVinjani_Donji02211.JPG",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "shows": "Gelber Wegweiser mit š und ć: «Bušići»"
+ },
+ {
+  "file": "wm-8874b7dc0a.webp",
+  "clue": "script:hebrew",
+  "country": "IL",
+  "author": "קפדניקו",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%D7%A8%D7%97%D7%95%D7%91_%D7%A8%D7%A9%D7%99_%D7%91%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Blaues Strassenschild: oben Hebräisch, darunter Arabisch und lateinische Schrift"
+ },
+ {
+  "file": "wm-4d8f591dfd.webp",
+  "clue": "script:hebrew",
+  "country": "IL",
+  "author": "Barak Bar-Zohar",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%D7%A8%D7%97%D7%95%D7%91_%D7%97%D7%98%D7%99%D7%91%D7%AA_%D7%92%D7%91%D7%A2%D7%AA%D7%99_%D7%91%D7%A8%D7%A2%D7%A0%D7%A0%D7%94.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Weisses Strassenschild: oben Hebräisch, darunter lateinische Schrift"
+ },
+ {
+  "file": "wm-d029dfd73f.webp",
+  "clue": "script:arabic",
+  "country": "TN",
+  "author": "Sami Mlouhi",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rue_du_foie_%28El_Kebda%29_-_%D9%86%D9%87%D8%AC_%D8%A7%D9%84%D9%83%D8%A8%D8%AF%D8%A9.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild: oben Arabisch, darunter Französisch"
+ },
+ {
+  "file": "wm-c6125d4dee.webp",
+  "clue": "script:arabic",
+  "country": "OM",
+  "author": "Toppazz",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dibba_Al-Bayah%2C_Oman_-_panoramio.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "shows": "Blaue Wegweiser, die Schrift ist Arabisch und lateinisch"
+ },
+ {
+  "file": "wm-b42dfec4a1.webp",
+  "clue": "script:georgian",
+  "country": "GE",
+  "author": "Bernard Gagnon",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:D._Agmashenebeli_Lane_%28Stepantsminda%29_01.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "shows": "Blaues Strassenschild auf Georgisch und in lateinischer Schrift"
+ },
+ {
+  "file": "wm-19a28bacb2.webp",
+  "clue": "script:georgian",
+  "country": "GE",
+  "author": "Bernard Gagnon",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sign_to_Gremi.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "shows": "Brauner Wegweiser auf Georgisch und in lateinischer Schrift"
+ },
+ {
+  "file": "wm-49e00c265e.webp",
+  "clue": "script:georgian",
+  "country": "GE",
+  "author": "Jelger Groeneveld",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Road_Sh26_to_Shatili_at_Gudani_%28km61%29.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "shows": "Blauer Wegweiser in den Bergen auf Georgisch und in lateinischer Schrift"
+ },
+ {
+  "file": "wm-05a95ad065.webp",
+  "clue": "script:by",
+  "country": "BY",
+  "author": "Zelyoniy.anton",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%81%D1%91%D0%BB%D0%B0%D0%BA_%D0%9C%D1%8F%D0%B4%D0%BA%D0%BE%D1%9E.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Blaue Ortstafel mit Ў am Wortende: «Мядкоў»"
+ },
+ {
+  "file": "wm-f786920d77.webp",
+  "clue": "script:by",
+  "country": "BY",
+  "author": "Dina Panayotis",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2026.08.21_Bara%C5%ADcy_%D0%91%D0%B0%D1%80%D0%B0%D1%9E%D1%86%D1%8B_%D0%91%D0%BE%D1%80%D0%BE%D0%B2%D1%86%D1%8B_Barawtsy_Minsk_District_Minsk_Region_Belarus.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Weisse Ortstafel mit Ў: «Бараўцы»"
+ },
+ {
+  "file": "wm-7ebbb82d2e.webp",
+  "clue": "script:arabic",
+  "country": "EG",
+  "author": "Marsupium",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Arabic-French_street_sign_in_Alexandria_10.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "shows": "Grünes Strassenschild: oben Arabisch, darunter Französisch"
+ },
+ {
+  "file": "wm-919b45053f.webp",
+  "clue": "script:arabic",
+  "country": "EG",
+  "author": "Marsupium",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Arabic-French_street_sign_%22Rue_Noubar%22_in_Alexandria.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "shows": "Grünes Strassenschild: oben Arabisch, darunter Französisch"
+ },
+ {
+  "file": "wm-9eb54eed68.webp",
+  "clue": "script:arabic",
+  "country": "EG",
+  "author": "Marsupium",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Arabic-French_street_sign_in_Alexandria_11.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "shows": "Grünes Strassenschild: oben Arabisch, darunter Französisch"
+ },
+ {
+  "file": "wm-61bd13bf4c.webp",
+  "clue": "script:arabic",
+  "country": "IQ",
+  "author": "الدبوني",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mayyasa_Sign_Mosul.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Weisses Schild einer Gasse, nur auf Arabisch"
+ },
+ {
+  "file": "wm-0868e7ba3c.webp",
+  "clue": "script:greek",
+  "country": "CY",
+  "author": "Héctor Ochoa \"Robot8A\"",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lavyrinthou_Street%2C_Larnaca.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Strassenschild: Griechisch gelb, lateinische Schrift weiss"
+ },
+ {
+  "file": "wm-601562bb1a.webp",
+  "clue": "script:mk",
+  "country": "MK",
+  "author": "Kiril Simeonovski",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%A3_%E2%80%9E%D0%91%D1%80%D0%B0%D1%9C%D0%B0_%D0%9C%D0%B8%D0%BB%D0%B0%D0%B4%D0%B8%D0%BD%D0%BE%D0%B2%D1%86%D0%B8%E2%80%9C_-_%D0%96%D0%B2%D0%B0%D0%BD_7.jpg",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "shows": "Schrift über einem Schuleingang mit Ќ: «Браќа Миладиновци»"
  }
 ]

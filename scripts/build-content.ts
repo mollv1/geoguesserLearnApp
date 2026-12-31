@@ -7,7 +7,7 @@
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { CHECKED_AT, covered, COVERAGE_SOURCE, ROWS, SUN_BOTH, SUN_NORTH } from "../content/countries";
+import { CHECKED_AT, covered, COVERAGE_SOURCE, ROWS } from "../content/countries";
 import { COMPLETE_CATEGORIES } from "../content/types";
 import { LOOKALIKES as GROUPS, RELATED } from "../content/lookalikes";
 import { SCENES } from "../content/pro";
@@ -72,12 +72,6 @@ const names = (codes: string[]) => codes.map((c) => ROWS.find((r) => r[0] === c)
 for (const [tld, codes] of group((r) => r[4]))
   clues.push({ ...base, id: `tld:${tld}`, category: "tld", countries: codes, alsoIn: covered(tld === ".no" ? ["SJ"] : []), title: tld, text: tld, explanation: `Die Internet-Endung ${tld} gehört zu ${names(codes)}. Achte auf Werbung, Lieferwagen und Ladenschilder.`, difficulty: 2, usefulness: 2, media: [], sources: ["https://en.wikipedia.org/wiki/Country_code_top-level_domain", DATA], confidence: "high" });
 
-for (const [side, codes] of group((r) => r[5])) {
-  const left = side === "L";
-  clues.push({ ...base, id: `side:${left ? "left" : "right"}`, category: "side", countries: codes, alsoIn: [], title: left ? "Linksverkehr" : "Rechtsverkehr", text: left ? "Linksverkehr" : "Rechtsverkehr", explanation: left ? "Hier fährt man links. Prüfe es an geparkten Autos, Schildern und der Fahrspur der Kamera." : "Hier fährt man rechts.", difficulty: 2, usefulness: left ? 2 : 1, media: [], sources: ["https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic"], confidence: "high" });
-}
-// Sonnenstand: südlich des südlichen Wendekreises steht die Mittagssonne immer im Norden, zwischen den Wendekreisen je nach Jahreszeit.
-clues.push({ ...base, id: "sun:north", category: "sun", countries: covered(SUN_NORTH), alsoIn: covered(SUN_BOTH), title: "Die Sonne steht im Norden", text: "Sonne im Norden", explanation: "Suche die Sonne oder die Schatten und vergleiche mit dem Kompass. Steht die Mittagssonne im Norden, bist du auf der Südhalbkugel. In Europa, Nordamerika und dem grössten Teil Asiens steht sie im Süden. Nahe am Äquator gilt die Regel nicht, dort wechselt es mit der Jahreszeit.", mnemonic: "Schatten zeigen zum näheren Pol.", difficulty: 1, usefulness: 3, media: [], sources: ["https://geotips.net/", "https://en.wikipedia.org/wiki/Direction_determination"], confidence: "high" });
 const { version } = JSON.parse(readFileSync("package.json", "utf8"));
 writeFileSync(`${OUT}/index.json`, JSON.stringify({ version, coverageSource: COVERAGE_SOURCE, checkedAt: CHECKED_AT, countries, clues: clues.map(({ explanation: _e, mnemonic: _m, sources: _s, ...rest }) => rest) }));
 for (const c of countries) writeFileSync(`${OUT}/countries/${c.code}.json`, JSON.stringify(clues.filter((k) => k.countries.includes(c.code)), null, 1));
@@ -97,7 +91,7 @@ writeFileSync("COVERAGE.md", `# COVERAGE
 Automatisch erzeugt mit \`npm run content\`. Stand der Prüfung: ${CHECKED_AT}. Abdeckung laut [Wikipedia](${COVERAGE_SOURCE}).
 
 - ${countries.length} Länder, ${clues.length} Merkmale in ${CATS.length} Kategorien
-- «Grund» umfasst Internet-Endung, Fahrseite und Sonnenstand. Die Spalte «Strasse» zählt alles andere.
+- «Grund» umfasst die Internet-Endung. Die Spalte «Strasse» zählt alles andere.
 - Merkmale für Regionen innerhalb eines Landes stehen in \`content/regions.ts\` und sind hier nicht mitgezählt.
 
 | Land | Street View | Merkmale | Strasse | Bilder | Strassenmerkmale |

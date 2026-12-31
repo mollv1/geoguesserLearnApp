@@ -1526,15 +1526,6 @@
   "source": "https://www.mapillary.com/app/?pKey=421320787707867"
  },
  {
-  "file": "r-3d3bec3fa2.webp",
-  "clue": "region:JP:pole:plate-chubu",
-  "region": "JP-22",
-  "author": "kudarisenmon",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://www.mapillary.com/app/?pKey=578269399786490"
- },
- {
   "file": "r-5239370ede.webp",
   "clue": "region:JP:pole:plate-kansai",
   "region": "JP-25",
@@ -1542,15 +1533,6 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://www.mapillary.com/app/?pKey=1275290591039974"
- },
- {
-  "file": "r-b2bfc311da.webp",
-  "clue": "region:JP:pole:plate-kansai",
-  "region": "JP-29",
-  "author": "okadatsuneo",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://www.mapillary.com/app/?pKey=1336385644327054"
  },
  {
   "file": "r-898abed986.webp",
@@ -1994,16 +1976,6 @@
   "shows": "Schild mit runden Malayalam-Buchstaben unter «NH47»"
  },
  {
-  "file": "r-af70cef073.webp",
-  "clue": "region:IN:script:ml",
-  "region": "IN-KL",
-  "author": "jothishbabu",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://www.mapillary.com/app/?pKey=325472395677396",
-  "shows": "Blaues Schild, die obere Zeile ist jeweils Malayalam"
- },
- {
   "file": "r-ac97a6643c.webp",
   "clue": "region:IN:script:te",
   "region": "IN-TG",
@@ -2242,16 +2214,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://www.mapillary.com/app/?pKey=963052764440127",
   "shows": "Wegweiser mit den Nummern M-100 und M-119"
- },
- {
-  "file": "r-ad00fad938.webp",
-  "clue": "region:ES:road:LR",
-  "region": "ES-La Rioja",
-  "author": "msevilla00",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://www.mapillary.com/app/?pKey=2995477337445619",
-  "shows": "Autobahntafel, oben das rote Feld mit LR-134"
  },
  {
   "file": "r-da39eba1ef.webp",
@@ -4346,7 +4308,7 @@
  {
   "file": "r-d55465b015.webp",
   "clue": "region:DK:landscape:chalk",
-  "region": "DK-85",
+  "region": "DK-84",
   "author": "hajak",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",

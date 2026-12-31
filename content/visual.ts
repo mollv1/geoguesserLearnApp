@@ -192,8 +192,8 @@ const chevrons: VisualClue[] = [
     { svg: drawChevron(INK, YELLOW), also: "CO PE EC BO PY US CA MX GT CR PA DO PR VI GU MP AS KZ OM TH MY ID LA VN PH KR JP CX CC LK CW BM TR MN KG IL BR KH AR", u: 2, src: pk("chile", "uruguay", "taiwan", "new-zealand", "australia") }),
   c("chevron", "red-yellow", "HR ME SM", "Rote Pfeile auf Gelb", "Rote Pfeile auf gelbem Grund. San Marino verwendet ein dunkles Weinrot.",
     { svg: drawChevron("#a9151f", YELLOW), also: "AT DE CZ SK SI IT BA RS XK MK PL SE", d: 3, src: pk("croatia", "montenegro", "san-marino") }),
-  c("chevron", "white-blue", "FR", "Weisse Pfeile auf Blau", "Weisse Pfeile auf blauem Grund.",
-    { svg: drawChevron(WHITE, BLUE), also: "QA RE MQ PM MC SN LU TN", u: 3, src: pk("united-kingdom") }),
+  c("chevron", "white-blue", "FR ES", "Weisse Pfeile auf Blau", "Weisse Pfeile auf blauem Grund. In Europa nur in Frankreich und Spanien üblich. Spanien hat daneben noch viele schwarze Tafeln mit weissen Pfeilen.",
+    { svg: drawChevron(WHITE, BLUE), also: "QA RE MQ PM MC SN LU TN AD", u: 3, src: [...pk("united-kingdom"), "https://knowt.com/flashcards/6d1ee251-da35-4bc6-b869-8d11620f8a6b"] }),
   c("chevron", "yellow-blue", "SE", "Gelbe Pfeile auf Blau", "Gelbe Pfeile auf blauem Grund, genau wie die schwedische Flagge.",
     { svg: drawChevron(YELLOW, BLUE), also: "LU AX", memo: "Farben der Flagge.", d: 1, u: 3, src: pk("finland", "luxembourg") }),
 ];
@@ -609,7 +609,51 @@ const cars: VisualClue[] = [
 ];
 
 /* ================= Schrift und Sonderzeichen ================= */
-const sc = (id: string, countries: string, text: string, title: string, expl: string, page: string, o: Partial<Opt> = {}) => c("script", id, countries, title, expl, { text, conf: "high", src: wp(page), ...o });
+/** Beispielwörter mit den Zeichen, wie sie auf Schildern stehen. Kommen erst nach der Antwort. */
+const WORDS: Record<string, string> = {
+  "sharp-s": "«Straße», «weiß», «groß»",
+  "pl": "«święty» (heilig), «żółty» (gelb), «sprzedaż» (Verkauf)",
+  "hu": "«erdő» (Wald), «tető» (Dach), «fű» (Gras)",
+  "cz": "«náměstí» (Platz), «dům» (Haus), «řeka» (Fluss)",
+  "sk": "«námestie» (Platz, tschechisch «náměstí»), «stôl» (Tisch), «ľavá» (linke), «vŕba» (Weide)",
+  "ro": "«oraș» (Stadt), «piață» (Markt), «șosea» (Landstrasse)",
+  "tr": "«sokağı» (Gasse), «çıkış» (Ausfahrt), «satılık» (zu verkaufen)",
+  "is": "«þjóðvegur» (Nationalstrasse), «bær» (Hof)",
+  "se": "«väg» (Weg), «gård» (Hof), «höger» (rechts)",
+  "dk": "«øst» (Osten), «sø» (dänisch See), «sjø» (norwegisch See), «gård» (Hof)",
+  "al": "«rrugë» (Strasse), «çmim» (Preis), «është» (ist)",
+  "pt": "«estação» (Bahnhof), «pão» (Brot), «São» (Sankt)",
+  "es": "«niños» (Kinder), «baño» (WC), «año» (Jahr)",
+  "mt": "«ħobż» (Brot), «ġnien» (Garten)",
+  "lv": "«ceļš» (Weg), «dārzs» (Garten), «ēka» (Gebäude)",
+  "lt": "«gatvė» (Strasse), «upė» (Fluss), «parduotuvė» (Laden)",
+  "ee": "«küla» (Dorf), «jõgi» (Fluss), «mõis» (Gutshof)",
+  "ua": "«їжа» (Essen), «Україна» (Ukraine), «є» (ist, es gibt)",
+  "by": "«аўтобус» (Bus), «воўк» (Wolf)",
+  "ru": "«рынок» (Markt), «выезд» (Ausfahrt), «этаж» (Stockwerk)",
+  "bg": "«път» (Strasse), «ъгъл» (Ecke), «България» (Bulgarien)",
+  "mk": "«куќа» (Haus), «ѕвезда» (Stern), «ѓубре» (Abfall)",
+  "rs": "«кућа» (Haus), «ђак» (Schüler)",
+  "hr": "«kuća» (Haus), «đak» (Schüler), «sljedeći» (nächster)",
+  "kz": "«көше» (Strasse), «қала» (Stadt), «дүкен» (Laden)",
+  "mn": "«дэлгүүр» (mongolisch Laden), «төв» (mongolisch Zentrum), «көчөсү» (kirgisisch Strasse)",
+  "vn": "«đường» (Strasse), «chợ» (Markt), «phố» (Strasse in der Stadt)",
+  "greek": "«ΟΔΟΣ» (Strasse), «ΕΞΟΔΟΣ» (Ausfahrt)",
+  "hebrew": "«רחוב» (Strasse), «עצור» (Halt)",
+  "arabic": "«شارع» (Strasse), «قف» (Halt), «صيدلية» (Apotheke)",
+  "hangul": "«약국» (Apotheke), «주차» (Parken)",
+  "kana": "«の» (von), «止まれ» (Halt), «コンビニ» (kleiner Laden)",
+  "hant": "«路» (Strasse), «停» (Halt), «藥局» (Apotheke)",
+  "thai": "«ถนน» (Strasse), «หยุด» (Halt)",
+  "lao": "«ຖະໜົນ» (Strasse), «ຢຸດ» (Halt)",
+  "khmer": "«ផ្លូវ» (Strasse), «ឈប់» (Halt)",
+  "bengali": "«সড়ক» (Strasse), «বাজার» (Markt)",
+  "devanagari": "«सड़क» (Strasse), «दुकान» (Laden)",
+  "sinhala": "«පාර» (Strasse), «නවතින්න» (Halt)",
+  "tibetan": "«ལམ» (Weg), «འབྲུག» (Bhutan)",
+  "georgian": "«ქუჩა» (Strasse), «გზა» (Weg)",
+};
+const sc = (id: string, countries: string, text: string, title: string, expl: string, page: string, o: Partial<Opt> = {}) => c("script", id, countries, title, WORDS[id] ? `${expl} Beispiele: ${WORDS[id]}.` : expl, { text, conf: "high", src: wp(page), ...o });
 const scripts: VisualClue[] = [
   sc("sharp-s", "DE AT", "ß", "Das Eszett", "Das ß gibt es nur im Deutschen. Die Schweiz und Liechtenstein schreiben immer ss.", "%C3%9F", { also: "BE LU IT", u: 3, memo: "Kein ß heisst: vielleicht Schweiz." }),
   sc("pl", "PL", "ł ą ę ż", "Polnische Zeichen", "Das durchgestrichene ł und die Häkchen ą und ę zeigen Polnisch an.", "Polish_alphabet", { also: "LT", u: 3 }),

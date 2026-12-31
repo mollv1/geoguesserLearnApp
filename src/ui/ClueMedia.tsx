@@ -30,6 +30,11 @@ export function Explanation({ text, photo }: { text?: string; photo?: Media }) {
   return <><p className="shows"><b>{t.play.shows}:</b> {photo.shows}.</p><p><b>{t.play.typical}:</b> {text}</p></>;
 }
 
+/** Schrift auf einem Foto: Die gesuchten Zeichen stehen gross darunter. Nur nach der Antwort zeigen, die Zeichen verraten die Lösung. */
+export function Letters({ clue, photo }: { clue: ClueRef; photo?: Media }) {
+  return clue.category === "script" && photo ? <p className="letters" lang="und" aria-label={t.play.letters}>{clue.text}</p> : null;
+}
+
 const MAX_EXAMPLES = 8;
 /** Weitere Fotos zu einem Merkmal: zuerst aus demselben Land, dann aus anderen. */
 export const moreExamples = (clue: ClueRef, country: string, shown?: Media): Media[] => {

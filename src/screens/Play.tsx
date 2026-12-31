@@ -7,7 +7,7 @@ import { points, SPEED_WINDOW_MS } from "../engine/score";
 import { planSession, requeue, scoreKey, type SessionConfig, type Step } from "../engine/session";
 import { listNames, t } from "../i18n";
 import { CHOICE, OFF, PICKED, PIN, showing, WorldMap, type Paint } from "../map/WorldMap";
-import { ClueMedia, Examples, Explanation, moreExamples, PhotoCredit, pickPhoto } from "../ui/ClueMedia";
+import { ClueMedia, Examples, Explanation, Letters, moreExamples, PhotoCredit, pickPhoto } from "../ui/ClueMedia";
 import { Gear } from "../ui/Gear";
 import { NameButtons } from "../ui/NameButtons";
 import { feedback, tick } from "../ui/feedback";
@@ -81,6 +81,7 @@ function Intro({ clueId, code, next }: { clueId: string; code: string; next: () 
         <p className="tag">{t.play.intro}: {t.categories[ref.category]}</p>
         <h1 className="town">{country(code).name}</h1>
         {<h2>{ref.title}</h2>}
+        <Letters clue={ref} photo={photo} />
         <Explanation text={clue?.explanation} photo={photo} />
         {clue?.mnemonic && <p className="memo"><b>{t.play.memo}:</b> {clue.mnemonic}</p>}
         {also.length > 0 && <p className="muted">{t.play.alsoIn} {listNames(also)}.</p>}
@@ -148,6 +149,7 @@ function Feedback({ q, given, ok, photo, next }: { q: Question; given: string; o
       <h2>{ok ? `✓ ${t.play.right}` : `✗ ${t.play.itWas(country(q.country).name)}`}</h2>
       {<p><b>{ref.title}</b></p>}
       {(ok || !wrongId) && <ClueMedia clue={ref} alt={ref.title} photo={photo} marked />}
+      <Letters clue={ref} photo={photo} />
       <Explanation text={clue?.explanation} photo={photo} />
       {!ok && wrongId && wrongCountry && (
         <div className="compare">
