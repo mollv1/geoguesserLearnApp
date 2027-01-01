@@ -7,7 +7,7 @@
 - Weltkarte mit 104 Ländern, 520 Merkmale. Zahlen pro Land: [COVERAGE.md](COVERAGE.md)
 - Lernen (zeigen, abfragen, wiederholen) und Quiz mit Punkten und Rekord, Fragetypen 1 bis 3
 - Lernen mit 1 bis 3 gewählten Ländern mischt bis zu 5 Merkmale ähnlicher Länder dazu, sonst wäre die Antwort immer gleich
-- Rund 2218 Fotos für Länder und Regionen (Mapillary und Wikimedia Commons), alle von Auge geprüft. Urheber und Lizenz erscheinen erst nach der Antwort, die ganze Liste steht in den Einstellungen
+- Rund 2222 Fotos für Länder und Regionen (Mapillary und Wikimedia Commons), alle von Auge geprüft. Urheber und Lizenz erscheinen erst nach der Antwort, die ganze Liste steht in den Einstellungen
 - Strassenbilder aus 121 Ländern mit Text, woran man das Land erkennt, dazu 18 Merkmale zu Wegweisern und Tempotafeln
 - 31 Gruppen ähnlicher Länder (zum Beispiel Indien, Nepal, Bangladesch) mit eigener Runde und Unterschieden nach Fehlern
 - Tab «Regionen»: 21 Länder, 701 Merkmale (Masten und Plaketten, Schrift, Pflanzen und Erde, Häuser, Strassenschilder, Vorwahlen), 362 Fotos und 232 Zeichnungen. Antwort durch Antippen der Region, Auswahl der Region oder Auswahl des Merkmals (Fragetypen 4 und 5). Eigene Beherrschung pro Land, sie zählt nicht zur Weltkarte
@@ -70,6 +70,7 @@
 - 0.21.2 (täglicher Durchgang, 30.12.2026): 9 neue Fotos für Masten in Karelien, auf den Kleinen Sundainseln, in Ceará, Sonora und Sinaloa, die bisher nur gezeichnet waren. Berichtigungen siehe «Prüfliste Richtigkeit». Erfolglos gesucht: Masten in Tasmanien (olivgrüner Schutz), Gujarat, Punjab, Andhra Pradesh, Chhattisgarh, Sikkim, Maranhão, Rio Grande do Norte, Goiás, Mato Grosso do Sul, San Luis Potosí, Guanajuato, Panama, Hessen, Bayern und Zentraljava, Leitpfosten in Québec.
 - 0.22.0 (Vale, 30.12.2026: Gebiete leichter treffen): Ein Tipp neben ein wählbares Gebiet wählt das nächste (`src/map/hit.ts`). Ausgegraute Gebiete fangen keinen Tipp mehr ab. Reichweite: 90 Pixel bei eingeschränkter Auswahl, 40 bei der ganzen Karte, 24 beim Stöbern. Die Karte erkennt den Tipp selbst, bis 12 Pixel Wackeln zählen noch als Tipp. Beim Wählen vibriert das Handy kurz, falls Vibration eingeschaltet ist.
 - 0.23.0 (Vale, 30.12.2026: beim Lernen kam oft dasselbe, obwohl es schon sass): Gekonntes kommt erst zu seinem Termin wieder, Fehler gleich in der nächsten Runde. Eine Runde bringt bis zu 7 neue Fragen, bei vielen Wiederholungen mindestens 3 (`NEW_MOST`, `NEW_LEAST`). Freie Plätze festigen, was erst 1 bis 3 Mal dran war, denn volle Punkte gibt es erst nach 4 Antworten und einer richtigen auf der Zielstufe (`isLoose`). Alles gilt genauso im Tab «Regionen» für Regionen, Städte, Merkmale und jede Unterkategorie. «Weiter lernen» wählt die Länder vor jeder Runde neu (`nextLesson`): Fertige Länder machen den nächsten Platz. Vorher blieb es bei derselben Gruppe stehen, 20 fehlerfreie Runden brachten nur 39 verschiedene Fragen, jetzt kommen in 40 Runden rund 275 vor. Ist alles gelernt, nennt die App den nächsten Termin und bietet «Trotzdem üben» an. Am Spielstand ändert sich nichts.
+- 0.27.1 (täglicher Durchgang, 1.1.2027): Poller aller Länder mit zwei weiteren Quellen verglichen, siehe «Prüfliste Richtigkeit». Erstes Foto für die Poller in Norwegen und Grossbritannien und für den Lochmast in Polen (2 Fotos). Erfolglos gesucht (Mapillary, `object--support--pole` und `utility-pole`, je 1500 bis 2500 Kästchen): Poller in KR, TW, IL, MY, UY, TN, IE, US, CA, ZA, LK, KG, Masten in MK, SE, IS, KE, ZA, GT, UA.
 - 0.27.0 (Vale, 31.12.2026: App verbessern, Falsches berichtigen, unscharfe Bilder durch scharfe ersetzen, bei den Sprachen Bilder und Beispiele, Links-/Rechtsverkehr und Sonnenstand entfernen):
   - **Fotos schärfer:** 1561 Fotos neu aus dem Originalbild geschnitten (bis 1080 Pixel, vorher oft 500). 18 Fotos waren auch im Original unscharf und sind weg, 4 scharfe ersetzen sie. Dazu 4 neue Kurvenpfeile (Spanien, Slowakei, Türkei).
   - **Sprache:** 161 Fotos von Strassen- und Ortsschildern für 41 Schriften. Regel von Vale: Ein Schild zählt nur, wenn darauf ein Zeichen steht, das die Sprache von den ähnlichen trennt (Tschechien ř, ě oder ů, nie nur á oder š). `shows` nennt das Zeichen und das Wort. Unter dem Foto stehen nach der Antwort die gesuchten Zeichen gross, im Text dazu Beispielwörter (`WORDS` in `content/visual.ts`). Schilder, auf denen das Land oder eine bekannte Stadt steht, sind weggelassen oder beschnitten.
@@ -158,11 +159,17 @@ Vale (29.12.2026): Die App laufend auf Richtigkeit prüfen und immer wieder Foto
 - Bestätigt mit Fotos: Slowakei und Türkei rot auf Weiss, Slowenien auch schwarz auf Weiss, Brasilien auch schwarz auf Gelb (beides galt schon als richtig).
 - Nur durchgelesen, nicht mit zweiter Quelle belegt: 134 Merkmale mit einer einzigen Quelle.
 
+**1.1.2027, fünfter Durchgang (0.27.1):** Poller der Länder mit geomastr.com (Übersichten pro Kontinent) und einer Lernkarten-Sammlung (knowt.com) verglichen. Ob die Seiten voneinander abgeschrieben haben, ist offen.
+
+- Berichtigt oder ergänzt: Uruguay (eine Seite gelb gestrichen), Chile (umgekehrt wie Spanien: vorne weiss, hinten orange), Kasachstan (zwei Bretter im rechten Winkel), Südkorea (welche Seite vorne ist, geben die Quellen verschieden an), Litauen (auch rot), Norwegen (hinten zwei Punkte), Irland (auch rot-weiss).
+- Zusätzlich als richtig gewertet, falsche Antworten hätten dort stimmen können: Bulgarien, Nordmazedonien, Malta und die Ukraine (roter Reflektor vorne), Ukraine (rotes Band im Westen), Bolivien, Kenia, Ghana, Emirate, Argentinien, Griechenland.
+- Poller von Kirgistan, der Mongolei, Sri Lanka, Mexiko, Taiwan, Nepal, Israel, Malaysia, Guatemala, Kanada, Ruanda, Uganda und der meisten Länder Europas stimmen mit den Quellen überein.
+
 **Noch mit zweiter Quelle zu prüfen, in dieser Reihenfolge:**
 
 1. Reste ohne zweite Quelle: Schild um den Mast in Mato Grosso do Sul, dazu die oben genannten (nur neu suchen, wenn eine neue Quelle auftaucht)
 2. Landschaften der Regionen: Asien, Amerika, Europa, Ozeanien und Afrika
-3. Poller, Masten, Pfeile und Linien der Länder
+3. Masten, Pfeile und Linien der Länder (Poller sind geprüft)
 4. Car Meta
 5. Namen auf Schildern (`content/region-signs.ts`)
 
