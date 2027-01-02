@@ -4845,5 +4845,565 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://www.mapillary.com/app/?pKey=2108450262983335",
   "shows": "Rötlicher Strassenrand aus roter Erde"
+ },
+ {
+  "file": "r-cf10f97989.webp",
+  "clue": "region:NL:landscape:tulips",
+  "region": "NL-FL",
+  "author": "toho",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1408699693183639",
+  "shows": "Streifen in kräftigem Pink und Violett links und rechts einer schmalen, geraden Strasse."
+ },
+ {
+  "file": "r-6044417ae2.webp",
+  "clue": "region:SE:landscape:skane",
+  "region": "SE-M",
+  "author": "roadroid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=903604107186743",
+  "shows": "Offene Felder bis zum Horizont, nur ein einzelner Baum."
+ },
+ {
+  "file": "r-c28710a030.webp",
+  "clue": "region:SE:landscape:skane",
+  "region": "SE-M",
+  "author": "roadroid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=920076335218283",
+  "shows": "Offene, leicht wellige Felder, der nächste Wald ist weit weg."
+ },
+ {
+  "file": "r-912de960f9.webp",
+  "clue": "region:SE:landscape:stonewalls",
+  "region": "SE-G",
+  "author": "thewizard",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1056523056685660",
+  "shows": "Rotes Holzhaus mit weissen Fenstern am Waldrand. Eine Steinmauer ist hier nicht zu sehen."
+ },
+ {
+  "file": "r-7d01a613da.webp",
+  "clue": "region:NO:landscape:jaeren",
+  "region": "NO-11",
+  "author": "kelvinminn",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=141625621873375",
+  "shows": "Rechts eine Mauer aus runden, aufgeschichteten Steinen, das Land ist flach."
+ },
+ {
+  "file": "r-cb6c9710c9.webp",
+  "clue": "region:NO:landscape:jaeren",
+  "region": "NO-11",
+  "author": "suschtenname",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=613056449650940",
+  "shows": "Niedrige Mauer aus aufgeschichteten, runden Steinen am Waldrand."
+ },
+ {
+  "file": "r-3ea993c5c2.webp",
+  "clue": "region:CO:landscape:llanos",
+  "region": "CO-MET",
+  "author": "omnibus",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=855004688429183",
+  "shows": "Ganz flaches, grünes Weideland mit einzelnen Bäumen, kein Berg in Sicht."
+ },
+ {
+  "file": "r-5583912a02.webp",
+  "clue": "region:CO:landscape:cane",
+  "region": "CO-VAC",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=181488760823735",
+  "shows": "Ein Feld mit dicht stehendem Zuckerrohr bis zum Horizont."
+ },
+ {
+  "file": "r-dc41296146.webp",
+  "clue": "region:PY:landscape:soy",
+  "region": "PY-7",
+  "author": "miguel_andrade",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1109665115188459",
+  "shows": "Dunkelrote Erde auf dem Weg, rechts ein grosses Feld."
+ },
+ {
+  "file": "r-1fc6e184bf.webp",
+  "clue": "region:PY:landscape:soy",
+  "region": "PY-7",
+  "author": "MallaSur2024",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1899334107466569",
+  "shows": "Rote Erde neben der Strasse, selbst der Asphalt ist rötlich verfärbt."
+ },
+ {
+  "file": "r-82fe20eca4.webp",
+  "clue": "region:CR:landscape:oilpalm",
+  "region": "CR-P",
+  "author": "josealb",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=156677286414853",
+  "shows": "Ölpalmen dicht an dicht auf beiden Seiten der Strasse."
+ },
+ {
+  "file": "r-c46affcb3c.webp",
+  "clue": "region:CR:landscape:oilpalm",
+  "region": "CR-P",
+  "author": "pamonth",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=530817775399633",
+  "shows": "Ölpalmen in Reihen auf beiden Seiten der Strasse."
+ },
+ {
+  "file": "r-a2028a96b2.webp",
+  "clue": "region:CR:landscape:dry",
+  "region": "CR-G",
+  "author": "lga",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1308761372951550",
+  "shows": "Hohes, trockenes Gras und Bäume mit wenig Laub."
+ },
+ {
+  "file": "r-175188ca3a.webp",
+  "clue": "region:CR:landscape:dry",
+  "region": "CR-G",
+  "author": "lga",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1132390707542815",
+  "shows": "Hohes, trockenes Gras und dornige Büsche am Strassenrand."
+ },
+ {
+  "file": "r-56b0a73ba7.webp",
+  "clue": "region:DO:landscape:cane",
+  "region": "DO-12",
+  "author": "apocalisys",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1367509850522985",
+  "shows": "Zuckerrohr auf beiden Seiten einer schnurgeraden Strasse."
+ },
+ {
+  "file": "r-df04bee04d.webp",
+  "clue": "region:DO:landscape:cane",
+  "region": "DO-12",
+  "author": "apocalisys",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3596252444030287",
+  "shows": "Flaches Land, am Rand stehen Felder mit Zuckerrohr."
+ },
+ {
+  "file": "r-887d9a46e7.webp",
+  "clue": "region:LV:landscape:plain",
+  "region": "LV-Zemgale",
+  "author": "EdgarasM_Siaures",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1134759922255903",
+  "shows": "Grüne Getreidefelder ohne einen Hügel bis zum Horizont."
+ },
+ {
+  "file": "r-e9b545f3c4.webp",
+  "clue": "region:AT:landscape:alps",
+  "region": "AT-7",
+  "author": "kofl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=131071765722757",
+  "shows": "Häuser mit breiten Dächern und Balkonen, dahinter hohe, felsige Berge."
+ },
+ {
+  "file": "r-117230e19b.webp",
+  "clue": "region:AT:landscape:alps",
+  "region": "AT-5",
+  "author": "stefanro74",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1100056329612668",
+  "shows": "Grüner Talboden, auf beiden Seiten steigen hohe Berge steil auf."
+ },
+ {
+  "file": "r-dd868ccd2e.webp",
+  "clue": "region:AL:landscape:riviera",
+  "region": "AL-12",
+  "author": "freddouhelk",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=806018950314120",
+  "shows": "Ein steiler, kahler Hang fällt neben der Strasse direkt ins Meer ab."
+ },
+ {
+  "file": "r-38ba35e6c8.webp",
+  "clue": "region:PH:landscape:plain",
+  "region": "PH-Central Luzon",
+  "author": "Kaart---RIGHT",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1229686981829897",
+  "shows": "Breite, flache Felder in hellem Grün bis zum Horizont."
+ },
+ {
+  "file": "r-92d8497cd7.webp",
+  "clue": "region:PH:landscape:plain",
+  "region": "PH-Central Luzon",
+  "author": "Kaart---FRONT",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1973302670195475",
+  "shows": "Ganz flaches Land mit grünen Feldern."
+ },
+ {
+  "file": "r-af1576d52d.webp",
+  "clue": "region:LK:landscape:coconut",
+  "region": "LK-61",
+  "author": "sahanbsb",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=247931428049219",
+  "shows": "Hohe Kokospalmen dicht hintereinander rechts der Strasse."
+ },
+ {
+  "file": "r-813db8cee3.webp",
+  "clue": "region:MN:landscape:gobi",
+  "region": "MN-053",
+  "author": "roadroid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1624516388948623",
+  "shows": "Flache, steinige Ebene fast ohne Pflanzen."
+ },
+ {
+  "file": "r-1457f7ac5a.webp",
+  "clue": "region:MN:landscape:gobi",
+  "region": "MN-053",
+  "author": "roadroid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1145190780350047",
+  "shows": "Gelbliche, leere Ebene bis zum Horizont, kein Baum und kein Strauch."
+ },
+ {
+  "file": "r-e04bd32566.webp",
+  "clue": "region:IL:landscape:citrus",
+  "region": "IL-M",
+  "author": "nadavs23",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1204416515068921",
+  "shows": "Dichte, dunkelgrüne Obstbäume in geraden Reihen auf flachem Land. Früchte sind keine zu sehen."
+ },
+ {
+  "file": "r-224c7387aa.webp",
+  "clue": "region:SN:landscape:sahel",
+  "region": "SN-LG",
+  "author": "sala",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1085340912275952",
+  "shows": "Trockener, heller Sand neben der Strasse und einzelne Dornbäume."
+ },
+ {
+  "file": "r-b34b962fc7.webp",
+  "clue": "region:SN:landscape:sahel",
+  "region": "SN-LG",
+  "author": "sala",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=295856789091325",
+  "shows": "Trockenes Gras auf Sand und einzelne Dornbäume mit flacher Krone."
+ },
+ {
+  "file": "r-1b180283df.webp",
+  "clue": "region:SN:landscape:groundnut",
+  "region": "SN-KL",
+  "author": "kevinHB_98",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=956812185715817",
+  "shows": "Flache, sandige Felder, auf denen einzelne grosse Bäume stehen."
+ },
+ {
+  "file": "r-ee76f0befc.webp",
+  "clue": "region:SN:landscape:groundnut",
+  "region": "SN-KL",
+  "author": "Coulibalyita",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=666122972405067",
+  "shows": "Flache, leere Felder mit einzelnen Bäumen und rötlichem Sand am Rand."
+ },
+ {
+  "file": "r-ab32fcfd15.webp",
+  "clue": "region:SN:landscape:casamance",
+  "region": "SN-ZG",
+  "author": "aksentini",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1519342181870580",
+  "shows": "Rote Piste durch dichtes Grün, an beiden Seiten stehen Palmen."
+ },
+ {
+  "file": "r-71c66707e7.webp",
+  "clue": "region:RU:landscape:altai",
+  "region": "RU-AL",
+  "author": "mikhagor",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=912749692859432",
+  "shows": "Grünes Tal mit Nadelwald zwischen steilen Felsbergen."
+ },
+ {
+  "file": "r-4ed7174820.webp",
+  "clue": "region:RU:landscape:altai",
+  "region": "RU-AL",
+  "author": "mikhagor",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3856204967825963",
+  "shows": "Grünes Tal mit Nadelbäumen, ringsum hohe Berge."
+ },
+ {
+  "file": "r-dc81f39d1e.webp",
+  "clue": "region:RU:landscape:subtropic",
+  "region": "RU-KDA",
+  "author": "xmd5a",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=744590806232736",
+  "shows": "Eine Allee aus Palmen mit dicken, faserigen Stämmen."
+ },
+ {
+  "file": "r-99a4921ecd.webp",
+  "clue": "region:MX:landscape:popo",
+  "region": "MX-MEX",
+  "author": "omarsansi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2985270035093443",
+  "shows": "Einer der beiden hohen Vulkane mit Schnee auf dem Gipfel, davor trockenes Gras."
+ },
+ {
+  "file": "r-b3f0aa56f9.webp",
+  "clue": "region:RU:landscape:blacksoil",
+  "region": "RU-VOR",
+  "author": "phoneuploader",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=166185188777671",
+  "shows": "Frisch gepflügter, dunkler Acker, dahinter ein Streifen aus Bäumen."
+ },
+ {
+  "file": "r-5d32b79856.webp",
+  "clue": "region:NZ:landscape:papa",
+  "region": "NZ-MWT",
+  "author": "3stripes",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1122889808218421",
+  "shows": "Eine hohe, glatte, helle Steilwand direkt neben der Strasse."
+ },
+ {
+  "file": "r-9ee1c260ca.webp",
+  "clue": "region:PE:landscape:snow",
+  "region": "PE-ANC",
+  "author": "joostjakob",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=469773007575365",
+  "shows": "Ein Berg mit viel Eis und Schnee hinter einer Bergstrasse."
+ },
+ {
+  "file": "r-9be2d2c6b0.webp",
+  "clue": "region:CO:landscape:banana",
+  "region": "CO-ANT",
+  "author": "santi1708",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=898526191887893",
+  "shows": "Dicht stehende Bananenstauden mit grossen Blättern links der Strasse."
+ },
+ {
+  "file": "r-b1fd33d546.webp",
+  "clue": "region:BO:landscape:salt",
+  "region": "BO-P",
+  "author": "ejegg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=196976162245530",
+  "shows": "Flacher, weisser Salzboden bis zum Horizont."
+ },
+ {
+  "file": "r-cf59aa6394.webp",
+  "clue": "region:BO:landscape:salt",
+  "region": "BO-P",
+  "author": "ejegg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1586806491517613",
+  "shows": "Endlose, weisse Salzebene, ganz hinten ein paar Berge."
+ },
+ {
+  "file": "r-f5f7aec38d.webp",
+  "clue": "region:PY:landscape:drychaco",
+  "region": "PY-19",
+  "author": "mirasolera",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=208955140761205",
+  "shows": "Breite, staubige Piste, auf beiden Seiten dichter, niedriger Busch."
+ },
+ {
+  "file": "r-786aebac7f.webp",
+  "clue": "region:PY:landscape:drychaco",
+  "region": "PY-19",
+  "author": "mirasolera",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=285982989869396",
+  "shows": "Staubige Piste durch dichten Busch, rechts oben ragt ein hoher Kaktus heraus."
+ },
+ {
+  "file": "r-1f80ae7189.webp",
+  "clue": "region:FI:landscape:lakes",
+  "region": "FI-04",
+  "author": "esario",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=178070187541521",
+  "shows": "Ein See mit Nadelwald am Ufer, darüber führt eine Holzbrücke."
+ },
+ {
+  "file": "r-9708b4f365.webp",
+  "clue": "region:FI:landscape:lakes",
+  "region": "FI-04",
+  "author": "esario",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=922803288503430",
+  "shows": "Blaues Wasser, rundum Wald aus Kiefern und Fichten."
+ },
+ {
+  "file": "r-5d83089e21.webp",
+  "clue": "region:CH:landscape:palms",
+  "region": "CH-TI",
+  "author": "ivanbranco",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1651192309411369",
+  "shows": "Palmen neben der Strasse, im Hintergrund Berge."
+ },
+ {
+  "file": "r-6b25670e62.webp",
+  "clue": "region:NL:landscape:tulips",
+  "region": "NL-NH",
+  "author": "toho",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=978451884347409",
+  "shows": "Tulpenfelder in leuchtendem Gelb und Rot rechts der Strasse."
+ },
+ {
+  "file": "r-602af86230.webp",
+  "clue": "region:AL:landscape:riviera",
+  "region": "AL-12",
+  "author": "map_hard",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=188168213157193",
+  "shows": "Ein steiler, grüner Hang fällt zu einem langen Strand und zum Meer ab."
+ },
+ {
+  "file": "r-5ae41dbc51.webp",
+  "clue": "region:SI:landscape:hops",
+  "region": "SI-Savinjska",
+  "author": "ottor",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=719362577665225",
+  "shows": "Rechts ein Feld mit hohen, schrägen Stangen und Drähten für den Hopfen."
+ },
+ {
+  "file": "r-889f2818c9.webp",
+  "clue": "region:TW:landscape:plain",
+  "region": "TW-YUN",
+  "author": "hcyen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1067147921986438",
+  "shows": "Ein flaches Reisfeld in hellem Grün direkt neben der Strasse."
+ },
+ {
+  "file": "r-d3c64b2a15.webp",
+  "clue": "region:TW:landscape:eastcoast",
+  "region": "TW-TTT",
+  "author": "ChenJJ",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1310160716729622",
+  "shows": "Dicht bewachsener, grüner Hang, direkt dahinter das blaue Meer."
+ },
+ {
+  "file": "r-6fa29ba095.webp",
+  "clue": "region:TW:landscape:eastcoast",
+  "region": "TW-ILA",
+  "author": "komali2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1033448259108279",
+  "shows": "Steile, grün bewachsene Felswand links, rechts unten das Meer."
+ },
+ {
+  "file": "r-1ddf8b3821.webp",
+  "clue": "region:TW:landscape:eastcoast",
+  "region": "TW-HUA",
+  "author": "hcyen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1468858068196157",
+  "shows": "Ein steiler Felshang fällt neben der Küstenstrasse direkt ins Meer ab."
+ },
+ {
+  "file": "r-b653e8de5b.webp",
+  "clue": "region:BD:landscape:shrimp",
+  "region": "BD-D",
+  "author": "mahfuz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=575290906785567",
+  "shows": "Schmaler Damm mit Bäumen, auf beiden Seiten flaches Wasser."
+ },
+ {
+  "file": "r-905b8d6b16.webp",
+  "clue": "region:IL:landscape:galilee",
+  "region": "IL-Z",
+  "author": "ifjj1ref",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=127308772724098",
+  "shows": "Hügel mit Baumreihen, dahinter Dörfer auf den Kuppen."
+ },
+ {
+  "file": "r-c993225728.webp",
+  "clue": "region:ZA:landscape:maize",
+  "region": "ZA-FS",
+  "author": "patrick_dalais",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=776010076611152",
+  "shows": "Flaches Land mit trockenem, gelbem Gras bis zum Horizont. Mais ist hier keiner zu sehen."
  }
 ]
