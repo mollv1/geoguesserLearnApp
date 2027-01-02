@@ -69,6 +69,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .bar-wide { display: block; } .bar i { display: block; height: 100%; }
 .clues { display: grid; gap: 14px; }
 .clues li { display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: start; }
+.clues li > :first-child { height: auto; } .clues li > :first-child img, .clues li > :first-child svg { height: auto; }
 .clues li .examples { grid-column: 1 / -1; }
 .clues h2 { font-size: 1rem; line-height: 1.25; }
 

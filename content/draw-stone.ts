@@ -36,7 +36,7 @@ const KINDS = {
   check: () => rect(120, 180, 9, 86, "#8b9498") + rect(271, 180, 9, 86, "#8b9498") + diamondCheck() + `<rect x="80" y="60" width="240" height="120" fill="none" stroke="${INK}" stroke-width="4"/>`,
   block: () => rect(193, 118, 14, 110, "#5b6468") + `<rect x="144" y="26" width="112" height="112" transform="rotate(45 200 82)" fill="${SIGN_YELLOW}" stroke="${INK}" stroke-width="5"/><path d="M186,112C186,82 216,88 212,52" fill="none" stroke="${INK}" stroke-width="10"/><path d="M168,270L174,220H226L232,270Z" fill="${GREY}" ${edge}/>`,
   town: () => rect(112, 210, 9, 66, "#8b9498") + rect(279, 210, 9, 66, "#8b9498") + `<rect x="70" y="36" width="260" height="176" rx="8" fill="${SIGN_YELLOW}" stroke="${INK}" stroke-width="4"/><path d="M92,112V84H112V68L124,54L136,68V84H156V74H178V92H200V112Z" fill="${INK}"/><circle cx="272" cy="86" r="32" fill="${WHITE}" stroke="${SIGN_RED}" stroke-width="10"/>${word("50", 96, 28, INK, 272)}${word("DEVA", 174, 40)}`,
-  sticker: () => `<path d="M186,14L180,266H220L214,14Z" fill="#a9aca6" ${edge}/>${[0, 1, 2, 3].map((i) => rect(181, 150 + i * 13, 38, 13, i % 2 ? WHITE : INK)).join("")}`,
+  sticker: () => `<path d="M186,14L180,266H220L214,14Z" fill="#a9aca6" ${edge}/>${[0, 1].map((i) => rect(183, 146 + i * 30, 34, 24, INK) + rect(189, 152 + i * 30, 22, 4, WHITE) + rect(189, 160 + i * 30, 14, 4, WHITE)).join("")}`,
   lamp: () => `<path d="M194,262V54Q194,34 216,34H282" fill="none" stroke="#9aa3a6" stroke-width="11"/><path d="M262,26H318L312,42H262Z" fill="#6d777b"/>${[0, 1, 2, 3, 4, 5].map((i) => rect(185, 160 + i * 17, 18, 17, i % 2 ? INK : RED)).join("")}`,
 };
 export type StoneKind = keyof typeof KINDS;

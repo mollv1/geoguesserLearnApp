@@ -7,6 +7,7 @@
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { extname } from "node:path";
 import { CHECKED_AT, covered, COVERAGE_SOURCE, ROWS } from "../content/countries";
 import { COMPLETE_CATEGORIES } from "../content/types";
 import { LOOKALIKES as GROUPS, RELATED } from "../content/lookalikes";
@@ -35,7 +36,7 @@ type Photo = { file: string; clue: string; country: string; author: string; lice
 const ALL_PHOTOS: Photo[] = JSON.parse(readFileSync("content/photos.json", "utf8")), PHOTOS = ALL_PHOTOS.filter((p) => covered([p.country]).length);
 /** Fotos aus content/photos, auch mit neutralem Namen. */
 const photosOf = (clue: string): Media[] => PHOTOS.filter((p) => p.clue === clue).map(({ file, clue: _c, ...p }) => {
-  const name = `m${createHash("sha256").update(`metamap:foto:${file}`).digest("hex").slice(0, 10)}.webp`;
+  const name = `m${createHash("sha256").update(`metamap:foto:${file}`).digest("hex").slice(0, 10)}${extname(file)}`;
   copyFileSync(`content/photos/${file}`, `${MEDIA}/${name}`);
   return { src: `media/${name}`, kind: "photo", ...p };
 });
@@ -57,6 +58,7 @@ const clues: Clue[] = [...SCENES, ...SIGNS, ...VISUAL].map((v) => ({ ...v, count
   return seen.length ? [{ ...base, ...v, countries: seen, alsoIn: [...v.alsoIn, ...v.countries.filter((code) => !seen.includes(code))], media: photos }] : [];
 });
 for (const p of PHOTOS) {
+  if (p.shows?.endsWith(".")) throw new Error(`Foto ${p.file}: «shows» ohne Punkt am Schluss, die App setzt ihn`);
   if (![...SCENES, ...SIGNS, ...VISUAL].some((c) => c.id === p.clue)) throw new Error(`Foto ${p.file}: Merkmal ${p.clue} fehlt`);
   if (p.clue.startsWith("scene:") && !p.shows) throw new Error(`Foto ${p.file}: Es fehlt, was darauf zu sehen ist`);
 }
