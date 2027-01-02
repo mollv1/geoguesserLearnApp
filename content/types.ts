@@ -60,8 +60,12 @@ export type Country = {
 
 export type Continent = "europe" | "asia" | "africa" | "north-america" | "south-america" | "oceania";
 
-/** Kategorien, bei denen für jedes Land bekannt ist, was gilt. */
-export const COMPLETE_CATEGORIES: Category[] = ["tld"];
+/**
+ * Kategorien, bei denen für jedes Land bekannt ist, was gilt: Jedes Land ausserhalb von countries und alsoIn fällt weg.
+ * Darum muss alsoIn hier vollständig sein, auch mit Ländern, zu denen es kein eigenes Merkmal der Kategorie gibt.
+ * alsoIn nennt Länder, in denen die Schrift zum Strassenbild gehört (amtlich oder bei einer grossen Minderheit), nicht einzelne Läden oder Stadtviertel.
+ */
+export const COMPLETE_CATEGORIES: Category[] = ["tld", "script", "street-word", "stop-sign"];
 
 /** Sieht man nur beim Herumfahren und selten. Profis lernen lieber Strassenmerkmale, darum fehlt die Internet-Endung in normalen Runden. */
 export const EXTRA_CATEGORIES: Category[] = ["tld"];

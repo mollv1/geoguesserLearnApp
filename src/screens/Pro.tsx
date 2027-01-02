@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { clueRef, COUNTRIES, country, DATA, lookalikesOf } from "../data";
 import { cardKey } from "../engine/mastery";
-import { planPro, PRO_ROUND, proKey, proPoints, stillPossible, type ProCase } from "../engine/pro";
+import { planPro, PRO_ROUND, proKey, proPoints, stillPossible, unsureLeft, type ProCase } from "../engine/pro";
 import { practice } from "../engine/session";
 import { t } from "../i18n";
 import { OFF, PICKED, PIN, showing, WorldMap, type Paint } from "../map/WorldMap";
@@ -13,9 +13,8 @@ import { feedback, tick } from "../ui/feedback";
 import { useApp } from "../ui/state";
 
 type Done = { item: ProCase; shown: number; given: string; ok: boolean; points: number };
-/** Titel wie «Alles weiss in Asien» verraten zu viel, solange das Land noch gesucht ist. */
-const PLACES = new RegExp(["Europa", "Asien", "Afrika", "[Aa]merika", "Ozeanien", "Festland", ...COUNTRIES.map((c) => c.name)].join("|"));
-const openTitle = (id: string) => { const c = clueRef(id); return PLACES.test(c.title) ? t.categories[c.category] : c.title; };
+/** Solange das Land gesucht ist, steht nur die Kategorie da. Titel wie «Isländische Zeichen» verraten es, auch bei früheren Hinweisen. */
+const openTitle = (id: string) => t.categories[clueRef(id).category];
 
 /** Profi-Runde: ein unbekanntes Land, ein Hinweis nach dem anderen. Wer früh richtig tippt, bekommt mehr Punkte. */
 export function Pro({ pool, area }: { pool: string[]; area: string }) {
@@ -85,7 +84,7 @@ function Case({ item, done, answer, next, last }: { item: ProCase; done?: Done; 
   const more = () => { const rest = stillPossible(item, shown + 1); setShown(shown + 1); setLook(shown); if (helps && mark && !rest.includes(mark)) setMark(null); };
 
   const paint = useMemo(() => new Map<string, Paint>(COUNTRIES.map((c) => {
-    if (done) return [c.code, c.code === item.country ? { fill: "#2f9a50", ring: "#14532a", pin: true } : c.code === done.given ? { fill: "#d5493a", ring: "#7c1f16", pin: true } : { fill: "#a9b2b3" }];
+    if (done) return [c.code, c.code === item.country ? { fill: "#2f9a50", ring: "#14532a", pin: true } : c.code === done.given ? (stillPossible(item, done.shown).includes(c.code) ? { fill: "#e08a1e", ring: "#7a4300", pin: true } : { fill: "#d5493a", ring: "#7c1f16", pin: true }) : { fill: "#a9b2b3" }];
     return [c.code, c.code === mark ? PICKED : open.includes(c.code) ? PIN : OFF];
   })), [done, mark, open, item]);
 
@@ -101,6 +100,7 @@ function Case({ item, done, answer, next, last }: { item: ProCase; done?: Done; 
       <div className="stage stage-small"><ClueMedia key={clue.id} clue={clue} alt={t.play.image} photo={pickPhoto(clue, item.country, item.clues[look].shot)} /></div>
       <div className="hints" role="group" aria-label={t.pro.hints}>{item.clues.map((c, i) => <button key={c.id} type="button" className="hint" disabled={i >= shown} aria-pressed={i === look} onClick={() => setLook(i)}>{i < shown ? t.categories[clueRef(c.id).category] : "?"}</button>)}</div>
       <p className="pro-look"><b>{t.pro.look[clue.category]}</b>{before && look === shown - 1 && <> {helps ? t.pro.gone(openTitle(before.id), before.out.length) : t.pro.before(openTitle(before.id))}</>}</p>
+      {helps && <Rest key={shown} item={item} shown={shown} mark={mark} pick={(c) => { setMark(c); tick(progress.settings); }} />}
       <div className="answer-map">
         <WorldMap paint={paint} focus={showing(item.options)} onPick={(c) => { if (open.includes(c)) { setMark(c); tick(progress.settings); } }} label={t.play.map} />
         <NameButtons items={COUNTRIES.filter((c) => open.includes(c.code))} pick={setMark} />
@@ -113,19 +113,32 @@ function Case({ item, done, answer, next, last }: { item: ProCase; done?: Done; 
   );
 }
 
+/** Die übrigen Länder mit Namen. Mit pick lassen sie sich antippen wie auf der Karte. */
+function Rest({ item, shown, open = false, pick, mark }: { item: ProCase; shown: number; open?: boolean; pick?: (code: string) => void; mark?: string | null }) {
+  const unsure = unsureLeft(item, shown, DATA.clues);
+  const names = stillPossible(item, shown).map((code) => ({ code, name: country(code).name + (unsure.has(code) ? " ?" : "") })).sort((a, b) => a.name.localeCompare(b.name, "de"));
+  return (
+    <details className="pro-rest" open={open}>
+      <summary>{t.pro.rest(names.length)}</summary>
+      {pick ? <div>{names.map((x) => <button key={x.code} type="button" aria-pressed={x.code === mark} onClick={() => pick(x.code)}>{x.name}</button>)}</div> : <p>{names.map((x) => x.name).join(", ")}</p>}
+      {unsure.size > 0 && <small>{t.pro.unsure}</small>}
+    </details>
+  );
+}
+
 /** Was jeder Hinweis ausgeschlossen hat, und wo der Fehler lag. */
 function Solution({ done: { item, shown, given, ok, points }, next, last }: { done: Done; next: () => void; last: boolean }) {
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => { button.current?.focus({ preventScroll: true }); }, []);
-  const name = country(given).name, key = item.clues.findIndex((c) => c.out.includes(given)), group = ok ? undefined : lookalikesOf(item.country, given);
+  const name = country(given).name, key = item.clues.findIndex((c) => c.out.includes(given)), almost = !ok && key >= shown, group = ok ? undefined : lookalikesOf(item.country, given);
   return (
-    <section className={`panel feedback ${ok ? "is-ok" : "is-bad"} is-docked pro-solution`} aria-live="assertive">
-      <h2>{ok ? `✓ ${t.play.right}: ${country(item.country).name}, ${t.pro.worth(points)}` : `✗ ${t.play.itWas(country(item.country).name)}`}</h2>
+    <section className={`panel feedback ${ok ? "is-ok" : almost ? "is-near" : "is-bad"} is-docked pro-solution`} aria-live="assertive">
+      <h2>{ok ? `✓ ${t.play.right}: ${country(item.country).name}, ${t.pro.worth(points)}` : almost ? `≈ ${t.pro.almost(name)}` : `✗ ${t.play.itWas(country(item.country).name)}`}</h2>
       {ok && <p>{t.pro.solved(shown, item.clues.length, stillPossible(item, shown).length)}</p>}
-      {!ok && key >= 0 && <p>{(key < shown ? t.pro.seen : t.pro.later)(name, clueRef(item.clues[key].id).title)}</p>}
+      {!ok && key >= 0 && <p>{almost ? <><b>{t.pro.was(country(item.country).name)}</b> {t.pro.later(name, shown, clueRef(item.clues[key].id).title, key === shown)}</> : t.pro.seen(name, clueRef(item.clues[key].id).title)}</p>}
       {group && <ul className="tell">{[item.country, given].map((c) => <li key={c}><b>{country(c).name}:</b> {group.tell[c]}</li>)}</ul>}
       <ol className="missed pro-list">{item.clues.map((c, i) => { const clue = clueRef(c.id), photo = pickPhoto(clue, item.country, c.shot); return (
-        <li key={c.id}><ClueMedia clue={clue} alt="" small photo={photo} /><span><small>{t.categories[clue.category]}{i >= shown && `, ${t.pro.unseen}`}</small><b>{clue.title}</b><small>{t.pro.left(c.out.length, stillPossible(item, i + 1).length)}</small>{photo && <PhotoCredit photo={photo} />}</span></li>); })}</ol>
+        <li key={c.id}><ClueMedia clue={clue} alt="" small photo={photo} /><span><small>{t.categories[clue.category]}{i >= shown && `, ${t.pro.unseen}`}</small><b>{clue.title}</b><small>{t.pro.left(c.out.length, stillPossible(item, i + 1).length)}</small>{!ok && i === key && <b className="pro-out">{t.pro.outHere(name)}</b>}{photo && <PhotoCredit photo={photo} />}</span>{i < item.clues.length - 1 && <Rest item={item} shown={i + 1} open={stillPossible(item, i + 1).length <= 12} />}</li>); })}</ol>
       <button ref={button} type="button" className="btn btn-main" onClick={next}>{last ? t.pro.finish : t.pro.nextCase}</button>
     </section>
   );

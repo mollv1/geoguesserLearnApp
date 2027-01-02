@@ -9,7 +9,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSyn
 import { createRequire } from "node:module";
 import { extname } from "node:path";
 import { CHECKED_AT, covered, COVERAGE_SOURCE, ROWS } from "../content/countries";
-import { COMPLETE_CATEGORIES } from "../content/types";
+import { EXTRA_CATEGORIES } from "../content/types";
 import { LOOKALIKES as GROUPS, RELATED } from "../content/lookalikes";
 import { SCENES } from "../content/pro";
 import { SIGNS } from "../content/signs";
@@ -85,7 +85,7 @@ writeFileSync(`${OUT}/sources.json`, JSON.stringify([...new Set(clues.flatMap((c
 const CATS = [...new Set(clues.map((c) => c.category))];
 const rows = countries.map((c) => {
   const own = clues.filter((k) => k.countries.includes(c.code));
-  const visual = own.filter((k) => !COMPLETE_CATEGORIES.includes(k.category));
+  const visual = own.filter((k) => !EXTRA_CATEGORIES.includes(k.category));
   return `| ${c.name} | ${c.coverage === "full" ? "voll" : "teilweise"} | ${own.length} | ${visual.length} | ${own.reduce((n, k) => n + k.media.length, 0)} | ${visual.map((k) => k.title.replace(/\|/g, "/")).join("; ") || "–"} |`;
 });
 writeFileSync("COVERAGE.md", `# COVERAGE
@@ -100,4 +100,4 @@ Automatisch erzeugt mit \`npm run content\`. Stand der Prüfung: ${CHECKED_AT}. 
 |---|---|---|---|---|---|
 ${rows.join("\n")}
 `);
-console.log(`${countries.length} Länder, ${clues.length} Merkmale, ohne Strassenmerkmal: ${countries.filter((c) => !clues.some((k) => k.countries.includes(c.code) && !COMPLETE_CATEGORIES.includes(k.category))).map((c) => c.name).join(", ")}`);
+console.log(`${countries.length} Länder, ${clues.length} Merkmale, ohne Strassenmerkmal: ${countries.filter((c) => !clues.some((k) => k.countries.includes(c.code) && !EXTRA_CATEGORIES.includes(k.category))).map((c) => c.name).join(", ")}`);
