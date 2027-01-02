@@ -23,6 +23,12 @@ export const LEAST_OPTIONS = 4;
 /** So viele der ähnlichsten Länder müssen trotz eines Hinweises zur Wahl stehen können, sonst kommt der Hinweis nicht. */
 export const KEEP = 2 / 3;
 
+/**
+ * Kommen in der Profi-Runde nicht vor. tld: steht kaum je auf der Strasse.
+ * scene: Ein einzelnes Landschaftsfoto schliesst kein Land sicher aus. Vale, 2.1.2027: Bei Kanada hiess es «MAXIMUM», auf dem Foto war nur eine Waldstrasse, und die USA fielen trotzdem weg.
+ */
+const NOT_ASKED = new Set<Category>(["tld", "scene"]);
+
 type Data = { countries: Country[]; clues: ClueRef[] };
 
 /** Kommt das Merkmal dort vor, häufig oder selten? Bloss ähnliche Stücke zählen beim Eingrenzen nicht. */
@@ -49,7 +55,7 @@ function onePerCategory(own: ClueRef[], country: string, random: Random): ClueRe
 }
 
 /**
- * Stellt einen Fall zusammen. Reihenfolge wie bei den Profis: Schrift, dann Poller, Masten und Linien, dann das Strassenbild.
+ * Stellt einen Fall zusammen. Reihenfolge wie bei den Profis: Schrift, dann Poller, Masten und Linien, dann Kennzeichen und Schilder.
  * Was das Land auf einen Schlag verrät, kommt erst am Schluss. Sonst gäbe es nichts einzugrenzen.
  * Zur Wahl stehen nur Länder, die mindestens eines der Merkmale sicher ausschliesst. So gibt es am Ende genau eine Lösung.
  */
@@ -58,7 +64,7 @@ export function buildCase(code: string, area: string[], level: 0 | Level, data: 
   if (!home) return null;
   const others = data.countries.filter((c) => c.code !== code && inside.has(c.code));
   const rules = (clue: ClueRef, list: Country[]) => list.filter((c) => isOut(clue, c.code, known)).map((c) => c.code);
-  const own = data.clues.filter((c) => c.countries.includes(code) && c.category !== "tld" && c.confidence !== "unverified" && rules(c, others).length > 0);
+  const own = data.clues.filter((c) => c.countries.includes(code) && !NOT_ASKED.has(c.category) && c.confidence !== "unverified" && rules(c, others).length > 0);
   const near = new Map(others.map((c) => [c.code, closeness(home, c, data.clues) + (c.coverage === "full" ? 1 : 0) + random()]));
   const ranked = [...others].sort((a, b) => near.get(b.code)! - near.get(a.code)!), wanted = PRO_CHOICES[level] - 1, top = ranked.slice(0, wanted);
   // Ist bei einem Land nicht sicher, ob ein Merkmal dort vorkommt, steht es nicht zur Wahl. Kostet ein Hinweis zu viele ähnliche Länder, fällt der Hinweis weg.

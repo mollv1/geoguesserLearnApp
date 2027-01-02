@@ -1,6 +1,6 @@
 import { closeness } from "./similar";
 import { COMPLETE_CATEGORIES, EXTRA_CATEGORIES, type Category, type Clue, type Country } from "../../content/types";
-import { DETAILS, LOOKED_UP } from "../../content/known";
+import { ABSENT, DETAILS, LOOKED_UP } from "../../content/known";
 
 export type Level = 1 | 2 | 3 | 4;
 /** Was die Fragenauswahl über ein Merkmal wissen muss (ohne Erklärtexte). */
@@ -36,7 +36,7 @@ export const appliesTo = (clue: Pick<Clue, "countries" | "alsoIn">, country: str
  */
 export function isSafeDistractor(clue: ClueRef, country: string, knownIn: Map<string, Set<string>>): boolean {
   if (appliesTo(clue, country)) return false;
-  return COMPLETE_CATEGORIES.includes(clue.category) || !!knownIn.get(DETAILS.includes(clue.id) ? `own:${clue.category}` : clue.category)?.has(country);
+  return COMPLETE_CATEGORIES.includes(clue.category) || !!ABSENT[clue.id]?.includes(country) || !!knownIn.get(DETAILS.includes(clue.id) ? `own:${clue.category}` : clue.category)?.has(country);
 }
 
 /** Lohnt sich das Merkmal in diesem Kontinent? Kommt es fast überall dort vor, gibt es nichts zu unterscheiden. In Ozeanien sind es nur zwei Länder, da genügt eines ohne das Merkmal. */

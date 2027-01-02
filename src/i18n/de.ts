@@ -32,7 +32,7 @@ export const de = {
       ["Schrift.", "Steht irgendwo Text? Alphabet und Sonderzeichen schliessen am schnellsten aus. Verrät die Schrift das Land sofort, kommt sie in dieser Übung erst am Schluss."],
       ["Poller, Masten, Linien, Pfeiltafeln.", "Sie stehen auch dort, wo kein Schild ist."],
       ["Kennzeichen und Schilder.", "Farbe und Form genügen, lesen musst du nichts."],
-      ["Landschaft und Häuser.", "Sie bestätigen, was du schon vermutest. Allein täuschen sie leicht."],
+      ["Landschaft und Häuser.", "Sie bestätigen, was du schon vermutest. Allein täuschen sie leicht. Ein einzelnes Foto davon schliesst kein Land sicher aus, darum kommen sie in dieser Übung nicht vor."],
     ],
     rule: "Frag dich bei jedem Hinweis nicht «Welches Land ist das?», sondern «Welche Länder fallen jetzt weg?». Übrig bleiben alle Länder, in denen das Merkmal vorkommt, auch selten. Was nur ähnlich aussieht, fällt weg.",
     caseOf: (a: number, b: number) => `Land ${a} von ${b}`, hints: "Hinweise", more: "Nächster Hinweis", worth: (n: number) => `${n} Punkte`, pick: (n: number) => `Zur Wahl: ${n}`,
