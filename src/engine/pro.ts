@@ -19,19 +19,13 @@ export const PRO_CHOICES: Record<0 | Level, number> = { 0: 12, 1: 8, 2: 12, 3: 2
 const GOOD_CLUES = 3, LEAST_CLUES = 2, MOST_CLUES = 6;
 /** Mit weniger Ländern gibt es nichts einzugrenzen. */
 export const LEAST_OPTIONS = 4;
-/** Wissen wir bei mehr Ländern nicht, ob das Merkmal dort vorkommt, sagt die Zahl der übrigen Länder nichts aus. Dann kommt der Hinweis nicht. */
-export const MOST_UNKNOWN = 1 / 3;
+/** So viele der ähnlichsten Länder müssen trotz eines Hinweises zur Wahl stehen können, sonst kommt der Hinweis nicht. */
+export const KEEP = 2 / 3;
 
 type Data = { countries: Country[]; clues: ClueRef[] };
 
-/** Weder sicher vorhanden noch sicher ausgeschlossen: Das Land bleibt vorsichtshalber übrig. */
-const isUnsure = (clue: ClueRef, country: string, known: Map<string, Set<string>>) => !appliesTo(clue, country) && !isSafeDistractor(clue, country, known);
-
-/** Länder, die nach so vielen Merkmalen nur übrig sind, weil wir zu einem der Merkmale dort nichts Sicheres wissen. */
-export function unsureLeft(c: ProCase, shown: number, clues: ClueRef[]): Set<string> {
-  const known = categoryIndex(clues), seen = c.clues.slice(0, shown).map((x) => clues.find((k) => k.id === x.id)!);
-  return new Set(stillPossible(c, shown).filter((x) => seen.some((clue) => isUnsure(clue, x, known))));
-}
+/** Weder sicher vorhanden noch sicher ausgeschlossen. */
+export const isUnsure = (clue: ClueRef, country: string, known: Map<string, Set<string>>) => !appliesTo(clue, country) && !isSafeDistractor(clue, country, known);
 
 /** Ein Merkmal je Kategorie. Mit Foto aus diesem Land und nützlich zuerst. */
 function onePerCategory(own: ClueRef[], country: string, random: Random): ClueRef[] {
@@ -54,16 +48,20 @@ export function buildCase(code: string, area: string[], level: 0 | Level, data: 
   const others = data.countries.filter((c) => c.code !== code && inside.has(c.code));
   const rules = (clue: ClueRef, list: Country[]) => list.filter((c) => isSafeDistractor(clue, c.code, known)).map((c) => c.code);
   const own = data.clues.filter((c) => c.countries.includes(code) && c.category !== "tld" && c.confidence !== "unverified" && rules(c, others).length > 0);
-  const chosen = onePerCategory(own, code, random);
-  const unsure = (clue: ClueRef, c: string) => isUnsure(clue, c, known);
-  // Länder, zu denen wir bei diesen Merkmalen wenig wissen, kommen seltener: Sie blieben immer übrig, obwohl sie vielleicht gar nicht passen.
-  const near = new Map(others.map((c) => [c.code, closeness(home, c, data.clues) + (c.coverage === "full" ? 1 : 0) + random() - 2 * chosen.filter((clue) => unsure(clue, c.code)).length / chosen.length]));
-  const options = others.filter((c) => chosen.some((clue) => isSafeDistractor(clue, c.code, known)))
-    .sort((a, b) => near.get(b.code)! - near.get(a.code)!).slice(0, PRO_CHOICES[level] - 1);
+  const near = new Map(others.map((c) => [c.code, closeness(home, c, data.clues) + (c.coverage === "full" ? 1 : 0) + random()]));
+  const ranked = [...others].sort((a, b) => near.get(b.code)! - near.get(a.code)!), wanted = PRO_CHOICES[level] - 1, top = ranked.slice(0, wanted);
+  // Ist bei einem Land nicht sicher, ob ein Merkmal dort vorkommt, steht es nicht zur Wahl. Kostet ein Hinweis zu viele ähnliche Länder, fällt der Hinweis weg.
+  const unsure = (clue: ClueRef) => new Set(others.filter((c) => isUnsure(clue, c.code, known)).map((c) => c.code));
+  const chosen: ClueRef[] = [], out = new Set<string>();
+  for (const { clue, gone } of onePerCategory(own, code, random).map((clue) => ({ clue, gone: unsure(clue) })).sort((a, b) => a.gone.size - b.gone.size)) {
+    if (top.filter((c) => !out.has(c.code) && !gone.has(c.code)).length < KEEP * top.length) continue;
+    chosen.push(clue); gone.forEach((c) => out.add(c));
+  }
+  const options = ranked.filter((c) => !out.has(c.code) && chosen.some((clue) => isSafeDistractor(clue, c.code, known))).slice(0, wanted);
   if (options.length + 1 < LEAST_OPTIONS) return null;
 
   const solves = (c: ClueRef) => rules(c, options).length === options.length;
-  const order = shuffle(chosen.filter((c) => rules(c, options).length && options.filter((o) => unsure(c, o.code)).length <= MOST_UNKNOWN * options.length), random).sort((a, b) => Number(solves(a)) - Number(solves(b)) || proStep(a) - proStep(b));
+  const order = shuffle(chosen.filter((c) => rules(c, options).length), random).sort((a, b) => Number(solves(a)) - Number(solves(b)) || proStep(a) - proStep(b));
   let left = options.map((c) => c.code);
   const clues: ProCase["clues"] = [];
   for (const c of order) {

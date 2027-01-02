@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { clueRef, COUNTRIES, country, DATA, lookalikesOf } from "../data";
 import { cardKey } from "../engine/mastery";
-import { planPro, PRO_ROUND, proKey, proPoints, stillPossible, unsureLeft, type ProCase } from "../engine/pro";
+import { planPro, PRO_ROUND, proKey, proPoints, stillPossible, type ProCase } from "../engine/pro";
 import { practice } from "../engine/session";
 import { t } from "../i18n";
 import { OFF, PICKED, PIN, showing, WorldMap, type Paint } from "../map/WorldMap";
@@ -115,13 +115,11 @@ function Case({ item, done, answer, next, last }: { item: ProCase; done?: Done; 
 
 /** Die übrigen Länder mit Namen. Mit pick lassen sie sich antippen wie auf der Karte. */
 function Rest({ item, shown, open = false, pick, mark }: { item: ProCase; shown: number; open?: boolean; pick?: (code: string) => void; mark?: string | null }) {
-  const unsure = unsureLeft(item, shown, DATA.clues);
-  const names = stillPossible(item, shown).map((code) => ({ code, name: country(code).name + (unsure.has(code) ? " ?" : "") })).sort((a, b) => a.name.localeCompare(b.name, "de"));
+  const names = stillPossible(item, shown).map((code) => ({ code, name: country(code).name })).sort((a, b) => a.name.localeCompare(b.name, "de"));
   return (
     <details className="pro-rest" open={open}>
       <summary>{t.pro.rest(names.length)}</summary>
       {pick ? <div>{names.map((x) => <button key={x.code} type="button" aria-pressed={x.code === mark} onClick={() => pick(x.code)}>{x.name}</button>)}</div> : <p>{names.map((x) => x.name).join(", ")}</p>}
-      {unsure.size > 0 && <small>{t.pro.unsure}</small>}
     </details>
   );
 }

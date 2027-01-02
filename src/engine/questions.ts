@@ -1,5 +1,6 @@
 import { closeness } from "./similar";
-import { COMPLETE_CATEGORIES, EXTRA_CATEGORIES, type Clue, type Country } from "../../content/types";
+import { COMPLETE_CATEGORIES, EXTRA_CATEGORIES, type Category, type Clue, type Country } from "../../content/types";
+import { DETAILS, LOOKED_UP } from "../../content/known";
 
 export type Level = 1 | 2 | 3 | 4;
 /** Was die Fragenauswahl über ein Merkmal wissen muss (ohne Erklärtexte). */
@@ -35,7 +36,7 @@ export const appliesTo = (clue: Pick<Clue, "countries" | "alsoIn">, country: str
  */
 export function isSafeDistractor(clue: ClueRef, country: string, knownIn: Map<string, Set<string>>): boolean {
   if (appliesTo(clue, country)) return false;
-  return COMPLETE_CATEGORIES.includes(clue.category) || !!knownIn.get(clue.category)?.has(country);
+  return COMPLETE_CATEGORIES.includes(clue.category) || !!knownIn.get(DETAILS.includes(clue.id) ? `own:${clue.category}` : clue.category)?.has(country);
 }
 
 /** Lohnt sich das Merkmal in diesem Kontinent? Kommt es fast überall dort vor, gibt es nichts zu unterscheiden. In Ozeanien sind es nur zwei Länder, da genügt eines ohne das Merkmal. */
@@ -44,12 +45,13 @@ export const tellsApart = (clue: ClueRef, area: string[]): boolean => area.filte
 export const photosFrom = (clue: Pick<Clue, "media">, country?: string) => clue.media.filter((m) => m.kind === "photo" && (!country || m.country === country));
 
 const cache = new WeakMap<ClueRef[], Map<string, Set<string>>>();
-/** Kategorie → Länder, für die mindestens ein Merkmal dieser Kategorie erfasst ist. */
+/** Kategorie → Länder, deren Aussehen wir dort kennen: mit eigenem Merkmal oder nachgeschlagen (content/known.ts). Unter «own:Kategorie» nur die mit eigenem Merkmal. */
 export function categoryIndex(clues: ClueRef[]): Map<string, Set<string>> {
   let m = cache.get(clues);
   if (!m) {
     m = new Map();
     for (const c of clues) { const s = m.get(c.category) ?? new Set<string>(); c.countries.forEach((x) => s.add(x)); m.set(c.category, s); }
+    for (const [category, own] of [...m]) { m.set(`own:${category}`, own); m.set(category, new Set([...own, ...(LOOKED_UP[category as Category] ?? [])])); }
     cache.set(clues, m);
   }
   return m;

@@ -48,7 +48,7 @@ export const de = {
     solved: (a: number, b: number, rest: number) => `Mit ${a} von ${b} Hinweisen.${rest > 1 ? ` Möglich waren da noch ${rest} Länder.` : ""}`,
     seen: (c: string, clue: string) => `${c} war schon ausgeschlossen: «${clue}» ist dort nicht üblich.`, almost: (c: string) => `War noch möglich, aber falsch: ${c}`, was: (c: string) => `Gesucht war ${c}.`,
     later: (c: string, n: number, clue: string, next: boolean) => `${c} passte ${n === 1 ? "zum ersten Hinweis" : `zu allen ${n} Hinweisen bis hier`}. ${next ? "Erst der nächste Hinweis" : "Erst ein späterer Hinweis"} «${clue}» schliesst es aus.`,
-    outHere: (c: string) => `Hier fällt ${c} weg`, rest: (n: number) => (n === 1 ? "1 Land bleibt" : `${n} Länder bleiben`), unsure: "? heisst: Ob das Merkmal dort vorkommt, ist nicht sicher. Das Land bleibt darum übrig.",
+    outHere: (c: string) => `Hier fällt ${c} weg`, rest: (n: number) => (n === 1 ? "1 Land bleibt" : `${n} Länder bleiben`),
     nextCase: "Nächstes Land", finish: "Zum Ergebnis", again: "Neue Runde", of: (n: number) => `von ${n} Punkten`, used: (n: number) => (n === 1 ? "nach 1 Hinweis" : `nach ${n} Hinweisen`), practice: "Merkmale der verfehlten Länder üben",
   },
   levels: {
