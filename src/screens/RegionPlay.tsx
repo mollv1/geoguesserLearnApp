@@ -16,7 +16,7 @@ const MAX_STEPS = 24;
 
 export function RegionPlay({ code, mode, topic = "clues", kind, cards }: { code: string; mode: RegionMode; topic?: RegionTopic; kind?: RegionKind; cards?: string[] }) {
   const { progress, update, back, go } = useApp();
-  const clues = useMemo(() => ofKind(regionClues(code, topic), kind), [code, topic, kind]), regions = regionCountry(code).regions, layer = useRegionLayer(code);
+  const clues = useMemo(() => ofKind(regionClues(code, topic, progress.settings.cities), kind), [code, topic, kind, progress.settings.cities]), regions = regionCountry(code).regions, layer = useRegionLayer(code);
   const start = useRef(progress);
   const [steps, setSteps] = useState<RegionStep[]>(() => planRegions(mode, cards ? clues.filter((c) => cards.includes(c.id)) : clues, regions, progress, new Date(), Math.random));
   const [at, setAt] = useState(0);

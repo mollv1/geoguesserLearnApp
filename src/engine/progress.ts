@@ -3,7 +3,9 @@ import { cardKey, WEIGHTS } from "./mastery";
 import { isDue, newCard, review, type SrsCard } from "./srs";
 
 export type CardState = { srs: SrsCard; history: { ok: boolean; level: Level; options: number }[] };
-export type Settings = { theme: "system" | "light" | "dark"; sound: boolean; vibration: boolean; percentages: boolean; updateCheck: boolean; partial: boolean; level: 0 | Level };
+export type Settings = { theme: "system" | "light" | "dark"; sound: boolean; vibration: boolean; percentages: boolean; updateCheck: boolean; partial: boolean; level: 0 | Level; /** So viele der grössten Städte eines Landes werden gelernt. 0: alle. */ cities: CityCount };
+export type CityCount = 0 | 25 | 50 | 75 | 100;
+export const CITY_COUNTS: CityCount[] = [25, 50, 75, 100, 0];
 /** Lernstand einer Schwierigkeitsstufe. */
 export type LevelState = Pick<Progress, "cards" | "confusions" | "highscores">;
 /** cards, confusions und highscores gehören immer zur gewählten Stufe (settings.level). Die anderen Stufen liegen in others. */
@@ -22,7 +24,7 @@ export type Progress = {
 
 export const emptyProgress = (): Progress => ({
   version: 2, cards: {}, confusions: {}, highscores: {}, others: {},
-  settings: { theme: "system", sound: true, vibration: true, percentages: false, updateCheck: true, partial: false, level: 0 },
+  settings: { theme: "system", sound: true, vibration: true, percentages: false, updateCheck: true, partial: false, level: 0, cities: 50 },
 });
 
 const levelState = (p: Partial<LevelState>): LevelState => ({ cards: p.cards ?? {}, confusions: p.confusions ?? {}, highscores: p.highscores ?? {} });
@@ -91,6 +93,7 @@ export function parseProgress(text: string): Progress {
   const base = emptyProgress();
   const clean = (s: Partial<LevelState>): LevelState => levelState({ ...s, cards: Object.fromEntries(Object.entries(s.cards ?? {}).filter(([, c]) => c && typeof c.srs?.dueAt === "string" && Array.isArray(c.history))) });
   const settings = { ...base.settings, ...raw.settings }, own = clean(raw);
+  if (!CITY_COUNTS.includes(settings.cities)) settings.cities = base.settings.cities;
   const others: Progress["others"] = {};
   for (const l of [0, 1, 2, 3, 4] as const) if (l !== settings.level && raw.others?.[l]) others[l] = clean(raw.others[l]);
   // Bis 0.20.0 gab es nur einen Lernstand. Er zählt bei der Stufe weiter, die gerade gewählt ist.
