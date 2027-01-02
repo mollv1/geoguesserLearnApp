@@ -11,6 +11,8 @@ export const LOOKED_UP: Partial<Record<Category, string[]>> = {
   // Keine Poller zum Lernen: XK JO LB OM MG NA NG ST DO PA PY. Die übrigen haben seltene oder uneinheitliche.
   bollard: list("XK JO LB OM MG NA NG ST DO PA PY MT MC RU UA IN MY AE BW SZ GH KE LS RW TN CR GT US AR BO BR CO"),
   pole: list("AT BA DK XK LI MC ME NL RS SI CH KH GE KZ KG MN PH SG AE BW GH LS SN UG PA PE"),
+  // Selbst nachgesehen: 380 Kästchen pro Land bei Mapillary, mindestens zwei Tafeln gefunden und die Farben auf den Fotos gelesen.
+  chevron: list("BA CY XK LI MT MC NL BD ID JP LA LB OM PK LK AE DO ZA PA PY GH"),
   "road-line": list("AL AD AT BE BA BG HR CY CZ EE DE HU IT XK LV LT LU MC ME MK PT RO SM RS SK SI ES BT MN NP PH QA TR MG"),
 };
 
