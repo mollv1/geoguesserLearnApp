@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CLUES, COUNTRIES, DATA } from "../src/data";
 import { buildCase, LEAST_OPTIONS, planPro, PRO_CHOICES, PRO_ROUND, proPoints, stillPossible } from "../src/engine/pro";
-import { appliesTo } from "../src/engine/questions";
+import { appliesTo, categoryIndex, isSafeDistractor } from "../src/engine/questions";
 
 const seeded = (s: number) => () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296);
 const full = COUNTRIES.filter((c) => c.coverage === "full");
@@ -42,5 +42,9 @@ describe("Profi-Runde", () => {
   it("gibt für frühe Antworten mehr Punkte, für falsche keine", () => {
     expect([1, 2, 3, 4, 5, 6].map((n) => proPoints(true, n))).toEqual([100, 80, 60, 40, 20, 20]);
     expect(proPoints(false, 1)).toBe(0);
+  });
+  it("schliesst bei einer Schrift jedes Land aus, das sie nicht benutzt, auch Länder ohne eigene Sonderzeichen", () => {
+    const known = categoryIndex(DATA.clues), left = (id: string) => COUNTRIES.filter((c) => !isSafeDistractor(DATA.clues.find((x) => x.id === id)!, c.code, known)).map((c) => c.code).sort();
+    for (const [id, codes] of Object.entries({ is: ["IS"], vn: ["VN"], cz: ["CZ"], sk: ["SK"], lt: ["LT"], ee: ["EE"], georgian: ["GE"], sinhala: ["LK"], hebrew: ["IL", "PS"], devanagari: ["IN", "NP"], thai: ["TH"], hangul: ["KR"], kana: ["JP"], greek: ["CY", "GR"], pl: ["PL"], dk: ["DK", "NO"], bengali: ["BD", "IN"] })) expect(left(`script:${id}`), id).toEqual(codes);
   });
 });

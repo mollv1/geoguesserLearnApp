@@ -59,7 +59,7 @@ export function categoryIndex(clues: ClueRef[]): Map<string, Set<string>> {
 export function inLessons(clue: ClueRef, country: string, clues: ClueRef[]): boolean {
   if (!EXTRA_CATEGORIES.includes(clue.category)) return true;
   let n = 0;
-  for (const c of clues) if (!COMPLETE_CATEGORIES.includes(c.category) && c.countries.includes(country)) n++;
+  for (const c of clues) if (!EXTRA_CATEGORIES.includes(c.category) && c.countries.includes(country)) n++;
   return n < 3;
 }
 
