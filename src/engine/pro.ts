@@ -31,7 +31,7 @@ export const isUnsure = (clue: ClueRef, country: string, known: Map<string, Set<
 function onePerCategory(own: ClueRef[], country: string, random: Random): ClueRef[] {
   const best = new Map<Category, { c: ClueRef; w: number }>();
   for (const c of own) {
-    const w = (photosFrom(c, country).length ? 2 : 0) + c.usefulness + random();
+    const w = (photosFrom(c, country).length ? 4 : 0) + c.usefulness + random();
     if (w > (best.get(c.category)?.w ?? -1)) best.set(c.category, { c, w });
   }
   return [...best.values()].map((x) => x.c);

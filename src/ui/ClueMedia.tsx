@@ -9,8 +9,11 @@ export const pickPhoto = (clue: ClueRef, country: string | undefined, seed: numb
   return all[Math.floor(seed * all.length)];
 };
 
-/** Das Bild, das ein Merkmal zeigt: Foto oder Zeichnung. Manche Merkmale haben nur Fotos. */
-export const imageOf = (clue: ClueRef, photo?: Media) => photo ?? clue.media.find((m) => m.kind === "svg") ?? clue.media[0];
+/**
+ * Das Bild, das ein Merkmal zeigt: das Foto aus dem gefragten Land, sonst die Zeichnung, sonst nur der Text.
+ * Nie ein Foto aus einem anderen Land: Es zeigt Dinge, die dort nicht passen (Französisch unter Arabisch gibt es in Tunesien, nicht in Jordanien).
+ */
+export const imageOf = (clue: ClueRef, photo?: Media) => photo ?? clue.media.find((m) => m.kind === "svg");
 
 /** Zeigt ein Merkmal: Foto, Zeichnung oder grosser Text. alt verrät nie die Lösung. marked: Merkmal in der Zeichnung einkreisen, erst nach der Antwort. */
 export function ClueMedia({ clue, alt, small, photo, marked }: { clue: ClueRef; alt: string; small?: boolean; photo?: Media; marked?: boolean }) {

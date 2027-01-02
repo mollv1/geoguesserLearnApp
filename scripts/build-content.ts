@@ -53,7 +53,8 @@ const base = { scope: "country" as const, checkedAt: CHECKED_AT };
 /** Vom Aufnahmefahrzeug gibt es keine freien Fotos, darum Zeichnungen. Taxis und Kennzeichen gibt es nur als Foto. Länder ohne Foto gelten dann als «kommt dort auch vor». */
 const clues: Clue[] = [...SCENES, ...SIGNS, ...VISUAL].map((v) => ({ ...v, countries: covered(v.countries), alsoIn: covered(v.alsoIn) })).filter((v) => !RETIRED.has(v.id) && v.countries.length).flatMap(({ svg, marked, ...v }) => {
   const photos = photosOf(v.id);
-  if (!PHOTO_ONLY.has(v.category)) return [{ ...base, ...v, media: [...(svg ? [{ ...own(v.id, svg), ...(marked && { marked: saveSvg(`${v.id}:marked`, marked) }) }] : []), ...photos] }];
+  // Ohne Zeichnung und ohne Text bleibt nur das Foto, und das muss aus dem Land selbst stammen. Gibt es keines, gilt das Land als «kommt dort auch vor».
+  if (!PHOTO_ONLY.has(v.category) && (svg || v.text || !photos.length)) return [{ ...base, ...v, media: [...(svg ? [{ ...own(v.id, svg), ...(marked && { marked: saveSvg(`${v.id}:marked`, marked) }) }] : []), ...photos] }];
   const seen = v.countries.filter((code) => photos.some((p) => p.country === code));
   return seen.length ? [{ ...base, ...v, countries: seen, alsoIn: [...v.alsoIn, ...v.countries.filter((code) => !seen.includes(code))], media: photos }] : [];
 });
