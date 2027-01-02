@@ -1382,15 +1382,6 @@
   "source": "https://www.mapillary.com/app/?pKey=293254975825674"
  },
  {
-  "file": "r-cbaf4abd95.webp",
-  "clue": "region:BR:landscape:terraroxa",
-  "region": "BR-PR",
-  "author": "adrianitaga28",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://www.mapillary.com/app/?pKey=1375931482821996"
- },
- {
   "file": "r-e05c0157fa.webp",
   "clue": "region:IN:landscape:palmyra",
   "region": "IN-TN",
@@ -4824,5 +4815,35 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://www.mapillary.com/app/?pKey=1021548392970872",
   "shows": "Flache Getreidefelder bis zum Horizont"
+ },
+ {
+  "file": "r-66bb8a451e.webp",
+  "clue": "region:BR:landscape:terraroxa",
+  "region": "BR-PR",
+  "author": "brunoslowen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=510508036648716",
+  "shows": "Rote Erde am Strassenrand und auf dem Feld"
+ },
+ {
+  "file": "r-27c6017836.webp",
+  "clue": "region:BR:landscape:terraroxa",
+  "region": "BR-PR",
+  "author": "lageano",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=464127708022677",
+  "shows": "Rotbraune Erde, sogar der Asphalt ist rötlich verfärbt"
+ },
+ {
+  "file": "r-95e5a87a85.webp",
+  "clue": "region:BR:landscape:terraroxa",
+  "region": "BR-SP",
+  "author": "Danicampe",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.mapillary.com/app/?pKey=2108450262983335",
+  "shows": "Rötlicher Strassenrand aus roter Erde"
  }
 ]

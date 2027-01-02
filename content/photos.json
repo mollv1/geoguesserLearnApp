@@ -7806,36 +7806,6 @@
   "shows": "Heller Fels und trockene Hügel"
  },
  {
-  "file": "ml-1147026336570601.webp",
-  "clue": "scene:ps",
-  "country": "PS",
-  "author": "tapil",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=1147026336570601",
-  "shows": "Alte Mauer aus hellem Kalkstein"
- },
- {
-  "file": "ml-3945410235544983.webp",
-  "clue": "scene:ps",
-  "country": "PS",
-  "author": "iggypl",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=3945410235544983",
-  "shows": "Heller Fels, gelbes israelisches Kennzeichen"
- },
- {
-  "file": "ml-4022558764457359.webp",
-  "clue": "scene:ps",
-  "country": "PS",
-  "author": "woodybz",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://www.mapillary.com/app/?pKey=4022558764457359",
-  "shows": "Gelbes israelisches Kennzeichen, helle Steinmauer"
- },
- {
   "file": "ml-1194735386158410.webp",
   "clue": "scene:ps",
   "country": "PS",
@@ -16921,5 +16891,4575 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1236065274833024",
   "shows": "Kleiner Wagen von vorne, auch hier ist das Schild kurz und gelb"
+ },
+ {
+  "file": "ml-1733199620968001.webp",
+  "clue": "bollard:fr",
+  "country": "FR",
+  "author": "vfh",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1733199620968001",
+  "shows": "Runder weisser Pfosten am Hang, der graue Ring sitzt dicht unter der Spitze"
+ },
+ {
+  "file": "ml-664506415991575.webp",
+  "clue": "bollard:fr",
+  "country": "FR",
+  "author": "vfh",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=664506415991575",
+  "shows": "Spitzer Kopf und darunter ein breiter grauer Ring"
+ },
+ {
+  "file": "ml-488119489580816.webp",
+  "clue": "bollard:fr",
+  "country": "FR",
+  "author": "sogefi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=488119489580816",
+  "shows": "Kurzer, dicker Pfosten mit zwei grauen Ringen"
+ },
+ {
+  "file": "ml-3135722326752770.webp",
+  "clue": "bollard:fr",
+  "country": "FR",
+  "author": "zlitus",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3135722326752770",
+  "shows": "Der graue Ring ist etwas heller als üblich, der Kopf läuft spitz zu"
+ },
+ {
+  "file": "ml-254133203408490.webp",
+  "clue": "bollard:fr",
+  "country": "FR",
+  "author": "djibblondey",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=254133203408490",
+  "shows": "Die rote Ausführung: Der rote Ring läuft ganz um den runden Pfosten"
+ },
+ {
+  "file": "ml-2034852510008686.webp",
+  "clue": "bollard:fr",
+  "country": "FR",
+  "author": "rhum",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2034852510008686",
+  "shows": "Runder Pfosten vor einer Wiese in den Pyrenäen, grauer Ring unter der Spitze"
+ },
+ {
+  "file": "ml-391032396185223.webp",
+  "clue": "bollard:fr",
+  "country": "SN",
+  "author": "moussa1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=391032396185223",
+  "shows": "Im Senegal: gleiche runde Form mit Spitze, der Ring ist rot"
+ },
+ {
+  "file": "ml-760025553503491.webp",
+  "clue": "bollard:es",
+  "country": "ES",
+  "author": "Albergarri788",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=760025553503491",
+  "shows": "Schwarzes Feld mit gelb-orangem Reflektor, schräg abgeschnittener Kopf"
+ },
+ {
+  "file": "ml-1760960811019143.webp",
+  "clue": "bollard:es",
+  "country": "ES",
+  "author": "normanm",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1760960811019143",
+  "shows": "Gelb-oranger Reflektor, darüber die Ziffer des Hektometers"
+ },
+ {
+  "file": "ml-810574410842891.webp",
+  "clue": "bollard:es",
+  "country": "ES",
+  "author": "normanm",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=810574410842891",
+  "shows": "Oben eine Ziffer, darunter der schmale gelb-orange Reflektor"
+ },
+ {
+  "file": "ml-1501001148249027.webp",
+  "clue": "bollard:es",
+  "country": "ES",
+  "author": "seraq",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1501001148249027",
+  "shows": "Die Rückseite: zwei weisse Punkte übereinander auf Schwarz"
+ },
+ {
+  "file": "ml-575876016845313.webp",
+  "clue": "bollard:es",
+  "country": "ES",
+  "author": "mapfool",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=575876016845313",
+  "shows": "Zwei weisse Punkte auf dem schwarzen Feld, das ist die Seite der Gegenrichtung"
+ },
+ {
+  "file": "ml-1212153156639202.webp",
+  "clue": "bollard:es",
+  "country": "ES",
+  "author": "toniserra",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1212153156639202",
+  "shows": "Breiter Pfosten mit gelb-orangem, fast quadratischem Reflektor"
+ },
+ {
+  "file": "ml-2209853676494155.webp",
+  "clue": "bollard:es",
+  "country": "ES",
+  "author": "toniserra",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2209853676494155",
+  "shows": "Schräges schwarzes Feld mit orangem Reflektor im hohen Gras"
+ },
+ {
+  "file": "ml-952280802129535.webp",
+  "clue": "bollard:pl",
+  "country": "PL",
+  "author": "kietlak",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=952280802129535",
+  "shows": "Das rote Band läuft schräg um den Pfosten, unten steht die Null für den vollen Kilometer"
+ },
+ {
+  "file": "ml-501868919048432.webp",
+  "clue": "bollard:pl",
+  "country": "PL",
+  "author": "garbulix",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=501868919048432",
+  "shows": "Rotes Band, darunter Kilometer und eine grosse Ziffer"
+ },
+ {
+  "file": "ml-2696019757240601.webp",
+  "clue": "bollard:pl",
+  "country": "PL",
+  "author": "maxim752",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2696019757240601",
+  "shows": "Leuchtend rotes, schräges Band auf schlichtem weissem Pfosten"
+ },
+ {
+  "file": "ml-6082397161825255.webp",
+  "clue": "bollard:pl",
+  "country": "PL",
+  "author": "masterofnoroad",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=6082397161825255",
+  "shows": "Rotes Band und darunter die Ziffer des Hektometers"
+ },
+ {
+  "file": "ml-336300366203311.webp",
+  "clue": "bollard:pl",
+  "country": "PL",
+  "author": "strudel",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=336300366203311",
+  "shows": "Rotes Band rundherum, ohne Ziffern"
+ },
+ {
+  "file": "ml-1014351314235032.webp",
+  "clue": "bollard:pl",
+  "country": "PL",
+  "author": "ptks",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1014351314235032",
+  "shows": "Oben steht auf Gelb die Nummer der Strasse, darunter folgt das rote Band"
+ },
+ {
+  "file": "ml-1075912539606172.webp",
+  "clue": "bollard:red-front",
+  "country": "TR",
+  "author": "kubikanber",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1075912539606172",
+  "shows": "Schlichter weisser Pfosten mit kleinem rotem Reflektor vor einer Steinmauer"
+ },
+ {
+  "file": "ml-965549700736340.webp",
+  "clue": "bollard:red-front",
+  "country": "CY",
+  "author": "WhanTwo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=965549700736340",
+  "shows": "Ganze Reihe weisser Pfosten, jeder mit einem roten Viereck"
+ },
+ {
+  "file": "ml-1944051003116332.webp",
+  "clue": "bollard:red-front",
+  "country": "CY",
+  "author": "charmik",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1944051003116332",
+  "shows": "Kleines rotes Viereck nahe der Spitze, sonst ganz weiss"
+ },
+ {
+  "file": "ml-809026740066487.webp",
+  "clue": "bollard:red-front",
+  "country": "CY",
+  "author": "noa1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=809026740066487",
+  "shows": "Schmaler weisser Pfosten vor einem trockenen Feld, roter Reflektor oben"
+ },
+ {
+  "file": "ml-135798078757055.webp",
+  "clue": "bollard:red-front",
+  "country": "CY",
+  "author": "WhanTwo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=135798078757055",
+  "shows": "Schräger Kopf und rotes Viereck, kein schwarzes Band"
+ },
+ {
+  "file": "ml-750445052748390.webp",
+  "clue": "bollard:red-front",
+  "country": "CY",
+  "author": "noa1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=750445052748390",
+  "shows": "Verwitterter Pfosten im Gras, der Reflektor wirkt orangerot"
+ },
+ {
+  "file": "ml-1115185659813014.webp",
+  "clue": "bollard:red-front",
+  "country": "CY",
+  "author": "WhanTwo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1115185659813014",
+  "shows": "Weisser Pfosten neben der Strasse, am Rand ist der nächste zu sehen"
+ },
+ {
+  "file": "ml-143892644882174.webp",
+  "clue": "bollard:it",
+  "country": "IT",
+  "author": "musuruan",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=143892644882174",
+  "shows": "Schwarzer, schräger Kopf mit grossem rotem Reflektor neben einer Leitplanke"
+ },
+ {
+  "file": "ml-1116884472963022.webp",
+  "clue": "bollard:it",
+  "country": "IT",
+  "author": "canfe",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1116884472963022",
+  "shows": "Roter Reflektor im schwarzen Kopf, darunter aufgemalte Ziffern"
+ },
+ {
+  "file": "ml-1466548194471533.webp",
+  "clue": "bollard:it",
+  "country": "IT",
+  "author": "igorzo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1466548194471533",
+  "shows": "Der schwarze Kopf fällt schräg ab, darin sitzt der rote Reflektor"
+ },
+ {
+  "file": "ml-1231549568472960.webp",
+  "clue": "bollard:it",
+  "country": "IT",
+  "author": "igorzo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1231549568472960",
+  "shows": "Schwarzer Kopf mit rotem Reflektor am Rand von Reben"
+ },
+ {
+  "file": "ml-491880507303923.webp",
+  "clue": "bollard:it",
+  "country": "IT",
+  "author": "musuruan",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=491880507303923",
+  "shows": "Schmaler schwarzer Kopf mit rotem Streifen vor einem Acker"
+ },
+ {
+  "file": "ml-630753049176543.webp",
+  "clue": "bollard:red-front",
+  "country": "AU",
+  "author": "Mooksey",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=630753049176543",
+  "shows": "Oben flach, der schmale rote Reflektor steht hochkant"
+ },
+ {
+  "file": "ml-1091895691979792.webp",
+  "clue": "bollard:red-front",
+  "country": "AU",
+  "author": "bob3bob3",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1091895691979792",
+  "shows": "Dünner weisser Pfosten mit dunkelrotem, hohem Reflektor"
+ },
+ {
+  "file": "ml-284863897750935.webp",
+  "clue": "bollard:red-front",
+  "country": "AU",
+  "author": "Mooksey",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=284863897750935",
+  "shows": "Zwei Pfosten in einer Kurve, beide mit hohem rotem Reflektor"
+ },
+ {
+  "file": "ml-1656498922751198.webp",
+  "clue": "bollard:red-front",
+  "country": "AU",
+  "author": "DanXCI",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1656498922751198",
+  "shows": "Roter Reflektor hochkant, dahinter Eukalyptus"
+ },
+ {
+  "file": "ml-712620736930124.webp",
+  "clue": "bollard:mx",
+  "country": "MX",
+  "author": "toebee",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=712620736930124",
+  "shows": "Dünner weisser Zylinder, das schwarze Band sitzt weit unten"
+ },
+ {
+  "file": "ml-503860894088401.webp",
+  "clue": "bollard:mx",
+  "country": "MX",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=503860894088401",
+  "shows": "Weisser Zylinder mit schwarzem Fuss im Gras"
+ },
+ {
+  "file": "ml-1604615449920784.webp",
+  "clue": "bollard:th",
+  "country": "TH",
+  "author": "jrcarlsen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1604615449920784",
+  "shows": "Eckiger Betonpfosten mit Spitze und einem schwarzen Band"
+ },
+ {
+  "file": "ml-1893902747958784.webp",
+  "clue": "bollard:th",
+  "country": "TH",
+  "author": "ThailandCambodia",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1893902747958784",
+  "shows": "Neben dem Schild steht der schwarz-weiss gestreifte Pfosten, hinten ein Strommast mit Streifen"
+ },
+ {
+  "file": "ml-306564904801163.webp",
+  "clue": "bollard:th",
+  "country": "TH",
+  "author": "jrcarlsen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=306564904801163",
+  "shows": "Weisser Stein mit Spitze und einem schwarzen Band in der Mitte"
+ },
+ {
+  "file": "ml-1393295264390639.webp",
+  "clue": "bollard:il",
+  "country": "IL",
+  "author": "offirl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1393295264390639",
+  "shows": "Schräges schwarzes Band mit hohem weissem Reflektor"
+ },
+ {
+  "file": "ml-1202469306996483.webp",
+  "clue": "bollard:de",
+  "country": "LU",
+  "author": "sergcatalan",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1202469306996483",
+  "shows": "Schräges schwarzes Band, das graue Feld darin ist hoch und schmal"
+ },
+ {
+  "file": "ml-406066355096386.webp",
+  "clue": "bollard:de",
+  "country": "LU",
+  "author": "joostjakob",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=406066355096386",
+  "shows": "Schräges schwarzes Band mit hellem, hohem Reflektor"
+ },
+ {
+  "file": "ml-629228323431768.webp",
+  "clue": "bollard:de",
+  "country": "LU",
+  "author": "UselMappy765",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=629228323431768",
+  "shows": "Keilförmiger Pfosten am Feldrand, schwarzes Band von links oben nach rechts unten"
+ },
+ {
+  "file": "ml-1044473687959771.webp",
+  "clue": "bollard:de",
+  "country": "LU",
+  "author": "xdTAGCLAN",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1044473687959771",
+  "shows": "Breites schräges Band mit dunkelgrauem Reflektor vor einem Kornfeld"
+ },
+ {
+  "file": "ml-691017406123012.webp",
+  "clue": "bollard:de",
+  "country": "LU",
+  "author": "sergcatalan",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=691017406123012",
+  "shows": "Im Abendlicht: das schwarze Band läuft schräg um den Pfosten"
+ },
+ {
+  "file": "ml-1990682248299712.webp",
+  "clue": "bollard:ch",
+  "country": "LI",
+  "author": "AR88",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1990682248299712",
+  "shows": "Runder Kopf, gerades schwarzes Band, der Reflektor ist nur schmal zu sehen"
+ },
+ {
+  "file": "ml-1795488408041275.webp",
+  "clue": "bollard:at",
+  "country": "BA",
+  "author": "borovac",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1795488408041275",
+  "shows": "Schwarze Kappe und darunter ein schmaler roter Reflektor"
+ },
+ {
+  "file": "ml-590929215825738.webp",
+  "clue": "bollard:cz",
+  "country": "SK",
+  "author": "istefanos",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=590929215825738",
+  "shows": "Zwei leuchtend orange Streifen übereinander im schwarzen Band"
+ },
+ {
+  "file": "ml-1199942818407484.webp",
+  "clue": "bollard:cz",
+  "country": "SK",
+  "author": "moon4",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1199942818407484",
+  "shows": "Zwei orange Reflektoren im geraden schwarzen Band"
+ },
+ {
+  "file": "ml-1527968504225425.webp",
+  "clue": "bollard:cz",
+  "country": "SK",
+  "author": "istefanos",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1527968504225425",
+  "shows": "Schmaler Pfosten mit zwei orangen Reflektoren vor einem Feld"
+ },
+ {
+  "file": "ml-1408367613335112.webp",
+  "clue": "bollard:cz",
+  "country": "SK",
+  "author": "bordaben",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1408367613335112",
+  "shows": "Zwei orange Felder übereinander, das schwarze Band ist gerade"
+ },
+ {
+  "file": "ml-1331106978937134.webp",
+  "clue": "bollard:no",
+  "country": "NO",
+  "author": "ToreH",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1331106978937134",
+  "shows": "Sehr schmaler Pfosten, der helle Reflektor sitzt ganz oben"
+ },
+ {
+  "file": "ml-1126524931456159.webp",
+  "clue": "bollard:no",
+  "country": "NO",
+  "author": "fod",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1126524931456159",
+  "shows": "Schmaler Pfosten im Schnee mit hohem grauem Reflektor"
+ },
+ {
+  "file": "ml-160945579686526.webp",
+  "clue": "bollard:no",
+  "country": "NO",
+  "author": "peterleth",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=160945579686526",
+  "shows": "Leicht gebogener, dünner Pfosten am Rand eines Stoppelfelds"
+ },
+ {
+  "file": "ml-414208274594250.webp",
+  "clue": "bollard:ee",
+  "country": "LV",
+  "author": "runcio",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=414208274594250",
+  "shows": "Hoher rechteckiger Reflektor, darunter eine Ziffer"
+ },
+ {
+  "file": "ml-6687375831315817.webp",
+  "clue": "bollard:ee",
+  "country": "LV",
+  "author": "karlis",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=6687375831315817",
+  "shows": "Flacher, schmaler Pfosten mit rechteckigem Reflektor und der Ziffer 5"
+ },
+ {
+  "file": "ml-684918039706605.webp",
+  "clue": "bollard:ee",
+  "country": "LV",
+  "author": "richlv",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=684918039706605",
+  "shows": "Schmaler Pfosten an einer Schotterstrasse, rechteckiger Reflektor und Ziffer"
+ },
+ {
+  "file": "ml-1905932886469144.webp",
+  "clue": "bollard:ee",
+  "country": "LV",
+  "author": "richlv",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1905932886469144",
+  "shows": "Dünner Pfosten mit rechteckigem Reflektor, darunter die Ziffer 4"
+ },
+ {
+  "file": "ml-119734324407892.webp",
+  "clue": "bollard:ee",
+  "country": "LV",
+  "author": "karlis",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=119734324407892",
+  "shows": "Rechteckiger Reflektor und darunter die Null für den vollen Kilometer"
+ },
+ {
+  "file": "ml-512002866736037.webp",
+  "clue": "bollard:ee",
+  "country": "LV",
+  "author": "richlv",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=512002866736037",
+  "shows": "Die Rückseite mit zwei runden Reflektoren übereinander"
+ },
+ {
+  "file": "ml-1451041236826624.webp",
+  "clue": "bollard:lt",
+  "country": "LT",
+  "author": "SigitasV_Vakaru",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1451041236826624",
+  "shows": "Leuchtend oranger Reflektor im schrägen schwarzen Band"
+ },
+ {
+  "file": "ml-1351554100522591.webp",
+  "clue": "bollard:lt",
+  "country": "LT",
+  "author": "DariusD_Siaures",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1351554100522591",
+  "shows": "Keilförmiger Pfosten mit orangem, hohem Reflektor"
+ },
+ {
+  "file": "ml-1288625402843414.webp",
+  "clue": "bollard:lt",
+  "country": "LT",
+  "author": "JolitaV_Pietu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1288625402843414",
+  "shows": "Oranger Reflektor im schwarzen Band vor einem Feld"
+ },
+ {
+  "file": "ml-1388946205580220.webp",
+  "clue": "bollard:lt",
+  "country": "LT",
+  "author": "Kedainiu_MT",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1388946205580220",
+  "shows": "Schräger Pfosten mit schmalem orangem Reflektor"
+ },
+ {
+  "file": "ml-1343688254296659.webp",
+  "clue": "bollard:lt",
+  "country": "LT",
+  "author": "MariusPu_Pietu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1343688254296659",
+  "shows": "Oranger Reflektor, das schwarze Band läuft schräg"
+ },
+ {
+  "file": "ml-1138041914585277.webp",
+  "clue": "bollard:lt",
+  "country": "LT",
+  "author": "Mecislovas_M_Rytu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1138041914585277",
+  "shows": "Die Rückseite: hier ist der Reflektor weiss"
+ },
+ {
+  "file": "ml-1595744321251820.webp",
+  "clue": "bollard:be",
+  "country": "BE",
+  "author": "tragewegenva",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1595744321251820",
+  "shows": "Schlichter weisser Pfosten mit gelb-orangem Reflektor, kein schwarzes Band"
+ },
+ {
+  "file": "ml-1029999765397650.webp",
+  "clue": "bollard:be",
+  "country": "BE",
+  "author": "helfrich",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1029999765397650",
+  "shows": "Hoher gelb-oranger Reflektor direkt auf dem weissen Pfosten"
+ },
+ {
+  "file": "ml-3631963600407178.webp",
+  "clue": "bollard:it",
+  "country": "AL",
+  "author": "merkuri",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3631963600407178",
+  "shows": "In Albanien: gleiche Form wie in Italien, roter Reflektor im schwarzen Kopf"
+ },
+ {
+  "file": "ml-578273407132810.webp",
+  "clue": "bollard:it",
+  "country": "AL",
+  "author": "atpl_pilot",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=578273407132810",
+  "shows": "Schwarzer, schräger Kopf mit dunkelrotem Reflektor vor einem Acker in Albanien"
+ },
+ {
+  "file": "ml-1226903941080787.webp",
+  "clue": "bollard:it",
+  "country": "AL",
+  "author": "denisju_osm",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1226903941080787",
+  "shows": "Die schwarze Spitze fällt schräg ab, der Reflektor ist verblasst"
+ },
+ {
+  "file": "ml-3804992476423865.webp",
+  "clue": "bollard:it",
+  "country": "AL",
+  "author": "soepzi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3804992476423865",
+  "shows": "Die Rückseite: weisser Reflektor im schwarzen Kopf"
+ },
+ {
+  "file": "ml-1016070682259513.webp",
+  "clue": "bollard:it",
+  "country": "AL",
+  "author": "denisju_osm",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1016070682259513",
+  "shows": "Die Rückseite: weisser Reflektor, der schwarze Kopf ist oben schräg"
+ },
+ {
+  "file": "ml-2261525844403369.webp",
+  "clue": "bollard:at",
+  "country": "ME",
+  "author": "smajser1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2261525844403369",
+  "shows": "Schwarze Kappe, darunter ein hoher roter Reflektor"
+ },
+ {
+  "file": "ml-3730826303761721.webp",
+  "clue": "bollard:at",
+  "country": "ME",
+  "author": "smajser1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3730826303761721",
+  "shows": "Kurze schwarze Kappe und roter Reflektor am verschneiten Strassenrand"
+ },
+ {
+  "file": "ml-1470774901134515.webp",
+  "clue": "bollard:at",
+  "country": "ME",
+  "author": "Cakalovski",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1470774901134515",
+  "shows": "Schwarze Kappe und schmaler roter Reflektor vor Felsen"
+ },
+ {
+  "file": "ml-967687247585113.webp",
+  "clue": "bollard:ec",
+  "country": "EC",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=967687247585113",
+  "shows": "Breites rotes Band kurz unter dem Kopf"
+ },
+ {
+  "file": "ml-581197503974417.webp",
+  "clue": "bollard:ec",
+  "country": "EC",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=581197503974417",
+  "shows": "Runder Pfosten, das rote Feld sitzt unter dem Kopf"
+ },
+ {
+  "file": "ml-589180622995028.webp",
+  "clue": "bollard:ec",
+  "country": "EC",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=589180622995028",
+  "shows": "Hier mit zwei roten Feldern untereinander"
+ },
+ {
+  "file": "ml-1038167057143658.webp",
+  "clue": "bollard:ec",
+  "country": "EC",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1038167057143658",
+  "shows": "Rotes Band unter dem Kopf, der Pfosten steht hinter einer Betonkante"
+ },
+ {
+  "file": "ml-3819942978252473.webp",
+  "clue": "bollard:vn",
+  "country": "VN",
+  "author": "hn_right_1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3819942978252473",
+  "shows": "Roter Kopf mit gelbem Reflektor auf einer Seite"
+ },
+ {
+  "file": "ml-942159297853902.webp",
+  "clue": "bollard:vn",
+  "country": "VN",
+  "author": "DriveWithHoang",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=942159297853902",
+  "shows": "Eckiger weisser Stein mit rotem Kopf und kleinem Reflektor"
+ },
+ {
+  "file": "ml-859985277071137.webp",
+  "clue": "bollard:vn",
+  "country": "VN",
+  "author": "JeushsUUZhenw",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=859985277071137",
+  "shows": "Roter Kopf, der Pfosten steht auf einer Betonplatte"
+ },
+ {
+  "file": "ml-807713204937418.webp",
+  "clue": "bollard:vn",
+  "country": "KH",
+  "author": "ThailandCambodia",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=807713204937418",
+  "shows": "In Kambodscha: weisser Stein mit rotem Kopf"
+ },
+ {
+  "file": "ml-123486887231276.webp",
+  "clue": "bollard:vn",
+  "country": "KH",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=123486887231276",
+  "shows": "In Kambodscha: eckiger weisser Stein, der rote Kopf wirkt ausgebleicht"
+ },
+ {
+  "file": "ml-2185213198964191.webp",
+  "clue": "bollard:vn",
+  "country": "KH",
+  "author": "ThailandCambodia",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2185213198964191",
+  "shows": "In Kambodscha: roter Kopf auf hellem Stein vor trockenem Gras"
+ },
+ {
+  "file": "ml-4380339505332050.webp",
+  "clue": "bollard:th",
+  "country": "TH",
+  "author": "jrcarlsen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=4380339505332050",
+  "shows": "Ein schwarzes Band in der Mitte, daneben Zaunpfähle"
+ },
+ {
+  "file": "ml-182100124994354.webp",
+  "clue": "bollard:th",
+  "country": "TH",
+  "author": "coetserw",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=182100124994354",
+  "shows": "Weisser Pfosten mit Spitze, schwarzem Band und schwarzem Fuss"
+ },
+ {
+  "file": "ml-351636883431378.webp",
+  "clue": "bollard:th",
+  "country": "TH",
+  "author": "jrcarlsen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=351636883431378",
+  "shows": "Zwei schwarze Bänder und eine weisse Spitze"
+ },
+ {
+  "file": "ml-2879899205643534.webp",
+  "clue": "bollard:th",
+  "country": "LA",
+  "author": "Dalavanhnoy",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2879899205643534",
+  "shows": "In Laos: eckig und schwarz-weiss gestreift, oben flach"
+ },
+ {
+  "file": "ml-292464675817560.webp",
+  "clue": "bollard:gb",
+  "country": "GB",
+  "author": "wasd42",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=292464675817560",
+  "shows": "Roter Kopf, weisse Mitte, schwarzer Fuss"
+ },
+ {
+  "file": "ml-1561355082367371.webp",
+  "clue": "bollard:gb",
+  "country": "GB",
+  "author": "mappo2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1561355082367371",
+  "shows": "Schwarzer Kopf mit grossem rotem Reflektor, weisse Mitte, schwarzer Fuss"
+ },
+ {
+  "file": "ml-1567290787694512.webp",
+  "clue": "bollard:red-front",
+  "country": "NL",
+  "author": "toho",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1567290787694512",
+  "shows": "Hoher, schmaler roter Reflektor auf einem breiten weissen Pfosten"
+ },
+ {
+  "file": "ml-1989903318226081.webp",
+  "clue": "bollard:red-front",
+  "country": "NL",
+  "author": "ottor",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1989903318226081",
+  "shows": "Roter Reflektor hochkant, sonst ganz weiss"
+ },
+ {
+  "file": "ml-2223173414810406.webp",
+  "clue": "bollard:red-front",
+  "country": "NL",
+  "author": "pbb",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2223173414810406",
+  "shows": "Roter Reflektor vorne, seitlich ist ein blauer Wildwarner befestigt"
+ },
+ {
+  "file": "ml-144600241617530.webp",
+  "clue": "bollard:red-front",
+  "country": "NL",
+  "author": "toho",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=144600241617530",
+  "shows": "Unter dem roten Reflektor sitzt ein grünes Plättchen mit Nummer"
+ },
+ {
+  "file": "ml-1231662398494906.webp",
+  "clue": "bollard:red-front",
+  "country": "NL",
+  "author": "thewizard",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1231662398494906",
+  "shows": "Breiter weisser Pfosten mit sehr schmalem rotem Reflektor"
+ },
+ {
+  "file": "ml-1482696499774414.webp",
+  "clue": "bollard:red-front",
+  "country": "NL",
+  "author": "Lowiekse",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1482696499774414",
+  "shows": "Hoher roter Reflektor, oben leicht gerundet"
+ },
+ {
+  "file": "ml-1391853346049317.webp",
+  "clue": "bollard:red-front",
+  "country": "TR",
+  "author": "samety",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1391853346049317",
+  "shows": "Weisser Pfosten im Gras mit kleinem rotem Viereck"
+ },
+ {
+  "file": "ml-23870907385905389.webp",
+  "clue": "bollard:bd",
+  "country": "BD",
+  "author": "sawanshariar",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=23870907385905389",
+  "shows": "Runder Betonpfosten, rot, weiss, rot"
+ },
+ {
+  "file": "ml-1034501002106870.webp",
+  "clue": "bollard:bd",
+  "country": "BD",
+  "author": "Fahim121",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1034501002106870",
+  "shows": "Abgenutzter runder Pfosten mit breiten roten und weissen Bändern"
+ },
+ {
+  "file": "ml-1232754104713639.webp",
+  "clue": "bollard:bd",
+  "country": "BD",
+  "author": "sawanshariar",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1232754104713639",
+  "shows": "Zwei Betonpfosten am Strassenrand, rot und weiss bemalt"
+ },
+ {
+  "file": "ml-1254285621878708.webp",
+  "clue": "bollard:tn",
+  "country": "TN",
+  "author": "mahachikh",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1254285621878708",
+  "shows": "Runde weisse Pfosten mit rotem Kopf am Trottoirrand"
+ },
+ {
+  "file": "ml-201605309218687.webp",
+  "clue": "milestone:pe",
+  "country": "PE",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=201605309218687",
+  "shows": "Weisser Betonpfosten mit schwarzem Kopf und der Zahl 68"
+ },
+ {
+  "file": "ml-1147402374117982.webp",
+  "clue": "bollard:rs",
+  "country": "RS",
+  "author": "smajser1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1147402374117982",
+  "shows": "Der rote Reflektor sitzt ganz links im schwarzen Feld"
+ },
+ {
+  "file": "ml-1099871673010191.webp",
+  "clue": "bollard:rs",
+  "country": "RS",
+  "author": "smajser1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1099871673010191",
+  "shows": "Schräges schwarzes Feld, der rote Streifen liegt am linken Rand"
+ },
+ {
+  "file": "ml-974984334679159.webp",
+  "clue": "bollard:rs",
+  "country": "RS",
+  "author": "smajser1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=974984334679159",
+  "shows": "Roter Reflektor am Rand, daneben beginnt eine Leitplanke"
+ },
+ {
+  "file": "ml-3117679045041727.webp",
+  "clue": "bollard:rs",
+  "country": "RS",
+  "author": "sm4rk0",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3117679045041727",
+  "shows": "Roter Streifen links im schwarzen Feld, nicht in der Mitte"
+ },
+ {
+  "file": "ml-1196471180873550.webp",
+  "clue": "bollard:rs",
+  "country": "RS",
+  "author": "borovac",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1196471180873550",
+  "shows": "Pfosten vor einem Zaun, der rote Reflektor reicht bis an die Kante"
+ },
+ {
+  "file": "ml-2126426717897174.webp",
+  "clue": "bollard:rs",
+  "country": "RS",
+  "author": "smajser1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2126426717897174",
+  "shows": "Der rote Reflektor ist deutlich zur Seite versetzt"
+ },
+ {
+  "file": "ml-1268707354745411.webp",
+  "clue": "bollard:rs",
+  "country": "RS",
+  "author": "smajser1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1268707354745411",
+  "shows": "Rot am linken Rand, rechts bleibt viel Schwarz"
+ },
+ {
+  "file": "ml-1823709665138161.webp",
+  "clue": "bollard:rs",
+  "country": "RS",
+  "author": "smajser1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1823709665138161",
+  "shows": "Die Rückseite: weisser Reflektor, auch er sitzt am Rand"
+ },
+ {
+  "file": "ml-255779707086494.webp",
+  "clue": "bollard:gr",
+  "country": "GR",
+  "author": "stefan4614",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=255779707086494",
+  "shows": "Roter Reflektor, oben und unten nur ein schmaler schwarzer Rand"
+ },
+ {
+  "file": "ml-621465506870522.webp",
+  "clue": "bollard:gr",
+  "country": "GR",
+  "author": "George_210",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=621465506870522",
+  "shows": "Fast quadratischer roter Reflektor unter einem weissen Kopf"
+ },
+ {
+  "file": "ml-1374872640422126.webp",
+  "clue": "bollard:gr",
+  "country": "GR",
+  "author": "George_210",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1374872640422126",
+  "shows": "Der rote Reflektor füllt fast das ganze Feld"
+ },
+ {
+  "file": "ml-1532315783784032.webp",
+  "clue": "bollard:pt",
+  "country": "PT",
+  "author": "MamedeBarreiros",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1532315783784032",
+  "shows": "Schräges schwarzes Feld mit weissem Reflektor nahe der Spitze"
+ },
+ {
+  "file": "ml-580457732996548.webp",
+  "clue": "bollard:pt",
+  "country": "PT",
+  "author": "MamedeBarreiros",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=580457732996548",
+  "shows": "Breiter Pfosten, der helle Reflektor ist hoch und schmal"
+ },
+ {
+  "file": "ml-957328278987398.webp",
+  "clue": "bollard:pt",
+  "country": "PT",
+  "author": "biomedica",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=957328278987398",
+  "shows": "Breiter Pfosten zwischen Mohnblumen, grauer Reflektor im schwarzen Feld"
+ },
+ {
+  "file": "ml-413979034688535.webp",
+  "clue": "bollard:pt",
+  "country": "PT",
+  "author": "geo50",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=413979034688535",
+  "shows": "Oben gerundet, im schrägen schwarzen Feld ein heller Reflektor"
+ },
+ {
+  "file": "ml-1658476168576485.webp",
+  "clue": "bollard:fi",
+  "country": "FI",
+  "author": "pfmlb",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1658476168576485",
+  "shows": "Sehr schlankes Rohr, im schwarzen Feld ein hoher weisser Reflektor"
+ },
+ {
+  "file": "ml-490159915582539.webp",
+  "clue": "bollard:fi",
+  "country": "FI",
+  "author": "tniemine",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=490159915582539",
+  "shows": "Flacher Kopf, schräges schwarzes Feld mit weissem Reflektor"
+ },
+ {
+  "file": "ml-28544717951792760.webp",
+  "clue": "bollard:fi",
+  "country": "FI",
+  "author": "kino",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=28544717951792760",
+  "shows": "Rundes Rohr, oben weiss, darunter das schwarze Feld"
+ },
+ {
+  "file": "ml-2033688093896360.webp",
+  "clue": "bollard:fi",
+  "country": "FI",
+  "author": "pfmlb",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2033688093896360",
+  "shows": "Dünner Pfosten, der Reflektor ist hoch und schmal"
+ },
+ {
+  "file": "ml-1406279983276031.webp",
+  "clue": "bollard:fi",
+  "country": "FI",
+  "author": "m2000",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1406279983276031",
+  "shows": "Dünnes weisses Rohr im hohen Gras, schwarzes Feld mit hellem Reflektor"
+ },
+ {
+  "file": "ml-2811302735711411.webp",
+  "clue": "bollard:hu",
+  "country": "MK",
+  "author": "soepzi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2811302735711411",
+  "shows": "In Nordmazedonien: roter Reflektor mitten im schwarzen Feld"
+ },
+ {
+  "file": "ml-515878378030891.webp",
+  "clue": "bollard:hu",
+  "country": "MK",
+  "author": "soepzi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=515878378030891",
+  "shows": "Roter Reflektor in der Mitte des schrägen schwarzen Felds"
+ },
+ {
+  "file": "ml-901301112196666.webp",
+  "clue": "bollard:hu",
+  "country": "MK",
+  "author": "template",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=901301112196666",
+  "shows": "Langer weisser Kopf, darunter das schräge schwarze Feld mit rotem Reflektor"
+ },
+ {
+  "file": "ml-1454784911896098.webp",
+  "clue": "bollard:hu",
+  "country": "MK",
+  "author": "sashaa",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1454784911896098",
+  "shows": "Die Rückseite: weisser Reflektor im schrägen schwarzen Feld"
+ },
+ {
+  "file": "ml-273618292231740.webp",
+  "clue": "bollard:hu",
+  "country": "BA",
+  "author": "fredm74",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=273618292231740",
+  "shows": "Die Rückseite in Bosnien: weisser Reflektor mitten im schwarzen Feld"
+ },
+ {
+  "file": "ml-371284728216713.webp",
+  "clue": "bollard:hu",
+  "country": "BA",
+  "author": "fredm74",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=371284728216713",
+  "shows": "Weisser Reflektor im schwarzen Feld, der Kopf ist schräg"
+ },
+ {
+  "file": "ml-1054055159647731.webp",
+  "clue": "bollard:kz",
+  "country": "GE",
+  "author": "mapilarria",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1054055159647731",
+  "shows": "In Georgien: schräges schwarzes Feld mit rotem Reflektor"
+ },
+ {
+  "file": "ml-459291553623719.webp",
+  "clue": "bollard:kz",
+  "country": "GE",
+  "author": "mapilarria",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=459291553623719",
+  "shows": "Roter Reflektor im schwarzen Feld, oben weiss"
+ },
+ {
+  "file": "ml-1493363314880750.webp",
+  "clue": "bollard:red-front",
+  "country": "RO",
+  "author": "murmidon",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1493363314880750",
+  "shows": "In Rumänien: flacher Kopf, breiter roter Reflektor, kein schwarzes Band"
+ },
+ {
+  "file": "ml-251220773809363.webp",
+  "clue": "bollard:qa",
+  "country": "QA",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=251220773809363",
+  "shows": "Schlanker weisser Pfosten, der Kopf ist leuchtend rot"
+ },
+ {
+  "file": "ml-2696412260653528.webp",
+  "clue": "bollard:qa",
+  "country": "QA",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2696412260653528",
+  "shows": "Zwei dünne weisse Pfosten mit rotem Kopf auf einer Sperrfläche"
+ },
+ {
+  "file": "ml-1344487142642034.webp",
+  "clue": "bollard:qa",
+  "country": "QA",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1344487142642034",
+  "shows": "Weiss mit rotem Kopf am Rand der Wüste"
+ },
+ {
+  "file": "ml-415636457079141.webp",
+  "clue": "bollard:ph",
+  "country": "PH",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=415636457079141",
+  "shows": "Hoher, eckiger gelber Stein mit dickerem Kopf"
+ },
+ {
+  "file": "ml-1768728970464546.webp",
+  "clue": "bollard:gr",
+  "country": "GR",
+  "author": "nglf",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1768728970464546",
+  "shows": "Rotes Quadrat im schmalen schwarzen Band"
+ },
+ {
+  "file": "ml-1386182582680908.webp",
+  "clue": "bollard:gr",
+  "country": "GR",
+  "author": "George_210",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1386182582680908",
+  "shows": "Fast quadratischer roter Reflektor, oben und unten eine schräge schwarze Kante"
+ },
+ {
+  "file": "ml-1191685345768420.webp",
+  "clue": "bollard:gr",
+  "country": "GR",
+  "author": "George_210",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1191685345768420",
+  "shows": "Kurzes schräges Band mit rotem Quadrat, dahinter eine Leitplanke"
+ },
+ {
+  "file": "ml-1103514821804333.webp",
+  "clue": "bollard:gr",
+  "country": "GR",
+  "author": "George_210",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1103514821804333",
+  "shows": "Zwei Pfosten in einer Kurve, der Reflektor ist rot und kurz"
+ },
+ {
+  "file": "ml-663876734703283.webp",
+  "clue": "bollard:hu",
+  "country": "BA",
+  "author": "fredm74",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=663876734703283",
+  "shows": "In Bosnien: hoher roter Reflektor mitten im schwarzen Feld"
+ },
+ {
+  "file": "ml-1894741391310623.webp",
+  "clue": "bollard:at",
+  "country": "BA",
+  "author": "borovac",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1894741391310623",
+  "shows": "In Bosnien: flache schwarze Kappe, darunter ein schmaler roter Reflektor"
+ },
+ {
+  "file": "ml-1261006648757747.webp",
+  "clue": "bollard:at",
+  "country": "BA",
+  "author": "borovac",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1261006648757747",
+  "shows": "Schwarze Kappe und hoher roter Reflektor am Strassenrand"
+ },
+ {
+  "file": "ml-233559355840217.webp",
+  "clue": "bollard:hu",
+  "country": "BG",
+  "author": "approksimator",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=233559355840217",
+  "shows": "In Bulgarien: langer weisser Kopf, roter Reflektor mitten im schwarzen Feld"
+ },
+ {
+  "file": "ml-577999363939930.webp",
+  "clue": "bollard:hu",
+  "country": "BG",
+  "author": "tavi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=577999363939930",
+  "shows": "Die Rückseite in Bulgarien: weisser Reflektor im schrägen schwarzen Feld"
+ },
+ {
+  "file": "ml-326223869836856.webp",
+  "clue": "bollard:hu",
+  "country": "BG",
+  "author": "approksimator",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=326223869836856",
+  "shows": "Schräges schwarzes Feld mit hohem rotem Reflektor vor trockenem Gras"
+ },
+ {
+  "file": "ml-1040648047420368.webp",
+  "clue": "bollard:kz",
+  "country": "GE",
+  "author": "mapilarria",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1040648047420368",
+  "shows": "Die Rückseite: weisser Reflektor im schrägen schwarzen Feld"
+ },
+ {
+  "file": "ml-1077579791208960.webp",
+  "clue": "bollard:se",
+  "country": "SE",
+  "author": "thewizard",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1077579791208960",
+  "shows": "Schwarzes Feld mit schrägen Kanten und grauem Reflektor"
+ },
+ {
+  "file": "ml-1958941611313621.webp",
+  "clue": "bollard:se",
+  "country": "SE",
+  "author": "thewizard",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1958941611313621",
+  "shows": "Heller Reflektor im schwarzen Feld, der Pfosten steht leicht schief"
+ },
+ {
+  "file": "ml-993928292185072.webp",
+  "clue": "bollard:se",
+  "country": "SE",
+  "author": "NikHen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=993928292185072",
+  "shows": "Schmaler Pfosten, das schwarze Feld ist kurz und hat fast gerade Kanten"
+ },
+ {
+  "file": "ml-1004902007794273.webp",
+  "clue": "bollard:se",
+  "country": "SE",
+  "author": "NikHen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1004902007794273",
+  "shows": "Grauer Reflektor im schwarzen Feld vor einem Holzzaun"
+ },
+ {
+  "file": "ml-1108301364851527.webp",
+  "clue": "bollard:se",
+  "country": "SE",
+  "author": "bruno360",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1108301364851527",
+  "shows": "Schwarzes Feld mit schrägen Kanten, daneben die gestrichelte Randlinie"
+ },
+ {
+  "file": "ml-1849642952304406.webp",
+  "clue": "bollard:se",
+  "country": "SE",
+  "author": "bruno360",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1849642952304406",
+  "shows": "Grauer Reflektor, dahinter Warnschild mit gelbem Grund"
+ },
+ {
+  "file": "ml-125370823606799.webp",
+  "clue": "bollard:no",
+  "country": "NO",
+  "author": "catoandersen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=125370823606799",
+  "shows": "Schmaler Pfosten, der graue Reflektor sitzt fast an der Spitze"
+ },
+ {
+  "file": "ml-477943765040327.webp",
+  "clue": "bollard:no",
+  "country": "NO",
+  "author": "thewizard",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=477943765040327",
+  "shows": "Leicht gebogener Pfosten mit hohem Reflektor ganz oben"
+ },
+ {
+  "file": "ml-664696909371557.webp",
+  "clue": "bollard:be",
+  "country": "BE",
+  "author": "jygpronse",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=664696909371557",
+  "shows": "Schlichter weisser Pfosten mit gelbem Reflektor neben Pflastersteinen"
+ },
+ {
+  "file": "ml-189623877057316.webp",
+  "clue": "bollard:cl-stripe",
+  "country": "CL",
+  "author": "Kaart_Local",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=189623877057316",
+  "shows": "Flacher Pfosten mit schrägen roten und weissen Streifen vor einem Hang"
+ },
+ {
+  "file": "ml-154643080472438.webp",
+  "clue": "bollard:cl-stripe",
+  "country": "CL",
+  "author": "ariellopez",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=154643080472438",
+  "shows": "Schräg gestreifter Pfosten in einer engen Kurve"
+ },
+ {
+  "file": "ml-2408604662622552.webp",
+  "clue": "bollard:cl-stripe",
+  "country": "CL",
+  "author": "Kaart_Local",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2408604662622552",
+  "shows": "Breite rote und weisse Schrägstreifen vor Gebüsch"
+ },
+ {
+  "file": "ml-2042030245969837.webp",
+  "clue": "bollard:cl-stripe",
+  "country": "CL",
+  "author": "Kaart_Local",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2042030245969837",
+  "shows": "Schmaler gestreifter Pfosten am Rand einer Landstrasse"
+ },
+ {
+  "file": "ml-246615221150623.webp",
+  "clue": "bollard:cl-stripe",
+  "country": "CL",
+  "author": "ariellopez",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=246615221150623",
+  "shows": "Rot-weiss gestreifter Pfosten hinter dem Trottoirrand"
+ },
+ {
+  "file": "ml-725075875430615.webp",
+  "clue": "bollard:cl-stripe",
+  "country": "CL",
+  "author": "Kaart_Local",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=725075875430615",
+  "shows": "Rot-weisse Schrägstreifen im Schatten einer Hecke"
+ },
+ {
+  "file": "ml-1003576528335556.webp",
+  "clue": "bollard:cl-stripe",
+  "country": "CL",
+  "author": "ariellopez",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1003576528335556",
+  "shows": "Gestreifter Pfosten am Beginn einer Leitplanke"
+ },
+ {
+  "file": "ml-292786406464581.webp",
+  "clue": "bollard:cl-stripe",
+  "country": "CL",
+  "author": "Kaart_Local",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=292786406464581",
+  "shows": "Schmaler gestreifter Pfosten vor einem Strommast"
+ },
+ {
+  "file": "ml-1418487982350387.webp",
+  "clue": "pole:hu",
+  "country": "HU",
+  "author": "mkpest",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1418487982350387",
+  "shows": "Schmale, hohe Löcher reichen bis knapp über das Gras"
+ },
+ {
+  "file": "ml-1175370073471446.webp",
+  "clue": "pole:hu",
+  "country": "HU",
+  "author": "mkpest2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1175370073471446",
+  "shows": "Heller Lochmast, die schmalen Löcher gehen bis fast zum Boden"
+ },
+ {
+  "file": "ml-1255917058343677.webp",
+  "clue": "pole:hu",
+  "country": "HU",
+  "author": "mkpest",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1255917058343677",
+  "shows": "Viele schmale Löcher übereinander, auch ganz unten"
+ },
+ {
+  "file": "ml-178370304195607.webp",
+  "clue": "pole:hu",
+  "country": "HU",
+  "author": "lapappa",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=178370304195607",
+  "shows": "Lochmast neben einem Zaun, die Löcher sind schmal und hoch"
+ },
+ {
+  "file": "ml-1134772496950792.webp",
+  "clue": "pole:pl",
+  "country": "PL",
+  "author": "andpol_2288",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1134772496950792",
+  "shows": "Oben Löcher, das unterste Stück ist voll und rot-weiss bemalt"
+ },
+ {
+  "file": "ml-1217507586636202.webp",
+  "clue": "pole:pl",
+  "country": "PL",
+  "author": "Kaczor",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1217507586636202",
+  "shows": "Grosse Löcher, sie hören über dem Boden auf"
+ },
+ {
+  "file": "ml-2561251174325876.webp",
+  "clue": "pole:holes",
+  "country": "PL",
+  "author": "Driven2574",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2561251174325876",
+  "shows": "Durch die Löcher sieht man den Himmel"
+ },
+ {
+  "file": "ml-1000300994854863.webp",
+  "clue": "pole:holes",
+  "country": "HU",
+  "author": "grozsa11",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1000300994854863",
+  "shows": "Breiter Betonmast mit grossen, eckigen Löchern"
+ },
+ {
+  "file": "ml-787991137628402.webp",
+  "clue": "pole:pt",
+  "country": "PT",
+  "author": "danielagos12",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=787991137628402",
+  "shows": "Hohe Felder mit kleinen Löchern, hinten steht ein Holzmast"
+ },
+ {
+  "file": "ml-1157294508068462.webp",
+  "clue": "pole:pt",
+  "country": "PT",
+  "author": "sanjorgepinho",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1157294508068462",
+  "shows": "In den hohen Feldern sitzt je ein rundes Loch"
+ },
+ {
+  "file": "ml-1248285228936756.webp",
+  "clue": "pole:pt",
+  "country": "PT",
+  "author": "sanjorgepinho",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1248285228936756",
+  "shows": "Lange Felder, in der Mitte je ein kleines Loch"
+ },
+ {
+  "file": "ml-2048885456034549.webp",
+  "clue": "pole:es",
+  "country": "ES",
+  "author": "seraq",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2048885456034549",
+  "shows": "Dichte, kurze Stufen bis fast zur Spitze"
+ },
+ {
+  "file": "ml-709107041235742.webp",
+  "clue": "pole:ladder-br",
+  "country": "BR",
+  "author": "danielveras",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=709107041235742",
+  "shows": "Der untere Teil sieht aus wie eine Leiter"
+ },
+ {
+  "file": "ml-1765769280540420.webp",
+  "clue": "pole:ladder-br",
+  "country": "BR",
+  "author": "raphaelmirc",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1765769280540420",
+  "shows": "Rechteckiger Mast, unten flache Vertiefungen"
+ },
+ {
+  "file": "ml-1268478077131319.webp",
+  "clue": "pole:ladder-br",
+  "country": "BR",
+  "author": "Kaart_Local",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1268478077131319",
+  "shows": "Zwei rechteckige Masten, unten mit Vertiefungen wie Stufen"
+ },
+ {
+  "file": "ml-602376454785355.webp",
+  "clue": "pole:al",
+  "country": "AL",
+  "author": "atpl_pilot",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=602376454785355",
+  "shows": "Der Querträger liegt auf zwei schrägen Stützen, die unten zusammenlaufen"
+ },
+ {
+  "file": "ml-403972353908469.webp",
+  "clue": "pole:lv",
+  "country": "HR",
+  "author": "hbogner",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=403972353908469",
+  "shows": "In Kroatien: drei Haken, links und rechts im Wechsel"
+ },
+ {
+  "file": "ml-740067040482295.webp",
+  "clue": "pole:harp",
+  "country": "CY",
+  "author": "noa1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=740067040482295",
+  "shows": "Metallrahmen seitlich am Holzmast, die Isolatoren sitzen übereinander"
+ },
+ {
+  "file": "ml-1030048682538989.webp",
+  "clue": "pole:harp",
+  "country": "GR",
+  "author": "George_210",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1030048682538989",
+  "shows": "Seitlicher Metallrahmen mit vier Isolatoren übereinander, hier an einem hellen Mast"
+ },
+ {
+  "file": "ml-464842268139743.webp",
+  "clue": "pole:gb",
+  "country": "GB",
+  "author": "southglos",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=464842268139743",
+  "shows": "Steigeisen links und rechts, von der Spitze gehen viele Telefondrähte weg"
+ },
+ {
+  "file": "ml-3004977686494214.webp",
+  "clue": "pole:gb",
+  "country": "GB",
+  "author": "tonys999",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3004977686494214",
+  "shows": "Dunkler Holzmast mit Steigeisen auf beiden Seiten"
+ },
+ {
+  "file": "ml-1708281966771333.webp",
+  "clue": "pole:gb",
+  "country": "IE",
+  "author": "yannakis",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1708281966771333",
+  "shows": "In Irland: Holzmast mit dünnen Steigeisen links und rechts"
+ },
+ {
+  "file": "ml-1956066101583685.webp",
+  "clue": "pole:gb",
+  "country": "IE",
+  "author": "yannakis",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1956066101583685",
+  "shows": "Steigeisen am Holzmast vor grauem Himmel"
+ },
+ {
+  "file": "ml-1204230847551782.webp",
+  "clue": "pole:lt",
+  "country": "EE",
+  "author": "ESTmapper1001",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1204230847551782",
+  "shows": "Eckiger Betonmast mit zwei schrägen Stützen"
+ },
+ {
+  "file": "ml-1000116950394442.webp",
+  "clue": "pole:lt",
+  "country": "EE",
+  "author": "roadexplorer001",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1000116950394442",
+  "shows": "Eckiger Mast, auf beiden Seiten lehnt eine schräge Stütze"
+ },
+ {
+  "file": "ml-1585355473073189.webp",
+  "clue": "pole:lt",
+  "country": "LT",
+  "author": "DominykasG_Rytu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1585355473073189",
+  "shows": "Schräge Stütze rechts neben dem Mast"
+ },
+ {
+  "file": "ml-4052975055012112.webp",
+  "clue": "pole:lt",
+  "country": "LT",
+  "author": "DariusD_Siaures",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=4052975055012112",
+  "shows": "Eckiger Betonmast, von rechts lehnt ein zweiter dagegen"
+ },
+ {
+  "file": "ml-1197581605256752.webp",
+  "clue": "pole:id",
+  "country": "ID",
+  "author": "maphunter_id",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1197581605256752",
+  "shows": "Dünner Stahlmast mit rotem und weissem Band vor einer rot-weissen Wand"
+ },
+ {
+  "file": "ml-218484939727216.webp",
+  "clue": "pole:us",
+  "country": "US",
+  "author": "brooke04101984",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=218484939727216",
+  "shows": "Graue Transformator-Tonne hoch am Holzmast"
+ },
+ {
+  "file": "ml-931762461992312.webp",
+  "clue": "pole:us",
+  "country": "US",
+  "author": "piligab",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=931762461992312",
+  "shows": "Grosse Tonne aus Metall, darunter viele Kabel"
+ },
+ {
+  "file": "ml-1176799342785588.webp",
+  "clue": "pole:us",
+  "country": "CA",
+  "author": "abcourier",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1176799342785588",
+  "shows": "Transformator-Tonne am dunklen Holzmast"
+ },
+ {
+  "file": "ml-900499311327647.webp",
+  "clue": "pole:us",
+  "country": "CA",
+  "author": "andrewsnow",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=900499311327647",
+  "shows": "Drei Tonnen nebeneinander unter zwei Querträgern"
+ },
+ {
+  "file": "ml-151614096939730.webp",
+  "clue": "pole:us",
+  "country": "CA",
+  "author": "mappymapmap",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=151614096939730",
+  "shows": "Helle Transformator-Tonne hinter kahlen Ästen"
+ },
+ {
+  "file": "ml-1806475113142547.webp",
+  "clue": "pole:lk",
+  "country": "LK",
+  "author": "anuradhabr",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1806475113142547",
+  "shows": "Grosse, hohe Löcher nur in der unteren Hälfte, daneben rote Kurvenpfeile"
+ },
+ {
+  "file": "ml-1765900397183142.webp",
+  "clue": "pole:lk",
+  "country": "LK",
+  "author": "anuradhabr",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1765900397183142",
+  "shows": "Grosse Löcher in der unteren Hälfte, oben ist der Mast voll"
+ },
+ {
+  "file": "ml-3879155229023408.webp",
+  "clue": "pole:be",
+  "country": "BE",
+  "author": "koninklijke",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3879155229023408",
+  "shows": "Viereckiger Mast mit einer langen Reihe kleiner Löcher"
+ },
+ {
+  "file": "ml-1334613757719870.webp",
+  "clue": "pole:cl",
+  "country": "CL",
+  "author": "kaart_4",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1334613757719870",
+  "shows": "Breite, lange Rille im viereckigen Mast"
+ },
+ {
+  "file": "ml-2069639540565224.webp",
+  "clue": "pole:il",
+  "country": "IL",
+  "author": "bct",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2069639540565224",
+  "shows": "Der Fuss ist schwarz-weiss gestreift, daneben die gelbe Randlinie"
+ },
+ {
+  "file": "ml-1013571422505865.webp",
+  "clue": "pole:octagon",
+  "country": "MX",
+  "author": "bicivan",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1013571422505865",
+  "shows": "Zwei Betonmasten mit Kanten vor einer Mauer"
+ },
+ {
+  "file": "ml-188726723121484.webp",
+  "clue": "pole:octagon",
+  "country": "MX",
+  "author": "kaart_4",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=188726723121484",
+  "shows": "Kantiger Betonmast mit eingravierter Schrift"
+ },
+ {
+  "file": "ml-198290558786472.webp",
+  "clue": "pole:octagon",
+  "country": "MX",
+  "author": "kaart_4",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=198290558786472",
+  "shows": "Heller Betonmast mit Kanten und eingravierter Schrift neben einem Baumstamm"
+ },
+ {
+  "file": "ml-194798199131256.webp",
+  "clue": "pole:octagon",
+  "country": "MX",
+  "author": "kaart_1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=194798199131256",
+  "shows": "Achteckiger Betonmast, das Licht zeigt die Kanten"
+ },
+ {
+  "file": "ml-1393718924412377.webp",
+  "clue": "pole:uy",
+  "country": "UY",
+  "author": "viniv",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1393718924412377",
+  "shows": "Drei Isolatoren: einer an der Spitze, zwei auf dem Querträger"
+ },
+ {
+  "file": "ml-652243770534661.webp",
+  "clue": "chevron:white-black",
+  "country": "GR",
+  "author": "George_210",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=652243770534661",
+  "shows": "Weisser Pfeil auf einer quadratischen schwarzen Tafel hinter der Leitplanke"
+ },
+ {
+  "file": "ml-1661258181482965.webp",
+  "clue": "chevron:white-black",
+  "country": "GR",
+  "author": "George_210",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1661258181482965",
+  "shows": "Schwarze Tafel mit weissem Pfeil, dahinter das Meer"
+ },
+ {
+  "file": "ml-1477449753174478.webp",
+  "clue": "chevron:white-black",
+  "country": "IL",
+  "author": "offirl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1477449753174478",
+  "shows": "Schmale Tafel mit weissen Pfeilen auf Schwarz über der Leitplanke"
+ },
+ {
+  "file": "ml-230316282296365.webp",
+  "clue": "chevron:white-black",
+  "country": "GB",
+  "author": "southglos",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=230316282296365",
+  "shows": "Schwarze Tafel mit zwei weissen Pfeilen an einem Kreisel"
+ },
+ {
+  "file": "ml-941309813336712.webp",
+  "clue": "chevron:white-black",
+  "country": "CH",
+  "author": "habi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=941309813336712",
+  "shows": "Quadratische schwarze Tafel mit weissem Pfeil und weissem Rand"
+ },
+ {
+  "file": "ml-335389652872661.webp",
+  "clue": "chevron:white-black",
+  "country": "CH",
+  "author": "flux",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=335389652872661",
+  "shows": "Drei schwarze Tafeln hintereinander, jede mit weissem Pfeil"
+ },
+ {
+  "file": "ml-503881941237106.webp",
+  "clue": "chevron:white-black",
+  "country": "CH",
+  "author": "kibour",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=503881941237106",
+  "shows": "Hohe schwarze Tafel mit weissem Pfeil und schmalem weissem Rand"
+ },
+ {
+  "file": "ml-830522211184812.webp",
+  "clue": "chevron:white-black",
+  "country": "CH",
+  "author": "strassenfeger",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=830522211184812",
+  "shows": "Lange schwarze Tafel mit weissen Pfeilen in einer Kehre"
+ },
+ {
+  "file": "ml-297074572229767.webp",
+  "clue": "chevron:white-black",
+  "country": "ES",
+  "author": "miguel_andrade",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=297074572229767",
+  "shows": "In Spanien am Kreisel: weisse Pfeile auf einer schwarzen Tafel"
+ },
+ {
+  "file": "ml-1230318061635130.webp",
+  "clue": "chevron:black-white",
+  "country": "ME",
+  "author": "jvertlberg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1230318061635130",
+  "shows": "Schwarzer Pfeil auf Weiss, der Rand ist leuchtend gelb"
+ },
+ {
+  "file": "ml-330418408416550.webp",
+  "clue": "chevron:black-white",
+  "country": "ME",
+  "author": "emana",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=330418408416550",
+  "shows": "Schwarzer Pfeil auf einer weissen Tafel"
+ },
+ {
+  "file": "ml-806793468677826.webp",
+  "clue": "chevron:black-white",
+  "country": "RS",
+  "author": "smajser1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=806793468677826",
+  "shows": "Schwarzer Pfeil auf einer quadratischen weissen Tafel"
+ },
+ {
+  "file": "ml-1656440865878219.webp",
+  "clue": "chevron:black-white",
+  "country": "RS",
+  "author": "smajser1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1656440865878219",
+  "shows": "Schwarzer Pfeil auf Weiss mit breitem gelbem Rand"
+ },
+ {
+  "file": "ml-2378708372615896.webp",
+  "clue": "chevron:red-white",
+  "country": "CZ",
+  "author": "fell3",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2378708372615896",
+  "shows": "Roter Pfeil auf einer quadratischen weissen Tafel neben einem Feld"
+ },
+ {
+  "file": "ml-1722010452235034.webp",
+  "clue": "chevron:red-white",
+  "country": "CZ",
+  "author": "ondrejlopatka",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1722010452235034",
+  "shows": "Zwei rote Pfeile auf einer weissen Tafel"
+ },
+ {
+  "file": "ml-269959761480108.webp",
+  "clue": "chevron:red-white",
+  "country": "SK",
+  "author": "chrisbeddow",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=269959761480108",
+  "shows": "Zwei rote Pfeile auf Weiss im hohen Gras"
+ },
+ {
+  "file": "ml-1097766593122561.webp",
+  "clue": "chevron:red-white",
+  "country": "LT",
+  "author": "ZilvinasJ_Vakaru",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1097766593122561",
+  "shows": "Roter Pfeil auf Weiss, auch der Rand ist rot"
+ },
+ {
+  "file": "ml-1318288047122011.webp",
+  "clue": "chevron:red-white",
+  "country": "LT",
+  "author": "ZilvinasJ_Vakaru",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1318288047122011",
+  "shows": "Roter Pfeil mit rotem Rand hinter der Leitplanke"
+ },
+ {
+  "file": "ml-2563033394161625.webp",
+  "clue": "chevron:red-white",
+  "country": "LT",
+  "author": "DominykasG_Rytu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2563033394161625",
+  "shows": "Roter Pfeil auf Weiss, der schmale Rand ist rot"
+ },
+ {
+  "file": "ml-1566774491831472.webp",
+  "clue": "chevron:red-white",
+  "country": "LT",
+  "author": "LaurynasD_Siaures",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1566774491831472",
+  "shows": "Roter Pfeil und roter Rand vor einem Acker"
+ },
+ {
+  "file": "ml-512374519961327.webp",
+  "clue": "chevron:red-white",
+  "country": "BG",
+  "author": "neau",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=512374519961327",
+  "shows": "Roter Pfeil ohne Rand, die Ecken der Tafel sind spitz"
+ },
+ {
+  "file": "ml-1177864698090971.webp",
+  "clue": "chevron:red-white",
+  "country": "BG",
+  "author": "ivanbranco",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1177864698090971",
+  "shows": "Zwei weisse Tafeln mit rotem Pfeil übereinander"
+ },
+ {
+  "file": "ml-1180042609316182.webp",
+  "clue": "chevron:red-white",
+  "country": "BG",
+  "author": "neau",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1180042609316182",
+  "shows": "Blasser roter Pfeil auf einer weissen Tafel ohne Rand"
+ },
+ {
+  "file": "ml-1309500511350082.webp",
+  "clue": "chevron:red-white",
+  "country": "SI",
+  "author": "atze02",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1309500511350082",
+  "shows": "Dunkelroter Pfeil, weisser Rand und runde Ecken"
+ },
+ {
+  "file": "ml-5138455672837003.webp",
+  "clue": "chevron:red-white",
+  "country": "SI",
+  "author": "joostjakob",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=5138455672837003",
+  "shows": "Roter Pfeil auf Weiss am Waldrand"
+ },
+ {
+  "file": "ml-1457834345089593.webp",
+  "clue": "chevron:red-white",
+  "country": "SI",
+  "author": "mik007",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1457834345089593",
+  "shows": "Roter Pfeil mit weissem Rand und runden Ecken"
+ },
+ {
+  "file": "ml-474688277132004.webp",
+  "clue": "chevron:red-white",
+  "country": "SI",
+  "author": "igorzo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=474688277132004",
+  "shows": "Lange weisse Tafel mit mehreren dunkelroten Pfeilen"
+ },
+ {
+  "file": "ml-1334338313902246.webp",
+  "clue": "chevron:red-white",
+  "country": "BE",
+  "author": "koninklijke",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1334338313902246",
+  "shows": "Roter Pfeil am Kreisel, links ein Pfosten mit gelbem Reflektor"
+ },
+ {
+  "file": "ml-474044088366017.webp",
+  "clue": "chevron:red-white",
+  "country": "BE",
+  "author": "joostjakob",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=474044088366017",
+  "shows": "Blassroter Pfeil auf Weiss vor einem Haus"
+ },
+ {
+  "file": "ml-4014455778865945.webp",
+  "clue": "chevron:red-white",
+  "country": "BE",
+  "author": "masterofnoroad",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=4014455778865945",
+  "shows": "Grosse weisse Tafel mit rotem Pfeil"
+ },
+ {
+  "file": "ml-4673587569534608.webp",
+  "clue": "chevron:red-white",
+  "country": "BE",
+  "author": "masterofnoroad",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=4673587569534608",
+  "shows": "Roter Pfeil auf Weiss vor Birken"
+ },
+ {
+  "file": "ml-1173721549985894.webp",
+  "clue": "chevron:red-white",
+  "country": "AR",
+  "author": "Kaart_Local",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1173721549985894",
+  "shows": "Roter Pfeil auf Weiss, er berührt den Rand nicht"
+ },
+ {
+  "file": "ml-937231103510671.webp",
+  "clue": "chevron:red-white",
+  "country": "TR",
+  "author": "fbkoksal",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=937231103510671",
+  "shows": "Lange Tafel mit roten Pfeilen auf Weiss"
+ },
+ {
+  "file": "ml-204138101527884.webp",
+  "clue": "chevron:red-white",
+  "country": "TR",
+  "author": "ferahkoksal",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=204138101527884",
+  "shows": "Weisse Tafel mit breiten roten Pfeilen"
+ },
+ {
+  "file": "ml-2191578667998644.webp",
+  "clue": "chevron:white-red",
+  "country": "EE",
+  "author": "Apirnus",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2191578667998644",
+  "shows": "Lange rote Tafel mit weissen Pfeilen"
+ },
+ {
+  "file": "ml-1606434463237201.webp",
+  "clue": "chevron:red-yellow",
+  "country": "HR",
+  "author": "borovac",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1606434463237201",
+  "shows": "Roter Pfeil auf leuchtend gelber Tafel"
+ },
+ {
+  "file": "ml-598049702892714.webp",
+  "clue": "chevron:red-yellow",
+  "country": "HR",
+  "author": "mik007",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=598049702892714",
+  "shows": "Roter Pfeil auf Gelb vor kahlen Büschen"
+ },
+ {
+  "file": "ml-2166750377178242.webp",
+  "clue": "chevron:red-yellow",
+  "country": "HR",
+  "author": "borovac",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2166750377178242",
+  "shows": "Roter Pfeil auf einer gelben Tafel am Feldrand"
+ },
+ {
+  "file": "ml-231469486484175.webp",
+  "clue": "chevron:red-yellow",
+  "country": "HR",
+  "author": "vgorica360",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=231469486484175",
+  "shows": "Dunkelroter Pfeil auf leuchtendem Gelb"
+ },
+ {
+  "file": "ml-773794158893131.webp",
+  "clue": "chevron:red-yellow",
+  "country": "HR",
+  "author": "Sarmafanboy",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=773794158893131",
+  "shows": "Roter Pfeil auf Gelb neben einem Feldweg"
+ },
+ {
+  "file": "ml-4011213782503986.webp",
+  "clue": "chevron:white-blue",
+  "country": "ES",
+  "author": "toniserra",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=4011213782503986",
+  "shows": "Zwei blaue Tafeln mit weissen Pfeilen übereinander"
+ },
+ {
+  "file": "ml-673159505318319.webp",
+  "clue": "chevron:white-blue",
+  "country": "ES",
+  "author": "Albergarri788",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=673159505318319",
+  "shows": "Blaue Tafel mit weissen Pfeilen hinter der Leitplanke"
+ },
+ {
+  "file": "ml-164890848813192.webp",
+  "clue": "chevron:white-blue",
+  "country": "ES",
+  "author": "bernardvoyageur",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=164890848813192",
+  "shows": "Dunkelblaue Tafel mit breiten weissen Pfeilen"
+ },
+ {
+  "file": "ml-733330056085759.webp",
+  "clue": "chevron:yellow-black",
+  "country": "IE",
+  "author": "toho",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=733330056085759",
+  "shows": "Schwarze Tafeln mit gelben Pfeilen an einer Landstrasse"
+ },
+ {
+  "file": "ml-802144457095626.webp",
+  "clue": "chevron:yellow-black",
+  "country": "IE",
+  "author": "debigc",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=802144457095626",
+  "shows": "Breite gelbe Pfeile auf Schwarz an einem Kreisel"
+ },
+ {
+  "file": "ml-1597902777317681.webp",
+  "clue": "chevron:black-yellow",
+  "country": "CL",
+  "author": "Kaart_Local",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1597902777317681",
+  "shows": "Zwei schwarze Pfeile auf einer gelben Tafel"
+ },
+ {
+  "file": "ml-3688490824627769.webp",
+  "clue": "chevron:black-yellow",
+  "country": "CL",
+  "author": "Kaart_Local",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3688490824627769",
+  "shows": "Schwarzer Pfeil auf Gelb hinter der Leitplanke"
+ },
+ {
+  "file": "ml-962179372080463.webp",
+  "clue": "chevron:black-yellow",
+  "country": "CL",
+  "author": "andresduhour",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=962179372080463",
+  "shows": "Hohe gelbe Tafel mit schwarzem Pfeil"
+ },
+ {
+  "file": "ml-575386727597469.webp",
+  "clue": "chevron:black-yellow",
+  "country": "CL",
+  "author": "ariellopez",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=575386727597469",
+  "shows": "Schwarzer Pfeil auf Gelb über einer Betonmauer"
+ },
+ {
+  "file": "ml-1352126405469318.webp",
+  "clue": "chevron:black-yellow",
+  "country": "UY",
+  "author": "viniv",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1352126405469318",
+  "shows": "Gelbe Tafel mit schwarzem Pfeil im hohen Gras"
+ },
+ {
+  "file": "ml-1955179928752781.webp",
+  "clue": "chevron:black-yellow",
+  "country": "UY",
+  "author": "viniv",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1955179928752781",
+  "shows": "Schwarzer Pfeil auf Gelb, der Pfosten ist ein weisses Kantholz"
+ },
+ {
+  "file": "ml-1472948090572184.webp",
+  "clue": "chevron:black-yellow",
+  "country": "UY",
+  "author": "andrcondon",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1472948090572184",
+  "shows": "Gelbe Tafel mit schwarzem Pfeil auf weissem Holzpfosten"
+ },
+ {
+  "file": "ml-1132301904246825.webp",
+  "clue": "chevron:black-yellow",
+  "country": "UY",
+  "author": "viniv",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1132301904246825",
+  "shows": "Schwarzer Pfeil auf Gelb, weisser eckiger Pfosten"
+ },
+ {
+  "file": "ml-536564591038966.webp",
+  "clue": "chevron:black-yellow",
+  "country": "NZ",
+  "author": "ralley",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=536564591038966",
+  "shows": "Gelbe Tafel mit schwarzem Pfeil und schwarzem Rand"
+ },
+ {
+  "file": "ml-249592110278944.webp",
+  "clue": "chevron:black-yellow",
+  "country": "NZ",
+  "author": "ralley",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=249592110278944",
+  "shows": "Schwarzer Pfeil auf Gelb mit schmalem schwarzem Rand"
+ },
+ {
+  "file": "ml-2570206576613955.webp",
+  "clue": "chevron:black-yellow",
+  "country": "NZ",
+  "author": "nigelramsay",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2570206576613955",
+  "shows": "Gelbe Tafel mit schwarzem Pfeil, weisser dünner Pfosten"
+ },
+ {
+  "file": "ml-1074801243009279.webp",
+  "clue": "chevron:yellow-blue",
+  "country": "SE",
+  "author": "msamme",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1074801243009279",
+  "shows": "Gelber Pfeil auf Blau in einem Metallbügel"
+ },
+ {
+  "file": "ml-153411003860804.webp",
+  "clue": "chevron:red-white",
+  "country": "PH",
+  "author": "kaart_1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=153411003860804",
+  "shows": "Hohe weisse Tafel mit rotem Pfeil, der Pfeil berührt den Rand nicht"
+ },
+ {
+  "file": "ml-534900344807457.webp",
+  "clue": "chevron:red-white",
+  "country": "PH",
+  "author": "kaart_1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=534900344807457",
+  "shows": "Roter Pfeil auf Weiss vor Bananenblättern"
+ },
+ {
+  "file": "ml-623125183067538.webp",
+  "clue": "chevron:red-white",
+  "country": "PH",
+  "author": "Kaart_Local",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=623125183067538",
+  "shows": "Weisse Tafel mit rotem Pfeil, runde Ecken"
+ },
+ {
+  "file": "ml-744684713377493.webp",
+  "clue": "chevron:red-white",
+  "country": "PH",
+  "author": "kaart_1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=744684713377493",
+  "shows": "Roter Pfeil auf einer hohen weissen Tafel"
+ },
+ {
+  "file": "ml-1766810914090519.webp",
+  "clue": "chevron:red-white",
+  "country": "RO",
+  "author": "grozsa11",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1766810914090519",
+  "shows": "Roter Pfeil auf Weiss mit breitem gelbem Rand"
+ },
+ {
+  "file": "ml-1025586547164569.webp",
+  "clue": "chevron:red-white",
+  "country": "RO",
+  "author": "doriel",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1025586547164569",
+  "shows": "Der Rand ist leuchtend gelb, innen ein roter Pfeil auf Weiss"
+ },
+ {
+  "file": "ml-313793363840927.webp",
+  "clue": "chevron:yellow-black",
+  "country": "NO",
+  "author": "oyvind",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=313793363840927",
+  "shows": "Gelber Pfeil auf einer quadratischen schwarzen Tafel"
+ },
+ {
+  "file": "ml-387583032837841.webp",
+  "clue": "chevron:yellow-black",
+  "country": "NO",
+  "author": "oyvind",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=387583032837841",
+  "shows": "Schwarze Tafel mit breitem gelbem Pfeil vor Bäumen"
+ },
+ {
+  "file": "ml-598525383196259.webp",
+  "clue": "chevron:yellow-black",
+  "country": "KH",
+  "author": "ThailandCambodia",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=598525383196259",
+  "shows": "Hohe schwarze Tafel mit gelbem Pfeil, hinten ein Strommast"
+ },
+ {
+  "file": "ml-1078575800349368.webp",
+  "clue": "chevron:yellow-black",
+  "country": "LU",
+  "author": "RaphaelPasLoin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1078575800349368",
+  "shows": "Gelber Pfeil auf Schwarz mit weissem Rand"
+ },
+ {
+  "file": "ml-1379532352585150.webp",
+  "clue": "chevron:yellow-black",
+  "country": "LU",
+  "author": "sergcatalan",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1379532352585150",
+  "shows": "Schwarze Tafel mit gelbem Pfeil und weissem Rand vor einer Wiese"
+ },
+ {
+  "file": "ml-135686612492012.webp",
+  "clue": "chevron:yellow-black",
+  "country": "LU",
+  "author": "sergcatalan",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=135686612492012",
+  "shows": "Gelber Pfeil auf ausgebleichtem Schwarz"
+ },
+ {
+  "file": "ml-2082489065856554.webp",
+  "clue": "chevron:yellow-black",
+  "country": "PT",
+  "author": "danielagos12",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2082489065856554",
+  "shows": "Schwarze Tafel mit gelbem Pfeil vor einer weissen Mauer"
+ },
+ {
+  "file": "ml-714661338296695.webp",
+  "clue": "chevron:yellow-black",
+  "country": "PT",
+  "author": "jolive75",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=714661338296695",
+  "shows": "Gelber Pfeil auf Schwarz vor einer Felswand"
+ },
+ {
+  "file": "ml-367575139524438.webp",
+  "clue": "chevron:yellow-black",
+  "country": "PT",
+  "author": "marcoafpinto",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=367575139524438",
+  "shows": "Schwarze Tafel mit breitem gelbem Pfeil"
+ },
+ {
+  "file": "ml-178999360829018.webp",
+  "clue": "chevron:yellow-black",
+  "country": "PT",
+  "author": "filohipo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=178999360829018",
+  "shows": "Lange schwarze Tafel mit gelben Pfeilen an einem Kreisel"
+ },
+ {
+  "file": "ml-1313339482708920.webp",
+  "clue": "chevron:yellow-black",
+  "country": "BR",
+  "author": "quionzo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1313339482708920",
+  "shows": "In Brasilien: gelber Pfeil auf einer schwarzen Tafel"
+ },
+ {
+  "file": "ml-2229893361293507.webp",
+  "clue": "chevron:black-yellow",
+  "country": "BR",
+  "author": "klaime",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2229893361293507",
+  "shows": "In Brasilien: schwarzer Pfeil auf einer gelben Tafel"
+ },
+ {
+  "file": "ml-835447225858704.webp",
+  "clue": "chevron:black-yellow",
+  "country": "BR",
+  "author": "klaime",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=835447225858704",
+  "shows": "Gelbe Tafel mit schwarzem Pfeil auf weissem Pfosten"
+ },
+ {
+  "file": "ml-648817374017122.webp",
+  "clue": "chevron:black-yellow",
+  "country": "BR",
+  "author": "Logan_McGovern",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=648817374017122",
+  "shows": "Schwarzer Pfeil auf Gelb neben einer Leitplanke"
+ },
+ {
+  "file": "ml-1179001220287822.webp",
+  "clue": "sign:post-rw",
+  "country": "VN",
+  "author": "hn_right_1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1179001220287822",
+  "shows": "Kilometertafel auf einem rot-weiss gestreiften Rohr"
+ },
+ {
+  "file": "ml-1503688501062952.webp",
+  "clue": "sign:post-rw",
+  "country": "VN",
+  "author": "DriveWithHoang",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1503688501062952",
+  "shows": "Zwei Schilder, beide auf rot-weiss gestreiften Pfosten"
+ },
+ {
+  "file": "ml-1445686973138210.webp",
+  "clue": "sign:post-rw",
+  "country": "VN",
+  "author": "DriveWithHoang",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1445686973138210",
+  "shows": "Pfeiltafel auf rot-weissem Pfosten, links ein Poller mit rotem Kopf"
+ },
+ {
+  "file": "ml-1684942489138859.webp",
+  "clue": "sign:post-rw",
+  "country": "VN",
+  "author": "JeushsUUZhenw",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1684942489138859",
+  "shows": "Rot-weisser Pfosten neben einem Kanal und Reisfeldern"
+ },
+ {
+  "file": "ml-1744769046160381.webp",
+  "clue": "sign:post-rw",
+  "country": "VN",
+  "author": "hn_right_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1744769046160381",
+  "shows": "Gelbes Warndreieck auf rot-weiss gestreiftem Pfosten"
+ },
+ {
+  "file": "ml-1693390762254627.webp",
+  "clue": "sign:post-rw",
+  "country": "VN",
+  "author": "sg_front_1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1693390762254627",
+  "shows": "Gestreifter Pfosten, rechts ein Poller mit rotem Kopf"
+ },
+ {
+  "file": "ml-1289291172113223.webp",
+  "clue": "sign:post-rw",
+  "country": "VN",
+  "author": "DriveWithHoang",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1289291172113223",
+  "shows": "Rückseite eines Schilds, der Pfosten ist rot-weiss gestreift"
+ },
+ {
+  "file": "ml-517444902941519.webp",
+  "clue": "sign:post-foot",
+  "country": "TH",
+  "author": "jrcarlsen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=517444902941519",
+  "shows": "Weisser Pfosten mit schwarzem Fuss unter einer gelben Raute"
+ },
+ {
+  "file": "ml-2484990438334934.webp",
+  "clue": "sign:post-foot",
+  "country": "TH",
+  "author": "jrcarlsen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2484990438334934",
+  "shows": "Zwei weisse Pfosten mit schwarzem Fuss, links ein Pfeilschild"
+ },
+ {
+  "file": "ml-106075658551758.webp",
+  "clue": "sign:post-foot",
+  "country": "TH",
+  "author": "jrcarlsen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=106075658551758",
+  "shows": "Weisser Pfosten, ganz unten schwarz"
+ },
+ {
+  "file": "ml-856700778296883.webp",
+  "clue": "road-line:yellow-edge",
+  "country": "BW",
+  "author": "lenah",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=856700778296883",
+  "shows": "Gelbe Linie am linken Rand, in der Mitte weiss, man fährt links"
+ },
+ {
+  "file": "ml-1702140699969435.webp",
+  "clue": "road-line:yellow-edge",
+  "country": "LS",
+  "author": "tshedy",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1702140699969435",
+  "shows": "Gelbe Randlinie links, in der Mitte eine durchgezogene weisse Linie"
+ },
+ {
+  "file": "ml-279170157229675.webp",
+  "clue": "road-line:za-triple",
+  "country": "LS",
+  "author": "nuts2001",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=279170157229675",
+  "shows": "In der Mitte mehrere weisse Linien eng nebeneinander"
+ },
+ {
+  "file": "ml-2910723882496989.webp",
+  "clue": "road-line:yellow-edge",
+  "country": "ZA",
+  "author": "lenah",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2910723882496989",
+  "shows": "Gelbe Linie am linken Rand, weisse Striche in der Mitte"
+ },
+ {
+  "file": "ml-2397858157615616.webp",
+  "clue": "road-line:yellow-edge",
+  "country": "ZA",
+  "author": "leighgr",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2397858157615616",
+  "shows": "Kräftig gelbe Linie am linken Strassenrand"
+ },
+ {
+  "file": "ml-4333764466643409.webp",
+  "clue": "road-line:yellow-edge",
+  "country": "IL",
+  "author": "kobykarin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=4333764466643409",
+  "shows": "Gelbe Linie am rechten Rand, die Striche zwischen den Spuren sind weiss"
+ },
+ {
+  "file": "ml-390516009387413.webp",
+  "clue": "road-line:yellow-edge",
+  "country": "IL",
+  "author": "yrtimid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=390516009387413",
+  "shows": "Gelbe Linie am rechten Rand, links davon eine weisse Linie"
+ },
+ {
+  "file": "ml-308199450814525.webp",
+  "clue": "road-line:yellow-edge",
+  "country": "OM",
+  "author": "geomapper69",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=308199450814525",
+  "shows": "Gelbe Linien auf beiden Seiten, weisse Striche dazwischen"
+ },
+ {
+  "file": "ml-410419707089297.webp",
+  "clue": "road-line:yellow-edge",
+  "country": "OM",
+  "author": "geomapper69",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=410419707089297",
+  "shows": "Gelbe Randlinie, weisse Striche und karge Berge"
+ },
+ {
+  "file": "ml-2977761539208460.webp",
+  "clue": "road-line:yellow-edge",
+  "country": "PS",
+  "author": "yrtimid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2977761539208460",
+  "shows": "Schmale Strasse mit gelben Linien an beiden Rändern"
+ },
+ {
+  "file": "ml-155102733980719.webp",
+  "clue": "road-line:yellow-edge",
+  "country": "PS",
+  "author": "mapfool",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=155102733980719",
+  "shows": "Gelbe Linie am äusseren Rand der Kurve, in der Mitte weiss"
+ },
+ {
+  "file": "ml-971803837871537.webp",
+  "clue": "road-line:rw",
+  "country": "RW",
+  "author": "Manolo23",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=971803837871537",
+  "shows": "Gelbe Mittellinie und weisse Ränder, man fährt rechts"
+ },
+ {
+  "file": "ml-4161607107452281.webp",
+  "clue": "road-line:double-yellow",
+  "country": "BR",
+  "author": "HOUER",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=4161607107452281",
+  "shows": "Zwei gelbe Linien in der Mitte, rechts eine weisse Randlinie"
+ },
+ {
+  "file": "ml-277111747442082.webp",
+  "clue": "road-line:double-yellow",
+  "country": "CA",
+  "author": "davidmetcalfe",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=277111747442082",
+  "shows": "Zwei durchgezogene gelbe Linien in der Mitte, am Rand weiss"
+ },
+ {
+  "file": "ml-214658196800390.webp",
+  "clue": "road-line:no-yellow",
+  "country": "NO",
+  "author": "peterleth",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=214658196800390",
+  "shows": "Gelbe Striche in der Mitte einer verschneiten Strasse"
+ },
+ {
+  "file": "ml-1544924193088766.webp",
+  "clue": "road-line:no-yellow",
+  "country": "NO",
+  "author": "thewizard",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1544924193088766",
+  "shows": "Gelbe Striche in der Mitte, am Rand eine weisse Linie"
+ },
+ {
+  "file": "ml-1292495245554322.webp",
+  "clue": "road-line:no-yellow",
+  "country": "NO",
+  "author": "kino",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1292495245554322",
+  "shows": "Gelbe Mittelstriche, am rechten Rand kurze weisse Striche"
+ },
+ {
+  "file": "ml-2227937371294349.webp",
+  "clue": "road-line:double-yellow-edge",
+  "country": "HK",
+  "author": "kingkingHK",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2227937371294349",
+  "shows": "Zwei gelbe Linien am linken Rand, dazu Linksverkehr und Hochhäuser"
+ },
+ {
+  "file": "ml-2474529606287372.webp",
+  "clue": "road-line:double-yellow-edge",
+  "country": "SG",
+  "author": "Aidan_Yanjie",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2474529606287372",
+  "shows": "Zwei gelbe Linien am linken Rand unter einer Hochstrasse"
+ },
+ {
+  "file": "ml-1944845459598930.webp",
+  "clue": "road-line:ie-yellow",
+  "country": "IE",
+  "author": "yannakis",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1944845459598930",
+  "shows": "Gelbe Striche an beiden Rändern, in der Mitte eine weisse Linie"
+ },
+ {
+  "file": "ml-717222634587831.webp",
+  "clue": "road-line:latam-yellow",
+  "country": "PY",
+  "author": "jjorrge",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=717222634587831",
+  "shows": "Zwei gelbe Linien in der Mitte, weisse Ränder und rote Erde"
+ },
+ {
+  "file": "ml-1105816837552062.webp",
+  "clue": "road-line:latam-yellow",
+  "country": "PY",
+  "author": "ancho85",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1105816837552062",
+  "shows": "Gelbe Linien in der Mitte, weisse Randlinien"
+ },
+ {
+  "file": "ml-396776709365968.webp",
+  "clue": "road-line:latam-yellow",
+  "country": "PY",
+  "author": "jjorrge",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=396776709365968",
+  "shows": "Gelbe Mitte, weisse Ränder, flaches grünes Land"
+ },
+ {
+  "file": "ml-950870982150447.webp",
+  "clue": "road-line:latam-yellow",
+  "country": "CR",
+  "author": "lvl5",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=950870982150447",
+  "shows": "Gelbe Mitte mit Strichen und einer durchgezogenen Linie, rechts weisser Rand"
+ },
+ {
+  "file": "ml-801006837282001.webp",
+  "clue": "road-line:latam-yellow",
+  "country": "GT",
+  "author": "jaas",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=801006837282001",
+  "shows": "Zwei gelbe Linien in der Mitte, weisse Randlinien"
+ },
+ {
+  "file": "ml-780689779249682.webp",
+  "clue": "road-line:latam-yellow",
+  "country": "DO",
+  "author": "kaartcam",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=780689779249682",
+  "shows": "Zwei gelbe Linien in der Mitte, rechts eine weisse Randlinie"
+ },
+ {
+  "file": "ml-1068251899604484.webp",
+  "clue": "road-line:ch-yellow",
+  "country": "CH",
+  "author": "SIGINAT0R",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1068251899604484",
+  "shows": "Gelber Fussgängerstreifen, die übrigen Linien sind weiss"
+ },
+ {
+  "file": "ml-167499011899281.webp",
+  "clue": "road-line:ke-yellow",
+  "country": "UG",
+  "author": "shamillah",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=167499011899281",
+  "shows": "Gelbe Mittellinie, weisse Ränder und rote Erde, man fährt links"
+ },
+ {
+  "file": "ml-1137286993458377.webp",
+  "clue": "road-line:ke-yellow",
+  "country": "UG",
+  "author": "hills95",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1137286993458377",
+  "shows": "Gelbe Linie in der Mitte, weisse Randlinien"
+ },
+ {
+  "file": "ml-754841101884476.webp",
+  "clue": "road-line:ke-yellow",
+  "country": "UG",
+  "author": "jfrek",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=754841101884476",
+  "shows": "Gelbe Mittellinie auf einer geraden Strasse im Grünen"
+ },
+ {
+  "file": "ml-518600327586414.webp",
+  "clue": "road-line:af-white",
+  "country": "GH",
+  "author": "Boanerge",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=518600327586414",
+  "shows": "Weisse Striche in der Mitte, auch sonst keine gelbe Linie"
+ },
+ {
+  "file": "ml-262262338820965.webp",
+  "clue": "road-line:af-white",
+  "country": "GH",
+  "author": "mawutor",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=262262338820965",
+  "shows": "Weisse Striche in der Mitte, rote Erde am Rand"
+ },
+ {
+  "file": "ml-132086505540994.webp",
+  "clue": "road-line:asia-white",
+  "country": "LK",
+  "author": "suthakaran",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=132086505540994",
+  "shows": "Weisse Striche in der Mitte, weisse Ränder, Linksverkehr"
+ },
+ {
+  "file": "ml-222890609282335.webp",
+  "clue": "road-line:asia-white",
+  "country": "LK",
+  "author": "paulinus",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=222890609282335",
+  "shows": "Weisse Mittellinie, dazu Linksverkehr"
+ },
+ {
+  "file": "ml-1147473351449128.webp",
+  "clue": "road-line:asia-white",
+  "country": "MY",
+  "author": "zh9567",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1147473351449128",
+  "shows": "Alle Linien sind weiss, auf beiden Seiten bewaldete Hänge"
+ },
+ {
+  "file": "ml-802560890668718.webp",
+  "clue": "road-line:asia-white",
+  "country": "IN",
+  "author": "wadhwarohit",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=802560890668718",
+  "shows": "Weisse Striche und weisse Randlinie, daneben gelb-schwarze Randsteine"
+ },
+ {
+  "file": "ml-1461938422335596.webp",
+  "clue": "road-line:asia-yellow",
+  "country": "KH",
+  "author": "ThailandCambodia",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1461938422335596",
+  "shows": "Gelbe Striche in der Mitte, weisse Ränder"
+ },
+ {
+  "file": "ml-1371596738060546.webp",
+  "clue": "road-line:asia-yellow",
+  "country": "KH",
+  "author": "ThailandCambodia",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1371596738060546",
+  "shows": "Gelbe Mittelstriche, weisse Ränder und trockenes Land"
+ },
+ {
+  "file": "ml-820050511929162.webp",
+  "clue": "road-line:asia-yellow",
+  "country": "TH",
+  "author": "jimwatana",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=820050511929162",
+  "shows": "Gelbe Striche in der Mitte, weisse Randlinie links"
+ },
+ {
+  "file": "ml-555642115571226.webp",
+  "clue": "road-line:asia-yellow",
+  "country": "KR",
+  "author": "alimamo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=555642115571226",
+  "shows": "Durchgezogene gelbe Mitte, rechts eine weisse Randlinie"
+ },
+ {
+  "file": "ml-1031523352371041.webp",
+  "clue": "road-line:asia-yellow",
+  "country": "KR",
+  "author": "motov",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1031523352371041",
+  "shows": "Gelbe Doppellinie und gelb schraffierte Fläche in der Mitte"
+ },
+ {
+  "file": "ml-762166571350494.webp",
+  "clue": "road-line:jp-yellow",
+  "country": "JP",
+  "author": "mzaki",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=762166571350494",
+  "shows": "Durchgezogene orange-gelbe Linie in der Mitte"
+ },
+ {
+  "file": "ml-1483536247301208.webp",
+  "clue": "road-line:vn-bare",
+  "country": "VN",
+  "author": "sg_front_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1483536247301208",
+  "shows": "Gelbe Striche in der Mitte, am Rand keine Linie"
+ },
+ {
+  "file": "ml-1469795500374433.webp",
+  "clue": "road-line:vn-bare",
+  "country": "VN",
+  "author": "russmcd",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1469795500374433",
+  "shows": "Gelbe Mittelstriche, der Rand ist fast ohne Markierung"
+ },
+ {
+  "file": "ml-698053407954415.webp",
+  "clue": "road-line:fr-wide",
+  "country": "FR",
+  "author": "si3p0",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=698053407954415",
+  "shows": "Lange weisse Striche am rechten Rand, schmale Strasse zwischen Reben"
+ },
+ {
+  "file": "ml-736783660329563.webp",
+  "clue": "road-line:kerb-bw",
+  "country": "IN",
+  "author": "maiti21",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=736783660329563",
+  "shows": "Schwarz-weiss bemalte Randsteine auf beiden Seiten"
+ },
+ {
+  "file": "ml-5594789580562000.webp",
+  "clue": "road-line:latam-yellow",
+  "country": "CO",
+  "author": "humano",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=5594789580562000",
+  "shows": "Zwei gelbe Linien in der Mitte, rechts eine weisse Randlinie"
+ },
+ {
+  "file": "ml-1042360573008806.webp",
+  "clue": "road-line:latam-yellow",
+  "country": "CO",
+  "author": "angoca",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1042360573008806",
+  "shows": "Gelbe Striche in der Mitte, rechts eine weisse Randlinie"
+ },
+ {
+  "file": "ml-177253484291644.webp",
+  "clue": "road-line:latam-yellow",
+  "country": "CO",
+  "author": "leoguti",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=177253484291644",
+  "shows": "Eine durchgezogene gelbe Linie in der Mitte"
+ },
+ {
+  "file": "ml-200328709476506.webp",
+  "clue": "road-line:latam-yellow",
+  "country": "EC",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=200328709476506",
+  "shows": "Zwei gelbe Linien in der Mitte, dahinter eine Bananenplantage"
+ },
+ {
+  "file": "ml-470018230886252.webp",
+  "clue": "road-line:latam-yellow",
+  "country": "CR",
+  "author": "allanesqui",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=470018230886252",
+  "shows": "Gelbe Doppellinie in der Mitte einer breiten Strasse"
+ },
+ {
+  "file": "ml-1124031491443281.webp",
+  "clue": "road-line:latam-yellow",
+  "country": "CR",
+  "author": "lvl5",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1124031491443281",
+  "shows": "Gelbe Linien in der Mitte, rechts eine weisse Randlinie"
+ },
+ {
+  "file": "ml-156548310276570.webp",
+  "clue": "road-line:latam-yellow",
+  "country": "PA",
+  "author": "uriel13",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=156548310276570",
+  "shows": "Zwei gelbe Linien trennen die Fahrtrichtungen auf einer Brücke"
+ },
+ {
+  "file": "ml-164810348810173.webp",
+  "clue": "road-line:latam-yellow",
+  "country": "DO",
+  "author": "kaartcam",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=164810348810173",
+  "shows": "Zwei gelbe Linien in der Mitte, weisse Ränder, dichtes Grün"
+ },
+ {
+  "file": "ml-515733553203463.webp",
+  "clue": "road-line:vn-bare",
+  "country": "VN",
+  "author": "l1ndemann",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=515733553203463",
+  "shows": "Gelbe Striche in der Mitte, am Rand fehlt jede Linie"
+ },
+ {
+  "file": "ml-222187235973952.webp",
+  "clue": "road-line:ch-yellow",
+  "country": "CH",
+  "author": "sp8962de",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=222187235973952",
+  "shows": "Gelbe Fussgängerstreifen vor einem Kreisel"
+ },
+ {
+  "file": "ml-1128742737623839.webp",
+  "clue": "road-line:ch-yellow",
+  "country": "CH",
+  "author": "beat",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1128742737623839",
+  "shows": "Gelber Fussgängerstreifen und gelbe Striche am Rand"
+ },
+ {
+  "file": "ml-138380568205870.webp",
+  "clue": "road-line:ch-yellow",
+  "country": "CH",
+  "author": "boeboe",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=138380568205870",
+  "shows": "Gelber Fussgängerstreifen, rechts eine gelbe Linie, die Mitte ist weiss"
+ },
+ {
+  "file": "ml-244694344075281.webp",
+  "clue": "road-line:asia-yellow",
+  "country": "KR",
+  "author": "alimamo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=244694344075281",
+  "shows": "Gelbe Linie in der Mitte, rechts eine weisse Randlinie"
+ },
+ {
+  "file": "ml-513341376334926.webp",
+  "clue": "road-line:ke-yellow",
+  "country": "UG",
+  "author": "musawo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=513341376334926",
+  "shows": "Gelbe Mitte und weisse Ränder, links fährt ein Motorrad"
+ },
+ {
+  "file": "ml-319278659756087.webp",
+  "clue": "road-line:ke-yellow",
+  "country": "UG",
+  "author": "shamillah",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=319278659756087",
+  "shows": "Zwei gelbe Linien in der Mitte, weisse Ränder"
+ },
+ {
+  "file": "ml-209738590960786.webp",
+  "clue": "road-line:rw",
+  "country": "RW",
+  "author": "shamillah",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=209738590960786",
+  "shows": "Gelbe Mitte, weisser Rand und Rechtsverkehr"
+ },
+ {
+  "file": "ml-1429847512579171.webp",
+  "clue": "road-line:rw",
+  "country": "RW",
+  "author": "rebekah24",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1429847512579171",
+  "shows": "Gelbe Mittellinie, weisse Ränder und roter Fels"
+ },
+ {
+  "file": "ml-378138516719611.webp",
+  "clue": "road-line:yellow-edge",
+  "country": "LS",
+  "author": "tshedy",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=378138516719611",
+  "shows": "Gelbe Randlinie links, in der Mitte weisse Linien"
+ },
+ {
+  "file": "ml-259017289242039.webp",
+  "clue": "road-line:yellow-edge",
+  "country": "LS",
+  "author": "sam_barlow",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=259017289242039",
+  "shows": "Gelbe Linie am linken Rand, weisse Striche in der Mitte"
+ },
+ {
+  "file": "ml-120734183379613.webp",
+  "clue": "road-line:yellow-edge",
+  "country": "LS",
+  "author": "motsopam",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=120734183379613",
+  "shows": "Gelbe Randlinie, in der Mitte zwei weisse Linien"
+ },
+ {
+  "file": "ml-1803173073360882.webp",
+  "clue": "road-line:ie-yellow",
+  "country": "IE",
+  "author": "yannakis",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1803173073360882",
+  "shows": "Gelbe Striche am linken Rand, weisse Mitte und Linksverkehr"
+ },
+ {
+  "file": "ml-355533880959132.webp",
+  "clue": "road-line:yellow-edge",
+  "country": "JO",
+  "author": "omarnewdrive",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=355533880959132",
+  "shows": "Gelbe Linie am rechten Rand, dahinter karge Hügel"
+ },
+ {
+  "file": "ml-1259495559298539.webp",
+  "clue": "road-line:zebra-yw",
+  "country": "RU",
+  "author": "emptychild",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1259495559298539",
+  "shows": "Fussgängerstreifen mit weissen und gelben Balken"
+ },
+ {
+  "file": "ml-429780958360024.webp",
+  "clue": "road-line:no-yellow",
+  "country": "NO",
+  "author": "catoandersen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=429780958360024",
+  "shows": "Gelbe Striche in der Mitte, am Rand keine Linie"
+ },
+ {
+  "file": "ml-209233907499563.webp",
+  "clue": "road-line:no-yellow",
+  "country": "NO",
+  "author": "kobykarin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=209233907499563",
+  "shows": "Gelbe Linien in der Mitte, rechts eine weisse Randlinie"
+ },
+ {
+  "file": "ml-974595970033199.webp",
+  "clue": "warning-sign:white",
+  "country": "DE",
+  "author": "schwartauch",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=974595970033199",
+  "shows": "Weisses Dreieck mit rotem Rand: Kurve"
+ },
+ {
+  "file": "ml-830461867560992.webp",
+  "clue": "warning-sign:white",
+  "country": "DE",
+  "author": "derzornigemarkus",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=830461867560992",
+  "shows": "Weisses Dreieck mit rotem Rand: Schleudergefahr"
+ },
+ {
+  "file": "ml-2931995737058060.webp",
+  "clue": "warning-sign:white",
+  "country": "DE",
+  "author": "mighty_eighty",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2931995737058060",
+  "shows": "Weisses Dreieck mit rotem Rand: Wildwechsel"
+ },
+ {
+  "file": "ml-219598742947538.webp",
+  "clue": "warning-sign:white",
+  "country": "FR",
+  "author": "skwaloo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=219598742947538",
+  "shows": "Weisses Dreieck mit rotem Rand: Kreuzung mit Vortritt"
+ },
+ {
+  "file": "ml-838606373403366.webp",
+  "clue": "warning-sign:white",
+  "country": "FR",
+  "author": "fgouget",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=838606373403366",
+  "shows": "Weisses Dreieck mit rotem Rand: Kreisel"
+ },
+ {
+  "file": "ml-502680914104083.webp",
+  "clue": "warning-sign:white",
+  "country": "IT",
+  "author": "damjang",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=502680914104083",
+  "shows": "Weisses Dreieck mit rotem Rand: Einmündung von links"
+ },
+ {
+  "file": "ml-1754358488557828.webp",
+  "clue": "warning-sign:white",
+  "country": "IT",
+  "author": "wegavision",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1754358488557828",
+  "shows": "Weisses Dreieck mit rotem Rand: unebene Strasse"
+ },
+ {
+  "file": "ml-538008120520645.webp",
+  "clue": "warning-sign:white",
+  "country": "IT",
+  "author": "ondamarina",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=538008120520645",
+  "shows": "Weisses Dreieck mit rotem Rand: Kinder"
+ },
+ {
+  "file": "ml-920319402994804.webp",
+  "clue": "warning-sign:white",
+  "country": "ES",
+  "author": "seraq",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=920319402994804",
+  "shows": "Weisses Dreieck mit rotem Rand: Schwelle"
+ },
+ {
+  "file": "ml-1089577308200429.webp",
+  "clue": "warning-sign:white",
+  "country": "ES",
+  "author": "titel",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1089577308200429",
+  "shows": "Weisses Dreieck mit rotem Rand: Kurven"
+ },
+ {
+  "file": "ml-342897984342846.webp",
+  "clue": "warning-sign:white",
+  "country": "ES",
+  "author": "albhertz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=342897984342846",
+  "shows": "Weisses Dreieck mit rotem Rand: Kreuzung"
+ },
+ {
+  "file": "ml-1321185750166275.webp",
+  "clue": "warning-sign:white",
+  "country": "GB",
+  "author": "mappo2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1321185750166275",
+  "shows": "Weisses Dreieck mit rotem Rand: Einmündung, darunter Tempo 50"
+ },
+ {
+  "file": "ml-932023134261391.webp",
+  "clue": "warning-sign:white",
+  "country": "GB",
+  "author": "jackdpage",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=932023134261391",
+  "shows": "Weisses Dreieck mit rotem Rand, darunter die Entfernung in Yards"
+ },
+ {
+  "file": "ml-3925982940790908.webp",
+  "clue": "warning-sign:white",
+  "country": "CH",
+  "author": "beat",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3925982940790908",
+  "shows": "Weisses Dreieck mit rotem Rand: Kurven auf 5 km"
+ },
+ {
+  "file": "ml-374506787276960.webp",
+  "clue": "warning-sign:white",
+  "country": "CH",
+  "author": "beat",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=374506787276960",
+  "shows": "Weisses Dreieck mit rotem Rand: Frösche"
+ },
+ {
+  "file": "ml-251311603443973.webp",
+  "clue": "warning-sign:white",
+  "country": "ZA",
+  "author": "lenah",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=251311603443973",
+  "shows": "Weisses Dreieck mit rotem Rand, dahinter lila blühende Bäume"
+ },
+ {
+  "file": "ml-1206681253099673.webp",
+  "clue": "warning-sign:white",
+  "country": "ZA",
+  "author": "ralebipi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1206681253099673",
+  "shows": "Weisses Dreieck mit rotem Rand: Kreuzung"
+ },
+ {
+  "file": "ml-552019100865868.webp",
+  "clue": "warning-sign:yellow",
+  "country": "VN",
+  "author": "hn_right_1",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=552019100865868",
+  "shows": "Gelbes Dreieck mit rotem Rand: Kinder"
+ },
+ {
+  "file": "ml-1805290763613379.webp",
+  "clue": "warning-sign:yellow",
+  "country": "VN",
+  "author": "DriveWithHoang",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1805290763613379",
+  "shows": "Gelbes Dreieck mit rotem Rand: Kurven"
+ },
+ {
+  "file": "ml-1221797429715977.webp",
+  "clue": "warning-sign:yellow",
+  "country": "VN",
+  "author": "hn_right_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1221797429715977",
+  "shows": "Gelbes Dreieck mit rotem Rand auf rot-weissem Pfosten"
+ },
+ {
+  "file": "ml-389354006992850.webp",
+  "clue": "warning-sign:yellow",
+  "country": "NG",
+  "author": "ASGOF",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=389354006992850",
+  "shows": "Gelbes Dreieck mit rotem Rand: Kurve"
+ },
+ {
+  "file": "ml-259353113789360.webp",
+  "clue": "warning-sign:yellow",
+  "country": "NG",
+  "author": "ASGOF",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=259353113789360",
+  "shows": "Gelbes Dreieck mit rotem Rand: starkes Gefälle"
+ },
+ {
+  "file": "ml-146094097495335.webp",
+  "clue": "scene:ps",
+  "country": "PS",
+  "author": "woodybz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=146094097495335",
+  "shows": "Häuser aus hellem Kalkstein, Läden am Strassenrand"
+ },
+ {
+  "file": "ml-306840947614705.webp",
+  "clue": "scene:ps",
+  "country": "PS",
+  "author": "woodybz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=306840947614705",
+  "shows": "Helle Neubauten und staubiger Strassenrand in einer Stadt"
+ },
+ {
+  "file": "ml-915587149283475.webp",
+  "clue": "road-line:yellow-edge",
+  "country": "PS",
+  "author": "woodybz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=915587149283475",
+  "shows": "Gelbe Randlinie rechts, zwei weisse Linien in der Mitte"
+ },
+ {
+  "file": "ml-1098316302487968.webp",
+  "clue": "road-line:double-yellow",
+  "country": "BR",
+  "author": "brunoslowen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1098316302487968",
+  "shows": "Zwei gelbe Linien in der Mitte, weisse Ränder, rote Erde auf dem Feld"
+ },
+ {
+  "file": "ml-881705517860919.webp",
+  "clue": "sign:post-bw",
+  "country": "IN",
+  "author": "nileshjagtap",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=881705517860919",
+  "shows": "Warndreieck auf schwarz-weissem Pfosten"
+ },
+ {
+  "file": "ml-1176543071313162.webp",
+  "clue": "sign:post-bw",
+  "country": "IN",
+  "author": "mapworm88",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1176543071313162",
+  "shows": "Warndreieck auf schwarz-weiss gestreiftem Pfosten"
+ },
+ {
+  "file": "ml-1346514442866842.webp",
+  "clue": "sign:post-bw",
+  "country": "PE",
+  "author": "kaart5",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1346514442866842",
+  "shows": "Schwarz-weisser Pfosten, auf dem Schild steht «Pare» statt «Stop»"
+ },
+ {
+  "file": "ml-1076112464795312.webp",
+  "clue": "sign:post-blue",
+  "country": "FI",
+  "author": "kino",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1076112464795312",
+  "shows": "Zwei Pfosten mit blauen und weissen Ringen auf einer Verkehrsinsel"
+ },
+ {
+  "file": "ml-1363722044353868.webp",
+  "clue": "sign:post-blue",
+  "country": "FI",
+  "author": "m2000",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1363722044353868",
+  "shows": "Blau-weisser Pfosten, das Schild von hinten"
+ },
+ {
+  "file": "ml-203624412582805.webp",
+  "clue": "sign:post-blue",
+  "country": "FI",
+  "author": "m2000",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=203624412582805",
+  "shows": "Blauer Pfeil auf einem blau-weissen Pfosten"
+ },
+ {
+  "file": "ml-1390764285567639.webp",
+  "clue": "sign:post-blue",
+  "country": "SE",
+  "author": "bruno360",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1390764285567639",
+  "shows": "Blauer Pfeil auf einem Pfosten mit blauen und weissen Ringen"
+ },
+ {
+  "file": "ml-123045146894983.webp",
+  "clue": "sign:post-blue",
+  "country": "SE",
+  "author": "jopparn",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=123045146894983",
+  "shows": "Blauer Pfeil, der Pfosten ist blau-weiss gestreift"
+ },
+ {
+  "file": "ml-1732784824193752.webp",
+  "clue": "sign:post-blue",
+  "country": "SE",
+  "author": "salgo601",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1732784824193752",
+  "shows": "Blau-weiss gestreifter Pfosten vor einer Hecke"
+ },
+ {
+  "file": "ml-200223635067239.webp",
+  "clue": "pole:il",
+  "country": "PS",
+  "author": "woodybz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=200223635067239",
+  "shows": "Strassenlampe, der Fuss ist schwarz-weiss gestreift"
+ },
+ {
+  "file": "ml-1448149795996384.webp",
+  "clue": "sign:post-blue",
+  "country": "EE",
+  "author": "ESTmapper1001",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1448149795996384",
+  "shows": "Breite Hülse mit blauen und weissen Ringen unter dem Pfeil"
+ },
+ {
+  "file": "ml-1735258010443561.webp",
+  "clue": "sign:post-blue",
+  "country": "EE",
+  "author": "roadexplorer002",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1735258010443561",
+  "shows": "Blau-weisse Hülse am Pfosten auf einer Verkehrsinsel"
+ },
+ {
+  "file": "ml-477234438275243.webp",
+  "clue": "sign:post-be",
+  "country": "BE",
+  "author": "jygpronse",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=477234438275243",
+  "shows": "Oranger Pfosten unter einem Schild für Tempo 30"
+ },
+ {
+  "file": "ml-861564658852006.webp",
+  "clue": "sign:post-be",
+  "country": "BE",
+  "author": "jygpronse",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=861564658852006",
+  "shows": "Oranger Pfosten unter einem Parkschild"
+ },
+ {
+  "file": "ml-820284327695155.webp",
+  "clue": "sign:post-ph",
+  "country": "PH",
+  "author": "Kaart---LEFT",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=820284327695155",
+  "shows": "Kräftig orange gestrichener Pfosten"
+ },
+ {
+  "file": "ml-796942328896620.webp",
+  "clue": "taxi:pa",
+  "country": "PA",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=796942328896620",
+  "shows": "Gelbes Taxi, das Schachbrettband läuft unter den Fenstern durch"
+ },
+ {
+  "file": "ml-1294804588576973.webp",
+  "clue": "taxi:pa",
+  "country": "PA",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1294804588576973",
+  "shows": "Gelbes Taxi von der Seite mit Schachbrettband"
+ },
+ {
+  "file": "ml-759673412292046.webp",
+  "clue": "taxi:pa",
+  "country": "PA",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=759673412292046",
+  "shows": "Gelbes Taxi mit Schachbrettband, schräg von vorne"
+ },
+ {
+  "file": "ml-1341274377267800.webp",
+  "clue": "taxi:pa",
+  "country": "PA",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1341274377267800",
+  "shows": "Kleines gelbes Taxi mit Schachbrettband"
+ },
+ {
+  "file": "ml-1466816574191364.webp",
+  "clue": "taxi:pa",
+  "country": "PA",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1466816574191364",
+  "shows": "Gelbes Taxi von hinten, das Band beginnt hinter der Tür"
+ },
+ {
+  "file": "ml-181162701499389.webp",
+  "clue": "taxi:yellow",
+  "country": "EC",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=181162701499389",
+  "shows": "Ganz gelbes Taxi mit Schild auf dem Dach"
+ },
+ {
+  "file": "ml-1663549424110319.webp",
+  "clue": "taxi:yellow",
+  "country": "EC",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1663549424110319",
+  "shows": "Ganz gelbes Taxi von der Seite, kein Streifen"
+ },
+ {
+  "file": "ml-1232275320631605.webp",
+  "clue": "taxi:yellow",
+  "country": "CO",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1232275320631605",
+  "shows": "Kleines, ganz gelbes Taxi"
+ },
+ {
+  "file": "ml-1357879087995869.webp",
+  "clue": "taxi:yellow",
+  "country": "CO",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1357879087995869",
+  "shows": "Kleines gelbes Taxi auf staubiger Strasse"
+ },
+ {
+  "file": "ml-1362895460848814.webp",
+  "clue": "taxi:yellow",
+  "country": "CO",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1362895460848814",
+  "shows": "Gelbes Taxi, hinten steht «Servicio público»"
+ },
+ {
+  "file": "ml-4409347255742549.webp",
+  "clue": "taxi:yellow",
+  "country": "TN",
+  "author": "ghassen98",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=4409347255742549",
+  "shows": "Gelbes Taxi von hinten"
+ },
+ {
+  "file": "ml-547562776359629.webp",
+  "clue": "taxi:yellow",
+  "country": "TN",
+  "author": "selimachour",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=547562776359629",
+  "shows": "Kleines gelbes Taxi von hinten"
+ },
+ {
+  "file": "ml-2250677715305319.webp",
+  "clue": "taxi:yellow",
+  "country": "TR",
+  "author": "Guria",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2250677715305319",
+  "shows": "Gelbes Taxi, das Logo des Taxistands steht auf der Tür"
+ },
+ {
+  "file": "ml-2833901253525783.webp",
+  "clue": "taxi:sn",
+  "country": "SN",
+  "author": "ibou1003",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2833901253525783",
+  "shows": "Gelbes Taxi mit schwarzen Kotflügeln"
+ },
+ {
+  "file": "ml-284016441230093.webp",
+  "clue": "taxi:yellow",
+  "country": "TR",
+  "author": "BeronTheColossus",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=284016441230093",
+  "shows": "Gelbes Taxi im Stadtverkehr, von der Seite"
+ },
+ {
+  "file": "ml-976559305491805.webp",
+  "clue": "chevron:black-yellow",
+  "country": "KZ",
+  "author": "Asylbek",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=976559305491805",
+  "shows": "Schwarzer Pfeil auf gelber Tafel"
+ },
+ {
+  "file": "ml-303227296007167.webp",
+  "clue": "chevron:black-yellow",
+  "country": "IN",
+  "author": "miguel_andrade",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=303227296007167",
+  "shows": "Schwarzer Pfeil auf Gelb, dahinter viele Stromleitungen"
+ },
+ {
+  "file": "ml-273105197794735.webp",
+  "clue": "chevron:black-yellow",
+  "country": "MY",
+  "author": "riblit",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=273105197794735",
+  "shows": "Breite gelbe Tafel mit mehreren schwarzen Pfeilen"
+ },
+ {
+  "file": "ml-2159531467521774.webp",
+  "clue": "chevron:black-yellow",
+  "country": "MY",
+  "author": "kaart_4",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2159531467521774",
+  "shows": "Schwarzer Pfeil auf Gelb vor dichtem Grün"
+ },
+ {
+  "file": "ml-1104158233439033.webp",
+  "clue": "chevron:black-yellow",
+  "country": "SG",
+  "author": "ashishgrab",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1104158233439033",
+  "shows": "Schwarzer Pfeil auf gelber Tafel vor Bäumen"
+ },
+ {
+  "file": "ml-466256581144701.webp",
+  "clue": "chevron:black-yellow",
+  "country": "SG",
+  "author": "ashishgrab",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=466256581144701",
+  "shows": "Schwarzer Pfeil auf gelber Tafel"
+ },
+ {
+  "file": "ml-467063007686698.webp",
+  "clue": "chevron:black-yellow",
+  "country": "KR",
+  "author": "alimamo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=467063007686698",
+  "shows": "Schwarzer Pfeil auf kräftig gelber Tafel"
+ },
+ {
+  "file": "ml-994302317774425.webp",
+  "clue": "chevron:black-yellow",
+  "country": "KR",
+  "author": "alimamo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=994302317774425",
+  "shows": "Schwarzer Pfeil auf gelber Tafel"
+ },
+ {
+  "file": "ml-401658604762078.webp",
+  "clue": "chevron:black-yellow",
+  "country": "TH",
+  "author": "jrcarlsen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=401658604762078",
+  "shows": "Schwarzer Pfeil auf Gelb, der Pfosten ist weiss"
+ },
+ {
+  "file": "ml-2082042776270828.webp",
+  "clue": "chevron:black-yellow",
+  "country": "TH",
+  "author": "ThailandCambodia",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2082042776270828",
+  "shows": "Schwarzer Pfeil auf Gelb an einer breiten Strasse"
+ },
+ {
+  "file": "ml-2071382009860321.webp",
+  "clue": "chevron:black-yellow",
+  "country": "CR",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2071382009860321",
+  "shows": "Schwarzer Pfeil auf Gelb vor tropischem Grün"
+ },
+ {
+  "file": "ml-1177081379954818.webp",
+  "clue": "chevron:black-yellow",
+  "country": "CR",
+  "author": "kaart5",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1177081379954818",
+  "shows": "Schwarzer Pfeil auf gelber Tafel"
+ },
+ {
+  "file": "ml-868477074473552.webp",
+  "clue": "chevron:black-yellow",
+  "country": "GT",
+  "author": "Kaart_Local",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=868477074473552",
+  "shows": "Schwarzer Pfeil auf leuchtend gelber Tafel"
+ },
+ {
+  "file": "ml-789039221816186.webp",
+  "clue": "chevron:black-yellow",
+  "country": "GT",
+  "author": "jaas",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=789039221816186",
+  "shows": "Schwarzer Pfeil auf gelber Tafel"
+ },
+ {
+  "file": "ml-486196996161640.webp",
+  "clue": "chevron:black-yellow",
+  "country": "MX",
+  "author": "mdelatorre",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=486196996161640",
+  "shows": "Schwarzer Pfeil auf Gelb vor einer Felswand"
+ },
+ {
+  "file": "ml-3894967817207687.webp",
+  "clue": "chevron:black-yellow",
+  "country": "MX",
+  "author": "cenacom",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3894967817207687",
+  "shows": "Schwarzer Pfeil auf gelber Tafel"
+ },
+ {
+  "file": "ml-1375084363331669.webp",
+  "clue": "chevron:black-yellow",
+  "country": "EC",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1375084363331669",
+  "shows": "Schwarzer Pfeil auf gelber Tafel, dahinter Berge"
+ },
+ {
+  "file": "ml-592487452820483.webp",
+  "clue": "chevron:black-yellow",
+  "country": "EC",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=592487452820483",
+  "shows": "Schwarzer Pfeil auf Gelb vor einem Zaun"
+ },
+ {
+  "file": "ml-331911705403718.webp",
+  "clue": "chevron:black-yellow",
+  "country": "CO",
+  "author": "kaart5",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=331911705403718",
+  "shows": "Schwarzer Pfeil auf Gelb, weisser Pfosten"
+ },
+ {
+  "file": "ml-1214940283098499.webp",
+  "clue": "chevron:black-yellow",
+  "country": "CO",
+  "author": "angoca",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1214940283098499",
+  "shows": "Schwarzer Pfeil auf gelber Tafel"
+ },
+ {
+  "file": "ml-1276878353673391.webp",
+  "clue": "chevron:black-yellow",
+  "country": "US",
+  "author": "dgrinbergs",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1276878353673391",
+  "shows": "Schwarzer Pfeil auf gelber Tafel zwischen Bäumen"
+ },
+ {
+  "file": "ml-2334721059991837.webp",
+  "clue": "chevron:black-yellow",
+  "country": "US",
+  "author": "cjdavis",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2334721059991837",
+  "shows": "Schwarzer Pfeil auf gelber Tafel vor Fels"
+ },
+ {
+  "file": "ml-298518178441099.webp",
+  "clue": "chevron:black-yellow",
+  "country": "CA",
+  "author": "andrewpmk",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=298518178441099",
+  "shows": "Schwarzer Pfeil auf gelber Tafel"
+ },
+ {
+  "file": "ml-262624832517221.webp",
+  "clue": "chevron:white-blue",
+  "country": "QA",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=262624832517221",
+  "shows": "Blaue Tafel mit weissen Pfeilen, dahinter sandfarbene Häuser"
+ },
+ {
+  "file": "ml-394631265752279.webp",
+  "clue": "chevron:white-blue",
+  "country": "QA",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=394631265752279",
+  "shows": "Lange blaue Tafel mit weissen Pfeilen in sandiger Umgebung"
+ },
+ {
+  "file": "ml-3497455490542398.webp",
+  "clue": "chevron:white-blue",
+  "country": "QA",
+  "author": "Doha2022",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3497455490542398",
+  "shows": "Lange blaue Tafel mit weissen Pfeilen"
+ },
+ {
+  "file": "ml-1164453704771310.webp",
+  "clue": "chevron:white-blue",
+  "country": "TN",
+  "author": "yammoun",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1164453704771310",
+  "shows": "Einzelner weisser Pfeil auf blauer Tafel"
+ },
+ {
+  "file": "ml-598742138307069.webp",
+  "clue": "chevron:white-blue",
+  "country": "TN",
+  "author": "sabrineyengui54",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=598742138307069",
+  "shows": "Zwei blaue Tafeln mit je einem weissen Pfeil"
+ },
+ {
+  "file": "ml-1415481905465324.webp",
+  "clue": "chevron:red-white",
+  "country": "DK",
+  "author": "vicval",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1415481905465324",
+  "shows": "Rote Pfeile auf Weiss, rundherum ein Rahmen aus Rohr"
+ },
+ {
+  "file": "ml-2460517024081336.webp",
+  "clue": "chevron:red-white",
+  "country": "DE",
+  "author": "ma_rt_in",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2460517024081336",
+  "shows": "Lange Tafel mit roten Pfeilen auf Weiss"
+ },
+ {
+  "file": "ml-1061571324632895.webp",
+  "clue": "taxi:yellow",
+  "country": "CO",
+  "author": "kaart_2",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1061571324632895",
+  "shows": "Kleines gelbes Taxi, schräg von vorne"
+ },
+ {
+  "file": "ml-1925413957622789.webp",
+  "clue": "bollard:kr",
+  "country": "KR",
+  "author": "alimamo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1925413957622789",
+  "shows": "Schräges schwarzes Feld mit grossem rundem Reflektor, links ein Kurvenpfeil"
+ },
+ {
+  "file": "ml-3573017722973861.webp",
+  "clue": "taxi:yellow",
+  "country": "TN",
+  "author": "mahachikh",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=3573017722973861",
+  "shows": "Gelbes Taxi von hinten, auf dem Dach ein weisses Schild"
  }
 ]
