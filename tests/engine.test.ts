@@ -40,8 +40,11 @@ describe("Falschantworten", () => {
   });
   it("schliesst Länder aus, deren Merkmal in der Kategorie unbekannt ist", () => {
     const known = categoryIndex(clues);
-    expect(known.get("bollard")!.has("MC")).toBe(false);
-    expect(isSafeDistractor(clue("bollard:is"), "MC", known)).toBe(false);
+    expect(known.get("bollard")!.has("PK")).toBe(false);
+    expect(isSafeDistractor(clue("bollard:is"), "PK", known)).toBe(false);
+    // Nachgeschlagen (content/known.ts): Jordanien hat keine solchen Poller, bei feinen Linien wissen wir es für Tschechien nicht.
+    expect(isSafeDistractor(clue("bollard:is"), "JO", known)).toBe(true);
+    expect(isSafeDistractor(clue("road-line:dk-squares"), "CZ", known)).toBe(false);
     expect(isSafeDistractor(clue("bollard:is"), "PL", known)).toBe(true);
     expect(isSafeDistractor(clue("bollard:it"), "AT", known)).toBe(false);
   });

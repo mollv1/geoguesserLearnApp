@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CLUES, COUNTRIES, DATA } from "../src/data";
-import { buildCase, LEAST_OPTIONS, planPro, PRO_CHOICES, PRO_ROUND, proPoints, stillPossible } from "../src/engine/pro";
+import { buildCase, isUnsure, LEAST_OPTIONS, planPro, PRO_CHOICES, PRO_ROUND, proPoints, stillPossible } from "../src/engine/pro";
 import { appliesTo, categoryIndex, isSafeDistractor } from "../src/engine/questions";
 
 const seeded = (s: number) => () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296);
@@ -10,7 +10,7 @@ const clue = (id: string) => CLUES.find((c) => c.id === id)!;
 
 describe("Profi-Runde", () => {
   it("hat am Ende jedes Falls genau eine Lösung und schliesst nie ein Land aus, auf das das Merkmal zutrifft", () => {
-    const random = seeded(5), all = inArea();
+    const known = categoryIndex(DATA.clues), random = seeded(5), all = inArea();
     for (const code of all) for (const level of [0, 1, 2, 3, 4] as const) {
       const item = buildCase(code, all, level, DATA, random);
       if (!item) continue;
@@ -23,6 +23,7 @@ describe("Profi-Runde", () => {
         expect(c.out.length).toBeGreaterThan(0);
         expect(c.out.filter((x) => appliesTo(clue(c.id), x)), `${code} ${c.id}`).toEqual([]);
       }
+      for (const c of item.clues) expect(item.options.filter((x) => isUnsure(clue(c.id), x, known)), `${code} ${c.id} unsicher`).toEqual([]);
       expect(stillPossible(item, 0).length).toBe(item.options.length);
       expect(stillPossible(item, item.clues.length)).toEqual([code]);
     }
