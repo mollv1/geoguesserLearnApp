@@ -1,6 +1,6 @@
 [
  {
-  "file": "r-832e1cd1f0.webp",
+  "file": "r-832e1cd1f0.avif",
   "clue": "region:AR:landscape:northwest",
   "region": "AR-Y",
   "author": "ejegg",
@@ -10,7 +10,7 @@
   "shows": "Bunt gestreifte, kahle Berge hinter Feldern"
  },
  {
-  "file": "r-d01de92d58.webp",
+  "file": "r-d01de92d58.avif",
   "clue": "region:AR:landscape:northwest",
   "region": "AR-Y",
   "author": "ejegg",
@@ -20,7 +20,7 @@
   "shows": "Farbige Felsschichten, davor Kakteen"
  },
  {
-  "file": "r-31cca6fabb.webp",
+  "file": "r-31cca6fabb.avif",
   "clue": "region:AR:landscape:northwest",
   "region": "AR-Y",
   "author": "brivadeneiraa",
@@ -30,7 +30,7 @@
   "shows": "Haus aus rohen Ziegeln an einer staubigen Strasse vor kahlen Bergen"
  },
  {
-  "file": "r-85513e1b2a.webp",
+  "file": "r-85513e1b2a.avif",
   "clue": "region:AR:landscape:northwest",
   "region": "AR-Y",
   "author": "brivadeneiraa",
@@ -40,7 +40,7 @@
   "shows": "Rötlicher, kahler Berghang neben einer Schotterstrasse"
  },
  {
-  "file": "r-6b7270d5db.webp",
+  "file": "r-6b7270d5db.avif",
   "clue": "region:AR:landscape:patagonia",
   "region": "AR-U",
   "author": "dinorbertus",
@@ -50,7 +50,7 @@
   "shows": "Niedrige Büsche auf kargem Boden, kein Baum"
  },
  {
-  "file": "r-ec5b5e171b.webp",
+  "file": "r-ec5b5e171b.avif",
   "clue": "region:AU:landscape:nullarbor",
   "region": "AU-WA",
   "author": "bob3bob3",
@@ -60,7 +60,7 @@
   "shows": "Schnurgerade Strasse durch flaches Land mit niedrigen Büschen"
  },
  {
-  "file": "r-bdd83e3663.webp",
+  "file": "r-bdd83e3663.avif",
   "clue": "region:AU:landscape:cane",
   "region": "AU-QLD",
   "author": "jthnz",
@@ -70,7 +70,7 @@
   "shows": "Zuckerrohrfeld links der Strasse"
  },
  {
-  "file": "r-59927040fb.webp",
+  "file": "r-59927040fb.avif",
   "clue": "region:AU:landscape:cane",
   "region": "AU-QLD",
   "author": "jthnz",
@@ -80,7 +80,7 @@
   "shows": "Zuckerrohr auf beiden Seiten der Strasse"
  },
  {
-  "file": "r-fc19130872.webp",
+  "file": "r-fc19130872.avif",
   "clue": "region:BR:landscape:babassu",
   "region": "BR-MA",
   "author": "MuitoAlemdasFronteiras",
@@ -90,7 +90,7 @@
   "shows": "Palmen mit langen, aufrechten Wedeln über dem Buschland"
  },
  {
-  "file": "r-d2f07de21f.webp",
+  "file": "r-d2f07de21f.avif",
   "clue": "region:BR:landscape:babassu",
   "region": "BR-MA",
   "author": "MuitoAlemdasFronteiras",
@@ -100,7 +100,7 @@
   "shows": "Einzelne Palmen und dichter Palmwald am Strassenrand"
  },
  {
-  "file": "r-fc17c7556d.webp",
+  "file": "r-fc17c7556d.avif",
   "clue": "region:BR:landscape:pampa",
   "region": "BR-RS",
   "author": "santamariense",
@@ -120,7 +120,7 @@
   "shows": "Weites, offenes Grasland an der Strasse"
  },
  {
-  "file": "r-a256950b08.webp",
+  "file": "r-a256950b08.avif",
   "clue": "region:BR:landscape:soy",
   "region": "BR-MT",
   "author": "klaime",
@@ -130,7 +130,7 @@
   "shows": "Flaches grünes Feld bis zum Horizont, rote Erde"
  },
  {
-  "file": "r-2a827fa5ce.webp",
+  "file": "r-2a827fa5ce.avif",
   "clue": "region:BR:landscape:soy",
   "region": "BR-MT",
   "author": "klaime",
@@ -140,7 +140,7 @@
   "shows": "Erdstrasse zwischen riesigen Feldern"
  },
  {
-  "file": "r-447be5214b.webp",
+  "file": "r-447be5214b.avif",
   "clue": "region:CA:landscape:canola",
   "region": "CA-SK",
   "author": "peter0",
@@ -160,7 +160,7 @@
   "shows": "Flaches Grasland ohne Bäume, gerade Strasse"
  },
  {
-  "file": "r-bf2ef8c341.webp",
+  "file": "r-bf2ef8c341.avif",
   "clue": "region:CA:landscape:prairie",
   "region": "CA-SK",
   "author": "christopherius",
@@ -170,7 +170,7 @@
   "shows": "Ganz flache Felder bis zum Horizont"
  },
  {
-  "file": "r-679709cc35.webp",
+  "file": "r-679709cc35.avif",
   "clue": "region:DE:landscape:eastfields",
   "region": "DE-BB",
   "author": "masterofnoroad",
@@ -180,7 +180,7 @@
   "shows": "Baumallee zwischen weiten Feldern"
  },
  {
-  "file": "r-07d85c188f.webp",
+  "file": "r-07d85c188f.avif",
   "clue": "region:DE:landscape:eastfields",
   "region": "DE-BB",
   "author": "rausk",
@@ -190,7 +190,7 @@
   "shows": "Allee an der Landstrasse, daneben ein grosses Feld"
  },
  {
-  "file": "r-d8b22b3357.webp",
+  "file": "r-d8b22b3357.avif",
   "clue": "region:DE:landscape:eastfields",
   "region": "DE-ST",
   "author": "tobiaso",
@@ -200,7 +200,7 @@
   "shows": "Baumreihen an der Strasse, daneben flache Felder"
  },
  {
-  "file": "r-7f19b5dede.webp",
+  "file": "r-7f19b5dede.avif",
   "clue": "region:ES:landscape:north",
   "region": "ES-Baskenland",
   "author": "mikelo",
@@ -210,7 +210,7 @@
   "shows": "Steile grüne Wiese, dahinter Berge"
  },
  {
-  "file": "r-f37ef60a80.webp",
+  "file": "r-f37ef60a80.avif",
   "clue": "region:ES:landscape:north",
   "region": "ES-Cantabria",
   "author": "javitum",
@@ -220,7 +220,7 @@
   "shows": "Grüne, bewaldete Hügel an der Autobahn"
  },
  {
-  "file": "r-67713db7d5.webp",
+  "file": "r-67713db7d5.avif",
   "clue": "region:IN:landscape:coconut-coast",
   "region": "IN-KL",
   "author": "V15",
@@ -230,7 +230,7 @@
   "shows": "Dichte Kokospalmen an der Küstenstrasse"
  },
  {
-  "file": "r-cfa62beeaa.webp",
+  "file": "r-cfa62beeaa.avif",
   "clue": "region:IN:landscape:coconut-coast",
   "region": "IN-KL",
   "author": "V15",
@@ -240,7 +240,7 @@
   "shows": "Kokospalmen am Strassenrand"
  },
  {
-  "file": "r-82e2cb94f6.webp",
+  "file": "r-82e2cb94f6.avif",
   "clue": "region:IN:landscape:coconut-coast",
   "region": "IN-KL",
   "author": "Gannu03",
@@ -250,7 +250,7 @@
   "shows": "Kokospalmen auf beiden Seiten der Strasse"
  },
  {
-  "file": "r-d618d6f98c.webp",
+  "file": "r-d618d6f98c.avif",
   "clue": "region:IN:object:auto-green",
   "region": "IN-DL",
   "author": "robot8a",
@@ -260,7 +260,7 @@
   "shows": "Rikscha mit grünem Aufbau und gelbem Dach"
  },
  {
-  "file": "r-904694cb09.webp",
+  "file": "r-904694cb09.avif",
   "clue": "region:IT:landscape:tuscany",
   "region": "IT-Toskana",
   "author": "adirricor",
@@ -270,7 +270,7 @@
   "shows": "Zypressengruppe auf einem sanften Hügel"
  },
  {
-  "file": "r-05a36a5d63.webp",
+  "file": "r-05a36a5d63.avif",
   "clue": "region:IT:landscape:tuscany",
   "region": "IT-Toskana",
   "author": "adirricor",
@@ -280,7 +280,7 @@
   "shows": "Kahle Hügel mit Kiesweg und einzelnen Zypressen"
  },
  {
-  "file": "r-251dec8fa5.webp",
+  "file": "r-251dec8fa5.avif",
   "clue": "region:JP:object:rail-yamaguchi",
   "region": "JP-35",
   "author": "yasunari",
@@ -290,7 +290,7 @@
   "shows": "Gelbe Leitplanke links und rechts"
  },
  {
-  "file": "r-8a7c2b2ff9.webp",
+  "file": "r-8a7c2b2ff9.avif",
   "clue": "region:JP:object:rail-yamaguchi",
   "region": "JP-35",
   "author": "yasunari",
@@ -300,7 +300,7 @@
   "shows": "Gelbe Leitplanke auf der rechten Seite"
  },
  {
-  "file": "r-4c39c75566.webp",
+  "file": "r-4c39c75566.avif",
   "clue": "region:JP:landscape:hokkaido",
   "region": "JP-01",
   "author": "irvinfly",
@@ -310,7 +310,7 @@
   "shows": "Schnurgerade Strasse zwischen flachen Feldern"
  },
  {
-  "file": "r-0c16b2a4d7.webp",
+  "file": "r-0c16b2a4d7.avif",
   "clue": "region:JP:landscape:hokkaido",
   "region": "JP-01",
   "author": "ChenJJ",
@@ -320,7 +320,7 @@
   "shows": "Grosses Feld, dahinter flache Hofgebäude"
  },
  {
-  "file": "r-efae1f8393.webp",
+  "file": "r-efae1f8393.avif",
   "clue": "region:MX:landscape:yucatan",
   "region": "MX-YUC",
   "author": "z0rg",
@@ -330,7 +330,7 @@
   "shows": "Gerade, flache Strasse durch niedrigen, dichten Wald"
  },
  {
-  "file": "r-c73f3d2da3.webp",
+  "file": "r-c73f3d2da3.avif",
   "clue": "region:MX:landscape:yucatan",
   "region": "MX-YUC",
   "author": "xe1gyp",
@@ -340,7 +340,7 @@
   "shows": "Flaches Land mit niedrigem Buschwald bis zum Horizont"
  },
  {
-  "file": "r-7655bf6d46.webp",
+  "file": "r-7655bf6d46.avif",
   "clue": "region:MX:landscape:wetgreen",
   "region": "MX-TAB",
   "author": "rafaecheve",
@@ -350,7 +350,7 @@
   "shows": "Bananenplantage auf beiden Seiten, blaue Schutzsäcke an den Stauden"
  },
  {
-  "file": "r-323c668382.webp",
+  "file": "r-323c668382.avif",
   "clue": "region:MY:landscape:oilpalm",
   "region": "MY-01",
   "author": "kaart_3",
@@ -360,7 +360,7 @@
   "shows": "Ölpalmen auf beiden Seiten der Autobahn"
  },
  {
-  "file": "r-24ab03666b.webp",
+  "file": "r-24ab03666b.avif",
   "clue": "region:MY:landscape:oilpalm",
   "region": "MY-01",
   "author": "alandl",
@@ -370,7 +370,7 @@
   "shows": "Dichte Reihen von Ölpalmen hinter der Leitplanke"
  },
  {
-  "file": "r-20f3e89caf.webp",
+  "file": "r-20f3e89caf.avif",
   "clue": "region:NZ:landscape:kiwi",
   "region": "NZ-BOP",
   "author": "skillsy",
@@ -380,7 +380,7 @@
   "shows": "Hohe, gerade geschnittene Windschutzhecken an der Strasse"
  },
  {
-  "file": "r-957eb19502.webp",
+  "file": "r-957eb19502.avif",
   "clue": "region:RU:landscape:volcano",
   "region": "RU-KAM",
   "author": "alekssanatarchuk",
@@ -390,7 +390,7 @@
   "shows": "Verschneiter Vulkankegel hinter einer Bucht mit drei Felsnadeln"
  },
  {
-  "file": "r-22987cc594.webp",
+  "file": "r-22987cc594.avif",
   "clue": "region:RU:landscape:volcano",
   "region": "RU-KAM",
   "author": "alekssanatarchuk",
@@ -400,7 +400,7 @@
   "shows": "Verschneiter Vulkankegel unter Wolken"
  },
  {
-  "file": "r-501e06b520.webp",
+  "file": "r-501e06b520.avif",
   "clue": "region:RU:landscape:tundra",
   "region": "RU-MUR",
   "author": "mikhagor",
@@ -410,7 +410,7 @@
   "shows": "Baumlose Küste mit Moos und blankem Fels"
  },
  {
-  "file": "r-130cefc093.webp",
+  "file": "r-130cefc093.avif",
   "clue": "region:TH:landscape:karst",
   "region": "TH-82",
   "author": "aNDYG33",
@@ -420,7 +420,7 @@
   "shows": "Senkrechte Kalkwand mit Pflanzen direkt am Wasser"
  },
  {
-  "file": "r-2a7deacf0b.webp",
+  "file": "r-2a7deacf0b.avif",
   "clue": "region:TH:landscape:karst",
   "region": "TH-82",
   "author": "aNDYG33",
@@ -430,7 +430,7 @@
   "shows": "Bewachsene, runde Kalkfelsen am Meer"
  },
  {
-  "file": "r-ce0deb72d8.webp",
+  "file": "r-ce0deb72d8.avif",
   "clue": "region:TH:landscape:karst",
   "region": "TH-81",
   "author": "pimpitcha",
@@ -440,7 +440,7 @@
   "shows": "Einzelner Kalkfelsen hinter der Kurve"
  },
  {
-  "file": "r-475ac0e902.webp",
+  "file": "r-475ac0e902.avif",
   "clue": "region:TR:landscape:cappadocia",
   "region": "TR-50",
   "author": "chrisbeddow",
@@ -450,7 +450,7 @@
   "shows": "Spitze Tuffkegel mitten zwischen den Häusern"
  },
  {
-  "file": "r-a97880f572.webp",
+  "file": "r-a97880f572.avif",
   "clue": "region:TR:landscape:cappadocia",
   "region": "TR-50",
   "author": "asturksever",
@@ -460,7 +460,7 @@
   "shows": "Heller, zerfurchter Tuff am Ende der Piste"
  },
  {
-  "file": "r-e44a4ee65b.webp",
+  "file": "r-e44a4ee65b.avif",
   "clue": "region:TR:landscape:cappadocia",
   "region": "TR-50",
   "author": "asturksever",
@@ -470,7 +470,7 @@
   "shows": "Einzelne Felstürme vor einer hellen Tuffwand"
  },
  {
-  "file": "r-782a8e82e0.webp",
+  "file": "r-782a8e82e0.avif",
   "clue": "region:US:landscape:conifer",
   "region": "US-WA",
   "author": "natfoot",
@@ -480,7 +480,7 @@
   "shows": "Hohe, dunkle Nadelbäume direkt an der Strasse"
  },
  {
-  "file": "r-e54ee17831.webp",
+  "file": "r-e54ee17831.avif",
   "clue": "region:US:landscape:conifer",
   "region": "US-WA",
   "author": "natfoot",
@@ -490,7 +490,7 @@
   "shows": "Hohe Nadelbäume hinter einer Brückenmauer"
  },
  {
-  "file": "r-ac8d43932e.webp",
+  "file": "r-ac8d43932e.avif",
   "clue": "region:US:landscape:conifer",
   "region": "US-WA",
   "author": "robinmonks",
@@ -500,7 +500,7 @@
   "shows": "Dunkle Nadelbäume unter grauem Himmel"
  },
  {
-  "file": "r-322b679f94.webp",
+  "file": "r-322b679f94.avif",
   "clue": "region:US:landscape:corn",
   "region": "US-IL",
   "author": "apmwa",
@@ -510,7 +510,7 @@
   "shows": "Reifes Maisfeld rechts, Farm mit Silos links"
  },
  {
-  "file": "r-db882e3e5e.webp",
+  "file": "r-db882e3e5e.avif",
   "clue": "region:US:landscape:corn",
   "region": "US-IL",
   "author": "apmwa",
@@ -520,7 +520,7 @@
   "shows": "Schnurgerade Strasse, flache Felder und Silos am Horizont"
  },
  {
-  "file": "r-cd9df59e76.webp",
+  "file": "r-cd9df59e76.avif",
   "clue": "region:US:landscape:redrock",
   "region": "US-UT",
   "author": "asellars",
@@ -530,7 +530,7 @@
   "shows": "Dunkle Tafelberge und Felstürme in der Ebene"
  },
  {
-  "file": "r-8a41068e04.webp",
+  "file": "r-8a41068e04.avif",
   "clue": "region:US:landscape:redrock",
   "region": "US-UT",
   "author": "asellars",
@@ -540,7 +540,7 @@
   "shows": "Rote, geschichtete Felswand neben der Strasse"
  },
  {
-  "file": "r-12c0af76ec.webp",
+  "file": "r-12c0af76ec.avif",
   "clue": "region:US:landscape:redrock",
   "region": "US-UT",
   "author": "africa_mapper",
@@ -550,7 +550,7 @@
   "shows": "Rote Tafelberge hinter der Wüstenstrasse"
  },
  {
-  "file": "r-fbc0c3bd04.webp",
+  "file": "r-fbc0c3bd04.avif",
   "clue": "region:US:landscape:saguaro",
   "region": "US-AZ",
   "author": "adotgis",
@@ -560,7 +560,7 @@
   "shows": "Viele Säulenkakteen zwischen Büschen"
  },
  {
-  "file": "r-47d2c56678.webp",
+  "file": "r-47d2c56678.avif",
   "clue": "region:US:landscape:sagebrush",
   "region": "US-NV",
   "author": "clydel",
@@ -570,7 +570,7 @@
   "shows": "Graugrüne Büsche bis zum Horizont"
  },
  {
-  "file": "r-813f986422.webp",
+  "file": "r-813f986422.avif",
   "clue": "region:US:landscape:sagebrush",
   "region": "US-NV",
   "author": "clydel",
@@ -580,7 +580,7 @@
   "shows": "Trockene Ebene mit graugrünen Büschen an der Autobahn"
  },
  {
-  "file": "r-4caf2b8bda.webp",
+  "file": "r-4caf2b8bda.avif",
   "clue": "region:ZA:landscape:cape",
   "region": "ZA-WC",
   "author": "kaartcam",
@@ -590,7 +590,7 @@
   "shows": "Grüne Ebene mit Reben vor schroffen Bergen"
  },
  {
-  "file": "r-ce9fdc35d4.webp",
+  "file": "r-ce9fdc35d4.avif",
   "clue": "region:AU:landscape:boab",
   "region": "AU-WA",
   "author": "bob3bob3",
@@ -600,7 +600,7 @@
   "shows": "Flaschenbaum mit dickem Stamm rechts der Strasse"
  },
  {
-  "file": "r-b2d8fee96e.webp",
+  "file": "r-b2d8fee96e.avif",
   "clue": "region:AU:landscape:boab",
   "region": "AU-WA",
   "author": "bob3bob3",
@@ -610,7 +610,7 @@
   "shows": "Drei Flaschenbäume auf dem Mittelstreifen"
  },
  {
-  "file": "r-7ae4dcec4b.webp",
+  "file": "r-7ae4dcec4b.avif",
   "clue": "region:AU:landscape:boab",
   "region": "AU-WA",
   "author": "bob3bob3",
@@ -620,7 +620,7 @@
   "shows": "Flaschenbaum auf der Wiese rechts"
  },
  {
-  "file": "r-7cd9568b4a.webp",
+  "file": "r-7cd9568b4a.avif",
   "clue": "region:BR:landscape:araucaria",
   "region": "BR-SC",
   "author": "tomio",
@@ -630,7 +630,7 @@
   "shows": "Araukarie links: kahler Stamm, runde, flache Krone"
  },
  {
-  "file": "r-11d5eae5e3.webp",
+  "file": "r-11d5eae5e3.avif",
   "clue": "region:BR:landscape:caatinga",
   "region": "BR-PB",
   "author": "usuariopar",
@@ -640,7 +640,7 @@
   "shows": "Trockener, grauer Dornbusch, dahinter kahle Hügel"
  },
  {
-  "file": "r-20752c8ed8.webp",
+  "file": "r-20752c8ed8.avif",
   "clue": "region:BR:landscape:carnauba",
   "region": "BR-CE",
   "author": "Glailton_L",
@@ -650,7 +650,7 @@
   "shows": "Links zwei Palmen mit kugelrundem Kopf"
  },
  {
-  "file": "r-c880114195.webp",
+  "file": "r-c880114195.avif",
   "clue": "region:DE:landscape:bavaria",
   "region": "DE-BY",
   "author": "msdess",
@@ -660,7 +660,7 @@
   "shows": "Weisses Haus mit Holzbalkon und Blumen vor Bergen"
  },
  {
-  "file": "r-8f89b5e0e5.webp",
+  "file": "r-8f89b5e0e5.avif",
   "clue": "region:DE:landscape:bavaria",
   "region": "DE-BY",
   "author": "renade",
@@ -670,7 +670,7 @@
   "shows": "Häuser mit breitem Dach und dunklen Holzbalkonen"
  },
  {
-  "file": "r-cf5229e6ab.webp",
+  "file": "r-cf5229e6ab.avif",
   "clue": "region:DE:landscape:bavaria",
   "region": "DE-BY",
   "author": "changchun1",
@@ -680,7 +680,7 @@
   "shows": "Gasthof mit Holzbalkon und Blumen, dahinter ein Felsgipfel"
  },
  {
-  "file": "r-216c750f4e.webp",
+  "file": "r-216c750f4e.avif",
   "clue": "region:DE:object:slate",
   "region": "DE-NW",
   "author": "uwekoch",
@@ -690,7 +690,7 @@
   "shows": "Häuser mit dunklen Schieferdächern und Schieferwänden"
  },
  {
-  "file": "r-5d8a97ca90.webp",
+  "file": "r-5d8a97ca90.avif",
   "clue": "region:DE:object:slate",
   "region": "DE-NW",
   "author": "uwekoch",
@@ -700,7 +700,7 @@
   "shows": "Mehrere Häuser mit dunkler Schieferfassade"
  },
  {
-  "file": "r-b1cab39e27.webp",
+  "file": "r-b1cab39e27.avif",
   "clue": "region:DE:object:slate",
   "region": "DE-NW",
   "author": "chuck",
@@ -710,7 +710,7 @@
   "shows": "Links ein ganz mit Schiefer verkleidetes Haus, rechts Fachwerk"
  },
  {
-  "file": "r-dd5880884b.webp",
+  "file": "r-dd5880884b.avif",
   "clue": "region:FR:script:alsace",
   "region": "FR-67",
   "author": "vst",
@@ -720,7 +720,7 @@
   "shows": "Fachwerkhaus mitten im Dorf"
  },
  {
-  "file": "r-0f7947a440.webp",
+  "file": "r-0f7947a440.avif",
   "clue": "region:FR:script:alsace",
   "region": "FR-68",
   "author": "maxim752",
@@ -730,7 +730,7 @@
   "shows": "Farbige Häuser mit Fachwerk an der Dorfstrasse"
  },
  {
-  "file": "r-cf047e32d9.webp",
+  "file": "r-cf047e32d9.avif",
   "clue": "region:FR:script:alsace",
   "region": "FR-67",
   "author": "batyrmastyr",
@@ -740,7 +740,7 @@
   "shows": "Enge Gasse mit Fachwerk und Holzläden"
  },
  {
-  "file": "r-b082d67097.webp",
+  "file": "r-b082d67097.avif",
   "clue": "region:ID:landscape:bali",
   "region": "ID-BA",
   "author": "lucomsky",
@@ -750,7 +750,7 @@
   "shows": "Rechts eine Penjor, eine hohe, gebogene Bambusstange als Opfergabe"
  },
  {
-  "file": "r-b786af1f93.webp",
+  "file": "r-b786af1f93.avif",
   "clue": "region:ID:landscape:oilpalm",
   "region": "ID-SU",
   "author": "yeniprimasari3094",
@@ -760,7 +760,7 @@
   "shows": "Ölpalmen auf beiden Seiten der Strasse"
  },
  {
-  "file": "r-fcac2c24f3.webp",
+  "file": "r-fcac2c24f3.avif",
   "clue": "region:ID:landscape:oilpalm",
   "region": "ID-SU",
   "author": "yeniprimasari3094",
@@ -770,7 +770,7 @@
   "shows": "Dichte Reihen von Ölpalmen in der Kurve"
  },
  {
-  "file": "r-f6775dc36f.webp",
+  "file": "r-f6775dc36f.avif",
   "clue": "region:ID:landscape:oilpalm",
   "region": "ID-SU",
   "author": "yeniprimasari3094",
@@ -780,7 +780,7 @@
   "shows": "Ölpalmen links, bis an die Strasse"
  },
  {
-  "file": "r-c4551ea72f.webp",
+  "file": "r-c4551ea72f.avif",
   "clue": "region:IN:landscape:tea",
   "region": "IN-KL",
   "author": "manojkmohan",
@@ -790,7 +790,7 @@
   "shows": "Teebüsche an steilen Hängen"
  },
  {
-  "file": "r-7f76b108a9.webp",
+  "file": "r-7f76b108a9.avif",
   "clue": "region:IN:landscape:tea",
   "region": "IN-KL",
   "author": "manojkmohan",
@@ -800,7 +800,7 @@
   "shows": "Teeplantagen ziehen sich über den ganzen Berghang"
  },
  {
-  "file": "r-58ac14293a.webp",
+  "file": "r-58ac14293a.avif",
   "clue": "region:KR:landscape:jeju",
   "region": "KR-49",
   "author": "velaia",
@@ -810,7 +810,7 @@
   "shows": "Links eine Mauer aus aufgeschichteten Lavasteinen"
  },
  {
-  "file": "r-22a63149c3.webp",
+  "file": "r-22a63149c3.avif",
   "clue": "region:KR:landscape:jeju",
   "region": "KR-49",
   "author": "eneerhut",
@@ -820,7 +820,7 @@
   "shows": "Dunkle Lavasteinmauer rechts der Strasse"
  },
  {
-  "file": "r-d9161c3e26.webp",
+  "file": "r-d9161c3e26.avif",
   "clue": "region:MX:landscape:agave",
   "region": "MX-JAL",
   "author": "danielpc",
@@ -830,7 +830,7 @@
   "shows": "Links ein Feld mit blaugrauen Agaven"
  },
  {
-  "file": "r-7a860f1cb8.webp",
+  "file": "r-7a860f1cb8.avif",
   "clue": "region:MX:landscape:agave",
   "region": "MX-JAL",
   "author": "xe1gyp",
@@ -840,7 +840,7 @@
   "shows": "Rechts Reihen von blaugrauen Agaven"
  },
  {
-  "file": "r-992bcede7b.webp",
+  "file": "r-992bcede7b.avif",
   "clue": "region:TR:landscape:greenhouse",
   "region": "TR-07",
   "author": "nazif",
@@ -850,7 +850,7 @@
   "shows": "Gewächshäuser links und rechts, dahinter Berge"
  },
  {
-  "file": "r-c441431d88.webp",
+  "file": "r-c441431d88.avif",
   "clue": "region:TR:landscape:greenhouse",
   "region": "TR-07",
   "author": "nazif",
@@ -860,7 +860,7 @@
   "shows": "Reihen von Gewächshäusern links der Strasse"
  },
  {
-  "file": "r-dcac5c1994.webp",
+  "file": "r-dcac5c1994.avif",
   "clue": "region:US:landscape:moss",
   "region": "US-FL",
   "author": "lordsutch",
@@ -870,7 +870,7 @@
   "shows": "Spanisches Moos hängt rechts in dichten Bärten von den Ästen"
  },
  {
-  "file": "r-65741dc9ae.webp",
+  "file": "r-65741dc9ae.avif",
   "clue": "region:US:landscape:redsoil",
   "region": "US-GA",
   "author": "jackdripper",
@@ -880,7 +880,7 @@
   "shows": "Rötliche Erde am Strassenrand vor hohen Kiefern"
  },
  {
-  "file": "r-a6d055471b.webp",
+  "file": "r-a6d055471b.avif",
   "clue": "region:US:landscape:redsoil",
   "region": "US-GA",
   "author": "jackdripper",
@@ -890,7 +890,7 @@
   "shows": "Rotbrauner Feldweg"
  },
  {
-  "file": "r-d0c493abb1.webp",
+  "file": "r-d0c493abb1.avif",
   "clue": "region:ZA:landscape:kzn",
   "region": "ZA-NL",
   "author": "kaart_3",
@@ -900,7 +900,7 @@
   "shows": "Zuckerrohr rechts neben der Strasse"
  },
  {
-  "file": "r-5615100d29.webp",
+  "file": "r-5615100d29.avif",
   "clue": "region:ZA:landscape:kzn",
   "region": "ZA-NL",
   "author": "kaart_3",
@@ -910,7 +910,7 @@
   "shows": "Hügel mit Feldern, rechts hohes Zuckerrohr"
  },
  {
-  "file": "r-99396e302b.webp",
+  "file": "r-99396e302b.avif",
   "clue": "region:JP:object:roof-black",
   "region": "JP-16",
   "author": "Zaneo",
@@ -920,7 +920,7 @@
   "shows": "Häuser mit dunklen, glänzenden Ziegeldächern"
  },
  {
-  "file": "r-b45a8b1762.webp",
+  "file": "r-b45a8b1762.avif",
   "clue": "region:CL:road:yellow",
   "region": "CL-MA",
   "author": "jloaiza",
@@ -930,7 +930,7 @@
   "shows": "Mittellinie und Randlinie in Gelb"
  },
  {
-  "file": "r-523d8d96fa.webp",
+  "file": "r-523d8d96fa.avif",
   "clue": "region:JP:landscape:cane",
   "region": "JP-47",
   "author": "okadatsuneo",
@@ -940,7 +940,7 @@
   "shows": "Hohes Zuckerrohr auf beiden Seiten des Wegs"
  },
  {
-  "file": "r-4e50e1352b.webp",
+  "file": "r-4e50e1352b.avif",
   "clue": "region:JP:landscape:cane",
   "region": "JP-47",
   "author": "okadatsuneo",
@@ -950,7 +950,7 @@
   "shows": "Hohes Zuckerrohr links neben dem Feldweg"
  },
  {
-  "file": "r-d9623d3189.webp",
+  "file": "r-d9623d3189.avif",
   "clue": "region:RU:landscape:caucasus",
   "region": "RU-DA",
   "author": "azimuth",
@@ -959,7 +959,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1428233827949191"
  },
  {
-  "file": "r-2ed65ff334.webp",
+  "file": "r-2ed65ff334.avif",
   "clue": "region:RU:landscape:caucasus",
   "region": "RU-DA",
   "author": "azimuth",
@@ -968,7 +968,7 @@
   "source": "https://www.mapillary.com/app/?pKey=778086963971194"
  },
  {
-  "file": "r-c374daaf04.webp",
+  "file": "r-c374daaf04.avif",
   "clue": "region:RU:landscape:caucasus",
   "region": "RU-DA",
   "author": "azimuth",
@@ -977,7 +977,7 @@
   "source": "https://www.mapillary.com/app/?pKey=617974343612450"
  },
  {
-  "file": "r-9ae2c5c41c.webp",
+  "file": "r-9ae2c5c41c.avif",
   "clue": "region:CL:landscape:atacama",
   "region": "CL-AT",
   "author": "senid",
@@ -986,7 +986,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1008653200323809"
  },
  {
-  "file": "r-4234abafd9.webp",
+  "file": "r-4234abafd9.avif",
   "clue": "region:CL:landscape:atacama",
   "region": "CL-AN",
   "author": "bct",
@@ -995,7 +995,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1161292936477942"
  },
  {
-  "file": "r-e2de795cc4.webp",
+  "file": "r-e2de795cc4.avif",
   "clue": "region:ES:landscape:canary",
   "region": "ES-Kanaren",
   "author": "ogladaj",
@@ -1004,7 +1004,7 @@
   "source": "https://www.mapillary.com/app/?pKey=168414208532016"
  },
  {
-  "file": "r-b8df532d38.webp",
+  "file": "r-b8df532d38.avif",
   "clue": "region:ES:landscape:canary",
   "region": "ES-Kanaren",
   "author": "Brainus",
@@ -1013,7 +1013,7 @@
   "source": "https://www.mapillary.com/app/?pKey=151393770580520"
  },
  {
-  "file": "r-85ac8ad767.webp",
+  "file": "r-85ac8ad767.avif",
   "clue": "region:US:landscape:joshua",
   "region": "US-CA",
   "author": "muthu",
@@ -1022,7 +1022,7 @@
   "source": "https://www.mapillary.com/app/?pKey=300527714891621"
  },
  {
-  "file": "r-3ad52c5ede.webp",
+  "file": "r-3ad52c5ede.avif",
   "clue": "region:US:landscape:joshua",
   "region": "US-CA",
   "author": "hshearer",
@@ -1031,7 +1031,7 @@
   "source": "https://www.mapillary.com/app/?pKey=295221432104737"
  },
  {
-  "file": "r-becc67f7db.webp",
+  "file": "r-becc67f7db.avif",
   "clue": "region:US:landscape:joshua",
   "region": "US-CA",
   "author": "muthu",
@@ -1040,7 +1040,7 @@
   "source": "https://www.mapillary.com/app/?pKey=258641766058773"
  },
  {
-  "file": "r-f9efb62b30.webp",
+  "file": "r-f9efb62b30.avif",
   "clue": "region:US:landscape:saguaro",
   "region": "US-AZ",
   "author": "cookry",
@@ -1049,7 +1049,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1055463574979373"
  },
  {
-  "file": "r-b9c01bfac6.webp",
+  "file": "r-b9c01bfac6.avif",
   "clue": "region:US:landscape:saguaro",
   "region": "US-AZ",
   "author": "jalessio",
@@ -1058,7 +1058,7 @@
   "source": "https://www.mapillary.com/app/?pKey=137205648395837"
  },
  {
-  "file": "r-02173e82f2.webp",
+  "file": "r-02173e82f2.avif",
   "clue": "region:FR:landscape:landes",
   "region": "FR-40",
   "author": "miguel_andrade",
@@ -1067,7 +1067,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1414642870542954"
  },
  {
-  "file": "r-2f66d11fb0.webp",
+  "file": "r-2f66d11fb0.avif",
   "clue": "region:FR:landscape:landes",
   "region": "FR-40",
   "author": "miguel_andrade",
@@ -1076,7 +1076,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1603969001357425"
  },
  {
-  "file": "r-e6e69b05f9.webp",
+  "file": "r-e6e69b05f9.avif",
   "clue": "region:TR:landscape:cappadocia",
   "region": "TR-50",
   "author": "asturksever",
@@ -1085,7 +1085,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1210702076051609"
  },
  {
-  "file": "r-473aa5ae53.webp",
+  "file": "r-473aa5ae53.avif",
   "clue": "region:NZ:landscape:hedges",
   "region": "NZ-CAN",
   "author": "3stripes",
@@ -1094,7 +1094,7 @@
   "source": "https://www.mapillary.com/app/?pKey=215155990144227"
  },
  {
-  "file": "r-838861ad1c.webp",
+  "file": "r-838861ad1c.avif",
   "clue": "region:NZ:landscape:hedges",
   "region": "NZ-CAN",
   "author": "1111",
@@ -1103,7 +1103,7 @@
   "source": "https://www.mapillary.com/app/?pKey=2918312338384803"
  },
  {
-  "file": "r-15e2dc0c10.webp",
+  "file": "r-15e2dc0c10.avif",
   "clue": "region:NZ:landscape:tussock",
   "region": "NZ-OTA",
   "author": "bmannz",
@@ -1112,7 +1112,7 @@
   "source": "https://www.mapillary.com/app/?pKey=163823292334509"
  },
  {
-  "file": "r-92de019b4c.webp",
+  "file": "r-92de019b4c.avif",
   "clue": "region:NZ:landscape:tussock",
   "region": "NZ-OTA",
   "author": "elphix",
@@ -1121,7 +1121,7 @@
   "source": "https://www.mapillary.com/app/?pKey=5017441838350447"
  },
  {
-  "file": "r-cc230eaa86.webp",
+  "file": "r-cc230eaa86.avif",
   "clue": "region:NZ:landscape:tussock",
   "region": "NZ-OTA",
   "author": "skillsy",
@@ -1130,7 +1130,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1278937067552090"
  },
  {
-  "file": "r-9b614c3cbb.webp",
+  "file": "r-9b614c3cbb.avif",
   "clue": "region:IT:landscape:tuscany",
   "region": "IT-Toskana",
   "author": "adirricor",
@@ -1139,7 +1139,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1168821273636195"
  },
  {
-  "file": "r-f119f645fe.webp",
+  "file": "r-f119f645fe.avif",
   "clue": "region:IT:landscape:puglia",
   "region": "IT-Apulien",
   "author": "bct",
@@ -1148,7 +1148,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1478442034083135"
  },
  {
-  "file": "r-b35750962d.webp",
+  "file": "r-b35750962d.avif",
   "clue": "region:IT:landscape:poplar",
   "region": "IT-Lombardei",
   "author": "lucia_",
@@ -1157,7 +1157,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1476942417316213"
  },
  {
-  "file": "r-d61c0b6550.webp",
+  "file": "r-d61c0b6550.avif",
   "clue": "region:IT:landscape:dolomites",
   "region": "IT-Venetien",
   "author": "atze02",
@@ -1166,7 +1166,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1682636396319914"
  },
  {
-  "file": "r-7d00743388.webp",
+  "file": "r-7d00743388.avif",
   "clue": "region:ES:landscape:olives",
   "region": "ES-Andalusien",
   "author": "agpericot",
@@ -1175,7 +1175,7 @@
   "source": "https://www.mapillary.com/app/?pKey=269635604879678"
  },
  {
-  "file": "r-19bc673b7f.webp",
+  "file": "r-19bc673b7f.avif",
   "clue": "region:ES:landscape:olives",
   "region": "ES-Andalusien",
   "author": "rainerup",
@@ -1184,7 +1184,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1203959473371393"
  },
  {
-  "file": "r-83e333cac4.webp",
+  "file": "r-83e333cac4.avif",
   "clue": "region:ES:landscape:dehesa",
   "region": "ES-Extremadura",
   "author": "juasmita",
@@ -1202,7 +1202,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1711810923369874"
  },
  {
-  "file": "r-89607d2f27.webp",
+  "file": "r-89607d2f27.avif",
   "clue": "region:MX:landscape:yucatan",
   "region": "MX-YUC",
   "author": "z0rg",
@@ -1211,7 +1211,7 @@
   "source": "https://www.mapillary.com/app/?pKey=225124902286048"
  },
  {
-  "file": "r-7173ca6fb4.webp",
+  "file": "r-7173ca6fb4.avif",
   "clue": "region:CL:landscape:steppe",
   "region": "CL-MA",
   "author": "kibour",
@@ -1220,7 +1220,7 @@
   "source": "https://www.mapillary.com/app/?pKey=154809309992731"
  },
  {
-  "file": "r-23202b1cf4.webp",
+  "file": "r-23202b1cf4.avif",
   "clue": "region:US:landscape:plains",
   "region": "US-KS",
   "author": "kdot_restricted_use_23_usc_409",
@@ -1229,7 +1229,7 @@
   "source": "https://www.mapillary.com/app/?pKey=292497302357984"
  },
  {
-  "file": "r-dfdbdfe61e.webp",
+  "file": "r-dfdbdfe61e.avif",
   "clue": "region:US:landscape:plains",
   "region": "US-KS",
   "author": "kdot_restricted_use_23_usc_409",
@@ -1238,7 +1238,7 @@
   "source": "https://www.mapillary.com/app/?pKey=4035605063163173"
  },
  {
-  "file": "r-8d11d81287.webp",
+  "file": "r-8d11d81287.avif",
   "clue": "region:US:landscape:corn",
   "region": "US-IA",
   "author": "quickness805",
@@ -1247,7 +1247,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1200826088795175"
  },
  {
-  "file": "r-99c09da238.webp",
+  "file": "r-99c09da238.avif",
   "clue": "region:US:landscape:moss",
   "region": "US-GA",
   "author": "davegis",
@@ -1256,7 +1256,7 @@
   "source": "https://www.mapillary.com/app/?pKey=309738484020721"
  },
  {
-  "file": "r-177c4d69a8.webp",
+  "file": "r-177c4d69a8.avif",
   "clue": "region:CA:landscape:bc",
   "region": "CA-BC",
   "author": "networklanman",
@@ -1265,7 +1265,7 @@
   "source": "https://www.mapillary.com/app/?pKey=148796574353745"
  },
  {
-  "file": "r-c472f0f7e6.webp",
+  "file": "r-c472f0f7e6.avif",
   "clue": "region:TH:landscape:oilpalm",
   "region": "TH-81",
   "author": "jrcarlsen",
@@ -1274,7 +1274,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1393444914372216"
  },
  {
-  "file": "r-dad3c3a612.webp",
+  "file": "r-dad3c3a612.avif",
   "clue": "region:FR:script:basque",
   "region": "FR-64",
   "author": "floetcheto",
@@ -1283,7 +1283,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1059830182947784"
  },
  {
-  "file": "r-0d9f7dd3ef.webp",
+  "file": "r-0d9f7dd3ef.avif",
   "clue": "region:FR:object:brick",
   "region": "FR-62",
   "author": "whatismoss",
@@ -1292,7 +1292,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1159124409288627"
  },
  {
-  "file": "r-302c333436.webp",
+  "file": "r-302c333436.avif",
   "clue": "region:FR:object:brick",
   "region": "FR-59",
   "author": "bernardvoyageur",
@@ -1310,7 +1310,7 @@
   "source": "https://www.mapillary.com/app/?pKey=295391598989433"
  },
  {
-  "file": "r-97b3e7682f.webp",
+  "file": "r-97b3e7682f.avif",
   "clue": "region:JP:landscape:hokkaido",
   "region": "JP-01",
   "author": "musashino5",
@@ -1319,7 +1319,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1609988532843113"
  },
  {
-  "file": "r-701ce7e554.webp",
+  "file": "r-701ce7e554.avif",
   "clue": "region:JP:landscape:hokkaido",
   "region": "JP-01",
   "author": "irvinfly",
@@ -1328,7 +1328,7 @@
   "source": "https://www.mapillary.com/app/?pKey=2690244767850684"
  },
  {
-  "file": "r-3a8302d152.webp",
+  "file": "r-3a8302d152.avif",
   "clue": "region:JP:landscape:okinawa",
   "region": "JP-47",
   "author": "Kamikou",
@@ -1337,7 +1337,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1118314523753673"
  },
  {
-  "file": "r-c24b4a7356.webp",
+  "file": "r-c24b4a7356.avif",
   "clue": "region:JP:landscape:okinawa",
   "region": "JP-47",
   "author": "okkin",
@@ -1346,7 +1346,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1689747048872029"
  },
  {
-  "file": "r-4db51ef400.webp",
+  "file": "r-4db51ef400.avif",
   "clue": "region:JP:object:roof-red",
   "region": "JP-32",
   "author": "yasunari",
@@ -1355,7 +1355,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1081003758086807"
  },
  {
-  "file": "r-7a4a0f654f.webp",
+  "file": "r-7a4a0f654f.avif",
   "clue": "region:JP:object:roof-red",
   "region": "JP-32",
   "author": "yasunari",
@@ -1364,7 +1364,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1091822256587761"
  },
  {
-  "file": "r-90aac8b082.webp",
+  "file": "r-90aac8b082.avif",
   "clue": "region:AR:landscape:misiones",
   "region": "AR-N",
   "author": "santiagoperalta",
@@ -1373,7 +1373,7 @@
   "source": "https://www.mapillary.com/app/?pKey=289099022894346"
  },
  {
-  "file": "r-9c04e8da13.webp",
+  "file": "r-9c04e8da13.avif",
   "clue": "region:AU:landscape:red",
   "region": "AU-WA",
   "author": "bob3bob3",
@@ -1382,7 +1382,7 @@
   "source": "https://www.mapillary.com/app/?pKey=293254975825674"
  },
  {
-  "file": "r-e05c0157fa.webp",
+  "file": "r-e05c0157fa.avif",
   "clue": "region:IN:landscape:palmyra",
   "region": "IN-TN",
   "author": "jothishbabu",
@@ -1391,7 +1391,7 @@
   "source": "https://www.mapillary.com/app/?pKey=182655000435980"
  },
  {
-  "file": "r-9e3025c4b2.webp",
+  "file": "r-9e3025c4b2.avif",
   "clue": "region:IN:landscape:coconut-coast",
   "region": "IN-GA",
   "author": "edz3056",
@@ -1400,7 +1400,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1447650858918787"
  },
  {
-  "file": "r-a0b69ca66e.webp",
+  "file": "r-a0b69ca66e.avif",
   "clue": "region:IN:landscape:desert",
   "region": "IN-RJ",
   "author": "BhavinShah",
@@ -1409,7 +1409,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1271967400305002"
  },
  {
-  "file": "r-ee133c5b92.webp",
+  "file": "r-ee133c5b92.avif",
   "clue": "region:TR:landscape:east",
   "region": "TR-36",
   "author": "healixx",
@@ -1418,7 +1418,7 @@
   "source": "https://www.mapillary.com/app/?pKey=308915394008078"
  },
  {
-  "file": "r-47a86dfe49.webp",
+  "file": "r-47a86dfe49.avif",
   "clue": "region:ZA:landscape:cape",
   "region": "ZA-WC",
   "author": "bergie",
@@ -1427,7 +1427,7 @@
   "source": "https://www.mapillary.com/app/?pKey=125483322877840"
  },
  {
-  "file": "r-c12d880c3e.webp",
+  "file": "r-c12d880c3e.avif",
   "clue": "region:AU:landscape:cane",
   "region": "AU-QLD",
   "author": "orbac",
@@ -1436,7 +1436,7 @@
   "source": "https://www.mapillary.com/app/?pKey=204252501368431"
  },
  {
-  "file": "r-aa63104d9e.webp",
+  "file": "r-aa63104d9e.avif",
   "clue": "region:DE:landscape:brick",
   "region": "DE-NI",
   "author": "camdrive2000",
@@ -1445,7 +1445,7 @@
   "source": "https://www.mapillary.com/app/?pKey=2102348193578807"
  },
  {
-  "file": "r-ae4314c788.webp",
+  "file": "r-ae4314c788.avif",
   "clue": "region:DE:landscape:steep-vines",
   "region": "DE-RP",
   "author": "VIA_CH",
@@ -1490,7 +1490,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1302118003636823"
  },
  {
-  "file": "r-df2fe867ef.webp",
+  "file": "r-df2fe867ef.avif",
   "clue": "region:JP:pole:plate-tepco",
   "region": "JP-14",
   "author": "T_M",
@@ -1499,7 +1499,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1448587773963281"
  },
  {
-  "file": "r-302f4d8a89.webp",
+  "file": "r-302f4d8a89.avif",
   "clue": "region:JP:pole:plate-tepco",
   "region": "JP-19",
   "author": "gc27",
@@ -1508,7 +1508,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1681958649572070"
  },
  {
-  "file": "r-16773bd3f5.webp",
+  "file": "r-16773bd3f5.avif",
   "clue": "region:JP:pole:plate-chubu",
   "region": "JP-23",
   "author": "tom_g3x",
@@ -1517,7 +1517,7 @@
   "source": "https://www.mapillary.com/app/?pKey=421320787707867"
  },
  {
-  "file": "r-5239370ede.webp",
+  "file": "r-5239370ede.avif",
   "clue": "region:JP:pole:plate-kansai",
   "region": "JP-25",
   "author": "irvinfly",
@@ -1526,7 +1526,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1275290591039974"
  },
  {
-  "file": "r-898abed986.webp",
+  "file": "r-898abed986.avif",
   "clue": "region:JP:pole:band-tohoku",
   "region": "JP-15",
   "author": "jmmapiranger",
@@ -1535,7 +1535,7 @@
   "source": "https://www.mapillary.com/app/?pKey=295777009035493"
  },
  {
-  "file": "r-cacbd8dad3.webp",
+  "file": "r-cacbd8dad3.avif",
   "clue": "region:JP:pole:band-tohoku",
   "region": "JP-07",
   "author": "tometome",
@@ -1544,7 +1544,7 @@
   "source": "https://www.mapillary.com/app/?pKey=3046653568914057"
  },
  {
-  "file": "r-ml-1215985982168780.webp",
+  "file": "r-ml-1215985982168780.avif",
   "clue": "region:AU:object:stobie",
   "region": "AU-SA",
   "author": "didz",
@@ -1553,7 +1553,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1215985982168780"
  },
  {
-  "file": "r-ml-1425405081140137.webp",
+  "file": "r-ml-1425405081140137.avif",
   "clue": "region:AU:object:stobie",
   "region": "AU-SA",
   "author": "didz",
@@ -1562,7 +1562,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1425405081140137"
  },
  {
-  "file": "r-ml-160478509379072.webp",
+  "file": "r-ml-160478509379072.avif",
   "clue": "region:AU:object:stobie",
   "region": "AU-SA",
   "author": "portenf",
@@ -1571,7 +1571,7 @@
   "source": "https://www.mapillary.com/app/?pKey=160478509379072"
  },
  {
-  "file": "r-ml-1851148815065398.webp",
+  "file": "r-ml-1851148815065398.avif",
   "clue": "region:AU:object:stobie",
   "region": "AU-SA",
   "author": "portenf",
@@ -1580,7 +1580,7 @@
   "source": "https://www.mapillary.com/app/?pKey=1851148815065398"
  },
  {
-  "file": "r-ml-2794948794093431.webp",
+  "file": "r-ml-2794948794093431.avif",
   "clue": "region:AU:object:stobie",
   "region": "AU-SA",
   "author": "didz",
@@ -1589,7 +1589,7 @@
   "source": "https://www.mapillary.com/app/?pKey=2794948794093431"
  },
  {
-  "file": "r-ml-375410191092759.webp",
+  "file": "r-ml-375410191092759.avif",
   "clue": "region:AU:object:stobie",
   "region": "AU-SA",
   "author": "N_Farnworth",
@@ -1598,7 +1598,7 @@
   "source": "https://www.mapillary.com/app/?pKey=375410191092759"
  },
  {
-  "file": "r-ml-749535584765527.webp",
+  "file": "r-ml-749535584765527.avif",
   "clue": "region:AU:object:stobie",
   "region": "AU-SA",
   "author": "flakefrost",
@@ -1607,7 +1607,7 @@
   "source": "https://www.mapillary.com/app/?pKey=749535584765527"
  },
  {
-  "file": "r-b927e05f15.webp",
+  "file": "r-b927e05f15.avif",
   "clue": "region:ID:landscape:minang",
   "region": "ID-SB",
   "author": "roadroid",
@@ -1617,7 +1617,7 @@
   "shows": "Dach mit spitzen Hörnern rechts neben der Strasse"
  },
  {
-  "file": "r-1f723fce7a.webp",
+  "file": "r-1f723fce7a.avif",
   "clue": "region:ID:landscape:minang",
   "region": "ID-SB",
   "author": "roadroid",
@@ -1627,7 +1627,7 @@
   "shows": "Spitze, geschwungene Dachhörner am Ende der Strasse"
  },
  {
-  "file": "r-23fb680743.webp",
+  "file": "r-23fb680743.avif",
   "clue": "region:MY:landscape:tea",
   "region": "MY-06",
   "author": "remonet",
@@ -1637,7 +1637,7 @@
   "shows": "Teebüsche bedecken den ganzen Hang"
  },
  {
-  "file": "r-1676adaa15.webp",
+  "file": "r-1676adaa15.avif",
   "clue": "region:MY:landscape:tea",
   "region": "MY-06",
   "author": "remonet",
@@ -1647,7 +1647,7 @@
   "shows": "Runde Teebüsche an grünen Hügeln"
  },
  {
-  "file": "r-0efbd52985.webp",
+  "file": "r-0efbd52985.avif",
   "clue": "region:MY:landscape:tea",
   "region": "MY-06",
   "author": "remonet",
@@ -1657,7 +1657,7 @@
   "shows": "Teefeld rechts hinter dem Masten"
  },
  {
-  "file": "r-1132b8cf2b.webp",
+  "file": "r-1132b8cf2b.avif",
   "clue": "region:ZA:landscape:karoo",
   "region": "ZA-EC",
   "author": "patrick_dalais",
@@ -1667,7 +1667,7 @@
   "shows": "Steinige Ebene mit flachen Tafelbergen am Horizont"
  },
  {
-  "file": "r-cdd1414887.webp",
+  "file": "r-cdd1414887.avif",
   "clue": "region:ZA:landscape:karoo",
   "region": "ZA-NC",
   "author": "patrick_dalais",
@@ -1677,7 +1677,7 @@
   "shows": "Trockenes, leeres Land mit niedrigen Büschen und flachen Hügeln"
  },
  {
-  "file": "r-769cfec1fe.webp",
+  "file": "r-769cfec1fe.avif",
   "clue": "region:ZA:landscape:karoo",
   "region": "ZA-NC",
   "author": "patrick_dalais",
@@ -1687,7 +1687,7 @@
   "shows": "Gelbbraunes, trockenes Land ohne Bäume"
  },
  {
-  "file": "r-f440303850.webp",
+  "file": "r-f440303850.avif",
   "clue": "region:CL:landscape:pine",
   "region": "CL-BI",
   "author": "jptolosa",
@@ -1697,7 +1697,7 @@
   "shows": "Eukalyptus mit silbrigen Blättern auf beiden Seiten"
  },
  {
-  "file": "r-1a74a29b2d.webp",
+  "file": "r-1a74a29b2d.avif",
   "clue": "region:CL:landscape:pine",
   "region": "CL-BI",
   "author": "Kaart_Local",
@@ -1707,7 +1707,7 @@
   "shows": "Dichte Reihen von Eukalyptus rechts der Strasse"
  },
  {
-  "file": "r-e18191304a.webp",
+  "file": "r-e18191304a.avif",
   "clue": "region:RU:landscape:sandroad",
   "region": "RU-KHM",
   "author": "romansl",
@@ -1717,7 +1717,7 @@
   "shows": "Breiter Streifen Sand rechts, dahinter junge Nadelbäume"
  },
  {
-  "file": "r-136b4a7689.webp",
+  "file": "r-136b4a7689.avif",
   "clue": "region:RU:landscape:sandroad",
   "region": "RU-KHM",
   "author": "romansl",
@@ -1727,7 +1727,7 @@
   "shows": "Heller Sand rechts neben dem Asphalt"
  },
  {
-  "file": "r-df932ed36f.webp",
+  "file": "r-df932ed36f.avif",
   "clue": "region:RU:landscape:karelia",
   "region": "RU-KR",
   "author": "stasla",
@@ -1737,7 +1737,7 @@
   "shows": "Rundgeschliffener Fels am Ufer eines Sees"
  },
  {
-  "file": "r-67bf7b3615.webp",
+  "file": "r-67bf7b3615.avif",
   "clue": "region:IN:object:auto-black",
   "region": "IN-MH",
   "author": "Rati24",
@@ -1747,7 +1747,7 @@
   "shows": "Schwarze Rikschas mit gelbem Streifen"
  },
  {
-  "file": "r-db3b869def.webp",
+  "file": "r-db3b869def.avif",
   "clue": "region:IN:object:auto-black",
   "region": "IN-MH",
   "author": "riddhee",
@@ -1757,7 +1757,7 @@
   "shows": "Schwarze Rikscha mit gelbem Dach auf der Gegenfahrbahn"
  },
  {
-  "file": "r-464797c802.webp",
+  "file": "r-464797c802.avif",
   "clue": "region:MX:landscape:cardon",
   "region": "MX-BCS",
   "author": "frankaguirre",
@@ -1767,7 +1767,7 @@
   "shows": "Dicker Stamm eines Säulenkaktus am Strassenrand"
  },
  {
-  "file": "r-24efa1478f.webp",
+  "file": "r-24efa1478f.avif",
   "clue": "region:MY:landscape:paddy",
   "region": "MY-02",
   "author": "akuanaktimur",
@@ -1777,7 +1777,7 @@
   "shows": "Abgeerntetes, nasses Reisfeld bis zum Horizont"
  },
  {
-  "file": "r-9b71fecd22.webp",
+  "file": "r-9b71fecd22.avif",
   "clue": "region:MY:landscape:paddy",
   "region": "MY-02",
   "author": "akuanaktimur",
@@ -1787,7 +1787,7 @@
   "shows": "Flache Reisfelder, dazwischen ein Kiesweg"
  },
  {
-  "file": "r-4e8d4b7946.webp",
+  "file": "r-4e8d4b7946.avif",
   "clue": "region:BR:landscape:cane",
   "region": "BR-AL",
   "author": "kaart_2",
@@ -1797,7 +1797,7 @@
   "shows": "Zuckerrohr bis zum Horizont hinter der Strasse"
  },
  {
-  "file": "r-f53b17e89d.webp",
+  "file": "r-f53b17e89d.avif",
   "clue": "region:US:road:I-10",
   "region": "US-AZ",
   "author": "drkludge",
@@ -1807,7 +1807,7 @@
   "shows": "Schild der Interstate 10 zwischen Palmen"
  },
  {
-  "file": "r-a329492b1f.webp",
+  "file": "r-a329492b1f.avif",
   "clue": "region:US:road:I-10",
   "region": "US-LA",
   "author": "2023WR",
@@ -1817,7 +1817,7 @@
   "shows": "Wappen der Interstate 10 an einer Kreuzung"
  },
  {
-  "file": "r-821bda9f3c.webp",
+  "file": "r-821bda9f3c.avif",
   "clue": "region:US:road:I-15",
   "region": "US-NV",
   "author": "matsayz",
@@ -1827,7 +1827,7 @@
   "shows": "Nummer 15 auf der grünen Wegweisertafel"
  },
  {
-  "file": "r-8b932f3715.webp",
+  "file": "r-8b932f3715.avif",
   "clue": "region:US:road:I-25",
   "region": "US-NM",
   "author": "james_mapillary",
@@ -1837,7 +1837,7 @@
   "shows": "Kleines Schild «To 25» am Strassenrand"
  },
  {
-  "file": "r-c245c3c1e8.webp",
+  "file": "r-c245c3c1e8.avif",
   "clue": "region:US:road:I-25",
   "region": "US-NM",
   "author": "james_mapillary",
@@ -1847,7 +1847,7 @@
   "shows": "Nummer 25 mit dem Zusatz «North»"
  },
  {
-  "file": "r-28d00bf858.webp",
+  "file": "r-28d00bf858.avif",
   "clue": "region:US:road:I-25",
   "region": "US-NM",
   "author": "james_mapillary",
@@ -1857,7 +1857,7 @@
   "shows": "Grosse Wegweisertafel mit der Nummer 25"
  },
  {
-  "file": "r-e47048df44.webp",
+  "file": "r-e47048df44.avif",
   "clue": "region:US:road:I-40",
   "region": "US-NM",
   "author": "missmichiko",
@@ -1867,7 +1867,7 @@
   "shows": "Zwei Ausfahrten zur 40, nach Osten und nach Westen"
  },
  {
-  "file": "r-b93c3f7adc.webp",
+  "file": "r-b93c3f7adc.avif",
   "clue": "region:US:road:I-40",
   "region": "US-NM",
   "author": "james_mapillary",
@@ -1877,7 +1877,7 @@
   "shows": "Ausfahrtstafel mit der Nummer 40"
  },
  {
-  "file": "r-9208ffe4c7.webp",
+  "file": "r-9208ffe4c7.avif",
   "clue": "region:US:road:I-5",
   "region": "US-WA",
   "author": "pedestrian_mapping",
@@ -1887,7 +1887,7 @@
   "shows": "Grünes Schild mit der Nummer 5 mitten in der Stadt"
  },
  {
-  "file": "r-8c9eeeb6af.webp",
+  "file": "r-8c9eeeb6af.avif",
   "clue": "region:US:road:I-70",
   "region": "US-KS",
   "author": "kc3910",
@@ -1897,7 +1897,7 @@
   "shows": "Oben die Interstate 70, darunter die weisse Tafel der US-Strasse 40"
  },
  {
-  "file": "r-7c343872a0.webp",
+  "file": "r-7c343872a0.avif",
   "clue": "region:US:road:I-70",
   "region": "US-CO",
   "author": "coloradomapper",
@@ -1907,7 +1907,7 @@
   "shows": "Schild «To 70» an einem Mast"
  },
  {
-  "file": "r-407228b487.webp",
+  "file": "r-407228b487.avif",
   "clue": "region:US:road:I-80",
   "region": "US-NE",
   "author": "quickness805",
@@ -1917,7 +1917,7 @@
   "shows": "Schilder der 480 und der 80 übereinander"
  },
  {
-  "file": "r-32efabfd72.webp",
+  "file": "r-32efabfd72.avif",
   "clue": "region:US:road:I-90",
   "region": "US-WA",
   "author": "lvl5",
@@ -1927,7 +1927,7 @@
   "shows": "Ausfahrtstafel mit der Nummer 90"
  },
  {
-  "file": "r-80f7cfefb4.webp",
+  "file": "r-80f7cfefb4.avif",
   "clue": "region:US:road:I-95",
   "region": "US-CT",
   "author": "ctphotologrow",
@@ -1937,7 +1937,7 @@
   "shows": "Schild «North 95» am Strassenrand"
  },
  {
-  "file": "r-fb55f50170.webp",
+  "file": "r-fb55f50170.avif",
   "clue": "region:IN:script:ta",
   "region": "IN-TN",
   "author": "jothishbabu",
@@ -1947,7 +1947,7 @@
   "shows": "Wegweiser ganz auf Tamil"
  },
  {
-  "file": "r-f9a01776c9.webp",
+  "file": "r-f9a01776c9.avif",
   "clue": "region:IN:script:ta",
   "region": "IN-TN",
   "author": "jnikheel",
@@ -1957,7 +1957,7 @@
   "shows": "Strassenschild mit Tamil oben und Englisch unten"
  },
  {
-  "file": "r-beb9eecd3f.webp",
+  "file": "r-beb9eecd3f.avif",
   "clue": "region:IN:script:ml",
   "region": "IN-KL",
   "author": "jothishbabu",
@@ -1967,7 +1967,7 @@
   "shows": "Schild mit runden Malayalam-Buchstaben unter «NH47»"
  },
  {
-  "file": "r-ac97a6643c.webp",
+  "file": "r-ac97a6643c.avif",
   "clue": "region:IN:script:te",
   "region": "IN-TG",
   "author": "natarajakaveeti",
@@ -1977,7 +1977,7 @@
   "shows": "Blaues Schild: oben Telugu, dann Hindi und Englisch"
  },
  {
-  "file": "r-ca2eafa74d.webp",
+  "file": "r-ca2eafa74d.avif",
   "clue": "region:IN:script:te",
   "region": "IN-AP",
   "author": "pradeepbv",
@@ -1987,7 +1987,7 @@
   "shows": "Blaue Wegweisertafel mit Telugu über dem Englischen"
  },
  {
-  "file": "r-54d956cca2.webp",
+  "file": "r-54d956cca2.avif",
   "clue": "region:IN:script:kn",
   "region": "IN-KA",
   "author": "yogi",
@@ -1997,7 +1997,7 @@
   "shows": "Grünes Schild mit Kannada links und Englisch rechts"
  },
  {
-  "file": "r-49c7bfae0c.webp",
+  "file": "r-49c7bfae0c.avif",
   "clue": "region:IN:script:kn",
   "region": "IN-KA",
   "author": "jayp",
@@ -2007,7 +2007,7 @@
   "shows": "Grüner Wegweiser, links steht Kannada"
  },
  {
-  "file": "r-e77f4281a4.webp",
+  "file": "r-e77f4281a4.avif",
   "clue": "region:IN:script:gu",
   "region": "IN-GJ",
   "author": "ramanivishal",
@@ -2017,7 +2017,7 @@
   "shows": "Ladenschilder auf Gujarati, ohne Linie über den Buchstaben"
  },
  {
-  "file": "r-a530497ec4.webp",
+  "file": "r-a530497ec4.avif",
   "clue": "region:IN:script:latin",
   "region": "IN-ML",
   "author": "srividya",
@@ -2027,7 +2027,7 @@
   "shows": "Strassenschild nur in lateinischer Schrift"
  },
  {
-  "file": "r-38778a3a31.webp",
+  "file": "r-38778a3a31.avif",
   "clue": "region:IN:script:hi",
   "region": "IN-UP",
   "author": "pushpendra",
@@ -2037,7 +2037,7 @@
   "shows": "Parkhaus-Schild: Englisch und darunter Hindi"
  },
  {
-  "file": "r-aa37aa6cde.webp",
+  "file": "r-aa37aa6cde.avif",
   "clue": "region:IN:script:hi",
   "region": "IN-UP",
   "author": "sashazykov",
@@ -2047,7 +2047,7 @@
   "shows": "Grüne Tafel mit Hindi und Englisch"
  },
  {
-  "file": "r-947f3866c1.webp",
+  "file": "r-947f3866c1.avif",
   "clue": "region:RU:script:cv",
   "region": "RU-CU",
   "author": "pfg21",
@@ -2057,7 +2057,7 @@
   "shows": "Braune Tafeln in drei Sprachen: Russisch, Englisch und unten Tschuwaschisch"
  },
  {
-  "file": "r-c2c2c78cc4.webp",
+  "file": "r-c2c2c78cc4.avif",
   "clue": "region:IT:script:german",
   "region": "IT-Trentino-Südtirol",
   "author": "miguel_andrade",
@@ -2067,7 +2067,7 @@
   "shows": "Strassenschild: oben Deutsch, unten Italienisch"
  },
  {
-  "file": "r-17dfc46b45.webp",
+  "file": "r-17dfc46b45.avif",
   "clue": "region:IT:script:german",
   "region": "IT-Trentino-Südtirol",
   "author": "voschix",
@@ -2077,7 +2077,7 @@
   "shows": "Tafel über der Strasse mit deutschen und italienischen Ortsnamen"
  },
  {
-  "file": "r-5ef37cb5a5.webp",
+  "file": "r-5ef37cb5a5.avif",
   "clue": "region:IT:script:german",
   "region": "IT-Trentino-Südtirol",
   "author": "chrisbeddow",
@@ -2087,7 +2087,7 @@
   "shows": "Unten auf der Tafel zwei Namen für dasselbe Tal"
  },
  {
-  "file": "r-cb58f5e058.webp",
+  "file": "r-cb58f5e058.avif",
   "clue": "region:ES:script:catalan",
   "region": "ES-Katalonien",
   "author": "sashazykov",
@@ -2097,7 +2097,7 @@
   "shows": "Wegweiser «Estació d’Autobusos» mit Apostroph"
  },
  {
-  "file": "r-18fd574397.webp",
+  "file": "r-18fd574397.avif",
   "clue": "region:ES:script:catalan",
   "region": "ES-Katalonien",
   "author": "yaron",
@@ -2107,7 +2107,7 @@
   "shows": "«Serveis Funeraris» und «Camí» auf den Wegweisern"
  },
  {
-  "file": "r-fc01f24104.webp",
+  "file": "r-fc01f24104.avif",
   "clue": "region:ES:script:basque",
   "region": "ES-Baskenland",
   "author": "sashazykov",
@@ -2117,7 +2117,7 @@
   "shows": "Oben «erdialdea», darunter das spanische Wort für Zentrum"
  },
  {
-  "file": "r-7e148a54e6.webp",
+  "file": "r-7e148a54e6.avif",
   "clue": "region:ES:script:galician",
   "region": "ES-Galicien",
   "author": "gaptpro",
@@ -2127,7 +2127,7 @@
   "shows": "Unten steht «centro cidade» statt «centro ciudad»"
  },
  {
-  "file": "r-1edaf3279f.webp",
+  "file": "r-1edaf3279f.avif",
   "clue": "region:FR:script:breton",
   "region": "FR-56",
   "author": "mappy_sa",
@@ -2137,7 +2137,7 @@
   "shows": "Unter dem französischen Namen steht der bretonische"
  },
  {
-  "file": "r-48cb893ea7.webp",
+  "file": "r-48cb893ea7.avif",
   "clue": "region:FR:script:breton",
   "region": "FR-29",
   "author": "mappy_sa",
@@ -2147,7 +2147,7 @@
   "shows": "Wegweiser mit bretonischer Zeile unter jedem Ziel"
  },
  {
-  "file": "r-45a738a83b.webp",
+  "file": "r-45a738a83b.avif",
   "clue": "region:FR:script:breton",
   "region": "FR-29",
   "author": "mappy_sa",
@@ -2157,7 +2157,7 @@
   "shows": "Schild einer Schule: «Ecole» und darunter «Skol»"
  },
  {
-  "file": "r-692c772962.webp",
+  "file": "r-692c772962.avif",
   "clue": "region:ES:road:TFGC",
   "region": "ES-Kanaren",
   "author": "chrisbeddow",
@@ -2167,7 +2167,7 @@
   "shows": "Oranges Feld mit TF-61 auf der blauen Tafel"
  },
  {
-  "file": "r-e8974cd3ed.webp",
+  "file": "r-e8974cd3ed.avif",
   "clue": "region:ES:road:TFGC",
   "region": "ES-Kanaren",
   "author": "javiersanp",
@@ -2177,7 +2177,7 @@
   "shows": "Kilometertafel der TF-28 mit orangem Rand"
  },
  {
-  "file": "r-6900c31af1.webp",
+  "file": "r-6900c31af1.avif",
   "clue": "region:ES:road:TFGC",
   "region": "ES-Kanaren",
   "author": "javiersanp",
@@ -2187,7 +2187,7 @@
   "shows": "Blauer Wegweiser zur TF-1"
  },
  {
-  "file": "r-195104b7e3.webp",
+  "file": "r-195104b7e3.avif",
   "clue": "region:ES:road:M",
   "region": "ES-Madrid",
   "author": "radnaj",
@@ -2197,7 +2197,7 @@
   "shows": "Tafel über der Strasse mit der Nummer M-607"
  },
  {
-  "file": "r-1ae0d93730.webp",
+  "file": "r-1ae0d93730.avif",
   "clue": "region:ES:road:M",
   "region": "ES-Madrid",
   "author": "msevilla00",
@@ -2207,7 +2207,7 @@
   "shows": "Wegweiser mit den Nummern M-100 und M-119"
  },
  {
-  "file": "r-da39eba1ef.webp",
+  "file": "r-da39eba1ef.avif",
   "clue": "region:TH:road:n1",
   "region": "TH-57",
   "author": "wapriz",
@@ -2217,7 +2217,7 @@
   "shows": "Rechts die Strasse 1233, links die Fernstrasse 1"
  },
  {
-  "file": "r-5fdba127c7.webp",
+  "file": "r-5fdba127c7.avif",
   "clue": "region:TH:road:n4",
   "region": "TH-83",
   "author": "chiaki33",
@@ -2227,7 +2227,7 @@
   "shows": "Zwei Schilder mit den Strassen 4022 und 4020"
  },
  {
-  "file": "r-87d4c6cae5.webp",
+  "file": "r-87d4c6cae5.avif",
   "clue": "region:TH:road:n4",
   "region": "TH-83",
   "author": "pik",
@@ -2237,7 +2237,7 @@
   "shows": "Oben auf dem Schild die Strasse 402"
  },
  {
-  "file": "r-f1eb6c07d2.webp",
+  "file": "r-f1eb6c07d2.avif",
   "clue": "region:US:road:I-35",
   "region": "US-MN",
   "author": "allen",
@@ -2247,7 +2247,7 @@
   "shows": "Schild der Interstate 35W über der Fahrbahn"
  },
  {
-  "file": "r-4cce954138.webp",
+  "file": "r-4cce954138.avif",
   "clue": "region:US:road:shield-ut",
   "region": "US-UT",
   "author": "asellars",
@@ -2257,7 +2257,7 @@
   "shows": "Auf der grünen Tafel die 104 in einem weissen Bienenkorb"
  },
  {
-  "file": "r-c27262c913.webp",
+  "file": "r-c27262c913.avif",
   "clue": "region:US:road:shield-outline",
   "region": "US-FL",
   "author": "fdot_vl",
@@ -2267,7 +2267,7 @@
   "shows": "Die Nummer 574 neben dem Umriss von Florida"
  },
  {
-  "file": "r-95b0513885.webp",
+  "file": "r-95b0513885.avif",
   "clue": "region:US:road:shield-outline",
   "region": "US-OH",
   "author": "jbthemilker",
@@ -2277,7 +2277,7 @@
   "shows": "Die 561 steht im Umriss von Ohio"
  },
  {
-  "file": "r-d07fbef605.webp",
+  "file": "r-d07fbef605.avif",
   "clue": "region:AU:object:yellow-plates",
   "region": "AU-NSW",
   "author": "jlstudio",
@@ -2287,7 +2287,7 @@
   "shows": "Weisser Pick-up mit gelbem Kennzeichen, unscharf wie im Spiel"
  },
  {
-  "file": "r-25565ce40c.webp",
+  "file": "r-25565ce40c.avif",
   "clue": "region:CA:object:front",
   "region": "CA-ON",
   "author": "andrewpmk",
@@ -2297,7 +2297,7 @@
   "shows": "Auto von vorne, unten in der Mitte das unscharfe Kennzeichen"
  },
  {
-  "file": "r-b0cda411b4.webp",
+  "file": "r-b0cda411b4.avif",
   "clue": "region:CA:object:front",
   "region": "CA-ON",
   "author": "mappymapmap",
@@ -2307,7 +2307,7 @@
   "shows": "Pick-up mit Kennzeichen an der vorderen Stossstange"
  },
  {
-  "file": "r-7fe4766a35.webp",
+  "file": "r-7fe4766a35.avif",
   "clue": "region:CA:script:arret",
   "region": "CA-QC",
   "author": "belhassinek",
@@ -2317,7 +2317,7 @@
   "shows": "Stoppschild mit «ARRÊT», darunter die Tafel für alle vier Richtungen"
  },
  {
-  "file": "r-f94e7df83e.webp",
+  "file": "r-f94e7df83e.avif",
   "clue": "region:CA:script:arret",
   "region": "CA-QC",
   "author": "myusernameatmapillary",
@@ -2327,7 +2327,7 @@
   "shows": "«ARRÊT» neben einem gelben Hydrantenschild"
  },
  {
-  "file": "r-9c67d9a2b6.webp",
+  "file": "r-9c67d9a2b6.avif",
   "clue": "region:CA:script:arret",
   "region": "CA-QC",
   "author": "GPSter",
@@ -2337,7 +2337,7 @@
   "shows": "Stoppschild nur mit «ARRÊT»"
  },
  {
-  "file": "r-ce65456104.webp",
+  "file": "r-ce65456104.avif",
   "clue": "region:CA:script:bilingual",
   "region": "CA-NB",
   "author": "bendauphinee",
@@ -2347,7 +2347,7 @@
   "shows": "«STOP ARRÊT», auch Strassenname und Zusatztafel sind zweisprachig"
  },
  {
-  "file": "r-cdaa938679.webp",
+  "file": "r-cdaa938679.avif",
   "clue": "region:CA:script:bilingual",
   "region": "CA-NB",
   "author": "bendauphinee",
@@ -2357,7 +2357,7 @@
   "shows": "«STOP ARRÊT» mit der Zusatztafel «3 WAY SENS»"
  },
  {
-  "file": "r-8fc5b8dda9.webp",
+  "file": "r-8fc5b8dda9.avif",
   "clue": "region:CA:script:bilingual",
   "region": "CA-NB",
   "author": "bendauphinee",
@@ -2367,7 +2367,7 @@
   "shows": "Strassenschild «Rue Arden St» über «STOP ARRÊT»"
  },
  {
-  "file": "r-e4b87a7ee3.webp",
+  "file": "r-e4b87a7ee3.avif",
   "clue": "region:FR:landscape:lavender",
   "region": "FR-04",
   "author": "dronepicr",
@@ -2377,7 +2377,7 @@
   "shows": "Lavendel und Getreide beidseits einer Landstrasse"
  },
  {
-  "file": "r-ed865dd958.webp",
+  "file": "r-ed865dd958.avif",
   "clue": "region:FR:landscape:lavender",
   "region": "FR-04",
   "author": "dronepicr",
@@ -2387,7 +2387,7 @@
   "shows": "Violette Reihen mit rötlicher Erde dazwischen"
  },
  {
-  "file": "r-c738522dbd.webp",
+  "file": "r-c738522dbd.avif",
   "clue": "region:FR:landscape:lavender",
   "region": "FR-04",
   "author": "Jddmano",
@@ -2397,7 +2397,7 @@
   "shows": "Lavendelreihen, die sich über Hügel biegen"
  },
  {
-  "file": "r-ce6b376e4a.webp",
+  "file": "r-ce6b376e4a.avif",
   "clue": "region:ES:object:horreo",
   "region": "ES-Asturias",
   "author": "HombreDHojalata",
@@ -2407,7 +2407,7 @@
   "shows": "Speicher aus Holz auf Steinpfeilern mitten auf einem Platz"
  },
  {
-  "file": "r-3e15640bb3.webp",
+  "file": "r-3e15640bb3.avif",
   "clue": "region:ES:object:horreo",
   "region": "ES-Asturias",
   "author": "Cielo carmesí",
@@ -2417,7 +2417,7 @@
   "shows": "Holzspeicher mit Ziegeldach im Garten"
  },
  {
-  "file": "r-c75a7c89b6.webp",
+  "file": "r-c75a7c89b6.avif",
   "clue": "region:AU:landscape:termite",
   "region": "AU-NT",
   "author": "Ianperegian",
@@ -2427,7 +2427,7 @@
   "shows": "Viele graue, flache Hügel im trockenen Gras"
  },
  {
-  "file": "r-25374c1c5d.webp",
+  "file": "r-25374c1c5d.avif",
   "clue": "region:AU:landscape:termite",
   "region": "AU-NT",
   "author": "Ianperegian",
@@ -2437,7 +2437,7 @@
   "shows": "Ein Termitenhügel, höher als ein Mensch"
  },
  {
-  "file": "r-29a26db8cd.webp",
+  "file": "r-29a26db8cd.avif",
   "clue": "region:US:landscape:cotton",
   "region": "US-TX",
   "author": "Famartin",
@@ -2447,7 +2447,7 @@
   "shows": "Reife Baumwolle bis zum Horizont"
  },
  {
-  "file": "r-fa4dbc4a52.webp",
+  "file": "r-fa4dbc4a52.avif",
   "clue": "region:US:landscape:cotton",
   "region": "US-TX",
   "author": "Kimberly Vardeman",
@@ -2457,7 +2457,7 @@
   "shows": "Offene Baumwollkapseln aus der Nähe"
  },
  {
-  "file": "r-b5612d353a.webp",
+  "file": "r-b5612d353a.avif",
   "clue": "region:ID:landscape:toraja",
   "region": "ID-SN",
   "author": "Ansensius",
@@ -2467,7 +2467,7 @@
   "shows": "Zwei Reihen Häuser mit hoch geschwungenen Dächern"
  },
  {
-  "file": "r-efeb3feea3.webp",
+  "file": "r-efeb3feea3.avif",
   "clue": "region:CA:landscape:pei",
   "region": "CA-PE",
   "author": "Z3lvs",
@@ -2477,7 +2477,7 @@
   "shows": "Kartoffelfeld mit rostroter Erde zwischen den Reihen"
  },
  {
-  "file": "r-50dffe474e.webp",
+  "file": "r-50dffe474e.avif",
   "clue": "region:RU:landscape:sunflower",
   "region": "RU-KDA",
   "author": "Victor Belousov",
@@ -2487,7 +2487,7 @@
   "shows": "Sonnenblumenfeld bis zum Horizont"
  },
  {
-  "file": "r-541f318ae4.webp",
+  "file": "r-541f318ae4.avif",
   "clue": "region:RU:landscape:sunflower",
   "region": "RU-TAM",
   "author": "Alexander Novikov",
@@ -2497,7 +2497,7 @@
   "shows": "Reife Sonnenblumen mit hängenden Köpfen"
  },
  {
-  "file": "r-ef9a711583.webp",
+  "file": "r-ef9a711583.avif",
   "clue": "region:AR:landscape:mendoza",
   "region": "AR-M",
   "author": "Bernard Gagnon",
@@ -2507,7 +2507,7 @@
   "shows": "Rebzeilen, dahinter eine Reihe Pappeln"
  },
  {
-  "file": "r-f5b4a13b8c.webp",
+  "file": "r-f5b4a13b8c.avif",
   "clue": "region:AR:landscape:mendoza",
   "region": "AR-M",
   "author": "Juan Pelizzatti",
@@ -2517,7 +2517,7 @@
   "shows": "Reben auf flachem Boden, am Horizont die verschneiten Anden"
  },
  {
-  "file": "r-61872c90d7.webp",
+  "file": "r-61872c90d7.avif",
   "clue": "region:AR:landscape:mendoza",
   "region": "AR-M",
   "author": "PabloPit1a",
@@ -2527,7 +2527,7 @@
   "shows": "Reben, Bäume und dahinter ein hoher Schneeberg"
  },
  {
-  "file": "r-9fe97c809f.webp",
+  "file": "r-9fe97c809f.avif",
   "clue": "region:CL:landscape:quisco",
   "region": "CL-RM",
   "author": "Jorge Muñoz Camadro",
@@ -2537,7 +2537,7 @@
   "shows": "Grosser Säulenkaktus mit vielen Armen"
  },
  {
-  "file": "r-fe88f6dc84.webp",
+  "file": "r-fe88f6dc84.avif",
   "clue": "region:CL:landscape:quisco",
   "region": "CL-VS",
   "author": "Nutri Gabi Barrera",
@@ -2547,7 +2547,7 @@
   "shows": "Säulenkaktus zwischen trockenen Büschen"
  },
  {
-  "file": "r-ce5a1c8d06.webp",
+  "file": "r-ce5a1c8d06.avif",
   "clue": "region:CL:landscape:quisco",
   "region": "CL-RM",
   "author": "Darío De la Fuente",
@@ -2557,7 +2557,7 @@
   "shows": "Hoher Säulenkaktus vor blauem Himmel"
  },
  {
-  "file": "r-045266221c.webp",
+  "file": "r-045266221c.avif",
   "clue": "region:TR:landscape:tea",
   "region": "TR-53",
   "author": "Photo by User:Wikimol",
@@ -2567,7 +2567,7 @@
   "shows": "Teebüsche an einem steilen, grünen Hang"
  },
  {
-  "file": "r-2b6f3e68f7.webp",
+  "file": "r-2b6f3e68f7.avif",
   "clue": "region:TR:landscape:tea",
   "region": "TR-53",
   "author": "hakkitrz",
@@ -2577,7 +2577,7 @@
   "shows": "Teehang über einem engen, grünen Tal"
  },
  {
-  "file": "r-9f0138f92e.webp",
+  "file": "r-9f0138f92e.avif",
   "clue": "region:TR:landscape:hazelnut",
   "region": "TR-28",
   "author": "Zeynel Cebeci",
@@ -2587,7 +2587,7 @@
   "shows": "Junge Haselsträucher in Reihen am Hang"
  },
  {
-  "file": "r-d470c38617.webp",
+  "file": "r-d470c38617.avif",
   "clue": "region:TR:landscape:hazelnut",
   "region": "TR-28",
   "author": "Zeynel Cebeci",
@@ -2597,7 +2597,7 @@
   "shows": "Haus mitten in Haselsträuchern"
  },
  {
-  "file": "r-2479e32687.webp",
+  "file": "r-2479e32687.avif",
   "clue": "region:JP:landscape:tea",
   "region": "JP-22",
   "author": "MaedaAkihiko",
@@ -2607,7 +2607,7 @@
   "shows": "Teereihen mit einem Ventilator gegen Frost"
  },
  {
-  "file": "r-21e7168e86.webp",
+  "file": "r-21e7168e86.avif",
   "clue": "region:JP:landscape:tea",
   "region": "JP-22",
   "author": "WFan",
@@ -2617,7 +2617,7 @@
   "shows": "Teefeld direkt neben Wohnhäusern"
  },
  {
-  "file": "r-7615180709.webp",
+  "file": "r-7615180709.avif",
   "clue": "region:JP:landscape:tea",
   "region": "JP-22",
   "author": "ajari from Japan",
@@ -2627,7 +2627,7 @@
   "shows": "Flache, geschnittene Teereihen"
  },
  {
-  "file": "r-c323bd470a.webp",
+  "file": "r-c323bd470a.avif",
   "clue": "region:ES:road:EX",
   "region": "ES-Extremadura",
   "author": "Alonsoquijano",
@@ -2637,7 +2637,7 @@
   "shows": "Kilometerstein mit EX-109 auf orangem Feld"
  },
  {
-  "file": "r-aeeddbcba4.webp",
+  "file": "r-aeeddbcba4.avif",
   "clue": "region:ES:road:EX",
   "region": "ES-Extremadura",
   "author": "Alonsoquijano",
@@ -2647,7 +2647,7 @@
   "shows": "Kilometerstein mit EX-317 und grüner Kappe"
  },
  {
-  "file": "r-fb108a5bfd.webp",
+  "file": "r-fb108a5bfd.avif",
   "clue": "region:ES:road:EX",
   "region": "ES-Extremadura",
   "author": "Alonsoquijano",
@@ -2657,7 +2657,7 @@
   "shows": "Neue Kilometertafel der EX-101 neben einem alten Stein"
  },
  {
-  "file": "r-12c627e627.webp",
+  "file": "r-12c627e627.avif",
   "clue": "region:IN:script:or",
   "region": "IN-OR",
   "author": "Iamsmruti",
@@ -2667,7 +2667,7 @@
   "shows": "Ortsname in Odia-Schrift an einem Busplatz"
  },
  {
-  "file": "r-9744fdabd7.webp",
+  "file": "r-9744fdabd7.avif",
   "clue": "region:IN:script:as",
   "region": "IN-AS",
   "author": "SlowPhoton",
@@ -2677,7 +2677,7 @@
   "shows": "Über der Bühne ein Schriftzug auf Assamesisch, mehrmals mit ৰ"
  },
  {
-  "file": "r-698f413c6b.webp",
+  "file": "r-698f413c6b.avif",
   "clue": "region:IN:script:as",
   "region": "IN-AS",
   "author": "ঈশান জ্যোতি বৰা",
@@ -2687,7 +2687,7 @@
   "shows": "Blaues Schild an einer Fähre"
  },
  {
-  "file": "r-baffca2398.webp",
+  "file": "r-baffca2398.avif",
   "clue": "region:IN:script:pa",
   "region": "IN-PB",
   "author": "Satdeep Gill",
@@ -2697,7 +2697,7 @@
   "shows": "Wegstein mit Pfeil und zwei Ortsnamen in Gurmukhi"
  },
  {
-  "file": "r-dd95f747df.webp",
+  "file": "r-dd95f747df.avif",
   "clue": "region:IN:script:pa",
   "region": "IN-PB",
   "author": "Rajwinder Cheema",
@@ -2707,7 +2707,7 @@
   "shows": "Gelber Stein mit einem Ortsnamen in Gurmukhi"
  },
  {
-  "file": "r-67e8f090e0.webp",
+  "file": "r-67e8f090e0.avif",
   "clue": "region:IN:script:pa",
   "region": "IN-PB",
   "author": "baljinder kang",
@@ -2717,7 +2717,7 @@
   "shows": "Weisser Wegstein neben einem Feld"
  },
  {
-  "file": "r-c8796dff5a.webp",
+  "file": "r-c8796dff5a.avif",
   "clue": "region:IN:script:bn",
   "region": "IN-WB",
   "author": "Biswarup Ganguly",
@@ -2727,7 +2727,7 @@
   "shows": "Grüne Tafel über der Strasse, unter dem Englischen steht Bengalisch"
  },
  {
-  "file": "r-ed12edb2fa.webp",
+  "file": "r-ed12edb2fa.avif",
   "clue": "region:IN:script:bn",
   "region": "IN-WB",
   "author": "Pinakpani",
@@ -2737,7 +2737,7 @@
   "shows": "Ortstafel mit Bengalisch oben und Englisch unten"
  },
  {
-  "file": "r-3545cb49e6.webp",
+  "file": "r-3545cb49e6.avif",
   "clue": "region:IN:script:gu",
   "region": "IN-GJ",
   "author": "Aniket",
@@ -2747,7 +2747,7 @@
   "shows": "Schriftzug «Bibliothek» auf Gujarati, ohne durchgehende Linie"
  },
  {
-  "file": "r-f3aa10afa0.webp",
+  "file": "r-f3aa10afa0.avif",
   "clue": "region:IN:script:gu",
   "region": "IN-GJ",
   "author": "User:BernardM",
@@ -2757,7 +2757,7 @@
   "shows": "Kinotafel mit Zahlen und Buchstaben auf Gujarati"
  },
  {
-  "file": "r-d628fc2d1f.webp",
+  "file": "r-d628fc2d1f.avif",
   "clue": "region:IN:script:kn",
   "region": "IN-KA",
   "author": "18.vasant",
@@ -2767,7 +2767,7 @@
   "shows": "Grüne Ortstafel, oben Kannada"
  },
  {
-  "file": "r-81c97e14a0.webp",
+  "file": "r-81c97e14a0.avif",
   "clue": "region:IN:script:kn",
   "region": "IN-KA",
   "author": "Sathyanveshane",
@@ -2777,7 +2777,7 @@
   "shows": "Schild an einem Feldweg, fast nur auf Kannada"
  },
  {
-  "file": "r-0d6f18d3a7.webp",
+  "file": "r-0d6f18d3a7.avif",
   "clue": "region:CL:landscape:vines",
   "region": "CL-VS",
   "author": "Viña Undurraga",
@@ -2787,7 +2787,7 @@
   "shows": "Lange Rebzeilen mit einem trockenen Hügel dahinter"
  },
  {
-  "file": "r-b677bf0b91.webp",
+  "file": "r-b677bf0b91.avif",
   "clue": "region:CL:landscape:vines",
   "region": "CL-VS",
   "author": "Romulo A. Ceccon",
@@ -2797,7 +2797,7 @@
   "shows": "Weites Tal mit Reben zwischen Hügeln"
  },
  {
-  "file": "r-9bf018d7c0.webp",
+  "file": "r-9bf018d7c0.avif",
   "clue": "region:CL:landscape:vines",
   "region": "CL-LI",
   "author": "chileaktiv",
@@ -2807,7 +2807,7 @@
   "shows": "Reben am Fuss eines trockenen Hügels"
  },
  {
-  "file": "r-c0849c129f.webp",
+  "file": "r-c0849c129f.avif",
   "clue": "region:BR:landscape:coffee",
   "region": "BR-MG",
   "author": "Josue Marinho",
@@ -2817,7 +2817,7 @@
   "shows": "Dichte Kaffeesträucher am Hang"
  },
  {
-  "file": "r-8aea95e025.webp",
+  "file": "r-8aea95e025.avif",
   "clue": "region:BR:landscape:coffee",
   "region": "BR-ES",
   "author": "HVL",
@@ -2827,7 +2827,7 @@
   "shows": "Kaffeereihen an einem Hügel neben der Strasse"
  },
  {
-  "file": "r-8a12ecd6e2.webp",
+  "file": "r-8a12ecd6e2.avif",
   "clue": "region:JP:landscape:apple",
   "region": "JP-20",
   "author": "Kznrhsd",
@@ -2837,7 +2837,7 @@
   "shows": "Rote Äpfel am Baum direkt neben der Bahnlinie"
  },
  {
-  "file": "r-af6b9b0a83.webp",
+  "file": "r-af6b9b0a83.avif",
   "clue": "region:JP:landscape:apple",
   "region": "JP-20",
   "author": "Apple2000",
@@ -2847,7 +2847,7 @@
   "shows": "Apfelbäume mit silberner Folie am Boden"
  },
  {
-  "file": "r-4f390164d1.webp",
+  "file": "r-4f390164d1.avif",
   "clue": "region:JP:landscape:apple",
   "region": "JP-20",
   "author": "Asturio Cantabrio",
@@ -2857,7 +2857,7 @@
   "shows": "Knorrige, geschnittene Apfelbäume im Schnee"
  },
  {
-  "file": "r-4dbb6704fb.webp",
+  "file": "r-4dbb6704fb.avif",
   "clue": "region:US:road:shield-ks",
   "region": "US-KS",
   "author": "Scott5114",
@@ -2867,7 +2867,7 @@
   "shows": "Rechts die 26 in der gelben Sonnenblume"
  },
  {
-  "file": "r-b65dd2813c.webp",
+  "file": "r-b65dd2813c.avif",
   "clue": "region:US:road:shield-ks",
   "region": "US-KS",
   "author": "Scott Nazelrod",
@@ -2877,7 +2877,7 @@
   "shows": "Links die 2 in der Sonnenblume, rechts eine US-Strasse"
  },
  {
-  "file": "r-ab8e6107e8.webp",
+  "file": "r-ab8e6107e8.avif",
   "clue": "region:US:road:I-35",
   "region": "US-KS",
   "author": "formulanone from Huntsville, United States",
@@ -2887,7 +2887,7 @@
   "shows": "Schild der Interstate 35 am Strassenrand"
  },
  {
-  "file": "r-cbd46970bf.webp",
+  "file": "r-cbd46970bf.avif",
   "clue": "region:ZA:object:cooling",
   "region": "ZA-MP",
   "author": "JMK",
@@ -2897,7 +2897,7 @@
   "shows": "Mehrere Kühltürme am Horizont"
  },
  {
-  "file": "r-c96b20202f.webp",
+  "file": "r-c96b20202f.avif",
   "clue": "region:ZA:object:cooling",
   "region": "ZA-MP",
   "author": "Gerhard Roux <gerhard@sundown.homeip.net>",
@@ -2907,7 +2907,7 @@
   "shows": "Dampfende Kühltürme aus der Luft"
  },
  {
-  "file": "r-b1d1a20d7e.webp",
+  "file": "r-b1d1a20d7e.avif",
   "clue": "region:RU:script:ba",
   "region": "RU-BA",
   "author": "HalanTul",
@@ -2917,7 +2917,7 @@
   "shows": "Öffnungszeiten: links Baschkirisch mit ә, ҙ und һ, rechts Russisch"
  },
  {
-  "file": "r-e683a1d2a6.webp",
+  "file": "r-e683a1d2a6.avif",
   "clue": "region:RU:script:ba",
   "region": "RU-BA",
   "author": "Ayratayrat",
@@ -2927,7 +2927,7 @@
   "shows": "Schrifttafel auf Baschkirisch mit Ө und Ә"
  },
  {
-  "file": "r-7db18e0d2a.webp",
+  "file": "r-7db18e0d2a.avif",
   "clue": "region:RU:script:tt",
   "region": "RU-TA",
   "author": "IriTan",
@@ -2937,7 +2937,7 @@
   "shows": "Gedenkstein auf Tatarisch"
  },
  {
-  "file": "r-a9f7f21e08.webp",
+  "file": "r-a9f7f21e08.avif",
   "clue": "region:IN:script:mr",
   "region": "IN-MH",
   "author": "Kailash70",
@@ -2947,7 +2947,7 @@
   "shows": "Rote Tafel mit Dorfnamen, «केळशी» enthält ein ळ"
  },
  {
-  "file": "r-895778f619.webp",
+  "file": "r-895778f619.avif",
   "clue": "region:MX:object:taxi-pink",
   "region": "MX-DIF",
   "author": "ProtoplasmaKid",
@@ -2957,7 +2957,7 @@
   "shows": "Pink und weiss lackiertes Taxi vor einem alten Portal"
  },
  {
-  "file": "r-ece577f526.webp",
+  "file": "r-ece577f526.avif",
   "clue": "region:MX:object:taxi-pink",
   "region": "MX-DIF",
   "author": "Carlos Valenzuela",
@@ -2967,7 +2967,7 @@
   "shows": "Rechts auf der Stadtautobahn fährt ein pink-weisses Taxi"
  },
  {
-  "file": "r-1a287687c0.webp",
+  "file": "r-1a287687c0.avif",
   "clue": "region:MX:landscape:boojum",
   "region": "MX-BCN",
   "author": "WendyAvilesR",
@@ -2977,7 +2977,7 @@
   "shows": "Einzelner Cirio, dünn und gerade wie eine Stange"
  },
  {
-  "file": "r-fab48f009a.webp",
+  "file": "r-fab48f009a.avif",
   "clue": "region:NZ:landscape:taranaki",
   "region": "NZ-TKI",
   "author": "QFSE Media",
@@ -2987,7 +2987,7 @@
   "shows": "Der Vulkan über dichtem Buschwald"
  },
  {
-  "file": "r-ffd5398daf.webp",
+  "file": "r-ffd5398daf.avif",
   "clue": "region:NZ:landscape:taranaki",
   "region": "NZ-TKI",
   "author": "Andrew and Annemarie",
@@ -2997,7 +2997,7 @@
   "shows": "Der Vulkan hinter einer Stadt im Flachland"
  },
  {
-  "file": "r-598bcc7c44.webp",
+  "file": "r-598bcc7c44.avif",
   "clue": "region:NZ:landscape:taranaki",
   "region": "NZ-TKI",
   "author": "Michal Klajban",
@@ -3007,7 +3007,7 @@
   "shows": "Der gleichmässige Kegel mit Schnee"
  },
  {
-  "file": "r-5cc8aec35e.webp",
+  "file": "r-5cc8aec35e.avif",
   "clue": "region:NZ:landscape:taranaki",
   "region": "NZ-TKI",
   "author": "Felix Engelhardt",
@@ -3017,7 +3017,7 @@
   "shows": "Der Vulkan hinter einem See"
  },
  {
-  "file": "r-b27cb2495a.webp",
+  "file": "r-b27cb2495a.avif",
   "clue": "region:NZ:landscape:glacial",
   "region": "NZ-CAN",
   "author": "No machine-readable author provided. Mr. Tickle assumed (based on copyright clai",
@@ -3027,7 +3027,7 @@
   "shows": "Heller Bergsee vor einem hohen Schneeberg"
  },
  {
-  "file": "r-649f7aae0d.webp",
+  "file": "r-649f7aae0d.avif",
   "clue": "region:NZ:landscape:glacial",
   "region": "NZ-CAN",
   "author": "Pavel Špindler",
@@ -3037,7 +3037,7 @@
   "shows": "Milchig türkises Wasser"
  },
  {
-  "file": "r-b1f3c4ad7f.webp",
+  "file": "r-b1f3c4ad7f.avif",
   "clue": "region:NZ:landscape:glacial",
   "region": "NZ-CAN",
   "author": "Krzysztof Golik",
@@ -3047,7 +3047,7 @@
   "shows": "Blaugrüner See vor verschneiten Gipfeln"
  },
  {
-  "file": "r-679001a2b7.webp",
+  "file": "r-679001a2b7.avif",
   "clue": "region:NZ:landscape:glacial",
   "region": "NZ-CAN",
   "author": "W. Bulach",
@@ -3057,7 +3057,7 @@
   "shows": "Türkiser Streifen Wasser hinter trockenem Gras"
  },
  {
-  "file": "r-939bf83be7.webp",
+  "file": "r-939bf83be7.avif",
   "clue": "region:TR:landscape:salt",
   "region": "TR-06",
   "author": "polutropon_95",
@@ -3067,7 +3067,7 @@
   "shows": "Weisse Salzkruste mit einem Rest Wasser"
  },
  {
-  "file": "r-9044bacd21.webp",
+  "file": "r-9044bacd21.avif",
   "clue": "region:ID:landscape:batak",
   "region": "ID-SU",
   "author": "Milei.vencel",
@@ -3077,7 +3077,7 @@
   "shows": "Links ein Haus mit geschwungenem, rotem Dach"
  },
  {
-  "file": "r-cbaf28769b.webp",
+  "file": "r-cbaf28769b.avif",
   "clue": "region:ID:landscape:sumba",
   "region": "ID-NT",
   "author": "Allwyn Wawyn",
@@ -3087,7 +3087,7 @@
   "shows": "Zwei Strohdächer mit hohem Turm in der Mitte"
  },
  {
-  "file": "r-bc17bab25c.webp",
+  "file": "r-bc17bab25c.avif",
   "clue": "region:ID:landscape:savanna",
   "region": "ID-NT",
   "author": "Jordan siva",
@@ -3097,7 +3097,7 @@
   "shows": "Gelbes Gras mit einzelnen Bäumen und Pferden"
  },
  {
-  "file": "r-3ada78cd80.webp",
+  "file": "r-3ada78cd80.avif",
   "clue": "region:MX:landscape:pink-lake",
   "region": "MX-YUC",
   "author": "Walter Rodriguez from Helsinki, Finland",
@@ -3107,7 +3107,7 @@
   "shows": "Rosa Wasser mit weissem Salzrand"
  },
  {
-  "file": "r-41c7150827.webp",
+  "file": "r-41c7150827.avif",
   "clue": "region:MX:landscape:pink-lake",
   "region": "MX-YUC",
   "author": "Isabel A01706197",
@@ -3117,7 +3117,7 @@
   "shows": "Rosa Salzbecken, dahinter das blaue Meer"
  },
  {
-  "file": "r-c9da6dd537.webp",
+  "file": "r-c9da6dd537.avif",
   "clue": "region:MX:landscape:pink-lake",
   "region": "MX-YUC",
   "author": "Comisión Mexicana de Filmaciones from México D. F., México",
@@ -3127,7 +3127,7 @@
   "shows": "Ein blasseres, rosa-braunes Becken"
  },
  {
-  "file": "r-6f4465a728.webp",
+  "file": "r-6f4465a728.avif",
   "clue": "region:MX:landscape:boulders",
   "region": "MX-BCN",
   "author": "Cbojorquez75",
@@ -3137,7 +3137,7 @@
   "shows": "Strasse in Kurven durch rotbraune Felshügel"
  },
  {
-  "file": "r-649da3de7d.webp",
+  "file": "r-649da3de7d.avif",
   "clue": "region:MX:landscape:boulders",
   "region": "MX-BCN",
   "author": "Juan O.Mena",
@@ -3147,7 +3147,7 @@
   "shows": "Hang voller runder Felsbrocken"
  },
  {
-  "file": "r-c3f0b7e14d.webp",
+  "file": "r-c3f0b7e14d.avif",
   "clue": "region:MX:landscape:boulders",
   "region": "MX-BCN",
   "author": "Mariocrespolara",
@@ -3157,7 +3157,7 @@
   "shows": "Grosse, helle Felsbrocken aus der Nähe"
  },
  {
-  "file": "r-086b010077.webp",
+  "file": "r-086b010077.avif",
   "clue": "region:TR:landscape:van",
   "region": "TR-65",
   "author": "Bryce Edwards",
@@ -3167,7 +3167,7 @@
   "shows": "Blick über den See auf einen Berg mit Schnee"
  },
  {
-  "file": "r-11e61f130e.webp",
+  "file": "r-11e61f130e.avif",
   "clue": "region:TR:landscape:van",
   "region": "TR-65",
   "author": "Arif miletli",
@@ -3177,7 +3177,7 @@
   "shows": "Bucht zwischen Hügeln fast ohne Bäume"
  },
  {
-  "file": "r-2179d50534.webp",
+  "file": "r-2179d50534.avif",
   "clue": "region:TR:landscape:van",
   "region": "TR-65",
   "author": "EvgenyGenkin",
@@ -3187,7 +3187,7 @@
   "shows": "Ufer mit trockenem Gras"
  },
  {
-  "file": "r-1d9b6500ee.webp",
+  "file": "r-1d9b6500ee.avif",
   "clue": "region:TR:landscape:sunflower",
   "region": "TR-59",
   "author": "Sebnem Gulfidan",
@@ -3197,7 +3197,7 @@
   "shows": "Blühende Sonnenblumen bis zu sanften Hügeln"
  },
  {
-  "file": "r-631a24907e.webp",
+  "file": "r-631a24907e.avif",
   "clue": "region:TR:landscape:sunflower",
   "region": "TR-59",
   "author": "Sebnem Gulfidan from Istanbul, Turkey",
@@ -3207,7 +3207,7 @@
   "shows": "Gelbes Feld, dahinter flache Hügel mit wenigen Bäumen"
  },
  {
-  "file": "r-823158bb34.webp",
+  "file": "r-823158bb34.avif",
   "clue": "region:TR:landscape:cotton",
   "region": "TR-07",
   "author": "Gerhard Pils – Gerhard Pils",
@@ -3217,7 +3217,7 @@
   "shows": "Reife Baumwolle mit weissen Büscheln, dahinter Berge"
  },
  {
-  "file": "r-a9aa0211b1.webp",
+  "file": "r-a9aa0211b1.avif",
   "clue": "region:TR:landscape:whitehouses",
   "region": "TR-48",
   "author": "Mustafa DUMAN",
@@ -3227,7 +3227,7 @@
   "shows": "Enge Gasse mit weissen Häusern und blauen Fenstern"
  },
  {
-  "file": "r-6c13295c6d.webp",
+  "file": "r-6c13295c6d.avif",
   "clue": "region:TR:landscape:whitehouses",
   "region": "TR-48",
   "author": "Mustafa DUMAN",
@@ -3237,7 +3237,7 @@
   "shows": "Weisse Mauern und rosa Blüten in einer Gasse"
  },
  {
-  "file": "r-0d3f56b867.webp",
+  "file": "r-0d3f56b867.avif",
   "clue": "region:ID:landscape:tea",
   "region": "ID-JB",
   "author": "Cep Budhi Darma",
@@ -3247,7 +3247,7 @@
   "shows": "Teefeld am Hang, rechts Häuser und ein Strommast"
  },
  {
-  "file": "r-de7e13151a.webp",
+  "file": "r-de7e13151a.avif",
   "clue": "region:ID:landscape:tea",
   "region": "ID-JB",
   "author": "Kerildoank",
@@ -3257,7 +3257,7 @@
   "shows": "Hügel voller Teesträucher im Morgennebel"
  },
  {
-  "file": "r-9c3f6c394d.webp",
+  "file": "r-9c3f6c394d.avif",
   "clue": "region:ID:landscape:tea",
   "region": "ID-JB",
   "author": "Ilham jayakesuma",
@@ -3267,7 +3267,7 @@
   "shows": "Teefelder mit Häusern vor bewaldeten Bergen"
  },
  {
-  "file": "r-7752ca3748.webp",
+  "file": "r-7752ca3748.avif",
   "clue": "region:NZ:landscape:steam",
   "region": "NZ-BOP",
   "author": "W. Bulach",
@@ -3277,7 +3277,7 @@
   "shows": "Weisser Dampf steigt mitten aus grünem Wald"
  },
  {
-  "file": "r-d47484b691.webp",
+  "file": "r-d47484b691.avif",
   "clue": "region:NZ:landscape:steam",
   "region": "NZ-BOP",
   "author": "Tony Hisgett from Birmingham, UK",
@@ -3287,7 +3287,7 @@
   "shows": "Dampfwolke über grauem, kahlem Gestein"
  },
  {
-  "file": "r-90d6f170db.webp",
+  "file": "r-90d6f170db.avif",
   "clue": "region:NZ:landscape:steam",
   "region": "NZ-BOP",
   "author": "wilford peloquin",
@@ -3297,7 +3297,7 @@
   "shows": "Helle Ablagerungen, aus denen es an mehreren Stellen dampft"
  },
  {
-  "file": "r-f366767008.webp",
+  "file": "r-f366767008.avif",
   "clue": "region:MX:landscape:agave",
   "region": "MX-JAL",
   "author": "Tomascastelazo",
@@ -3307,7 +3307,7 @@
   "shows": "Blaugrüne Agaven in Reihen auf rotbrauner Erde, von oben"
  },
  {
-  "file": "r-bd7c882b7d.webp",
+  "file": "r-bd7c882b7d.avif",
   "clue": "region:TR:landscape:banana",
   "region": "TR-33",
   "author": "Dosseman",
@@ -3317,7 +3317,7 @@
   "shows": "Grosse Bananenstauden unter einem Gewächshausdach"
  },
  {
-  "file": "r-2907ac0790.webp",
+  "file": "r-2907ac0790.avif",
   "clue": "region:TR:landscape:banana",
   "region": "TR-07",
   "author": "User:Şifazade The original uploader was Şifazade at Turkish Wikipedia .",
@@ -3327,7 +3327,7 @@
   "shows": "Bananenstaude mit grossem Fruchtstand"
  },
  {
-  "file": "r-1b121b201e.webp",
+  "file": "r-1b121b201e.avif",
   "clue": "region:NZ:landscape:vines",
   "region": "NZ-MBH",
   "author": "Phillip Capper from Wellington, New Zealand",
@@ -3337,7 +3337,7 @@
   "shows": "Rebreihen vor kahlen Hügeln und verschneiten Bergen"
  },
  {
-  "file": "r-67312787a2.webp",
+  "file": "r-67312787a2.avif",
   "clue": "region:NZ:landscape:vines",
   "region": "NZ-MBH",
   "author": "Olivier Lemoine ( https://Photo-Terroir.fr )",
@@ -3347,7 +3347,7 @@
   "shows": "Rebreihen, eine davon mit weissem Vogelnetz abgedeckt"
  },
  {
-  "file": "r-c05bfdb841.webp",
+  "file": "r-c05bfdb841.avif",
   "clue": "region:NZ:landscape:vines",
   "region": "NZ-MBH",
   "author": "DXR",
@@ -3357,7 +3357,7 @@
   "shows": "Grüne Rebfläche zwischen goldgelben Grashügeln"
  },
  {
-  "file": "r-c23d952f3f.webp",
+  "file": "r-c23d952f3f.avif",
   "clue": "region:NZ:landscape:vines",
   "region": "NZ-MBH",
   "author": "Matt Boulton",
@@ -3367,7 +3367,7 @@
   "shows": "Weg zwischen zwei hohen Rebreihen"
  },
  {
-  "file": "r-18a22f2ddd.webp",
+  "file": "r-18a22f2ddd.avif",
   "clue": "region:TR:landscape:apricot",
   "region": "TR-44",
   "author": "Zeynel Cebeci",
@@ -3377,7 +3377,7 @@
   "shows": "Aprikosenbäume in Reihen an einem trockenen Hang"
  },
  {
-  "file": "r-2f5002e9e4.webp",
+  "file": "r-2f5002e9e4.avif",
   "clue": "region:TR:landscape:apricot",
   "region": "TR-44",
   "author": "PWVDG",
@@ -3387,7 +3387,7 @@
   "shows": "Weiss blühende Aprikosenbäume auf grüner Wiese"
  },
  {
-  "file": "r-e0066a330c.webp",
+  "file": "r-e0066a330c.avif",
   "clue": "region:NZ:landscape:maize",
   "region": "NZ-NTL",
   "author": "Sgroey",
@@ -3397,7 +3397,7 @@
   "shows": "Hohes Maisfeld hinter einem Drahtzaun"
  },
  {
-  "file": "r-e648ed12c9.webp",
+  "file": "r-e648ed12c9.avif",
   "clue": "region:US:landscape:cotton",
   "region": "US-TX",
   "author": "Zorin09",
@@ -3407,7 +3407,7 @@
   "shows": "Endloses Baumwollfeld auf roter Erde, mit einer Ölpumpe"
  },
  {
-  "file": "r-1fde01e8ed.webp",
+  "file": "r-1fde01e8ed.avif",
   "clue": "region:TR:landscape:ararat",
   "region": "TR-04",
   "author": "Radosław Botev",
@@ -3417,7 +3417,7 @@
   "shows": "Strasse vor dem verschneiten grossen Kegel, rechts der kleine"
  },
  {
-  "file": "r-571ec4ba8f.webp",
+  "file": "r-571ec4ba8f.avif",
   "clue": "region:TR:landscape:ararat",
   "region": "TR-04",
   "author": "Ziegler175",
@@ -3427,7 +3427,7 @@
   "shows": "Grosser Schneevulkan links, kleiner spitzer Kegel rechts"
  },
  {
-  "file": "r-5918f0627a.webp",
+  "file": "r-5918f0627a.avif",
   "clue": "region:TR:landscape:ararat",
   "region": "TR-04",
   "author": "Zorka Sojka",
@@ -3437,7 +3437,7 @@
   "shows": "Beide Kegel hinter trockener, brauner Ebene"
  },
  {
-  "file": "r-b4e057ce82.webp",
+  "file": "r-b4e057ce82.avif",
   "clue": "region:RU:landscape:drysteppe",
   "region": "RU-KL",
   "author": "22 july . Original uploader was 22 july at ru.wikipedia",
@@ -3447,7 +3447,7 @@
   "shows": "Sandweg durch niedriges, trockenes Steppenkraut"
  },
  {
-  "file": "r-6347c9bd53.webp",
+  "file": "r-6347c9bd53.avif",
   "clue": "region:TR:landscape:olive",
   "region": "TR-10",
   "author": "Maurice Flesier",
@@ -3457,7 +3457,7 @@
   "shows": "Alte Olivenbäume mit knorrigen Stämmen auf nackter Erde"
  },
  {
-  "file": "r-c1f9101e77.webp",
+  "file": "r-c1f9101e77.avif",
   "clue": "region:TR:landscape:olive",
   "region": "TR-01",
   "author": "Zeynel Cebeci",
@@ -3467,7 +3467,7 @@
   "shows": "Olivenbäume in Reihen auf einem sanften Hügel"
  },
  {
-  "file": "r-1af48b5722.webp",
+  "file": "r-1af48b5722.avif",
   "clue": "region:MX:landscape:coconut",
   "region": "MX-COL",
   "author": "SLevinR",
@@ -3477,7 +3477,7 @@
   "shows": "Dichter Wald aus Kokospalmen hinter Zitronenbäumen"
  },
  {
-  "file": "r-32391087a9.webp",
+  "file": "r-32391087a9.avif",
   "clue": "region:MX:landscape:coffee",
   "region": "MX-PUE",
   "author": "Feria de Productores",
@@ -3487,7 +3487,7 @@
   "shows": "Kaffeesträucher im Schatten hoher Bäume"
  },
  {
-  "file": "r-582170c416.webp",
+  "file": "r-582170c416.avif",
   "clue": "region:MX:landscape:coffee",
   "region": "MX-PUE",
   "author": "Jaontiveros",
@@ -3497,7 +3497,7 @@
   "shows": "Kaffeestrauch mit roten Kirschen und glänzenden Blättern"
  },
  {
-  "file": "r-0e290f9b1a.webp",
+  "file": "r-0e290f9b1a.avif",
   "clue": "region:CO:landscape:waxpalm",
   "region": "CO-QUI",
   "author": "angoca",
@@ -3507,7 +3507,7 @@
   "shows": "Sehr hohe, dünne Palmen mit hellem Stamm links am Hang"
  },
  {
-  "file": "r-d0419df01a.webp",
+  "file": "r-d0419df01a.avif",
   "clue": "region:CO:landscape:waxpalm",
   "region": "CO-QUI",
   "author": "angoca",
@@ -3517,7 +3517,7 @@
   "shows": "Einzelne Palmen mit sehr langem Stamm rechts und oben am Hang"
  },
  {
-  "file": "r-9ce97ea6fd.webp",
+  "file": "r-9ce97ea6fd.avif",
   "clue": "region:EC:landscape:banana",
   "region": "EC-O",
   "author": "kaart_2",
@@ -3527,7 +3527,7 @@
   "shows": "Bananenstauden mit grossen, zerrissenen Blättern direkt an der Strasse"
  },
  {
-  "file": "r-8122a3ed25.webp",
+  "file": "r-8122a3ed25.avif",
   "clue": "region:EC:landscape:banana",
   "region": "EC-O",
   "author": "kaart_2",
@@ -3547,7 +3547,7 @@
   "shows": "Flache, gelbbraune Ebene ohne einen Baum"
  },
  {
-  "file": "r-37d292d802.webp",
+  "file": "r-37d292d802.avif",
   "clue": "region:BO:landscape:altiplano",
   "region": "BO-L",
   "author": "cesarc",
@@ -3557,7 +3557,7 @@
   "shows": "Leere Ebene, dunkelblauer Himmel, keine Bäume"
  },
  {
-  "file": "r-a51a68ce39.webp",
+  "file": "r-a51a68ce39.avif",
   "clue": "region:GT:landscape:cane",
   "region": "GT-ES",
   "author": "jaas",
@@ -3567,7 +3567,7 @@
   "shows": "Fahrzeug, hoch beladen mit langen Halmen, links ein dichtes grünes Feld"
  },
  {
-  "file": "r-f4b989a369.webp",
+  "file": "r-f4b989a369.avif",
   "clue": "region:GB:landscape:walls",
   "region": "GB-Yorkshire und Humber",
   "author": "skifans",
@@ -3577,7 +3577,7 @@
   "shows": "Mauern aus losen Steinen auf beiden Strassenseiten"
  },
  {
-  "file": "r-05323200eb.webp",
+  "file": "r-05323200eb.avif",
   "clue": "region:GB:landscape:walls",
   "region": "GB-Yorkshire und Humber",
   "author": "skifans",
@@ -3587,7 +3587,7 @@
   "shows": "Mauern aus losen Steinen, dahinter kahle grüne Hügel"
  },
  {
-  "file": "r-c20d884096.webp",
+  "file": "r-c20d884096.avif",
   "clue": "region:GB:landscape:highlands",
   "region": "GB-Schottland",
   "author": "martinl",
@@ -3607,7 +3607,7 @@
   "shows": "Breites Tal mit braungrünen Hängen ohne Bäume, tiefe Wolken"
  },
  {
-  "file": "r-2e98c1c5fc.webp",
+  "file": "r-2e98c1c5fc.avif",
   "clue": "region:GB:landscape:highlands",
   "region": "GB-Schottland",
   "author": "chrisbeddow",
@@ -3617,7 +3617,7 @@
   "shows": "Braune Heide, dahinter kahle Berge"
  },
  {
-  "file": "r-7bcf3712b3.webp",
+  "file": "r-7bcf3712b3.avif",
   "clue": "region:IE:landscape:walls",
   "region": "IE-G",
   "author": "yannakis",
@@ -3627,7 +3627,7 @@
   "shows": "Hüfthohe Mauern aus grauen, losen Steinen auf beiden Seiten"
  },
  {
-  "file": "r-1d953a9c5a.webp",
+  "file": "r-1d953a9c5a.avif",
   "clue": "region:CH:landscape:vineterraces",
   "region": "CH-VD",
   "author": "lvl5",
@@ -3637,7 +3637,7 @@
   "shows": "Reben am steilen Hang, darunter eine Steinmauer"
  },
  {
-  "file": "r-6f1d141e93.webp",
+  "file": "r-6f1d141e93.avif",
   "clue": "region:CH:landscape:vineterraces",
   "region": "CH-VD",
   "author": "Balbenar",
@@ -3647,7 +3647,7 @@
   "shows": "Terrassen mit Mauern übereinander am ganzen Hang"
  },
  {
-  "file": "r-615903c766.webp",
+  "file": "r-615903c766.avif",
   "clue": "region:BE:landscape:polder",
   "region": "BE-VWV",
   "author": "zors1843",
@@ -3657,7 +3657,7 @@
   "shows": "Schmale Betonstrasse durch ganz flache Felder, eine Baumreihe"
  },
  {
-  "file": "r-7f4ed6c219.webp",
+  "file": "r-7f4ed6c219.avif",
   "clue": "region:SE:landscape:alvar",
   "region": "SE-H",
   "author": "roadroid",
@@ -3667,7 +3667,7 @@
   "shows": "Flaches Land mit niedrigem Gebüsch, kein Wald"
  },
  {
-  "file": "r-f316e8bde3.webp",
+  "file": "r-f316e8bde3.avif",
   "clue": "region:NO:landscape:fruit",
   "region": "NO-46",
   "author": "km2bp",
@@ -3677,7 +3677,7 @@
   "shows": "Reihen von Obstbäumen im Vordergrund, dahinter der Fjord"
  },
  {
-  "file": "r-5dcf969b8d.webp",
+  "file": "r-5dcf969b8d.avif",
   "clue": "region:DK:landscape:dunes",
   "region": "DK-81",
   "author": "stokrenden",
@@ -3687,7 +3687,7 @@
   "shows": "Strasse durch Dünen, die mit Gras bewachsen sind"
  },
  {
-  "file": "r-2cd9821edb.webp",
+  "file": "r-2cd9821edb.avif",
   "clue": "region:DK:landscape:dunes",
   "region": "DK-81",
   "author": "stokrenden",
@@ -3697,7 +3697,7 @@
   "shows": "Heller Sand zwischen rotbraunem Heidekraut"
  },
  {
-  "file": "r-2569387f5e.webp",
+  "file": "r-2569387f5e.avif",
   "clue": "region:IS:landscape:blacksand",
   "region": "IS-7",
   "author": "kjarrval",
@@ -3707,7 +3707,7 @@
   "shows": "Dunkle, fast leere Ebene bis zum Horizont"
  },
  {
-  "file": "r-11d2b75eee.webp",
+  "file": "r-11d2b75eee.avif",
   "clue": "region:IS:landscape:blacksand",
   "region": "IS-7",
   "author": "bartjakob1",
@@ -3717,7 +3717,7 @@
   "shows": "Schwarzgraue Ebene, rechts am Rand ein Tafelberg"
  },
  {
-  "file": "r-ea477df761.webp",
+  "file": "r-ea477df761.avif",
   "clue": "region:IS:landscape:lava",
   "region": "IS-2",
   "author": "stalfur",
@@ -3727,7 +3727,7 @@
   "shows": "Dunkles, unebenes Lavafeld auf beiden Seiten"
  },
  {
-  "file": "r-225d78b1c7.webp",
+  "file": "r-225d78b1c7.avif",
   "clue": "region:IS:landscape:fjords",
   "region": "IS-4",
   "author": "stalfur",
@@ -3737,7 +3737,7 @@
   "shows": "Berge mit flachem Gipfel am Fjord"
  },
  {
-  "file": "r-84d0c5aa25.webp",
+  "file": "r-84d0c5aa25.avif",
   "clue": "region:IS:landscape:fjords",
   "region": "IS-4",
   "author": "canadarunner",
@@ -3747,7 +3747,7 @@
   "shows": "Steiler Hang rechts, links das Wasser des Fjords"
  },
  {
-  "file": "r-bdfb281418.webp",
+  "file": "r-bdfb281418.avif",
   "clue": "region:IS:landscape:birch",
   "region": "IS-7",
   "author": "xdTAGCLAN",
@@ -3757,7 +3757,7 @@
   "shows": "Birken und Nadelbäume dicht an der Strasse"
  },
  {
-  "file": "r-93b7c9a485.webp",
+  "file": "r-93b7c9a485.avif",
   "clue": "region:PL:landscape:tatra",
   "region": "PL-MA",
   "author": "and987",
@@ -3767,7 +3767,7 @@
   "shows": "Häuser mit viel dunklem Holz und steilen Dächern"
  },
  {
-  "file": "r-d11656626f.webp",
+  "file": "r-d11656626f.avif",
   "clue": "region:CZ:landscape:ponds",
   "region": "CZ-JC",
   "author": "miguel_andrade",
@@ -3777,7 +3777,7 @@
   "shows": "Grosse, stille Wasserfläche mit flachem Ufer"
  },
  {
-  "file": "r-eca61d5a1e.webp",
+  "file": "r-eca61d5a1e.avif",
   "clue": "region:CZ:landscape:ponds",
   "region": "CZ-JC",
   "author": "miguel_andrade",
@@ -3787,7 +3787,7 @@
   "shows": "Teich mit einer kleinen Insel, dahinter eine Baumreihe"
  },
  {
-  "file": "r-69392e8268.webp",
+  "file": "r-69392e8268.avif",
   "clue": "region:SK:landscape:tatra",
   "region": "SK-PV",
   "author": "atze777",
@@ -3807,7 +3807,7 @@
   "shows": "Spitze Bergkette hinter flachen Feldern"
  },
  {
-  "file": "r-6a076dbb04.webp",
+  "file": "r-6a076dbb04.avif",
   "clue": "region:HR:landscape:karst",
   "region": "HR-17",
   "author": "smon",
@@ -3817,7 +3817,7 @@
   "shows": "Kahles, hellgraues Gebirge direkt am Meer"
  },
  {
-  "file": "r-b6449b50cb.webp",
+  "file": "r-b6449b50cb.avif",
   "clue": "region:HR:landscape:karst",
   "region": "HR-17",
   "author": "smon",
@@ -3827,7 +3827,7 @@
   "shows": "Heller Fels über einem Ort am Wasser"
  },
  {
-  "file": "r-d667119260.webp",
+  "file": "r-d667119260.avif",
   "clue": "region:HR:landscape:lika",
   "region": "HR-09",
   "author": "mik007",
@@ -3837,7 +3837,7 @@
   "shows": "Weite, flache Ebene, am Horizont eine Bergkette"
  },
  {
-  "file": "r-f39099406e.webp",
+  "file": "r-f39099406e.avif",
   "clue": "region:AL:landscape:alps",
   "region": "AL-10",
   "author": "denisju_osm",
@@ -3847,7 +3847,7 @@
   "shows": "Steile, helle Felsgipfel hinter grünen Hügeln"
  },
  {
-  "file": "r-545fc51341.webp",
+  "file": "r-545fc51341.avif",
   "clue": "region:GR:object:slate",
   "region": "GR-D",
   "author": "agniroga",
@@ -3857,7 +3857,7 @@
   "shows": "Haus, Mauern und Weg ganz aus grauem Stein"
  },
  {
-  "file": "r-11796f5c56.webp",
+  "file": "r-11796f5c56.avif",
   "clue": "region:GR:object:greenhouses",
   "region": "GR-M",
   "author": "pelgrim",
@@ -3867,7 +3867,7 @@
   "shows": "Folientunnel dicht an der Strasse, links Olivenbäume"
  },
  {
-  "file": "r-e667302d61.webp",
+  "file": "r-e667302d61.avif",
   "clue": "region:PT:landscape:eucalyptus",
   "region": "PT-01",
   "author": "leugim",
@@ -3877,7 +3877,7 @@
   "shows": "Hohe, dünne Eukalyptusbäume rechts der Strasse"
  },
  {
-  "file": "r-bdc885f412.webp",
+  "file": "r-bdc885f412.avif",
   "clue": "region:PT:landscape:eucalyptus",
   "region": "PT-01",
   "author": "leugim",
@@ -3887,7 +3887,7 @@
   "shows": "Eukalyptus mit hängenden, schmalen Blättern rechts"
  },
  {
-  "file": "r-9f2a49e1c8.webp",
+  "file": "r-9f2a49e1c8.avif",
   "clue": "region:PT:object:alentejo",
   "region": "PT-07",
   "author": "filohipo",
@@ -3907,7 +3907,7 @@
   "shows": "Weisses Haus mit gelbem Streifen am Boden"
  },
  {
-  "file": "r-896e7987fe.webp",
+  "file": "r-896e7987fe.avif",
   "clue": "region:PT:landscape:douro",
   "region": "PT-18",
   "author": "sanjorgepinho",
@@ -3917,7 +3917,7 @@
   "shows": "Stützmauern aus Stein, oben am Hang die Reben"
  },
  {
-  "file": "r-8a91e3ebed.webp",
+  "file": "r-8a91e3ebed.avif",
   "clue": "region:PH:landscape:riceterrace",
   "region": "PH-Cordillera Administrative Region",
   "author": "couacc",
@@ -3927,7 +3927,7 @@
   "shows": "Schmale Reisterrassen an den Hängen des Tals"
  },
  {
-  "file": "r-042a0598ba.webp",
+  "file": "r-042a0598ba.avif",
   "clue": "region:LK:landscape:palmyra",
   "region": "LK-41",
   "author": "SkantharajahRajiv",
@@ -3937,7 +3937,7 @@
   "shows": "Palmen mit fächerförmigen Blättern rechts der Strasse"
  },
  {
-  "file": "r-354eb22a03.webp",
+  "file": "r-354eb22a03.avif",
   "clue": "region:LA:landscape:karst",
   "region": "LA-VI",
   "author": "Oby",
@@ -3947,7 +3947,7 @@
   "shows": "Steile, dunkle Kalkfelsen hinter der flachen Ebene"
  },
  {
-  "file": "r-9e406ccd77.webp",
+  "file": "r-9e406ccd77.avif",
   "clue": "region:AE:landscape:mountains",
   "region": "AE-RK",
   "author": "countzero5",
@@ -3957,7 +3957,7 @@
   "shows": "Kahler, grauer Felsberg ohne jede Pflanze"
  },
  {
-  "file": "r-fcd7569809.webp",
+  "file": "r-fcd7569809.avif",
   "clue": "region:AE:landscape:mountains",
   "region": "AE-RK",
   "author": "awaydah",
@@ -3967,7 +3967,7 @@
   "shows": "Zerklüftete, hellbraune Felsberge auf beiden Seiten"
  },
  {
-  "file": "r-2d1d438c85.webp",
+  "file": "r-2d1d438c85.avif",
   "clue": "region:OM:landscape:hajar",
   "region": "OM-DA",
   "author": "vbombaerts",
@@ -3977,7 +3977,7 @@
   "shows": "Nackter, grauer Fels bis an die Strasse"
  },
  {
-  "file": "r-5cecb074dd.webp",
+  "file": "r-5cecb074dd.avif",
   "clue": "region:OM:landscape:hajar",
   "region": "OM-DA",
   "author": "vbombaerts",
@@ -3987,7 +3987,7 @@
   "shows": "Kahler Fels und Geröll, nur wenige trockene Büsche"
  },
  {
-  "file": "r-74fb68ddab.webp",
+  "file": "r-74fb68ddab.avif",
   "clue": "region:OM:landscape:dhofar",
   "region": "OM-ZU",
   "author": "vbombaerts",
@@ -3997,7 +3997,7 @@
   "shows": "Grün bewachsener Hügel, die Wolken hängen tief"
  },
  {
-  "file": "r-0de5085187.webp",
+  "file": "r-0de5085187.avif",
   "clue": "region:JO:landscape:wadirum",
   "region": "JO-AQ",
   "author": "rriemann",
@@ -4007,7 +4007,7 @@
   "shows": "Rötliche Felswand neben einer flachen Sandebene"
  },
  {
-  "file": "r-1000f7ef3e.webp",
+  "file": "r-1000f7ef3e.avif",
   "clue": "region:JO:landscape:wadirum",
   "region": "JO-AQ",
   "author": "km2bp",
@@ -4017,7 +4017,7 @@
   "shows": "Glatte, hohe Sandsteinfelsen ragen aus dem Sand"
  },
  {
-  "file": "r-cdc440845a.webp",
+  "file": "r-cdc440845a.avif",
   "clue": "region:IL:landscape:negev",
   "region": "IL-D",
   "author": "richlv",
@@ -4027,7 +4027,7 @@
   "shows": "Heller, kahler Fels auf beiden Seiten der Strasse"
  },
  {
-  "file": "r-0704667dd8.webp",
+  "file": "r-0704667dd8.avif",
   "clue": "region:IL:landscape:negev",
   "region": "IL-D",
   "author": "richlv",
@@ -4037,7 +4037,7 @@
   "shows": "Steinige Hügel mit wenigen niedrigen Büschen"
  },
  {
-  "file": "r-0f4dec2bde.webp",
+  "file": "r-0f4dec2bde.avif",
   "clue": "region:TN:landscape:dates",
   "region": "TN-72",
   "author": "YahmadiMed",
@@ -4047,7 +4047,7 @@
   "shows": "Dichte Gruppe von Dattelpalmen rechts der Strasse"
  },
  {
-  "file": "r-e5c0055f43.webp",
+  "file": "r-e5c0055f43.avif",
   "clue": "region:TN:landscape:dates",
   "region": "TN-72",
   "author": "YahmadiMed",
@@ -4057,7 +4057,7 @@
   "shows": "Dattelpalmen hinter einer Mauer"
  },
  {
-  "file": "r-98bde38094.webp",
+  "file": "r-98bde38094.avif",
   "clue": "region:TN:landscape:wheat",
   "region": "TN-31",
   "author": "ghassen98",
@@ -4067,7 +4067,7 @@
   "shows": "Goldgelbe Hügel nach der Ernte, einzelne Baumgruppen"
  },
  {
-  "file": "r-78ae37c191.webp",
+  "file": "r-78ae37c191.avif",
   "clue": "region:TN:landscape:wheat",
   "region": "TN-31",
   "author": "ghassen98",
@@ -4077,7 +4077,7 @@
   "shows": "Gelbe Getreidefelder bis zum Horizont"
  },
  {
-  "file": "r-718d295710.webp",
+  "file": "r-718d295710.avif",
   "clue": "region:RW:landscape:city",
   "region": "RW-01",
   "author": "kingvik",
@@ -4087,7 +4087,7 @@
   "shows": "Hohe Bürohäuser, Strasse mit Mittelstreifen und Motorrädern"
  },
  {
-  "file": "r-67c7a03211.webp",
+  "file": "r-67c7a03211.avif",
   "clue": "region:KG:landscape:naryn",
   "region": "KG-N",
   "author": "isoipsa",
@@ -4097,7 +4097,7 @@
   "shows": "Weite, trockene Hochebene ohne Bäume, hinten Berge"
  },
  {
-  "file": "r-36e87a348c.webp",
+  "file": "r-36e87a348c.avif",
   "clue": "region:HU:landscape:balaton",
   "region": "HU-Südtransdanubien",
   "author": "utvonalfelmeresek",
@@ -4117,7 +4117,7 @@
   "shows": "Langes Gewächshaus aus Glas rechts neben der Strasse"
  },
  {
-  "file": "r-631a35700b.webp",
+  "file": "r-631a35700b.avif",
   "clue": "region:PE:landscape:desert",
   "region": "PE-ARE",
   "author": "derfred",
@@ -4127,7 +4127,7 @@
   "shows": "Hohe, helle Sandberge direkt hinter den Häusern"
  },
  {
-  "file": "r-1eb438460c.webp",
+  "file": "r-1eb438460c.avif",
   "clue": "region:PE:landscape:desert",
   "region": "PE-ARE",
   "author": "derfred",
@@ -4137,7 +4137,7 @@
   "shows": "Grosser Sandberg über den Häusern, kein Grün am Hang"
  },
  {
-  "file": "r-23e178bf77.webp",
+  "file": "r-23e178bf77.avif",
   "clue": "region:NG:landscape:rocks",
   "region": "NG-FC",
   "author": "alaminsani",
@@ -4147,7 +4147,7 @@
   "shows": "Riesige, runde Felskuppe mit senkrechten dunklen Streifen"
  },
  {
-  "file": "r-cf0d85bc34.webp",
+  "file": "r-cf0d85bc34.avif",
   "clue": "region:LK:landscape:tea",
   "region": "LK-23",
   "author": "sadeepa",
@@ -4157,7 +4157,7 @@
   "shows": "Teebüsche in dichten Reihen am Hang, dazwischen einzelne Bäume"
  },
  {
-  "file": "r-f51f50c9c9.webp",
+  "file": "r-f51f50c9c9.avif",
   "clue": "region:RW:landscape:kivu",
   "region": "RW-04",
   "author": "lisapech",
@@ -4167,7 +4167,7 @@
   "shows": "Grosser See, am Ufer hohe Hügel"
  },
  {
-  "file": "r-4ea3dfc6cc.webp",
+  "file": "r-4ea3dfc6cc.avif",
   "clue": "region:LS:landscape:highlands",
   "region": "LS-J",
   "author": "fifi1984mkg",
@@ -4177,7 +4177,7 @@
   "shows": "Braungrüne Berge ohne Wald, unten im Tal ein Dorf"
  },
  {
-  "file": "r-704f7b8408.webp",
+  "file": "r-704f7b8408.avif",
   "clue": "region:SI:landscape:alps",
   "region": "SI-Gorenjska",
   "author": "rdnnk",
@@ -4187,7 +4187,7 @@
   "shows": "Bewaldete, steile Berge auf beiden Seiten des Tals"
  },
  {
-  "file": "r-f176b44a32.webp",
+  "file": "r-f176b44a32.avif",
   "clue": "region:MX:landscape:sugarcane",
   "region": "MX-VER",
   "author": "KARLA_ELIZALDE",
@@ -4197,7 +4197,7 @@
   "shows": "Zuckerrohr dicht an beiden Strassenrändern"
  },
  {
-  "file": "r-fa4e8660bf.webp",
+  "file": "r-fa4e8660bf.avif",
   "clue": "region:PE:landscape:puna",
   "region": "PE-PUN",
   "author": "jaderbavaresco",
@@ -4207,7 +4207,7 @@
   "shows": "Weites, grünes Hochland ohne Bäume"
  },
  {
-  "file": "r-d6b0310ea9.webp",
+  "file": "r-d6b0310ea9.avif",
   "clue": "region:PE:landscape:puna",
   "region": "PE-PUN",
   "author": "derfred",
@@ -4217,7 +4217,7 @@
   "shows": "Trockene Grasbüschel, Lehmziegelhäuser, keine Bäume"
  },
  {
-  "file": "r-c2c6fb9d62.webp",
+  "file": "r-c2c6fb9d62.avif",
   "clue": "region:LS:landscape:lowlands",
   "region": "LS-A",
   "author": "ascannell22",
@@ -4227,7 +4227,7 @@
   "shows": "Tafelberg mit einer Kante aus gelbem Fels über einem Ort"
  },
  {
-  "file": "r-09df9e75b4.webp",
+  "file": "r-09df9e75b4.avif",
   "clue": "region:LS:landscape:lowlands",
   "region": "LS-A",
   "author": "dacor",
@@ -4237,7 +4237,7 @@
   "shows": "Gelbbrauner Fels rechts, weites Grasland links"
  },
  {
-  "file": "r-3ebe2575ed.webp",
+  "file": "r-3ebe2575ed.avif",
   "clue": "region:LT:landscape:spit",
   "region": "LT-KL",
   "author": "jurkis",
@@ -4247,7 +4247,7 @@
   "shows": "Dünen mit Gras, davor heller Sandstrand"
  },
  {
-  "file": "r-757f9d99a8.webp",
+  "file": "r-757f9d99a8.avif",
   "clue": "region:LT:landscape:spit",
   "region": "LT-KL",
   "author": "jurkis",
@@ -4257,7 +4257,7 @@
   "shows": "Holztreppe über die Düne an einen langen Sandstrand"
  },
  {
-  "file": "r-73c6709a66.webp",
+  "file": "r-73c6709a66.avif",
   "clue": "region:LT:landscape:pines",
   "region": "LT-AL",
   "author": "RitaM_Pietu",
@@ -4267,7 +4267,7 @@
   "shows": "Gerade Strasse durch dichten Kiefernwald"
  },
  {
-  "file": "r-f7d8214ad0.webp",
+  "file": "r-f7d8214ad0.avif",
   "clue": "region:LT:landscape:pines",
   "region": "LT-AL",
   "author": "RitaM_Pietu",
@@ -4277,7 +4277,7 @@
   "shows": "Hohe Kiefern auf beiden Seiten der Strasse"
  },
  {
-  "file": "r-3a215e4359.webp",
+  "file": "r-3a215e4359.avif",
   "clue": "region:NO:landscape:tundra",
   "region": "NO-20",
   "author": "catoandersen",
@@ -4287,7 +4287,7 @@
   "shows": "Kahle, grüne Hügel ohne einen Baum"
  },
  {
-  "file": "r-468d2ad6d4.webp",
+  "file": "r-468d2ad6d4.avif",
   "clue": "region:NO:landscape:tundra",
   "region": "NO-20",
   "author": "catoandersen",
@@ -4297,7 +4297,7 @@
   "shows": "Baumloser Hang bis hinunter ans Wasser"
  },
  {
-  "file": "r-d55465b015.webp",
+  "file": "r-d55465b015.avif",
   "clue": "region:DK:landscape:chalk",
   "region": "DK-84",
   "author": "hajak",
@@ -4307,7 +4307,7 @@
   "shows": "Hohe, weisse Kreidewand direkt am Strand"
  },
  {
-  "file": "r-19b3a98752.webp",
+  "file": "r-19b3a98752.avif",
   "clue": "region:BE:landscape:ardennes",
   "region": "BE-WLX",
   "author": "fuchserl",
@@ -4317,7 +4317,7 @@
   "shows": "Dichter Fichtenwald auf beiden Seiten einer Kurve"
  },
  {
-  "file": "r-93756702eb.webp",
+  "file": "r-93756702eb.avif",
   "clue": "region:NL:landscape:heath",
   "region": "NL-GE",
   "author": "peewee32",
@@ -4327,7 +4327,7 @@
   "shows": "Offene Heide mit braunem Gras, dahinter Kiefern"
  },
  {
-  "file": "r-e1c72d709b.webp",
+  "file": "r-e1c72d709b.avif",
   "clue": "region:OM:landscape:dunes",
   "region": "OM-SS",
   "author": "geoeki",
@@ -4337,7 +4337,7 @@
   "shows": "Sandpiste zwischen hohen Dünen, ein einzelner Baum"
  },
  {
-  "file": "r-9b83329b65.webp",
+  "file": "r-9b83329b65.avif",
   "clue": "region:OM:landscape:dunes",
   "region": "OM-SS",
   "author": "geoeki",
@@ -4347,7 +4347,7 @@
   "shows": "Breite Sandpiste, hinten auf beiden Seiten Dünen"
  },
  {
-  "file": "r-90c182e560.webp",
+  "file": "r-90c182e560.avif",
   "clue": "region:PH:landscape:pineapple",
   "region": "PH-Northern Mindanao",
   "author": "WBGCP",
@@ -4357,7 +4357,7 @@
   "shows": "Ananasfeld mit bläulichen Blättern rechts der Strasse"
  },
  {
-  "file": "r-30a3145b7d.webp",
+  "file": "r-30a3145b7d.avif",
   "clue": "region:AU:object:metal",
   "region": "AU-NT",
   "author": "danyelle",
@@ -4367,7 +4367,7 @@
   "shows": "Dunkler Metallmast mit Löchern"
  },
  {
-  "file": "r-2c14ecc042.webp",
+  "file": "r-2c14ecc042.avif",
   "clue": "region:NZ:pole:holes",
   "region": "NZ-STL",
   "author": "roadroid",
@@ -4377,7 +4377,7 @@
   "shows": "Betonmast mit langen Löchern bis zum Boden"
  },
  {
-  "file": "r-f681687817.webp",
+  "file": "r-f681687817.avif",
   "clue": "region:NZ:pole:holes",
   "region": "NZ-STL",
   "author": "roadroid",
@@ -4387,7 +4387,7 @@
   "shows": "Betonmast mit langen Löchern bis zum Boden"
  },
  {
-  "file": "r-d60b4e1f69.webp",
+  "file": "r-d60b4e1f69.avif",
   "clue": "region:IN:pole:goa",
   "region": "IN-GA",
   "author": "Gannu03",
@@ -4397,7 +4397,7 @@
   "shows": "Mast mit zwei waagrechten Querarmen übereinander"
  },
  {
-  "file": "r-1755482100.webp",
+  "file": "r-1755482100.avif",
   "clue": "region:MX:pole:hanging",
   "region": "MX-YUC",
   "author": "kaart_2",
@@ -4407,7 +4407,7 @@
   "shows": "Betonmast, die Isolatoren hängen unter dem Querarm"
  },
  {
-  "file": "r-819c6f42c4.webp",
+  "file": "r-819c6f42c4.avif",
   "clue": "region:DE:pole:round-east",
   "region": "DE-SN",
   "author": "bejotel",
@@ -4417,7 +4417,7 @@
   "shows": "Dicker, runder Betonmast"
  },
  {
-  "file": "r-f9b4d35558.webp",
+  "file": "r-f9b4d35558.avif",
   "clue": "region:DE:pole:round-east",
   "region": "DE-SN",
   "author": "bejotel",
@@ -4427,7 +4427,7 @@
   "shows": "Runder Betonmast am Strassenrand"
  },
  {
-  "file": "r-8cdf2b8521.webp",
+  "file": "r-8cdf2b8521.avif",
   "clue": "region:JP:pole:guy-spiral",
   "region": "JP-01",
   "author": "takayuki",
@@ -4437,7 +4437,7 @@
   "shows": "Rechts am Mast ein Abspannseil mit gelb-schwarzer Spirale"
  },
  {
-  "file": "r-a5f8061358.webp",
+  "file": "r-a5f8061358.avif",
   "clue": "region:DE:pole:round-east",
   "region": "DE-ST",
   "author": "AlexSpritze",
@@ -4447,7 +4447,7 @@
   "shows": "Dicker, runder Betonmast an der Strasse"
  },
  {
-  "file": "r-45cd3ca25a.webp",
+  "file": "r-45cd3ca25a.avif",
   "clue": "region:DE:pole:round-east",
   "region": "DE-ST",
   "author": "hotteliene",
@@ -4457,7 +4457,7 @@
   "shows": "Runder Betonmast an der Strasse"
  },
  {
-  "file": "r-74ce0aa383.webp",
+  "file": "r-74ce0aa383.avif",
   "clue": "region:MX:landscape:monterrey",
   "region": "MX-NLE",
   "author": "Kaart_Local",
@@ -4467,7 +4467,7 @@
   "shows": "Schroffe graue Felswände hinter den Hochhäusern"
  },
  {
-  "file": "r-f2a8c2b69c.webp",
+  "file": "r-f2a8c2b69c.avif",
   "clue": "region:AR:landscape:pampa",
   "region": "AR-B",
   "author": "nicfer",
@@ -4487,7 +4487,7 @@
   "shows": "Flache, grüne Weiden mit einer Baumgruppe am Horizont"
  },
  {
-  "file": "r-55a3c83b02.webp",
+  "file": "r-55a3c83b02.avif",
   "clue": "region:TR:landscape:redpine",
   "region": "TR-07",
   "author": "timurtm",
@@ -4497,7 +4497,7 @@
   "shows": "Kiefern auf trockenem Boden, dahinter das Meer"
  },
  {
-  "file": "r-f19b29f0c6.webp",
+  "file": "r-f19b29f0c6.avif",
   "clue": "region:ES:road:CM",
   "region": "ES-Kastilien-La Mancha",
   "author": "fercema1",
@@ -4507,7 +4507,7 @@
   "shows": "Strassennummer CM-3203 auf grünem Feld"
  },
  {
-  "file": "r-59ef9a0d27.webp",
+  "file": "r-59ef9a0d27.avif",
   "clue": "region:RU:pole:mesh",
   "region": "RU-KR",
   "author": "taranarmo",
@@ -4517,7 +4517,7 @@
   "shows": "Mast aus einem schmalen Metallgitter"
  },
  {
-  "file": "r-2770208b7d.webp",
+  "file": "r-2770208b7d.avif",
   "clue": "region:RU:pole:mesh",
   "region": "RU-KR",
   "author": "taranarmo",
@@ -4527,7 +4527,7 @@
   "shows": "Dunkler Mast aus Metallgitter mit abgehenden Leitungen"
  },
  {
-  "file": "r-431715ee9c.webp",
+  "file": "r-431715ee9c.avif",
   "clue": "region:RU:pole:mesh",
   "region": "RU-KR",
   "author": "taranarmo",
@@ -4537,7 +4537,7 @@
   "shows": "Gittermast, an dem eine Ampel hängt"
  },
  {
-  "file": "r-1b50367e23.webp",
+  "file": "r-1b50367e23.avif",
   "clue": "region:ID:pole:strut",
   "region": "ID-NT",
   "author": "coreagc",
@@ -4557,7 +4557,7 @@
   "shows": "Zwei lange Streben reichen vom Mast bis zu den Enden des Querarms"
  },
  {
-  "file": "r-692bd46d2a.webp",
+  "file": "r-692bd46d2a.avif",
   "clue": "region:ID:pole:strut",
   "region": "ID-NB",
   "author": "Kaart_Local",
@@ -4567,7 +4567,7 @@
   "shows": "Oberer Querarm auf zwei schrägen Streben, darunter ein zweiter Arm"
  },
  {
-  "file": "r-23f4605e70.webp",
+  "file": "r-23f4605e70.avif",
   "clue": "region:BR:pole:top-ce",
   "region": "BR-CE",
   "author": "kaart_1",
@@ -4577,7 +4577,7 @@
   "shows": "Betonmast, dessen Querarm nur nach einer Seite ragt"
  },
  {
-  "file": "r-8612871483.webp",
+  "file": "r-8612871483.avif",
   "clue": "region:MX:pole:lowbar",
   "region": "MX-SON",
   "author": "ccossio",
@@ -4587,7 +4587,7 @@
   "shows": "Holzmast, der Querarm sitzt ein Stück unter der Spitze"
  },
  {
-  "file": "r-c63e8341c9.webp",
+  "file": "r-c63e8341c9.avif",
   "clue": "region:MX:pole:lowbar",
   "region": "MX-SIN",
   "author": "punksolid",
@@ -4597,7 +4597,7 @@
   "shows": "Holzmast, der deutlich über den obersten langen Querarm hinausragt"
  },
  {
-  "file": "r-c262e60432.webp",
+  "file": "r-c262e60432.avif",
   "clue": "region:GB:landscape:fens",
   "region": "GB-Ostengland",
   "author": "adam2",
@@ -4607,7 +4607,7 @@
   "shows": "Schnurgerade Strasse durch völlig flache, dunkle Äcker"
  },
  {
-  "file": "r-67e25c779c.webp",
+  "file": "r-67e25c779c.avif",
   "clue": "region:GB:landscape:fens",
   "region": "GB-Ostengland",
   "author": "pluckystructure",
@@ -4617,7 +4617,7 @@
   "shows": "Flaches Feld bis zum Horizont"
  },
  {
-  "file": "r-baa248f6d5.webp",
+  "file": "r-baa248f6d5.avif",
   "clue": "region:NL:landscape:hills",
   "region": "NL-LI",
   "author": "madel",
@@ -4627,7 +4627,7 @@
   "shows": "Strasse führt über einen Hügel mit Weiden"
  },
  {
-  "file": "r-25d2c86a95.webp",
+  "file": "r-25d2c86a95.avif",
   "clue": "region:NL:landscape:hills",
   "region": "NL-LI",
   "author": "madel",
@@ -4637,7 +4637,7 @@
   "shows": "Schmale Strasse führt einen Hang mit Weiden hinauf"
  },
  {
-  "file": "r-b47f9371a8.webp",
+  "file": "r-b47f9371a8.avif",
   "clue": "region:TN:landscape:olives",
   "region": "TN-61",
   "author": "chokriaz",
@@ -4657,7 +4657,7 @@
   "shows": "Olivenbäume in Reihen beidseits eines Feldwegs"
  },
  {
-  "file": "r-4c1aee7dcd.webp",
+  "file": "r-4c1aee7dcd.avif",
   "clue": "region:TN:landscape:olives",
   "region": "TN-61",
   "author": "miladiahmed",
@@ -4667,7 +4667,7 @@
   "shows": "Reihen von Olivenbäumen auf heller Erde neben der Strasse"
  },
  {
-  "file": "r-6de1484d61.webp",
+  "file": "r-6de1484d61.avif",
   "clue": "region:SE:object:windmill",
   "region": "SE-H",
   "author": "jopparn",
@@ -4677,7 +4677,7 @@
   "shows": "Kleine Bockwindmühle aus Holz direkt an der Strasse"
  },
  {
-  "file": "r-6bf9448cc3.webp",
+  "file": "r-6bf9448cc3.avif",
   "clue": "region:GE:object:towers",
   "region": "GE-SZ",
   "author": "eneerhut",
@@ -4687,7 +4687,7 @@
   "shows": "Alter Wehrturm aus Stein neben der Dorfstrasse"
  },
  {
-  "file": "r-9782806c1e.webp",
+  "file": "r-9782806c1e.avif",
   "clue": "region:GR:object:whitehouses",
   "region": "GR-L",
   "author": "jthnz",
@@ -4697,7 +4697,7 @@
   "shows": "Weisse Kirche mit blauer Kuppel und blauem Tor"
  },
  {
-  "file": "r-d8d44e389f.webp",
+  "file": "r-d8d44e389f.avif",
   "clue": "region:GR:object:whitehouses",
   "region": "GR-L",
   "author": "pppetros",
@@ -4717,7 +4717,7 @@
   "shows": "Mehrere Windräder auf trockenen, gelben Feldern"
  },
  {
-  "file": "r-aefd46f42f.webp",
+  "file": "r-aefd46f42f.avif",
   "clue": "region:HR:landscape:plain",
   "region": "HR-14",
   "author": "Sarmafanboy",
@@ -4727,7 +4727,7 @@
   "shows": "Gerade Strasse zwischen grossen, flachen Äckern"
  },
  {
-  "file": "r-dec6648155.webp",
+  "file": "r-dec6648155.avif",
   "clue": "region:CZ:landscape:vines",
   "region": "CZ-JM",
   "author": "rootie",
@@ -4737,7 +4737,7 @@
   "shows": "Reihe kleiner Weinkeller, links Reben"
  },
  {
-  "file": "r-9cfbc3922b.webp",
+  "file": "r-9cfbc3922b.avif",
   "clue": "region:CZ:landscape:hops",
   "region": "CZ-US",
   "author": "vladac",
@@ -4747,7 +4747,7 @@
   "shows": "Rechts hinter dem Bach hohe Stangen mit Drähten"
  },
  {
-  "file": "r-d7a6caf57f.webp",
+  "file": "r-d7a6caf57f.avif",
   "clue": "region:CZ:landscape:hops",
   "region": "CZ-US",
   "author": "vladac",
@@ -4757,7 +4757,7 @@
   "shows": "Links stehen hohe Stangen für den Hopfen, vor dem Austrieb"
  },
  {
-  "file": "r-5faf16b723.webp",
+  "file": "r-5faf16b723.avif",
   "clue": "region:SI:landscape:karst",
   "region": "SI-Obalno-kraška",
   "author": "veverica",
@@ -4767,7 +4767,7 @@
   "shows": "Haus aus hellem Kalkstein mit Dach aus Steinplatten"
  },
  {
-  "file": "r-b70809b745.webp",
+  "file": "r-b70809b745.avif",
   "clue": "region:BD:landscape:tea",
   "region": "BD-G",
   "author": "azmaeen91",
@@ -4777,7 +4777,7 @@
   "shows": "Rechts ein Hügel voller Teesträucher mit einzelnen Bäumen"
  },
  {
-  "file": "r-04da0e00df.webp",
+  "file": "r-04da0e00df.avif",
   "clue": "region:BO:landscape:soy",
   "region": "BO-S",
   "author": "Rodrigo2023",
@@ -4787,7 +4787,7 @@
   "shows": "Flache, grüne Felder bis zum Horizont"
  },
  {
-  "file": "r-d8194eaded.webp",
+  "file": "r-d8194eaded.avif",
   "clue": "region:AT:landscape:plain",
   "region": "AT-1",
   "author": "suriv",
@@ -4797,7 +4797,7 @@
   "shows": "Windräder neben der Autobahn im flachen Land"
  },
  {
-  "file": "r-1502fcd1bb.webp",
+  "file": "r-1502fcd1bb.avif",
   "clue": "region:SK:landscape:plain",
   "region": "SK-NI",
   "author": "michalp",
@@ -4807,7 +4807,7 @@
   "shows": "Schmale Strasse durch weite, flache Felder"
  },
  {
-  "file": "r-8f714c5514.webp",
+  "file": "r-8f714c5514.avif",
   "clue": "region:SK:landscape:plain",
   "region": "SK-TA",
   "author": "istefanos",
@@ -4817,7 +4817,7 @@
   "shows": "Flache Getreidefelder bis zum Horizont"
  },
  {
-  "file": "r-66bb8a451e.webp",
+  "file": "r-66bb8a451e.avif",
   "clue": "region:BR:landscape:terraroxa",
   "region": "BR-PR",
   "author": "brunoslowen",
@@ -4837,7 +4837,7 @@
   "shows": "Rotbraune Erde, sogar der Asphalt ist rötlich verfärbt"
  },
  {
-  "file": "r-95e5a87a85.webp",
+  "file": "r-95e5a87a85.avif",
   "clue": "region:BR:landscape:terraroxa",
   "region": "BR-SP",
   "author": "Danicampe",
@@ -4847,204 +4847,204 @@
   "shows": "Rötlicher Strassenrand aus roter Erde"
  },
  {
-  "file": "r-cf10f97989.webp",
+  "file": "r-cf10f97989.avif",
   "clue": "region:NL:landscape:tulips",
   "region": "NL-FL",
   "author": "toho",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1408699693183639",
-  "shows": "Streifen in kräftigem Pink und Violett links und rechts einer schmalen, geraden Strasse."
+  "shows": "Streifen in kräftigem Pink und Violett links und rechts einer schmalen, geraden Strasse"
  },
  {
-  "file": "r-6044417ae2.webp",
+  "file": "r-6044417ae2.avif",
   "clue": "region:SE:landscape:skane",
   "region": "SE-M",
   "author": "roadroid",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=903604107186743",
-  "shows": "Offene Felder bis zum Horizont, nur ein einzelner Baum."
+  "shows": "Offene Felder bis zum Horizont, nur ein einzelner Baum"
  },
  {
-  "file": "r-c28710a030.webp",
+  "file": "r-c28710a030.avif",
   "clue": "region:SE:landscape:skane",
   "region": "SE-M",
   "author": "roadroid",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=920076335218283",
-  "shows": "Offene, leicht wellige Felder, der nächste Wald ist weit weg."
+  "shows": "Offene, leicht wellige Felder, der nächste Wald ist weit weg"
  },
  {
-  "file": "r-912de960f9.webp",
+  "file": "r-912de960f9.avif",
   "clue": "region:SE:landscape:stonewalls",
   "region": "SE-G",
   "author": "thewizard",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1056523056685660",
-  "shows": "Rotes Holzhaus mit weissen Fenstern am Waldrand. Eine Steinmauer ist hier nicht zu sehen."
+  "shows": "Rotes Holzhaus mit weissen Fenstern am Waldrand. Eine Steinmauer ist hier nicht zu sehen"
  },
  {
-  "file": "r-7d01a613da.webp",
+  "file": "r-7d01a613da.avif",
   "clue": "region:NO:landscape:jaeren",
   "region": "NO-11",
   "author": "kelvinminn",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=141625621873375",
-  "shows": "Rechts eine Mauer aus runden, aufgeschichteten Steinen, das Land ist flach."
+  "shows": "Rechts eine Mauer aus runden, aufgeschichteten Steinen, das Land ist flach"
  },
  {
-  "file": "r-cb6c9710c9.webp",
+  "file": "r-cb6c9710c9.avif",
   "clue": "region:NO:landscape:jaeren",
   "region": "NO-11",
   "author": "suschtenname",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=613056449650940",
-  "shows": "Niedrige Mauer aus aufgeschichteten, runden Steinen am Waldrand."
+  "shows": "Niedrige Mauer aus aufgeschichteten, runden Steinen am Waldrand"
  },
  {
-  "file": "r-3ea993c5c2.webp",
+  "file": "r-3ea993c5c2.avif",
   "clue": "region:CO:landscape:llanos",
   "region": "CO-MET",
   "author": "omnibus",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=855004688429183",
-  "shows": "Ganz flaches, grünes Weideland mit einzelnen Bäumen, kein Berg in Sicht."
+  "shows": "Ganz flaches, grünes Weideland mit einzelnen Bäumen, kein Berg in Sicht"
  },
  {
-  "file": "r-5583912a02.webp",
+  "file": "r-5583912a02.avif",
   "clue": "region:CO:landscape:cane",
   "region": "CO-VAC",
   "author": "kaart_2",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=181488760823735",
-  "shows": "Ein Feld mit dicht stehendem Zuckerrohr bis zum Horizont."
+  "shows": "Ein Feld mit dicht stehendem Zuckerrohr bis zum Horizont"
  },
  {
-  "file": "r-dc41296146.webp",
+  "file": "r-dc41296146.avif",
   "clue": "region:PY:landscape:soy",
   "region": "PY-7",
   "author": "miguel_andrade",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1109665115188459",
-  "shows": "Dunkelrote Erde auf dem Weg, rechts ein grosses Feld."
+  "shows": "Dunkelrote Erde auf dem Weg, rechts ein grosses Feld"
  },
  {
-  "file": "r-1fc6e184bf.webp",
+  "file": "r-1fc6e184bf.avif",
   "clue": "region:PY:landscape:soy",
   "region": "PY-7",
   "author": "MallaSur2024",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1899334107466569",
-  "shows": "Rote Erde neben der Strasse, selbst der Asphalt ist rötlich verfärbt."
+  "shows": "Rote Erde neben der Strasse, selbst der Asphalt ist rötlich verfärbt"
  },
  {
-  "file": "r-82fe20eca4.webp",
+  "file": "r-82fe20eca4.avif",
   "clue": "region:CR:landscape:oilpalm",
   "region": "CR-P",
   "author": "josealb",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=156677286414853",
-  "shows": "Ölpalmen dicht an dicht auf beiden Seiten der Strasse."
+  "shows": "Ölpalmen dicht an dicht auf beiden Seiten der Strasse"
  },
  {
-  "file": "r-c46affcb3c.webp",
+  "file": "r-c46affcb3c.avif",
   "clue": "region:CR:landscape:oilpalm",
   "region": "CR-P",
   "author": "pamonth",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=530817775399633",
-  "shows": "Ölpalmen in Reihen auf beiden Seiten der Strasse."
+  "shows": "Ölpalmen in Reihen auf beiden Seiten der Strasse"
  },
  {
-  "file": "r-a2028a96b2.webp",
+  "file": "r-a2028a96b2.avif",
   "clue": "region:CR:landscape:dry",
   "region": "CR-G",
   "author": "lga",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1308761372951550",
-  "shows": "Hohes, trockenes Gras und Bäume mit wenig Laub."
+  "shows": "Hohes, trockenes Gras und Bäume mit wenig Laub"
  },
  {
-  "file": "r-175188ca3a.webp",
+  "file": "r-175188ca3a.avif",
   "clue": "region:CR:landscape:dry",
   "region": "CR-G",
   "author": "lga",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1132390707542815",
-  "shows": "Hohes, trockenes Gras und dornige Büsche am Strassenrand."
+  "shows": "Hohes, trockenes Gras und dornige Büsche am Strassenrand"
  },
  {
-  "file": "r-56b0a73ba7.webp",
+  "file": "r-56b0a73ba7.avif",
   "clue": "region:DO:landscape:cane",
   "region": "DO-12",
   "author": "apocalisys",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1367509850522985",
-  "shows": "Zuckerrohr auf beiden Seiten einer schnurgeraden Strasse."
+  "shows": "Zuckerrohr auf beiden Seiten einer schnurgeraden Strasse"
  },
  {
-  "file": "r-df04bee04d.webp",
+  "file": "r-df04bee04d.avif",
   "clue": "region:DO:landscape:cane",
   "region": "DO-12",
   "author": "apocalisys",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=3596252444030287",
-  "shows": "Flaches Land, am Rand stehen Felder mit Zuckerrohr."
+  "shows": "Flaches Land, am Rand stehen Felder mit Zuckerrohr"
  },
  {
-  "file": "r-887d9a46e7.webp",
+  "file": "r-887d9a46e7.avif",
   "clue": "region:LV:landscape:plain",
   "region": "LV-Zemgale",
   "author": "EdgarasM_Siaures",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1134759922255903",
-  "shows": "Grüne Getreidefelder ohne einen Hügel bis zum Horizont."
+  "shows": "Grüne Getreidefelder ohne einen Hügel bis zum Horizont"
  },
  {
-  "file": "r-e9b545f3c4.webp",
+  "file": "r-e9b545f3c4.avif",
   "clue": "region:AT:landscape:alps",
   "region": "AT-7",
   "author": "kofl",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=131071765722757",
-  "shows": "Häuser mit breiten Dächern und Balkonen, dahinter hohe, felsige Berge."
+  "shows": "Häuser mit breiten Dächern und Balkonen, dahinter hohe, felsige Berge"
  },
  {
-  "file": "r-117230e19b.webp",
+  "file": "r-117230e19b.avif",
   "clue": "region:AT:landscape:alps",
   "region": "AT-5",
   "author": "stefanro74",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1100056329612668",
-  "shows": "Grüner Talboden, auf beiden Seiten steigen hohe Berge steil auf."
+  "shows": "Grüner Talboden, auf beiden Seiten steigen hohe Berge steil auf"
  },
  {
-  "file": "r-dd868ccd2e.webp",
+  "file": "r-dd868ccd2e.avif",
   "clue": "region:AL:landscape:riviera",
   "region": "AL-12",
   "author": "freddouhelk",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=806018950314120",
-  "shows": "Ein steiler, kahler Hang fällt neben der Strasse direkt ins Meer ab."
+  "shows": "Ein steiler, kahler Hang fällt neben der Strasse direkt ins Meer ab"
  },
  {
   "file": "r-38ba35e6c8.webp",
@@ -5054,7 +5054,7 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1229686981829897",
-  "shows": "Breite, flache Felder in hellem Grün bis zum Horizont."
+  "shows": "Breite, flache Felder in hellem Grün bis zum Horizont"
  },
  {
   "file": "r-92d8497cd7.webp",
@@ -5064,346 +5064,476 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1973302670195475",
-  "shows": "Ganz flaches Land mit grünen Feldern."
+  "shows": "Ganz flaches Land mit grünen Feldern"
  },
  {
-  "file": "r-af1576d52d.webp",
+  "file": "r-af1576d52d.avif",
   "clue": "region:LK:landscape:coconut",
   "region": "LK-61",
   "author": "sahanbsb",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=247931428049219",
-  "shows": "Hohe Kokospalmen dicht hintereinander rechts der Strasse."
+  "shows": "Hohe Kokospalmen dicht hintereinander rechts der Strasse"
  },
  {
-  "file": "r-813db8cee3.webp",
+  "file": "r-813db8cee3.avif",
   "clue": "region:MN:landscape:gobi",
   "region": "MN-053",
   "author": "roadroid",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1624516388948623",
-  "shows": "Flache, steinige Ebene fast ohne Pflanzen."
+  "shows": "Flache, steinige Ebene fast ohne Pflanzen"
  },
  {
-  "file": "r-1457f7ac5a.webp",
+  "file": "r-1457f7ac5a.avif",
   "clue": "region:MN:landscape:gobi",
   "region": "MN-053",
   "author": "roadroid",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1145190780350047",
-  "shows": "Gelbliche, leere Ebene bis zum Horizont, kein Baum und kein Strauch."
+  "shows": "Gelbliche, leere Ebene bis zum Horizont, kein Baum und kein Strauch"
  },
  {
-  "file": "r-e04bd32566.webp",
+  "file": "r-e04bd32566.avif",
   "clue": "region:IL:landscape:citrus",
   "region": "IL-M",
   "author": "nadavs23",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1204416515068921",
-  "shows": "Dichte, dunkelgrüne Obstbäume in geraden Reihen auf flachem Land. Früchte sind keine zu sehen."
+  "shows": "Dichte, dunkelgrüne Obstbäume in geraden Reihen auf flachem Land. Früchte sind keine zu sehen"
  },
  {
-  "file": "r-224c7387aa.webp",
+  "file": "r-224c7387aa.avif",
   "clue": "region:SN:landscape:sahel",
   "region": "SN-LG",
   "author": "sala",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1085340912275952",
-  "shows": "Trockener, heller Sand neben der Strasse und einzelne Dornbäume."
+  "shows": "Trockener, heller Sand neben der Strasse und einzelne Dornbäume"
  },
  {
-  "file": "r-b34b962fc7.webp",
+  "file": "r-b34b962fc7.avif",
   "clue": "region:SN:landscape:sahel",
   "region": "SN-LG",
   "author": "sala",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=295856789091325",
-  "shows": "Trockenes Gras auf Sand und einzelne Dornbäume mit flacher Krone."
+  "shows": "Trockenes Gras auf Sand und einzelne Dornbäume mit flacher Krone"
  },
  {
-  "file": "r-1b180283df.webp",
+  "file": "r-1b180283df.avif",
   "clue": "region:SN:landscape:groundnut",
   "region": "SN-KL",
   "author": "kevinHB_98",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=956812185715817",
-  "shows": "Flache, sandige Felder, auf denen einzelne grosse Bäume stehen."
+  "shows": "Flache, sandige Felder, auf denen einzelne grosse Bäume stehen"
  },
  {
-  "file": "r-ee76f0befc.webp",
+  "file": "r-ee76f0befc.avif",
   "clue": "region:SN:landscape:groundnut",
   "region": "SN-KL",
   "author": "Coulibalyita",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=666122972405067",
-  "shows": "Flache, leere Felder mit einzelnen Bäumen und rötlichem Sand am Rand."
+  "shows": "Flache, leere Felder mit einzelnen Bäumen und rötlichem Sand am Rand"
  },
  {
-  "file": "r-ab32fcfd15.webp",
+  "file": "r-ab32fcfd15.avif",
   "clue": "region:SN:landscape:casamance",
   "region": "SN-ZG",
   "author": "aksentini",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1519342181870580",
-  "shows": "Rote Piste durch dichtes Grün, an beiden Seiten stehen Palmen."
+  "shows": "Rote Piste durch dichtes Grün, an beiden Seiten stehen Palmen"
  },
  {
-  "file": "r-71c66707e7.webp",
+  "file": "r-71c66707e7.avif",
   "clue": "region:RU:landscape:altai",
   "region": "RU-AL",
   "author": "mikhagor",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=912749692859432",
-  "shows": "Grünes Tal mit Nadelwald zwischen steilen Felsbergen."
+  "shows": "Grünes Tal mit Nadelwald zwischen steilen Felsbergen"
  },
  {
-  "file": "r-4ed7174820.webp",
+  "file": "r-4ed7174820.avif",
   "clue": "region:RU:landscape:altai",
   "region": "RU-AL",
   "author": "mikhagor",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=3856204967825963",
-  "shows": "Grünes Tal mit Nadelbäumen, ringsum hohe Berge."
+  "shows": "Grünes Tal mit Nadelbäumen, ringsum hohe Berge"
  },
  {
-  "file": "r-dc81f39d1e.webp",
+  "file": "r-dc81f39d1e.avif",
   "clue": "region:RU:landscape:subtropic",
   "region": "RU-KDA",
   "author": "xmd5a",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=744590806232736",
-  "shows": "Eine Allee aus Palmen mit dicken, faserigen Stämmen."
+  "shows": "Eine Allee aus Palmen mit dicken, faserigen Stämmen"
  },
  {
-  "file": "r-99a4921ecd.webp",
+  "file": "r-99a4921ecd.avif",
   "clue": "region:MX:landscape:popo",
   "region": "MX-MEX",
   "author": "omarsansi",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=2985270035093443",
-  "shows": "Einer der beiden hohen Vulkane mit Schnee auf dem Gipfel, davor trockenes Gras."
+  "shows": "Einer der beiden hohen Vulkane mit Schnee auf dem Gipfel, davor trockenes Gras"
  },
  {
-  "file": "r-b3f0aa56f9.webp",
+  "file": "r-b3f0aa56f9.avif",
   "clue": "region:RU:landscape:blacksoil",
   "region": "RU-VOR",
   "author": "phoneuploader",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=166185188777671",
-  "shows": "Frisch gepflügter, dunkler Acker, dahinter ein Streifen aus Bäumen."
+  "shows": "Frisch gepflügter, dunkler Acker, dahinter ein Streifen aus Bäumen"
  },
  {
-  "file": "r-5d32b79856.webp",
+  "file": "r-5d32b79856.avif",
   "clue": "region:NZ:landscape:papa",
   "region": "NZ-MWT",
   "author": "3stripes",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1122889808218421",
-  "shows": "Eine hohe, glatte, helle Steilwand direkt neben der Strasse."
+  "shows": "Eine hohe, glatte, helle Steilwand direkt neben der Strasse"
  },
  {
-  "file": "r-9ee1c260ca.webp",
+  "file": "r-9ee1c260ca.avif",
   "clue": "region:PE:landscape:snow",
   "region": "PE-ANC",
   "author": "joostjakob",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=469773007575365",
-  "shows": "Ein Berg mit viel Eis und Schnee hinter einer Bergstrasse."
+  "shows": "Ein Berg mit viel Eis und Schnee hinter einer Bergstrasse"
  },
  {
-  "file": "r-9be2d2c6b0.webp",
+  "file": "r-9be2d2c6b0.avif",
   "clue": "region:CO:landscape:banana",
   "region": "CO-ANT",
   "author": "santi1708",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=898526191887893",
-  "shows": "Dicht stehende Bananenstauden mit grossen Blättern links der Strasse."
+  "shows": "Dicht stehende Bananenstauden mit grossen Blättern links der Strasse"
  },
  {
-  "file": "r-b1fd33d546.webp",
+  "file": "r-b1fd33d546.avif",
   "clue": "region:BO:landscape:salt",
   "region": "BO-P",
   "author": "ejegg",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=196976162245530",
-  "shows": "Flacher, weisser Salzboden bis zum Horizont."
+  "shows": "Flacher, weisser Salzboden bis zum Horizont"
  },
  {
-  "file": "r-cf59aa6394.webp",
+  "file": "r-cf59aa6394.avif",
   "clue": "region:BO:landscape:salt",
   "region": "BO-P",
   "author": "ejegg",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1586806491517613",
-  "shows": "Endlose, weisse Salzebene, ganz hinten ein paar Berge."
+  "shows": "Endlose, weisse Salzebene, ganz hinten ein paar Berge"
  },
  {
-  "file": "r-f5f7aec38d.webp",
+  "file": "r-f5f7aec38d.avif",
   "clue": "region:PY:landscape:drychaco",
   "region": "PY-19",
   "author": "mirasolera",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=208955140761205",
-  "shows": "Breite, staubige Piste, auf beiden Seiten dichter, niedriger Busch."
+  "shows": "Breite, staubige Piste, auf beiden Seiten dichter, niedriger Busch"
  },
  {
-  "file": "r-786aebac7f.webp",
+  "file": "r-786aebac7f.avif",
   "clue": "region:PY:landscape:drychaco",
   "region": "PY-19",
   "author": "mirasolera",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=285982989869396",
-  "shows": "Staubige Piste durch dichten Busch, rechts oben ragt ein hoher Kaktus heraus."
+  "shows": "Staubige Piste durch dichten Busch, rechts oben ragt ein hoher Kaktus heraus"
  },
  {
-  "file": "r-1f80ae7189.webp",
+  "file": "r-1f80ae7189.avif",
   "clue": "region:FI:landscape:lakes",
   "region": "FI-04",
   "author": "esario",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=178070187541521",
-  "shows": "Ein See mit Nadelwald am Ufer, darüber führt eine Holzbrücke."
+  "shows": "Ein See mit Nadelwald am Ufer, darüber führt eine Holzbrücke"
  },
  {
-  "file": "r-9708b4f365.webp",
+  "file": "r-9708b4f365.avif",
   "clue": "region:FI:landscape:lakes",
   "region": "FI-04",
   "author": "esario",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=922803288503430",
-  "shows": "Blaues Wasser, rundum Wald aus Kiefern und Fichten."
+  "shows": "Blaues Wasser, rundum Wald aus Kiefern und Fichten"
  },
  {
-  "file": "r-5d83089e21.webp",
+  "file": "r-5d83089e21.avif",
   "clue": "region:CH:landscape:palms",
   "region": "CH-TI",
   "author": "ivanbranco",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1651192309411369",
-  "shows": "Palmen neben der Strasse, im Hintergrund Berge."
+  "shows": "Palmen neben der Strasse, im Hintergrund Berge"
  },
  {
-  "file": "r-6b25670e62.webp",
+  "file": "r-6b25670e62.avif",
   "clue": "region:NL:landscape:tulips",
   "region": "NL-NH",
   "author": "toho",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=978451884347409",
-  "shows": "Tulpenfelder in leuchtendem Gelb und Rot rechts der Strasse."
+  "shows": "Tulpenfelder in leuchtendem Gelb und Rot rechts der Strasse"
  },
  {
-  "file": "r-602af86230.webp",
+  "file": "r-602af86230.avif",
   "clue": "region:AL:landscape:riviera",
   "region": "AL-12",
   "author": "map_hard",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=188168213157193",
-  "shows": "Ein steiler, grüner Hang fällt zu einem langen Strand und zum Meer ab."
+  "shows": "Ein steiler, grüner Hang fällt zu einem langen Strand und zum Meer ab"
  },
  {
-  "file": "r-5ae41dbc51.webp",
+  "file": "r-5ae41dbc51.avif",
   "clue": "region:SI:landscape:hops",
   "region": "SI-Savinjska",
   "author": "ottor",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=719362577665225",
-  "shows": "Rechts ein Feld mit hohen, schrägen Stangen und Drähten für den Hopfen."
+  "shows": "Rechts ein Feld mit hohen, schrägen Stangen und Drähten für den Hopfen"
  },
  {
-  "file": "r-889f2818c9.webp",
+  "file": "r-889f2818c9.avif",
   "clue": "region:TW:landscape:plain",
   "region": "TW-YUN",
   "author": "hcyen",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1067147921986438",
-  "shows": "Ein flaches Reisfeld in hellem Grün direkt neben der Strasse."
+  "shows": "Ein flaches Reisfeld in hellem Grün direkt neben der Strasse"
  },
  {
-  "file": "r-d3c64b2a15.webp",
+  "file": "r-d3c64b2a15.avif",
   "clue": "region:TW:landscape:eastcoast",
   "region": "TW-TTT",
   "author": "ChenJJ",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1310160716729622",
-  "shows": "Dicht bewachsener, grüner Hang, direkt dahinter das blaue Meer."
+  "shows": "Dicht bewachsener, grüner Hang, direkt dahinter das blaue Meer"
  },
  {
-  "file": "r-6fa29ba095.webp",
+  "file": "r-6fa29ba095.avif",
   "clue": "region:TW:landscape:eastcoast",
   "region": "TW-ILA",
   "author": "komali2",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1033448259108279",
-  "shows": "Steile, grün bewachsene Felswand links, rechts unten das Meer."
+  "shows": "Steile, grün bewachsene Felswand links, rechts unten das Meer"
  },
  {
-  "file": "r-1ddf8b3821.webp",
+  "file": "r-1ddf8b3821.avif",
   "clue": "region:TW:landscape:eastcoast",
   "region": "TW-HUA",
   "author": "hcyen",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=1468858068196157",
-  "shows": "Ein steiler Felshang fällt neben der Küstenstrasse direkt ins Meer ab."
+  "shows": "Ein steiler Felshang fällt neben der Küstenstrasse direkt ins Meer ab"
  },
  {
-  "file": "r-b653e8de5b.webp",
+  "file": "r-b653e8de5b.avif",
   "clue": "region:BD:landscape:shrimp",
   "region": "BD-D",
   "author": "mahfuz",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=575290906785567",
-  "shows": "Schmaler Damm mit Bäumen, auf beiden Seiten flaches Wasser."
+  "shows": "Schmaler Damm mit Bäumen, auf beiden Seiten flaches Wasser"
  },
  {
-  "file": "r-905b8d6b16.webp",
+  "file": "r-905b8d6b16.avif",
   "clue": "region:IL:landscape:galilee",
   "region": "IL-Z",
   "author": "ifjj1ref",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=127308772724098",
-  "shows": "Hügel mit Baumreihen, dahinter Dörfer auf den Kuppen."
+  "shows": "Hügel mit Baumreihen, dahinter Dörfer auf den Kuppen"
  },
  {
-  "file": "r-c993225728.webp",
+  "file": "r-c993225728.avif",
   "clue": "region:ZA:landscape:maize",
   "region": "ZA-FS",
   "author": "patrick_dalais",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://www.mapillary.com/app/?pKey=776010076611152",
-  "shows": "Flaches Land mit trockenem, gelbem Gras bis zum Horizont. Mais ist hier keiner zu sehen."
+  "shows": "Flaches Land mit trockenem, gelbem Gras bis zum Horizont. Mais ist hier keiner zu sehen"
+ },
+ {
+  "file": "r-b347f990d3.avif",
+  "clue": "region:AU:pole:wrap-tas",
+  "region": "AU-TAS",
+  "author": "tastrax",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=151083470527514",
+  "shows": "Um den Holzmast läuft oben ein olivgrüner Streifen"
+ },
+ {
+  "file": "r-55c09b0a8a.avif",
+  "clue": "region:AU:pole:wrap-tas",
+  "region": "AU-TAS",
+  "author": "tastrax",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1441999259470616",
+  "shows": "Um den hellen Holzmast ist ein glatter Streifen gewickelt, hier silbern"
+ },
+ {
+  "file": "r-fba3c396d3.avif",
+  "clue": "region:AU:pole:wrap-tas",
+  "region": "AU-TAS",
+  "author": "tastrax",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=922526808524184",
+  "shows": "Glatter, silberner Streifen um einen hellgrünen Holzmast"
+ },
+ {
+  "file": "r-6b836e6bc2.avif",
+  "clue": "region:AU:pole:wrap-tas",
+  "region": "AU-TAS",
+  "author": "tastrax",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=207665467585058",
+  "shows": "Olivgrüner Streifen um einen Holzmast am Feldrand"
+ },
+ {
+  "file": "r-840929b687.avif",
+  "clue": "region:AU:pole:wrap-tas",
+  "region": "AU-TAS",
+  "author": "tastrax",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=821823255412200",
+  "shows": "Dunkler, olivgrüner Streifen um einen Holzmast"
+ },
+ {
+  "file": "r-9c780d375c.avif",
+  "clue": "region:DE:pole:thick-east",
+  "region": "DE-SN",
+  "author": "Suricata",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1554359529618979",
+  "shows": "Der Querarm ist in der Mitte deutlich dicker und wird nach aussen schmal"
+ },
+ {
+  "file": "r-4be42e5b8c.avif",
+  "clue": "region:DE:pole:thick-east",
+  "region": "DE-SN",
+  "author": "Suricata",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1348672183865427",
+  "shows": "In der Mitte, wo der Mast ansetzt, ist der lange Querarm dicker"
+ },
+ {
+  "file": "r-682767f627.avif",
+  "clue": "region:DE:pole:triangle-west",
+  "region": "DE-NW",
+  "author": "descilla",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=658932778607900",
+  "shows": "Zwei schräge Stützen tragen den Querarm und bilden mit ihm ein Dreieck"
+ },
+ {
+  "file": "r-b53fa1e4e0.avif",
+  "clue": "region:DE:pole:triangle-west",
+  "region": "DE-NW",
+  "author": "descilla",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=2916013645362481",
+  "shows": "Der Querarm liegt auf zwei schrägen Stützen, zusammen ergibt das ein Dreieck"
+ },
+ {
+  "file": "r-3030c588ae.avif",
+  "clue": "region:JP:pole:arm-chubu",
+  "region": "JP-20",
+  "author": "komoronokaze",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1377835080510332",
+  "shows": "Ganz oben stehen zwei Streben, die sich wie ein schmales A treffen"
+ },
+ {
+  "file": "r-fb590a3cc7.avif",
+  "clue": "region:JP:pole:arm-chubu",
+  "region": "JP-24",
+  "author": "okadatsuneo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1239305263938837",
+  "shows": "Helles, schmales A aus Metall auf der Mastspitze"
+ },
+ {
+  "file": "r-96ee37c4f1.avif",
+  "clue": "region:JP:pole:arm-chubu",
+  "region": "JP-23",
+  "author": "parond",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=1736212373750177",
+  "shows": "Auf der Spitze sitzt ein schmales A aus Metall, darunter der Querträger"
+ },
+ {
+  "file": "r-7de897c485.avif",
+  "clue": "region:JP:pole:arm-chugoku",
+  "region": "JP-33",
+  "author": "harimawood",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.mapillary.com/app/?pKey=967631651150340",
+  "shows": "Dünne Stäbe laufen auf der Mastspitze zusammen und halten ganz oben das Erdseil"
  }
 ]

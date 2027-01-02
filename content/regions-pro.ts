@@ -28,8 +28,8 @@ const japan: RegionClue[] = [
     ["pole", "band-tohoku", "Warnband am Mast: grau mit weissen Streifen, kein Gelb", "Band grau-weiss, kein Gelb", TOHOKU, CHUGOKU + " " + KYUSHU + " 47", "Das Band unten am Mast ist in Tōhoku und Niigata grau mit senkrechten weissen Streifen. Anderswo ist es meist gelb-schwarz.", "Tōhoku trägt Schneeweiss statt Gelb."],
     ["pole", "arm-kansai", "Mastkopf: Arm mit stumpfem Knick", "Arm im 120°-Winkel", KANSAI, "18", "Ganz oben am Mast knickt der Arm für das Erdseil in einem stumpfen Winkel ab. Das macht nur Kansai-Strom."],
     ["pole", "arm-shikoku", "Mastkopf: Arm im rechten Winkel", "Arm im rechten Winkel", SHIKOKU, "", "Der Arm am Mastkopf steht im rechten Winkel. In Kansai ist der Winkel stumpfer."],
-    ["pole", "arm-chubu", "Mastkopf: schmales A aus Metall", "Mastkopf wie ein A", CHUBU, "", "Auf der Mastspitze sitzt ein dünner Halter in der Form eines A.", "A wie Aichi."],
-    ["pole", "arm-chugoku", "Mastkopf: vier dünne Stützen", "Vier dünne Stützen", CHUGOKU, "", "Oben am Mast halten vier dünne Stäbe das Erdseil. Das ist typisch für Chūgoku-Strom."],
+    ["pole", "arm-chubu", "Mastkopf: schmales A aus Metall", "Mastkopf wie ein A", CHUBU, "16 18 33", "Auf der Mastspitze sitzt ein Halter aus zwei Streben in der Form eines A. Ähnliche, dünnere Halter stehen auch in Hokuriku und Chūgoku.", "A wie Aichi."],
+    ["pole", "arm-chugoku", "Mastkopf: vier dünne Stützen", "Vier dünne Stützen", CHUGOKU, "16 18", "Oben am Mast halten vier dünne Stäbe das Erdseil. Das ist typisch für Chūgoku-Strom, Ähnliches sieht man vereinzelt in Toyama und Fukui."],
     ["pole", "arm-hokuriku", "Mastkopf: Arm mit zwei Löchern", "Arm mit zwei Löchern", HOKURIKU, "", "Der Arm am Mastkopf hat zwei Öffnungen."],
     ["pole", "wires-hokkaido", "Kleine Klötzchen in gleichen Abständen an den Leitungen", "Klötzchen an der Leitung", "01", "02 05", "Die Teile verhindern, dass Leitungen im Schneesturm schwingen. Man sieht sie in Hokkaidō sehr oft."],
     ["pole", "guy-spiral", "Abspannseil mit dünner gelb-schwarzer Spirale", "Seil: dünne Spirale", "01 " + TOHOKU, HOKURIKU + " " + SHIKOKU + " 08 09 10 11 12 13 14 19 20 " + KANSAI, "Der Schutz am schrägen Halteseil ist gelb-schwarz gewickelt, wie eine gerade Stange. Er gehört vor allem zum Norden, steht aber auch auf Shikoku. In Kansai und Hokuriku gibt es eine ähnliche Form, die unten dicker ist."],
@@ -113,7 +113,7 @@ const canada = rows("CA", [GP("n_america/canada")], [
 ]);
 
 const australia = rows("AU", [GP("oceania/australia")], [
-  ["pole", "wrap-tas", "Grüner oder olivfarbener Streifen um den Holzmast", "Grünes Band am Mast", "TAS", "", "In Tasmanien ist um viele Holzmasten ein olivgrüner Streifen gewickelt. Er hält Possums vom Klettern ab."],
+  ["pole", "wrap-tas", "Glatter Streifen um den Holzmast, olivgrün oder silbern", "Glattes Band am Mast", "TAS", "", "In Tasmanien ist um viele Holzmasten ein glatter Streifen gewickelt, olivgrün oder silbern. Er hält Possums vom Klettern ab."],
   ["pole", "paint-qld", "Schwarz gemalte Nummer oder runde blaue Marke am Holzmast", "Schwarze Nummer, blauer Punkt", "QLD", "", "In Queensland sind die Nummern auf den Mast gemalt, dazu kommen kleine runde blaue Marken."],
   ["landscape", "boab", "Bäume mit dickem Flaschenbauch", "Flaschenbäume", "WA NT", "QLD", "Der Boab wächst nur in der Kimberley-Region und gleich daneben im Northern Territory."],
   ["landscape", "termite", "Hohe Termitenhügel am Strassenrand", "Termitenhügel", "NT", "WA QLD", "Im tropischen Norden stehen Termitenhügel wie kleine Türme."],

@@ -395,7 +395,7 @@ const euroPoles: VisualClue[] = [
 /* ================= Schilderpfosten ================= */
 const posts: VisualClue[] = [
   c("sign", "post-bw", "MY IN LK BT JO AE GH PE", "Schilderpfosten schwarz-weiss gestreift", "Der Pfosten unter dem Verkehrsschild ist abwechselnd schwarz und weiss. In Malaysia fast überall, häufig auch in Indien, Sri Lanka, Bhutan, Jordanien, den Emiraten und den Städten Ghanas. In Südamerika hat sie nur Peru.",
-    { svg: drawPost([INK, WHITE]), also: "JO AE OM QA PS IL LB SG BD NP PK BT KE UG RW NG ZA BW NA LS SZ NZ TH KH LA ID VN PH MN BR", d: 2, u: 3, conf: "high", src: [...META("MY", "IN", "GH", "BT", "PE"), TIPS("asia")] }),
+    { svg: drawPost([INK, WHITE]), also: "JO AE OM QA PS IL LB SG BD NP PK BT KE UG RW NG ZA BW NA LS SZ NZ TH KH LA ID VN PH MN BR IE", d: 2, u: 3, conf: "high", src: [...META("MY", "IN", "GH", "BT", "PE"), TIPS("asia")] }),
   c("sign", "post-blue", "FI SE EE", "Schilderpfosten blau-weiss gestreift", "Blaue und weisse Ringe am Pfosten, oft auf Verkehrsinseln unter dem blauen Pfeil. In Finnland, Schweden und Estland.",
     { svg: drawPost([BLUE, WHITE], { low: true }), also: "LV LT NO DK IS", memo: "Blau und Weiss: rund um die Ostsee.", d: 2, u: 3, conf: "high", src: [...META("FI"), ...GEOM("estonia")] }),
   c("sign", "post-ph", "PH", "Schilderpfosten rot, orange oder gelb", "Die Pfosten der Verkehrsschilder sind kräftig gestrichen, oft ganz in Rot, Orange oder Gelb.",
@@ -824,7 +824,7 @@ const stones: VisualClue[] = [
     { svg: drawStoneKind("block"), also: "BO EC CL CO AR MX TN", d: 3, u: 2, src: [...GEOM("peru"), ...META("PE")] }),
   c("sign", "ro-town", "RO", "Gelbes Ortsschild mit Häusern und Tempolimit", "Am Ortseingang steht eine gelbe Tafel. Sie zeigt eine Reihe von Häusern und oft gleich das Tempolimit, unten steht der Ort.",
     { svg: drawStoneKind("town"), memo: "Ort, Häuser und Tempo auf einer Tafel: Rumänien.", d: 2, u: 3, src: [...GEOM("romania"), ...META("RO")] }),
-  c("pole", "my-sticker", "MY", "Schwarz-weisse Kleber am Strommast", "Um den Mast läuft in Augenhöhe ein Band aus schwarzen und weissen Streifen.",
+  c("pole", "my-sticker", "MY", "Schwarze Kleber mit weisser Schrift am Strommast", "Am hellen Betonmast klebt etwa in Augenhöhe ein schwarzes Rechteck mit weissen Buchstaben und Ziffern, oft zwei übereinander. Das gilt vor allem für das Festland.",
     { svg: drawStoneKind("sticker"), also: "SG ID TH PH LK IN", d: 2, u: 3, src: [...GEOM("malaysia"), ...META("MY"), GMP] }),
   c("pole", "th-lamp", "TH", "Strassenlampe mit gestreiftem Fuss", "Der untere Teil der Lampe ist rot-schwarz oder schwarz-weiss gestreift.",
     { svg: drawStoneKind("lamp"), also: "LA KH VN MY ID PH IN LK BD", d: 3, u: 2, src: [...GEOM("thailand"), ...META("TH")] }),

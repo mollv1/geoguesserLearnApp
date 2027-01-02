@@ -2,6 +2,7 @@
 import { createHash } from "node:crypto";
 import { RETIRED_REGIONS } from "../content/selection";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { extname } from "node:path";
 import { REGION_DRAWINGS as OWN } from "../content/draw-region";
 import { WORLD_DRAWINGS } from "../content/draw-world";
 import { REGION_SHORT, REGION_SIGNS } from "../content/region-signs";
@@ -54,11 +55,12 @@ type Source = Omit<RegionPhoto, "src" | "kind"> & { file: string; clue: string }
 const PHOTOS = JSON.parse(readFileSync("content/region-photos.json", "utf8")) as Source[];
 const clues = REGION_CLUES.map((c) => {
   const photos = PHOTOS.filter((p) => p.clue === c.id).map(({ file, clue: _c, ...p }): RegionPhoto => {
-    const name = `m${createHash("sha256").update(`metamap:region:${file}`).digest("hex").slice(0, 10)}.webp`;
+    const name = `m${createHash("sha256").update(`metamap:region:${file}`).digest("hex").slice(0, 10)}${extname(file)}`;
     if (!existsSync(`content/region-photos/${file}`)) errors.push(`${c.id}: Foto ${file} fehlt`);
     else copyFileSync(`content/region-photos/${file}`, `public/media/${name}`);
     if (!holdsIn(c, p.region)) errors.push(`${c.id}: Foto aus ${p.region} passt nicht`);
     if (!p.author || !p.license || !p.source.startsWith("https://")) errors.push(`${c.id}: Bildnachweis fehlt`);
+    if (p.shows?.endsWith(".")) errors.push(`${c.id}: «shows» ohne Punkt am Schluss, die App setzt ihn`);
     return { ...p, src: `media/${name}`, kind: "photo" };
   });
   const svg = REGION_DRAWINGS[c.id.slice("region:".length)], name = `m${createHash("sha256").update(`metamap:drawing:${c.id}`).digest("hex").slice(0, 10)}.svg`;
