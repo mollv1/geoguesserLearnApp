@@ -76,6 +76,7 @@
   - Diese Zuordnungen stammen aus allgemeinem Wissen und sind nicht einzeln mit einer Quelle belegt. Seltene Ausnahmen (etwa Griechisch in Südalbanien, Koreanisch in Japan) zählen bewusst nicht.
   - Bei Pollern, Masten, Schildern und so weiter fehlt das Wissen für einzelne Länder weiterhin. Ist es bei mehr als einem Drittel der Länder unbekannt, kommt der Hinweis in der Profi-Runde nicht (`MOST_UNKNOWN`). Übrig heisst dort: nicht sicher ausgeschlossen.
   - Auf Wunsch von Vale: Die übrigen Länder stehen mit Namen da, in der Auflösung immer, während der Runde bis Stufe Mittel (Auto, Leicht, Mittel) zum Aufklappen und Antippen. Ein «?» heisst: nicht sicher, ob das Merkmal dort vorkommt (`unsureLeft`).
+  - Auf Wunsch von Vale: Während der Runde nennt kein Text das Merkmal (etwa «Isländische Zeichen»), nur die Kategorie. Die Auflösung nennt alles.
   - Auf Wunsch von Vale: Tippt man ein Land, das bis dahin passte, heisst es «War noch möglich, aber falsch» (orange), mit dem Hinweis, der es ausschliesst.
 - 0.29.0 (Vale, 2.1.2027: «Finde mehr Beispiele von Pollern», über Nacht suchen, recherchieren, Fehler beheben):
   - **460 neue Fotos**, jedes angesehen: 167 Poller, 107 Kurventafeln, 73 Strassenlinien, 44 Masten, 24 Schilder und Schilderpfosten, 22 Warnschilder, 17 Taxis, dazu Strassenbilder und rote Erde in Brasilien. 412 grosse Fotos sind kleiner gespeichert (gleich gutes Bild), das APK bleibt unter 150 MB.

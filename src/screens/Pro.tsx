@@ -13,9 +13,8 @@ import { feedback, tick } from "../ui/feedback";
 import { useApp } from "../ui/state";
 
 type Done = { item: ProCase; shown: number; given: string; ok: boolean; points: number };
-/** Titel wie «Alles weiss in Asien» verraten zu viel, solange das Land noch gesucht ist. */
-const PLACES = new RegExp(["Europa", "Asien", "Afrika", "[Aa]merika", "Ozeanien", "Festland", ...COUNTRIES.map((c) => c.name)].join("|"));
-const openTitle = (id: string) => { const c = clueRef(id); return PLACES.test(c.title) ? t.categories[c.category] : c.title; };
+/** Solange das Land gesucht ist, steht nur die Kategorie da. Titel wie «Isländische Zeichen» verraten es, auch bei früheren Hinweisen. */
+const openTitle = (id: string) => t.categories[clueRef(id).category];
 
 /** Profi-Runde: ein unbekanntes Land, ein Hinweis nach dem anderen. Wer früh richtig tippt, bekommt mehr Punkte. */
 export function Pro({ pool, area }: { pool: string[]; area: string }) {
