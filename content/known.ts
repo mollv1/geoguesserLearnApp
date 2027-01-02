@@ -19,6 +19,11 @@ export const LOOKED_UP: Partial<Record<Category, string[]>> = {
 /** Feinheiten, zu denen die Übersichten nichts sagen: Hier zählt nur, was bei den Ländern selbst erfasst ist. */
 export const DETAILS = ["se-dash", "is-dash", "narrow-dash", "sn-dash", "fr-wide", "fr-offset", "dk-squares", "se-bars", "gb-studs", "ua-bare", "vn-bare", "nl-red", "ch-yellow", "zebra-yw", "kerb-bw", "kerb-yb"].map((x) => `road-line:${x}`);
 
+/** Einzelne Merkmale, die es in diesen Ländern sicher nicht gibt, obwohl über die ganze Kategorie dort wenig bekannt ist. Die Schilder tragen dort spanische Wörter, die Fussgängerstreifen sind dort weiss. */
+export const ABSENT: Record<string, string[]> = {
+  "sign:speed-us": list("GT DO CR"), "sign:interstate": list("GT DO CR"), "sign:speed-ca": list("GT DO CR"), "road-line:ch-yellow": list("DE AT FR IT LU BE NL SI HR"),
+};
+
 /**
  * Wo ein Merkmal ausser in seinen eigenen Ländern auch noch vorkommt, häufig oder selten. Nur für die Profi-Runde.
  * Vale, 2.1.2027: Bei einem Poller blieben 20 Länder. «ähnlichen sollte wegfallen, selten ist ok».

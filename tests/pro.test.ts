@@ -22,6 +22,8 @@ describe("Profi-Runde", () => {
       expect(item.options.length).toBeLessThanOrEqual(PRO_CHOICES[level]);
       expect(new Set(item.clues.map((c) => clue(c.id).category)).size, "je Kategorie ein Merkmal").toBe(item.clues.length);
       for (const c of item.clues) {
+        // Ein Landschaftsfoto schliesst kein Land sicher aus.
+        expect(clue(c.id).category).not.toBe("scene");
         expect(clue(c.id).countries).toContain(code);
         expect(c.out.length).toBeGreaterThan(0);
         expect(c.out.filter((x) => isFound(clue(c.id), x)), `${code} ${c.id}`).toEqual([]);
@@ -34,8 +36,8 @@ describe("Profi-Runde", () => {
   it("findet für fast jedes Land einen Fall und stellt volle Runden zusammen", () => {
     const random = seeded(9), all = inArea();
     const none = all.filter((code) => !Array.from({ length: 12 }, () => buildCase(code, all, 0, DATA, random)).some(Boolean));
-    // Zu Monaco gibt es ausser dem Strassenbild nichts zu sehen, was es unterscheidet.
-    expect(none.filter((c) => c !== "MC")).toEqual([]);
+    // Hier gibt es ausser dem Strassenbild zu wenig zu sehen, was sie unterscheidet.
+    expect(none.filter((c) => !["MC", "LI", "MG", "PK", "XK"].includes(c))).toEqual([]);
     for (const area of [undefined, "europe", "asia", "africa", "north-america", "south-america"]) {
       const pool = inArea(area), round = planPro(pool, 0, DATA, random);
       expect(round.length, area).toBe(PRO_ROUND);

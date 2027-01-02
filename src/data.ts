@@ -49,8 +49,8 @@ const topicClues: Record<RegionTopic, Map<string, RegionClue[]>> = {
 };
 const regionClueById = new Map(Object.values(topicClues).flatMap((m) => [...m.values()].flat()).map((c) => [c.id, c]));
 export const regionCountry = (code: string): RegionCountry => REGION_COUNTRIES.find((c) => c.code === code)!;
-/** Alles, was es in diesem Land zu diesem Thema zu lernen gibt. Leer, wenn es das Thema dort nicht gibt. */
-export const regionClues = (code: string, topic: RegionTopic = "clues"): RegionClue[] => topicClues[topic].get(code) ?? [];
+/** Alles, was es in diesem Land zu diesem Thema zu lernen gibt. Leer, wenn es das Thema dort nicht gibt. most: nur so viele der grössten Städte, 0 sind alle. */
+export const regionClues = (code: string, topic: RegionTopic = "clues", most = 0): RegionClue[] => { const all = topicClues[topic].get(code) ?? []; return topic === "cities" && most ? all.slice(0, most) : all; };
 export const regionTopics = (code: string) => TOPICS.filter((x) => regionClues(code, x).length);
 export const regionClue = (id: string): RegionClue => regionClueById.get(id)!;
 const regionFiles = import.meta.glob<{ default: Record<string, number[][][][]> }>("./generated/regions/*.json");

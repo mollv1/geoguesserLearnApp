@@ -506,6 +506,10 @@ describe("Regionen", () => {
   it("fragt zu jeder Stadt nach ihrer Region", () => {
     const cities = JSON.parse(readFileSync("src/generated/cities.json", "utf8")) as Record<string, City[]>, random = seeded(12);
     expect(Object.keys(cities).length).toBeGreaterThan(60);
+    // Die grössten Schweizer Städte nach amtlicher Zahl, danach die Hauptorte kleiner Kantone.
+    expect(cities.CH.slice(0, 8).map((c) => c.name)).toEqual(["Zürich", "Genève", "Basel", "Lausanne", "Bern", "Winterthur", "Luzern", "St. Gallen"]);
+    expect(cities.CH.length).toBeGreaterThan(100);
+    expect(new Set(cities.CH.map((c) => c.region)).size).toBe(26);
     const sf = cities.US.find((c) => c.name === "San Francisco")!;
     expect(sf.region).toBe("US-CA");
     expect(cities.US.find((c) => c.name === "New York")!.region).toBe("US-NY");

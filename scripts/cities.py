@@ -28,11 +28,30 @@ NO_GERMAN = {"RO", "PH", "NO", "DO", "AR", "BD", "US", "CR", "IN", "ID", "TH", "
 GERMAN = {"RO:Bucharest": "Bukarest", "MX:Mexico City": "Mexiko-Stadt", "PH:Manila": "", "CH:Fribourg": "Freiburg", "CH:Sankt Gallen": "", "TR:Ordu": "", "BR:Salvador": "", "CZ:Pilsen": "Pilsen", "PA:Panamá": "Panama-Stadt", "BE:Brussels": "Brüssel", "IT:Rome": "Rom"}
 # In diesen Ländern sind viele Orte klein oder ihre Einwohnerzahl ist unsicher.
 CAP = {"TH": 90}
-RENAME = {"JO:Karak City": "Karak", "AE:Ras Al Khaimah City": "Ras Al Khaimah", "AE:Ajman City": "Ajman", "AE:Al Ain City": "Al Ain", "AE:Al Fujairah City": "Fujairah", "AE:Umm Al Quwain City": "Umm Al Quwain", "KH:Krong Kep": "Kep", "ID:Jambi City": "Jambi", "MX:Mexico City": "Ciudad de México", "MX:León de los Aldama": "León", "MX:Victoria de Durango": "Durango", "MX:Poza Rica de Hidalgo": "Poza Rica", "MX:Santiago de Querétaro": "Querétaro", "GT:Guatemala City": "Ciudad de Guatemala", "PA:Panamá": "Ciudad de Panamá", "RO:Bucharest": "București", "TW:Jiayi Shi": "Chiayi", "TW:Taoyuan City": "Taoyuan", "TW:Chang-hua": "Changhua", "KR:Jeju City": "Jeju", "CZ:Pilsen": "Plzeň", "CH:Sankt Gallen": "St. Gallen", "AT:Vienna": "Wien", "BE:Brussels": "Bruxelles / Brussel", "US:New York City": "New York", "PT:Lisbon": "Lisboa",
+RENAME = {"KR:Tonghae": "Donghae", "KR:Tangjin": "Dangjin", "KR:Kimje": "Gimje", "KR:Koesan": "Goesan", "KR:Kurye": "Gurye", "KR:Puan": "Buan", "KR:Yŏnmu": "Yeonmu", "KR:Kwangyang": "Gwangyang", "KR:Hongch’ŏn": "Hongcheon", "TH:Mueang Nonthaburi": "Nonthaburi", "ID:City of Balikpapan": "Balikpapan", "IE:Droichead Nua": "Newbridge", "AU:Kwinana": "Kwinana", "CR:Quesada": "Ciudad Quesada", "JO:Karak City": "Karak", "AE:Ras Al Khaimah City": "Ras Al Khaimah", "AE:Ajman City": "Ajman", "AE:Al Ain City": "Al Ain", "AE:Al Fujairah City": "Fujairah", "AE:Umm Al Quwain City": "Umm Al Quwain", "KH:Krong Kep": "Kep", "ID:Jambi City": "Jambi", "MX:Mexico City": "Ciudad de México", "MX:León de los Aldama": "León", "MX:Victoria de Durango": "Durango", "MX:Poza Rica de Hidalgo": "Poza Rica", "MX:Santiago de Querétaro": "Querétaro", "GT:Guatemala City": "Ciudad de Guatemala", "PA:Panamá": "Ciudad de Panamá", "RO:Bucharest": "București", "TW:Jiayi Shi": "Chiayi", "TW:Taoyuan City": "Taoyuan", "TW:Chang-hua": "Changhua", "KR:Jeju City": "Jeju", "CZ:Pilsen": "Plzeň", "CH:Sankt Gallen": "St. Gallen", "AT:Vienna": "Wien", "BE:Brussels": "Bruxelles / Brussel", "US:New York City": "New York", "PT:Lisbon": "Lisboa",
           "CZ:Prague": "Praha", "DK:Copenhagen": "København", "DK:Århus": "Aarhus", "CH:Sitten": "Sion", 
           "IN:Kolkata": "Kolkata", "IN:Cochin": "Kochi", "IN:Allahābād": "Prayagraj", "IN:Mysore": "Mysuru", "IN:Mangalore": "Mangaluru", "IN:Dehra Dūn": "Dehradun", "IN:Bhubaneshwar": "Bhubaneswar", "MX:Toluca de Lerdo": "Toluca", "MX:Acapulco de Juárez": "Acapulco", "MX:Xalapa de Enríquez": "Xalapa", "MX:Zamora de Hidalgo": "Zamora", "MX:Heroica Guaymas": "Guaymas", "MX:Heroica Guaymas de Zaragoza": "Guaymas", "MX:Iguala de la Independencia": "Iguala",
           "MX:Heroica Matamoros": "Matamoros", "MX:Pachuca de Soto": "Pachuca", "MX:Chilpancingo de los Bravos": "Chilpancingo", "MX:Hidalgo del Parral": "Parral", "MN:Murun-kuren": "Mörön", "KR:Kwangmyŏng": "Gwangmyeong", "KR:Kimhae": "Gimhae", "KR:Chinju": "Jinju", "IL:Modi‘in Makkabbim Re‘ut": "Modi'in", "IL:Petaẖ Tiqwa": "Petah Tikva", "IL:Rishon LeẔiyyon": "Rishon LeZion", "CO:Girardot City": "Girardot", "OM:Sufālat Samā’il": "Samail",
           "NG:Ebute Ikorodu": "Ikorodu", "IE:An Muileann gCearr": "Mullingar", "IE:Cill Airne": "Killarney", "AL:Librazhd-Qendër": "Librazhd", "LT:Vilkaviskis": "Vilkaviškis", "LT:Kupiskis": "Kupiškis", "MX:Juárez": "Ciudad Juárez", "MX:Tuxtla": "Tuxtla Gutiérrez", "TN:Al Marsá": "La Marsa", "TN:Ar Rudayyif": "Redeyef", "ES:Cadiz": "Cádiz"}
+# Hier stammen die Einwohnerzahlen von GeoNames meist aus Volkszählungen. Anderswo zählt eine Zahl ohne zweite Quelle nur halb.
+CENSUS = set("US CA DE FR IT ES NL BE AT PL PT DK SE NO FI CZ SK HU SI HR IE GB JP KR AU NZ BR AR CL MX CO PE EC UY CR RO BG LT LV EE IL TR RU UA ZA GR".split())
+MOST = 100
+# Stadtteile und fehlerhafte Einträge, die GeoNames als eigene Stadt führt. Nur für die Ergänzung bis MOST.
+PARTS = {cc: set(names.split("|")) for cc, names in {
+    "AE": "Khalifah A City|Reef Al Fujairah City|Bani Yas City|Zayed City|Al Shamkhah City|Musaffah", "AL": "Patos Fshat", "AT": "Straßgang|Viktring", "AU": "Turramurra|Caulfield South|Happy Valley|Hornsby|Balwyn North|Burwood|St Albans|Frankston East|Fawkner|Clarkson|Maylands|Prospect|Narangba|Capalaba|Goonellabah|Coomera|Adelaide Hills",
+    "BE": "Deurne", "BR": "Jaboatão dos Guararapes", "CA": "North York|Scarborough|Etobicoke|Nepean|East York|Kanata|Ladner|West End|Norfolk County", "CL": "La Pintana|Lo Prado|Chicureo Abajo", "CO": "Payandé|Belalcázar", "CR": "San Francisco|San Vicente|San Miguel|San Rafael|San Felipe|San Diego|San Antonio|San Juan|San Pablo|Concepción|Mercedes|San Marcos|Corredor|Daniel Flores", "EC": "Tutamandahostel|Boca Suno|Eloy Alfaro|Velasco Ibarra|Sucre|Junín",
+    "ES": "Chamartín|Ciudad Lineal", "GB": "Romford|Southall|Islington|Archway|Croydon|Dagenham|Wembley|Beckenham|High Peak|Fylde", "GE": "Stantsiya Novyy Afon|Lentekhi|Gudauri", "HR": "Sesvete|Stenjevec|Brezovica|Višnjevac", "HU": "Parádsasvár", "DK": "Løkken|Trørød|Fløng",
+    "IE": "Knocklyon|Jobstown|Castleknock|Dundrum|Ballymun|Tallaght|Sandyford|Finglas|Blanchardstown|Clondalkin|Crumlin|Ballyboden|Ballyfermot|Kilquade|Cherryville", "IN": "Najafgarh|Narela", "IT": "Mestre|Acilia-Castel Fusano-Ostia Antica|Lido di Ostia|Fuorigrotta|Pianura", "JO": "Judita|Ayy", "JP": "Yono|Nishinomiya-hama|Kakogawachō-honmachi|Minamirinkan|Ageoshimo", "KR": "Neietsu|Kinzan|Gaigeturi|Jenzan|Taesal-li|Naesŏ|Changsu|Eisen|Santyoku|Nangen|Kyosai|Pubal|Naeso|Ungsang|Cheongsong gun|Koch'ang|Yangp'yŏng|Chinch'ŏn|Kosong|Kunwi|Masan|Hwado|Wabu|Sinhyeon|Yeonil|Hayang|Heunghae|Munsan|Sinan",
+    "LA": "Ban Houakhoua", "LK": "Welisara", "MX": "Iztapalapa|Gustavo Adolfo Madero|Coyoacán|Tlalpan|Azcapotzalco|Xochimilco|Iztacalco|Miguel Hidalgo|Benito Juarez|Tláhuac|Magdalena Contreras|Delegación Cuajimalpa de Morelos|Álvaro Obregón|Venustiano Carranza|Cuauhtémoc|Buenavista|Ojo de Agua", "MY": "Kampung Baru Subang|Kampung Sungai Ara|Kampong Baharu Balakong|Putra Heights|Kampung Bukit Baharu|Kampong Pangkal Kalong|Klebang Besar|Kampung Ayer Keroh|Kampung Pasir Gudang Baru|Permatang Kuching|Batu Berendam|Bakri",
+    "NO": "Indre Arna", "NZ": "Māngere|Mangere|Takanini|Pakuranga|Khandallah|Papatowai|Manukau City|Papakura", "OM": "Oman Smart Future City", "PA": "Curundú|Pedregal|Ancón|Alcalde Díaz|Chilibre|Villa Unida|San Vicente|Puerto Escondido", "PE": "Tambopata|Chaupimarca|Yanacancha|La Breita|Santa Ana|San Pedro|La Unión|La Peca|Picsi", "PH": "Malingao|Mansilingan|Mantampay|Libertad|Guyong|Bulaon|Pulong Santa Cruz|NIA Valencia|Muricay|San Juan",
+    "PL": "Ursus|Mokotów|Praga Południe|Ursynów|Bielany|Targówek|Bemowo|Białołęka|Białołeka|Fordon|Wawer|Żoliborz|Ochota|Śródmieście|Wola", "PT": "Olivais|Alvalade|Sequeira|Canidelo|Parede|Laranjeiro|Camarate|Bougado|Azeitão|Condeixa-a-Nova|Cabeceiras de Basto|Arcos de Valdevez|Monção", "RW": "Nzega", "SE": "Västra Frölunda|Tullinge|Billdal|Björlanda", "SN": "Mermoz Boabab|Thiès Nones",
+    "TH": "Ban Mai|Ban Lam Luk Ka", "TN": "Banbalah|Erriadh", "TR": "Bağcılar|Üsküdar|Bahçelievler|Umraniye|Karabağlar|Muratpaşa|Sultangazi|Maltepe|Ataşehir|Şişli|Zeytinburnu|Sultanbeyli|Merkezefendi|Sancaktepe|Esenyurt|Arnavutköy|Başakşehir|Büyükçekmece|Beylikdüzü|Esenler|Çankaya|Bornova|Karşıyaka|Kartal|Pendik|Küçükçekmece",
+    "US": "Jamaica|Flushing|Jamaica Plain|Brooklyn|Queens|Manhattan|The Bronx|Staten Island|Ironville|Meads|Sunrise Manor|Paradise|Spring Valley|Enterprise", "ZA": "Kraaifontein|Edenvale",
+}.items()}
+# Was schon in der App war, bleibt, damit der Lernstand stimmt.
+OLD = {cc: {c["id"] for c in cities} for cc, cities in json.load(open("content/cities.json")).items()}
+# Gemeinden mit amtlichen Zahlen, die grössten zuerst: [GeoNames-Nummer, Name]. Ersetzt für diese Länder die Rangfolge nach GeoNames.
+RANKED = json.load(open("content/city-ranks.json"))
 reader = shapefile.Reader(glob.glob(os.path.join(PLACES, "*.shp"))[0], encoding="utf-8")
 extra = {}
 for rec in reader.iterRecords():
@@ -56,13 +75,16 @@ for file in sorted(glob.glob(os.path.join(REGIONS, "*.json"))):
         p = Point(x, y); hit = [int(i) for i in tree.query(p) if geos[i].contains(p)]
         if hit: return hit[0], geos[hit[0]].boundary.distance(p)
         i = int(tree.nearest(p)); return (i, 0) if geos[i].distance(p) < 0.12 else (None, 0)
-    rows = []; near = {}
+    rows = []; near = {}; ranked = {id for id, _ in RANKED.get(cc, [])}
     for gid, name, _, feature, admin, pop, x, y in everything[cc]:
-        if feature in ("PPLX", "PPLH", "PPLQ", "PPLW", "STLMT") or f"{cc}:{name}" in DROP or (cc == "US" and admin == "DC") or f"{cc}:{admin}" in NEWER: continue
+        if feature in ("PPLX", "PPLH", "PPLQ", "PPLW", "STLMT") and gid not in ranked or f"{cc}:{name}" in DROP or (cc == "US" and admin == "DC") or f"{cc}:{admin}" in NEWER: continue
         e = extra.get(gid)  # einzelne Nummern in Natural Earth gehören zu einer anderen Stadt
         if e and math.hypot(e["LONGITUDE"] - x, e["LATITUDE"] - y) < 0.3: near[gid] = e
         i, inside = locate(x, y)
-        if i is not None: rows.append({"id": gid, "name": name, "f": feature, "admin": admin, "pop": pop, "x": x, "y": y, "r": i, "in": inside, "p": Point(x, y), "known": gid in near or feature in ("PPLC", "PPLA", "PPLA2")})
+        if i is not None: rows.append({"id": gid, "name": name, "f": feature, "admin": admin, "pop": pop, "raw": pop, "x": x, "y": y, "r": i, "in": inside, "p": Point(x, y), "known": gid in near or feature in ("PPLC", "PPLA", "PPLA2")})
+        if i is not None: rows[-1]["rank"] = pop if gid not in near else max(min(pop, 3 * near[gid]["POP_MAX"]), near[gid]["POP_MIN"] if pop * 5 < near[gid]["POP_MIN"] else 0)
+        if i is not None and not rows[-1]["known"] and cc not in CENSUS: rows[-1]["rank"] = pop // 2
+        if i is None: continue
         if gid in near: rows[-1]["pop"] = max(near[gid]["POP_MAX"], min(pop, 3 * near[gid]["POP_MAX"]))
         elif not rows[-1]["known"]: rows[-1]["pop"] = pop // 2
     votes = collections.defaultdict(collections.Counter)
@@ -103,8 +125,26 @@ for file in sorted(glob.glob(os.path.join(REGIONS, "*.json"))):
         for r in good:
             if len(chosen) >= limit: break
             if r not in chosen and r["pop"] >= least and (r["known"] or not trust and r["pop"] >= (12000 if cc in ("TN", "SN", "TW") else 25000) and cc not in ("PH", "BD", "AE")) and far(r, chosen, gap): chosen.append(r)
+    # Dazu die grössten Städte bis MOST, auch Vororte. Was nur ein Ortsteil neben einer grösseren Stadt ist, fällt weg.
+    chosen += [r for r in rows if r["id"] in OLD.get(cc, ()) and r not in chosen]
+    picked = {r["id"] for r in chosen}
+    if cc in RANKED:
+        place = {id: i for i, (id, _) in enumerate(RANKED[cc])}; names = dict(RANKED[cc])
+        for r in rows:
+            if r["id"] in place:
+                r["rank"] = 10**9 - place[r["id"]]; r["name"] = names[r["id"]]
+                if r["admin"] in home: r["r"] = home[r["admin"]]
+                if r["id"] not in picked: chosen.append(r)
+    else:
+        def clear(r):
+            n = plain(r["name"]); return len(n) >= 3 and len({home.get(x["admin"], x["r"]) for x in rows if x["raw"] * 5 >= r["raw"] and plain(x["name"]) == n}) <= 4 and not re.search(r"\d|\(|/", r["name"])
+        top, seen = [], list(chosen)
+        for r in sorted(sure, key=lambda r: -r["rank"]):
+            if len(top) >= MOST or r["rank"] < 5000: break
+            if r["id"] in picked: top.append(r)
+            elif r["name"] not in PARTS.get(cc, ()) and far(r, seen, 0.03) and clear(r): top.append(r); seen.append(r); chosen.append(r)
     out = []
-    for r in sorted(chosen, key=lambda r: -r["pop"]):
+    for r in sorted(chosen, key=lambda r: -r["rank"]):
         e = near.get(r["id"], {}); name = simple(cc, RENAME.get(f"{cc}:{r['name']}") or (e.get(LOCAL[cc]) if cc in LOCAL else None) or r["name"]); key = f"{cc}:{r['name']}"; de = GERMAN.get(key, "" if cc in NO_GERMAN else (e.get("NAME_DE") or "").replace("ß", "ss")); native = re.sub("(市|特別市|특별자치시|특별시|광역시|시| জেলা)$", "", e.get(SCRIPT.get(cc, ""), "") or "")
         also = sorted(same[plain(r["name"])] - {r["r"]})
         out.append({"id": r["id"], "name": name, **({"de": de} if de and plain(de) != plain(name) else {}), **({"sign": native} if native and native != name else {}), "region": regions[r["r"]]["code"], **({"also": [regions[i]["code"] for i in also]} if also else {}), "at": [round(r["x"], 3), round(r["y"], 3)]})
