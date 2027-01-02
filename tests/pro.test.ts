@@ -1,0 +1,46 @@
+import { describe, expect, it } from "vitest";
+import { CLUES, COUNTRIES, DATA } from "../src/data";
+import { buildCase, LEAST_OPTIONS, planPro, PRO_CHOICES, PRO_ROUND, proPoints, stillPossible } from "../src/engine/pro";
+import { appliesTo } from "../src/engine/questions";
+
+const seeded = (s: number) => () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296);
+const full = COUNTRIES.filter((c) => c.coverage === "full");
+const inArea = (area?: string) => full.filter((c) => !area || c.continent === area).map((c) => c.code);
+const clue = (id: string) => CLUES.find((c) => c.id === id)!;
+
+describe("Profi-Runde", () => {
+  it("hat am Ende jedes Falls genau eine Lösung und schliesst nie ein Land aus, auf das das Merkmal zutrifft", () => {
+    const random = seeded(5), all = inArea();
+    for (const code of all) for (const level of [0, 1, 2, 3, 4] as const) {
+      const item = buildCase(code, all, level, DATA, random);
+      if (!item) continue;
+      expect(item.options).toContain(code);
+      expect(item.options.length).toBeGreaterThanOrEqual(LEAST_OPTIONS);
+      expect(item.options.length).toBeLessThanOrEqual(PRO_CHOICES[level]);
+      expect(new Set(item.clues.map((c) => clue(c.id).category)).size, "je Kategorie ein Merkmal").toBe(item.clues.length);
+      for (const c of item.clues) {
+        expect(clue(c.id).countries).toContain(code);
+        expect(c.out.length).toBeGreaterThan(0);
+        expect(c.out.filter((x) => appliesTo(clue(c.id), x)), `${code} ${c.id}`).toEqual([]);
+      }
+      expect(stillPossible(item, 0).length).toBe(item.options.length);
+      expect(stillPossible(item, item.clues.length)).toEqual([code]);
+    }
+  });
+  it("findet für fast jedes Land einen Fall und stellt volle Runden zusammen", () => {
+    const random = seeded(9), all = inArea();
+    const none = all.filter((code) => !Array.from({ length: 12 }, () => buildCase(code, all, 0, DATA, random)).some(Boolean));
+    // Zu Monaco gibt es ausser dem Strassenbild nichts zu sehen, was es unterscheidet.
+    expect(none.filter((c) => c !== "MC")).toEqual([]);
+    for (const area of [undefined, "europe", "asia", "africa", "north-america", "south-america"]) {
+      const pool = inArea(area), round = planPro(pool, 0, DATA, random);
+      expect(round.length, area).toBe(PRO_ROUND);
+      expect(new Set(round.map((c) => c.country)).size).toBe(PRO_ROUND);
+      for (const c of round) expect(c.options.every((o) => pool.includes(o))).toBe(true);
+    }
+  });
+  it("gibt für frühe Antworten mehr Punkte, für falsche keine", () => {
+    expect([1, 2, 3, 4, 5, 6].map((n) => proPoints(true, n))).toEqual([100, 80, 60, 40, 20, 20]);
+    expect(proPoints(false, 1)).toBe(0);
+  });
+});

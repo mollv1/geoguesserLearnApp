@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { Category, Continent } from "../../content/types";
 import { CATEGORIES, CLUES, COUNTRIES, countriesIn, country, DATA, hasLessons } from "../data";
+import { LEAST_OPTIONS } from "../engine/pro";
 import { mistakes, nextLesson, practice } from "../engine/session";
 import { t } from "../i18n";
 import { WorldMap } from "../map/WorldMap";
@@ -38,6 +39,8 @@ export function Home({ selected }: { selected?: string }) {
 
   const wrong = useMemo(() => mistakes(progress, inArea.map((c) => c.code), CLUES, category || undefined, scope), [progress, scope, category, mastery]);
   const cat = category || undefined;
+  // In Ozeanien gibt es nur zwei Länder, da lässt sich nichts eingrenzen.
+  const canPro = inArea.length >= LEAST_OPTIONS;
   const lesson = () => nextLesson(inArea.map((c) => c.code), DATA, progress, new Date(), Math.random, cat, scope);
 
   return (
@@ -59,7 +62,10 @@ export function Home({ selected }: { selected?: string }) {
             <button type="button" className="btn btn-main" disabled={!inArea.length} onClick={() => play(lesson())}>{t.home.continue}</button>
             <button type="button" className="btn btn-alt" disabled={!inArea.length} onClick={() => play({ mode: "quiz", countries: inArea.map((c) => c.code), category: cat, area: scope })}>{t.home.quiz}</button>
           </div>
-          {wrong.length > 0 && <button type="button" className="btn btn-alt" onClick={() => play({ ...practice(wrong, scope), category: cat })}>{t.home.mistakes(wrong.length)}</button>}
+          {(wrong.length > 0 || canPro) && <div className="dock-more">
+            {canPro && <button type="button" className="btn btn-alt" onClick={() => go({ name: "pro", pool: inArea.map((c) => c.code), area, run: Date.now() })}>{t.pro.title}</button>}
+            {wrong.length > 0 && <button type="button" className="btn btn-alt" onClick={() => play({ ...practice(wrong, scope), category: cat })}>{t.home.mistakes(wrong.length)}</button>}
+          </div>}
           <LevelPicker short />
           <div className="dock-foot">
             <span>{t.home.summary(started, inArea.length)}</span>

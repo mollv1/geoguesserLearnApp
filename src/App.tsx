@@ -7,6 +7,7 @@ import { t } from "./i18n";
 import { Home } from "./screens/Home";
 import { List } from "./screens/List";
 import { Play } from "./screens/Play";
+import { Pro } from "./screens/Pro";
 import { RegionPlay } from "./screens/RegionPlay";
 import { RegionScreen, Regions } from "./screens/Regions";
 import { Credits, Formula, Settings } from "./screens/Settings";
@@ -73,10 +74,11 @@ export function App() {
 
   if (!progress) return null;
   return (
-    <AppContext value={{ progress, screen, update: change, go, back, play, inRound: base.name === "play" || base.name === "region-play" }}>
+    <AppContext value={{ progress, screen, update: change, go, back, play, inRound: base.name === "play" || base.name === "pro" || base.name === "region-play" }}>
       <div className="under" inert={isOverlay(screen)}>
         {(base.name === "home" || base.name === "country") && <Home selected={base.name === "country" ? base.code : undefined} />}
         {base.name === "play" && <Play key={`${base.run}-${epoch}`} config={base.config} />}
+        {base.name === "pro" && <Pro key={`${base.run}-${epoch}`} pool={base.pool} area={base.area} />}
         {base.name === "regions" && <Regions />}
         {base.name === "region" && <RegionScreen key={base.code} code={base.code} />}
         {base.name === "region-play" && <RegionPlay key={`${base.run}-${epoch}`} code={base.code} mode={base.mode} topic={base.topic} kind={base.kind} cards={base.cards} />}
