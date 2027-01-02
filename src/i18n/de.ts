@@ -34,7 +34,7 @@ export const de = {
       ["Kennzeichen und Schilder.", "Farbe und Form genügen, lesen musst du nichts."],
       ["Landschaft und Häuser.", "Sie bestätigen, was du schon vermutest. Allein täuschen sie leicht."],
     ],
-    rule: "Frag dich bei jedem Hinweis nicht «Welches Land ist das?», sondern «Welche Länder fallen jetzt weg?».",
+    rule: "Frag dich bei jedem Hinweis nicht «Welches Land ist das?», sondern «Welche Länder fallen jetzt weg?». Übrig bleiben alle Länder, in denen das Merkmal vorkommt, auch selten. Was nur ähnlich aussieht, fällt weg.",
     caseOf: (a: number, b: number) => `Land ${a} von ${b}`, hints: "Hinweise", more: "Nächster Hinweis", worth: (n: number) => `${n} Punkte`, pick: (n: number) => `Zur Wahl: ${n}`,
     look: {
       scene: "Was passt zu deiner Vermutung: Häuser, Pflanzen, Erde?", sign: "Achte auf Farbe und Form des Schilds, auch auf den Pfosten.", milestone: "Achte auf Farbe und Form des Steins.",
@@ -46,7 +46,7 @@ export const de = {
     gone: (c: string, n: number) => `«${c}» schloss ${n === 1 ? "1 Land" : `${n} Länder`} aus.`, before: (c: string) => `Vorher: «${c}». Was bleibt noch?`,
     left: (out: number, rest: number) => `${out === 1 ? "1 Land fällt" : `${out} Länder fallen`} weg, ${rest === 1 ? "1 bleibt" : `${rest} bleiben`}`, unseen: "noch nicht aufgedeckt",
     solved: (a: number, b: number, rest: number) => `Mit ${a} von ${b} Hinweisen.${rest > 1 ? ` Möglich waren da noch ${rest} Länder.` : ""}`,
-    seen: (c: string, clue: string) => `${c} war schon ausgeschlossen: «${clue}» ist dort nicht üblich.`, almost: (c: string) => `War noch möglich, aber falsch: ${c}`, was: (c: string) => `Gesucht war ${c}.`,
+    seen: (c: string, clue: string) => `${c} war schon ausgeschlossen: «${clue}» gibt es dort nicht, höchstens etwas Ähnliches.`, almost: (c: string) => `War noch möglich, aber falsch: ${c}`, was: (c: string) => `Gesucht war ${c}.`,
     later: (c: string, n: number, clue: string, next: boolean) => `${c} passte ${n === 1 ? "zum ersten Hinweis" : `zu allen ${n} Hinweisen bis hier`}. ${next ? "Erst der nächste Hinweis" : "Erst ein späterer Hinweis"} «${clue}» schliesst es aus.`,
     outHere: (c: string) => `Hier fällt ${c} weg`, rest: (n: number) => (n === 1 ? "1 Land bleibt" : `${n} Länder bleiben`),
     nextCase: "Nächstes Land", finish: "Zum Ergebnis", again: "Neue Runde", of: (n: number) => `von ${n} Punkten`, used: (n: number) => (n === 1 ? "nach 1 Hinweis" : `nach ${n} Hinweisen`), practice: "Merkmale der verfehlten Länder üben",

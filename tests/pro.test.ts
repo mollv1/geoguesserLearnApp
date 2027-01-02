@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { FOUND_IN } from "../content/known";
 import { CLUES, COUNTRIES, DATA } from "../src/data";
-import { buildCase, isUnsure, LEAST_OPTIONS, planPro, PRO_CHOICES, PRO_ROUND, proPoints, stillPossible } from "../src/engine/pro";
-import { appliesTo, categoryIndex, isSafeDistractor } from "../src/engine/questions";
+import { buildCase, isUnsure, isFound, LEAST_OPTIONS, planPro, PRO_CHOICES, PRO_ROUND, proPoints, stillPossible } from "../src/engine/pro";
+import { categoryIndex, isSafeDistractor } from "../src/engine/questions";
 
 import { imageOf, pickPhoto } from "../src/ui/ClueMedia";
 
@@ -23,7 +24,7 @@ describe("Profi-Runde", () => {
       for (const c of item.clues) {
         expect(clue(c.id).countries).toContain(code);
         expect(c.out.length).toBeGreaterThan(0);
-        expect(c.out.filter((x) => appliesTo(clue(c.id), x)), `${code} ${c.id}`).toEqual([]);
+        expect(c.out.filter((x) => isFound(clue(c.id), x)), `${code} ${c.id}`).toEqual([]);
       }
       for (const c of item.clues) expect(item.options.filter((x) => isUnsure(clue(c.id), x, known)), `${code} ${c.id} unsicher`).toEqual([]);
       expect(stillPossible(item, 0).length).toBe(item.options.length);
@@ -56,5 +57,13 @@ describe("Profi-Runde", () => {
       if (image?.kind === "photo") expect(image.country, `${c.id} ${code}`).toBe(code);
       expect(!!image || !!c.text, `${c.id} ${code}: weder Foto, Zeichnung noch Text`).toBe(true);
     }
+  });
+  it("kennt nur Merkmale und Länder der App als «kommt auch vor», und lässt bei einem Poller nur wenige Länder übrig", () => {
+    const codes = new Set(COUNTRIES.map((c) => c.code));
+    for (const [category, list] of Object.entries(FOUND_IN)) for (const [id, where] of Object.entries(list)) {
+      expect(clue(`${category}:${id}`), `${category}:${id}`).toBeTruthy();
+      for (const c of where.split(" ")) expect(codes.has(c), `${category}:${id} ${c}`).toBe(true);
+    }
+    for (const c of DATA.clues.filter((x) => x.category === "bollard")) expect(COUNTRIES.filter((x) => isFound(c, x.code)).length, c.id).toBeLessThanOrEqual(9);
   });
 });
