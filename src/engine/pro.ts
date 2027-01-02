@@ -1,3 +1,4 @@
+import { FOUND_IN } from "../../content/known";
 import type { Category, Country } from "../../content/types";
 import { closeness } from "./similar";
 import { appliesTo, categoryIndex, isSafeDistractor, photosFrom, shuffle, type ClueRef, type Level, type Random } from "./questions";
@@ -24,14 +25,24 @@ export const KEEP = 2 / 3;
 
 type Data = { countries: Country[]; clues: ClueRef[] };
 
+/** Kommt das Merkmal dort vor, häufig oder selten? Bloss ähnliche Stücke zählen beim Eingrenzen nicht. */
+export function isFound(clue: ClueRef, country: string): boolean {
+  if (clue.countries.includes(country)) return true;
+  const list = FOUND_IN[clue.category];
+  return list ? (list[clue.id.split(":")[1]] ?? "").split(" ").includes(country) : clue.alsoIn.includes(country);
+}
+
+/** Fällt das Land mit diesem Merkmal weg? */
+export const isOut = (clue: ClueRef, country: string, known: Map<string, Set<string>>) => !isFound(clue, country) && (appliesTo(clue, country) || isSafeDistractor(clue, country, known));
+
 /** Weder sicher vorhanden noch sicher ausgeschlossen. */
-export const isUnsure = (clue: ClueRef, country: string, known: Map<string, Set<string>>) => !appliesTo(clue, country) && !isSafeDistractor(clue, country, known);
+export const isUnsure = (clue: ClueRef, country: string, known: Map<string, Set<string>>) => !isFound(clue, country) && !isOut(clue, country, known);
 
 /** Ein Merkmal je Kategorie. Mit Foto aus diesem Land und nützlich zuerst. */
 function onePerCategory(own: ClueRef[], country: string, random: Random): ClueRef[] {
   const best = new Map<Category, { c: ClueRef; w: number }>();
   for (const c of own) {
-    const w = (photosFrom(c, country).length ? 2 : 0) + c.usefulness + random();
+    const w = (photosFrom(c, country).length ? 4 : 0) + c.usefulness + random();
     if (w > (best.get(c.category)?.w ?? -1)) best.set(c.category, { c, w });
   }
   return [...best.values()].map((x) => x.c);
@@ -46,7 +57,7 @@ export function buildCase(code: string, area: string[], level: 0 | Level, data: 
   const home = data.countries.find((c) => c.code === code), inside = new Set(area), known = categoryIndex(data.clues);
   if (!home) return null;
   const others = data.countries.filter((c) => c.code !== code && inside.has(c.code));
-  const rules = (clue: ClueRef, list: Country[]) => list.filter((c) => isSafeDistractor(clue, c.code, known)).map((c) => c.code);
+  const rules = (clue: ClueRef, list: Country[]) => list.filter((c) => isOut(clue, c.code, known)).map((c) => c.code);
   const own = data.clues.filter((c) => c.countries.includes(code) && c.category !== "tld" && c.confidence !== "unverified" && rules(c, others).length > 0);
   const near = new Map(others.map((c) => [c.code, closeness(home, c, data.clues) + (c.coverage === "full" ? 1 : 0) + random()]));
   const ranked = [...others].sort((a, b) => near.get(b.code)! - near.get(a.code)!), wanted = PRO_CHOICES[level] - 1, top = ranked.slice(0, wanted);
@@ -57,7 +68,7 @@ export function buildCase(code: string, area: string[], level: 0 | Level, data: 
     if (top.filter((c) => !out.has(c.code) && !gone.has(c.code)).length < KEEP * top.length) continue;
     chosen.push(clue); gone.forEach((c) => out.add(c));
   }
-  const options = ranked.filter((c) => !out.has(c.code) && chosen.some((clue) => isSafeDistractor(clue, c.code, known))).slice(0, wanted);
+  const options = ranked.filter((c) => !out.has(c.code) && chosen.some((clue) => isOut(clue, c.code, known))).slice(0, wanted);
   if (options.length + 1 < LEAST_OPTIONS) return null;
 
   const solves = (c: ClueRef) => rules(c, options).length === options.length;

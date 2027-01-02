@@ -11,6 +11,7 @@ APP = "io.github.mollv1.metamap"
 OLD, NEW = sys.argv[1:3]
 CHOICE = (0x6F, 0x9F, 0xD0)  # Farbe der Gebiete, die zur Wahl stehen (src/map/WorldMap.tsx)
 os.makedirs("shots", exist_ok=True)
+hung = {"fremd": 0, "MetaMap": 0}
 
 
 def adb(*args: str, binary: bool = False):
@@ -46,7 +47,13 @@ def nodes() -> list[tuple[str, int, int]]:
     dialog = next((n[0] for n in found if re.search(r"isn't responding|keeps stopping|has stopped", n[0].replace("&apos;", "'"))), None)
     if dialog:
         if "MetaMap" in dialog:
-            fail(f"MetaMap: {dialog}")
+            # Hängt auch der Launcher, ist der Emulator überlastet und nicht die App schuld. Dann einmal warten, beim zweiten Mal ist es ein Fehler.
+            if "responding" not in dialog or not hung["fremd"] or hung["MetaMap"]:
+                fail(f"MetaMap: {dialog}")
+            hung["MetaMap"] += 1
+            print("::warning::MetaMap hing einmal, während auch Systemdienste hingen")
+        else:
+            hung["fremd"] += 1
         print(f"Systemdialog geschlossen: {dialog}")
         button = next((n for n in found if n[0] in ("Wait", "Close app")), None)
         if button:
@@ -92,17 +99,19 @@ def start() -> None:
     adb("shell", "am", "start", "-W", "-n", f"{APP}/.MainActivity")
 
 
-def settle(seconds: int = 90) -> None:
+def settle(seconds: int = 180) -> None:
     """Wartet, bis der frisch gestartete Emulator nicht mehr voll ausgelastet ist. Sonst meldet Android beim ersten Start jede App als hängend."""
     ticks = lambda: [int(n) for n in adb("shell", "cat", "/proc/stat").splitlines()[0].split()[1:]]
-    end = time.time() + seconds
+    end, calm = time.time() + seconds, 0
     while time.time() < end:
         a = ticks()
         time.sleep(3)
         used = [y - x for x, y in zip(a, ticks())]
         idle = (used[3] + used[4]) / max(1, sum(used))
         print(f"Emulator: {idle:.0%} frei")
-        if idle > 0.6:
+        # Ein einzelner ruhiger Moment täuscht: Danach hingen schon Launcher und App.
+        calm = calm + 1 if idle > 0.6 else 0
+        if calm == 4:
             return
 
 

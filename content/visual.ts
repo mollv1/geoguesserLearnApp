@@ -178,24 +178,24 @@ const plates: VisualClue[] = [
 ];
 
 /* ================= Kurvenpfeile ================= */
-const redWhiteMix = "BG RO TR MK DE HR ZA PH KZ AT HU QA NG BW SZ LS NA ME DK NL BE ID MY IN KE UG TN SN GH RU UA EE BA XK GE SE NO OM AE CL";
+const redWhiteMix = "MC BG RO TR MK DE HR ZA PH KZ AT HU QA NG BW SZ LS NA ME DK NL BE ID MY IN KE UG TN SN GH RU UA EE BA XK GE SE NO OM AE CL";
 const chevrons: VisualClue[] = [
   c("chevron", "white-black", "CH GB AL IT GR ES IL", "Weisse Pfeile auf Schwarz", "Weisse Pfeile auf schwarzem Grund. Trennt Grossbritannien von Irland und Italien von Slowenien.",
     { svg: drawChevron(WHITE, INK), also: "AU NZ HU LI IM JE GI SM AD MT CY RS SI IE FR HK SG LK BA XK PT TN", u: 2, src: pk("switzerland", "united-kingdom", "albania", "israel-west-bank") }),
-  c("chevron", "black-white", "RS ME", "Schwarze Pfeile auf Weiss", "Schwarze Pfeile auf weissem Grund, manchmal mit breitem, leuchtend gelbem Rand. In Europa nur auf dem Balkan üblich.",
+  c("chevron", "black-white", "RS ME CY", "Schwarze Pfeile auf Weiss", "Schwarze Pfeile auf weissem Grund, manchmal mit breitem, leuchtend gelbem Rand. Üblich auf dem Balkan und in Zypern.",
     { svg: drawChevron(INK, WHITE), also: "SI MK CH HU GR LI BA XK GB IT AL ES", d: 3, src: pk("serbia", "montenegro") }),
-  c("chevron", "red-white", "PL LV LT CZ SK SI BG BE DE DK AR JO PH RO TR", "Rote Pfeile auf Weiss", "Rote Pfeile auf weissem Grund. In Amerika fast nur in Argentinien. In Rumänien ist der Rand oft gelb, in Litauen rot.",
+  c("chevron", "red-white", "PL LV LT CZ SK SI BG BE NL DE DK AR JO PH RO TR ZA", "Rote Pfeile auf Weiss", "Rote Pfeile auf weissem Grund. In Amerika fast nur in Argentinien. In Rumänien ist der Rand oft gelb, in Litauen rot.",
     { svg: drawChevron(RED, WHITE), also: redWhiteMix, u: 3, src: [...pk("poland", "latvia", "lithuania", "czechia", "argentina", "jordan"), "https://metaguessr.io/en/country/BG", "https://metaguessr.io/en/country/BE", "https://metaguessr.io/en/country/PH", "https://metaguessr.io/en/country/RO", "https://metaguessr.io/en/country/TR"] }),
-  c("chevron", "white-red", "EE RU UA HU AT", "Weisse Pfeile auf Rot", "Weisse Pfeile auf rotem Grund. Damit lässt sich Estland von Lettland und Litauen trennen.",
+  c("chevron", "white-red", "EE RU UA HU AT MT", "Weisse Pfeile auf Rot", "Weisse Pfeile auf rotem Grund. Damit lässt sich Estland von Lettland und Litauen trennen. Am Mittelmeer hat Malta solche Tafeln.",
     { svg: drawChevron(WHITE, RED), also: redWhiteMix + " PL LV LT CZ SK SI AR JO BY MN KG", u: 3, memo: "Estland macht es umgekehrt wie die baltischen Nachbarn.", src: pk("estonia", "ukraine", "hungary", "austria") }),
   c("chevron", "yellow-black", "IE PT FI LU BR KH IS NO", "Gelbe Pfeile auf Schwarz", "Gelbe Pfeile auf schwarzem Grund. In Südamerika nur in Brasilien, dort gibt es daneben auch schwarze Pfeile auf Gelb. Am Mittelmeer nur in Portugal.",
     { svg: drawChevron(YELLOW, INK), also: "OM KZ AX FO SJ GL PY TR ST MO", memo: "Gelb auf Schwarz verbindet Portugal und Brasilien, wie die Sprache.", u: 3, src: pk("ireland", "portugal", "finland", "luxembourg", "brazil", "cambodia") }),
-  c("chevron", "black-yellow", "CL UY TW NZ AU BR US CA MX GT CR CO EC MY SG KR TH IN KZ", "Schwarze Pfeile auf Gelb", "Schwarze Pfeile auf gelbem Grund. In Amerika, Ozeanien und weiten Teilen Asiens der Normalfall, in Europa praktisch nie. Die Tafel schliesst also vor allem Europa und Argentinien aus. In Brasilien kommt auch die umgekehrte Art vor, gelbe Pfeile auf Schwarz.",
-    { svg: drawChevron(INK, YELLOW), also: "PE BO PY PA DO PR VI GU MP AS OM ID LA VN PH JP CX CC LK CW BM TR MN KG IL BR KH AR PK BD NP BT AE QA", u: 2, src: [...pk("chile", "uruguay", "taiwan", "new-zealand", "australia"), "https://en.wikipedia.org/wiki/Comparison_of_MUTCD-influenced_traffic_signs"] }),
+  c("chevron", "black-yellow", "CL UY TW NZ AU BR US CA MX GT CR PA DO CO EC PY MY SG KR TH ID IN PK KZ", "Schwarze Pfeile auf Gelb", "Schwarze Pfeile auf gelbem Grund. In Amerika, Ozeanien und weiten Teilen Asiens der Normalfall, in Europa praktisch nie. Die Tafel schliesst also vor allem Europa und Argentinien aus. In Brasilien kommt auch die umgekehrte Art vor, gelbe Pfeile auf Schwarz.",
+    { svg: drawChevron(INK, YELLOW), also: "ZA GH PE BO PR VI GU MP AS OM LA VN PH JP CX CC LK CW BM TR MN KG IL KH AR BD NP BT AE QA", u: 2, src: [...pk("chile", "uruguay", "taiwan", "new-zealand", "australia"), "https://en.wikipedia.org/wiki/Comparison_of_MUTCD-influenced_traffic_signs"] }),
   c("chevron", "red-yellow", "HR ME SM", "Rote Pfeile auf Gelb", "Rote Pfeile auf gelbem Grund. San Marino verwendet ein dunkles Weinrot.",
-    { svg: drawChevron("#a9151f", YELLOW), also: "AT DE CZ SK SI IT BA RS XK MK PL SE", d: 3, src: pk("croatia", "montenegro", "san-marino") }),
-  c("chevron", "white-blue", "FR ES QA TN", "Weisse Pfeile auf Blau", "Weisse Pfeile auf blauem Grund. In Europa nur in Frankreich und Spanien üblich, ausserhalb auch in Katar und Tunesien. Spanien hat daneben noch viele schwarze Tafeln mit weissen Pfeilen.",
-    { svg: drawChevron(WHITE, BLUE), also: "RE MQ PM MC SN LU AD", u: 3, src: [...pk("united-kingdom"), "https://knowt.com/flashcards/6d1ee251-da35-4bc6-b869-8d11620f8a6b"] }),
+    { svg: drawChevron("#a9151f", YELLOW), also: "AT DE CZ SK SI IT BA RS XK MK PL SE AE", d: 3, src: pk("croatia", "montenegro", "san-marino") }),
+  c("chevron", "white-blue", "FR MC ES QA LB TN", "Weisse Pfeile auf Blau", "Weisse Pfeile auf blauem Grund. In Europa nur in Frankreich und Spanien üblich, dazu in Monaco, ausserhalb auch in Katar, im Libanon und in Tunesien. Spanien hat daneben noch viele schwarze Tafeln mit weissen Pfeilen.",
+    { svg: drawChevron(WHITE, BLUE), also: "RE MQ PM SN LU AD", u: 3, src: [...pk("united-kingdom"), "https://knowt.com/flashcards/6d1ee251-da35-4bc6-b869-8d11620f8a6b"] }),
   c("chevron", "yellow-blue", "SE", "Gelbe Pfeile auf Blau", "Gelbe Pfeile auf blauem Grund, genau wie die schwedische Flagge.",
     { svg: drawChevron(YELLOW, BLUE), also: "LU AX", memo: "Farben der Flagge.", d: 1, u: 3, src: pk("finland", "luxembourg") }),
 ];
